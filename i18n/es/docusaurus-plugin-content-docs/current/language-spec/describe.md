@@ -64,7 +64,7 @@ DESC [ EXTENDED ] <multipartIdentifier> ;
 | `name` | Nombre del campo |
 | `type` | Tipo de datos (`string`, `integer`, `boolean`, `number`, `object`, `array`) |
 | `param_type` | `input_required`, `input_optional` u `output` |
-| `shape` | Subconjunto de JSON Schema para los campos de tipo objeto y array; vacío para los escalares. Incluye los elementos anidados `properties`, `items`, `required`, `enum`, `default`, `description` y, opcionalmente, booleanos si el provider los proporciona (`readOnly`, `writeOnly`, `deprecated`) |
+| `shape` | Un objeto JSON que describe el campo: `type` y, donde corresponda, `format`, `enum`, `wire_name` (el nombre propio de la API para el campo), `child_count`, `properties`, `required` e `items`.  Los objetos y arrays anidados se expanden un nivel; un nodo cuyo esquema continúa lleva `truncated: true`.  Con `EXTENDED`, también `description` |
 | `description` | Descripción del campo (si se especifica `EXTENDED`) |
 
 </TabItem>
@@ -99,7 +99,7 @@ DESC EXTENDED google.compute.instances;
 ```
 
 ### Instrucción `DESCRIBE METHOD` básica {#basic-describe-method-statement}
-Inspeccione un único método de un recurso. El resultado incluye los parámetros de entrada y los campos de la respuesta, con la estructura anidada representada en la columna `shape`.
+Inspeccione un único método de un recurso. El resultado incluye los parámetros de entrada y los campos de la respuesta, con el primer nivel de la estructura anidada representado en la columna `shape`.  A partir de `v1.1.959`, `DESCRIBE METHOD` devuelve esta vista tipada y superficial y solo lee los documentos de provider verificados, sin llamadas a la API del provider; `EXTENDED` agrega las descripciones.
 
 ```sql
 -- Show the inputs and outputs for the buckets.get method
@@ -115,9 +115,22 @@ DESCRIBE METHOD EXTENDED google.storage.buckets.insert;
 ```
 
 ### Descubrir la carga útil de un `INSERT` {#discovering-an-insert-payload}
-`DESCRIBE METHOD` es la forma canónica de descubrir qué campos acepta un `INSERT` (o cualquier método de mutación). La columna `shape` contiene la estructura anidada que los agentes y las personas pueden usar para construir una carga útil con una sola consulta.
+`DESCRIBE METHOD` es la forma canónica de descubrir qué campos acepta un `INSERT` (o cualquier método de mutación). Los campos del cuerpo de la solicitud aparecen como entradas `data__` con sus tipos declarados, y la columna `shape` muestra el primer nivel de cada campo anidado.
 
 ```sql
--- See what google.compute.instances.insert requires
+-- See what google.compute.instances.insert accepts
 DESCRIBE METHOD EXTENDED google.compute.instances.insert;
+```
+
+### Profundizar en un campo anidado {#drilling-into-a-nested-field}
+La relación `stackql_preview.metadata.method_fields` devuelve la misma vista con control sobre la expansión y no necesita la opción `--preview`.  Admite `SELECT *` y requiere los predicados `provider`, `service`, `resource` y `method`.  Los predicados opcionales son `path` (una ruta con puntos al campo que se va a expandir, en la que los elementos de los arrays se recorren de forma implícita), `depth` (niveles que se expanden; valor predeterminado: `1`, máximo: `32`), `descriptions` (`'true'` para incluir las descripciones), `param_type` (`input`, `output`, `input_required` o `input_optional`) e `include_global` (`'true'` para incluir los parámetros de consulta opcionales que el documento del provider declara de forma global).  Una vista está limitada a 4096 nodos de esquema.  La herramienta MCP [`describe_method`](/mcp/describe_method) admite las mismas opciones.
+
+La siguiente consulta expande las configuraciones de acceso de las interfaces de red de una instancia con dos niveles de profundidad, con descripciones, y muestra solo las entradas de la solicitud:
+
+```sql
+SELECT * FROM stackql_preview.metadata.method_fields
+WHERE provider = 'google' AND service = 'compute'
+  AND resource = 'instances' AND method = 'insert'
+  AND path = 'data__networkInterfaces.accessConfigs'
+  AND depth = 2 AND descriptions = 'true' AND param_type = 'input';
 ```

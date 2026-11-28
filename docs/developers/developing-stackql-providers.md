@@ -122,7 +122,7 @@ The full contract, including every key and its meaning, is in the any-sdk [Provi
 
 ### The config block {#the-config-block}
 
-`config` in `provider.yaml` and `x-stackQL-config` in service documents share one schema. The allowed keys are `auth`, `pagination`, `queryParamPushdown`, `queryParamTranspose`, `requestTranslate`, `requestBodyTranslate`, `variations`, `views`, `sqlExternalTables`, `retry`, `minStackQLVersion` and `snake_case_aliases`. Config resolves from the most specific level outward, method -> resource -> service -> provider service -> provider, so a provider-wide default can be overridden for one resource or method.
+`config` in `provider.yaml` and `x-stackQL-config` in service documents share one schema. The allowed keys are `auth`, `pagination`, `queryParamPushdown`, `queryParamTranspose`, `requestTranslate`, `requestBodyTranslate`, `variations`, `views`, `sqlExternalTables`, `retry`, `minStackQLVersion`, `snake_case_aliases` and `lifecycle` (how the [native IaC](/getting-started/native-iac) engine waits for a resource to settle after a change: `state_derivation`, `interval`, `max_attempts`, `bind`; ordinary SQL statements do not use it). Config resolves from the most specific level outward, method -> resource -> service -> provider service -> provider, so a provider-wide default can be overridden for one resource or method.
 
 ## What Providers Handle {#what-providers-handle}
 
@@ -139,10 +139,10 @@ Each provider ships a default `auth` block that names the environment variables 
 | `basic` | `username_var`, `password_var` |
 | `custom` | `location`, `name`, `credentialsenvvar`, optional `valuePrefix`; chain a second credential with `successor` |
 | `oauth2` | `client_id_env_var`, `client_secret_env_var`, `grant_type: client_credentials`, `token_url`, `scopes` |
-| `service_account` | `credentialsenvvar` or `credentialsfilepathenvvar`, `scopes` |
-| `aws_signing_v4`, `aws_assume_role` | `keyIDenvvar`, `credentialsenvvar` |
+| `service_account` | `credentialsenvvar`, `scopes` (`credentialsfilepathenvvar` is accepted in the runtime `--auth` context only) |
+| `aws_signing_v4`, `aws_assume_role` | `keyIDenvvar`, `credentialsenvvar`; the role keys of `aws_assume_role` (`aws_role_arn` and the rest) are supplied at runtime in `--auth`, see [assuming an AWS role](/ai/how-tos/authenticate-stackql-to-aws#assume-a-role) |
 | `azure_default` | none |
-| `oci_signing_v1` | `tenancy_ocid_envvar`, `user_ocid_envvar`, `oci_fingerprint_envvar`, `oci_private_key_envvar`, `oci_region_envvar` |
+| `oci_signing_v1` | `tenancy_ocid_envvar`, `user_ocid_envvar`, `oci_fingerprint_envvar`, `oci_private_key_path_envvar` |
 | `interactive` | none |
 | `null_auth` | none (explicitly unauthenticated) |
 <br/>
@@ -178,12 +178,33 @@ Beyond plain parameters, `queryParamPushdown` rewrites `SELECT` columns, `WHERE`
 ### Response and Request Transformation {#response-and-request-transformation}
 
 - `response.objectKey` is a JSONPath (or XPath for XML APIs) that selects the row-bearing items from an envelope, for example `$.data[*]` or `$.value`.
-- `response.transform` applies a Go text template to a body before it is staged as rows; transform types cover JSON, XML and plain text, which is how AWS XML APIs and CLI output become tables.
+- `response.transform` applies a Go text template to a body before it is staged as rows; transform types cover JSON, XML and plain text, which is how AWS XML APIs and CLI output become tables.  A transform can also be a sandboxed Starlark program (`type: starlark`, limited to 100,000 steps and 1 MiB), and every transform program is checked before anything runs.  On `x-stackQL-graphQL` methods the transform runs before row selection and cursor handling.
 - `requestBodyTranslate: {algorithm: naive}` lets `INSERT` take request body fields as plain column names rather than the `data__` prefixed form.
 - `snake_case_aliases: true` at provider level exposes camelCase wire names as snake_case columns and parameters.
-- `retry` sets an exponential backoff policy (`max_attempts`, `initial_delay_ms`, `max_delay_ms`, `multiplier`, `jitter_fraction`, `retryable_methods`, `retryable_conditions.status_codes`). The first level that declares one wins; see the any-sdk [retry policy](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md).
+- `retry` sets an exponential backoff policy (`max_attempts`, `initial_delay_ms`, `max_delay_ms`, `multiplier`, `jitter_fraction`, `retryable_methods`, `retryable_conditions.status_codes`).  Like every config key, it is merged key by key from provider down to method, on top of the engine's built-in defaults, so a method can override a single field; earlier engines used the first level that declared a `retry` block.  See the any-sdk [retry policy](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md).
 
-Column types follow the OpenAPI schema: `string` -> text, `integer` -> integer, `number` -> numeric, `boolean` -> boolean. `object` and `array` properties are stored as JSON text, which is why nested fields are read with `json_extract` in queries and why providers often ship views (`config.views`, with per-dialect `ddl` and a `fallback`) for common nested projections.
+Column types follow the OpenAPI schema: `string` -> text, `integer` -> integer, `number` -> numeric, `boolean` -> boolean. `object` and `array` properties are stored as JSON text, which is why nested fields are read with `json_extract` in queries and why providers often ship views (`config.views`, with per-dialect `ddl` and a `fallback`) for common nested projections.  A view variant is chosen by its `predicate`, for example `sqlDialect == "sqlite3" && requiredParams == [ Identifier ]`; the names in `requiredParams` are the view's declared inputs, and from `v1.1.959` a caller's `WHERE` value for a declared input (not only `region` and `data__` fields) replaces the default written in the view's DDL.
+
+### Transaction Inverses {#transaction-inverses}
+
+A create method can declare its `inverse`, the method that undoes it, so that an `INSERT` through it can be compensated inside a [transaction](/language-spec/transactions).  The declaration sits on the method in `x-stackQL-resources` and names the delete method with `sqlVerb` and, under `tokens`, how the delete method's parameter is filled from the create's response:
+
+```yaml
+methods:
+  create:
+    operation:
+      $ref: '#/paths/~1items/post'
+    inverse:
+      sqlVerb:
+        $ref: '#/components/x-stackQL-resources/items/methods/delete'
+      tokens:
+        id:
+          key: id
+          location: body
+          algorithm: toString
+```
+
+The identity of the created resource is derived from a single `body` token with the `toString` algorithm; a method with no declaration, or with a token that cannot be resolved, is refused in a transaction before anything is sent.
 
 ### Non-HTTP Providers {#non-http-providers}
 

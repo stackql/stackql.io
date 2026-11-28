@@ -32,7 +32,7 @@ export const MCP_TOOL_CATEGORIES = [
       {
         name: 'reload_credentials',
         href: '/mcp/reload_credentials',
-        description: '从 --env.file 指定的 dotenv 文件重新加载凭据，并报告每个 Provider 的状态'
+        description: '从 --env.file 指定的文件重新加载凭据，并报告每个 Provider 的状态'
       }
     ]
   },
@@ -63,7 +63,7 @@ export const MCP_TOOL_CATEGORIES = [
       {
         name: 'describe_method',
         href: '/mcp/describe_method',
-        description: '单个访问方法的完整 I/O 契约：输入和输出字段'
+        description: '单个访问方法的带类型 I/O 契约：输入和输出字段，按深度或路径展开'
       }
     ]
   },
@@ -128,6 +128,17 @@ export const MCP_TOOL_CATEGORIES = [
         name: 'run_lifecycle_operation',
         href: '/mcp/run_lifecycle_operation',
         description: '执行 StackQL EXEC 生命周期操作'
+      }
+    ]
+  },
+  {
+    id: 'files',
+    name: '文件（扩展）',
+    tools: [
+      {
+        name: 'attach_policy_document',
+        href: '/mcp/attach_policy_document',
+        description: '将策略或合规文档附加为 MCP 资源（仅限文件扩展）'
       }
     ]
   }

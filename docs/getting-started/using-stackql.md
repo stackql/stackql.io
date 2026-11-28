@@ -40,6 +40,20 @@ Defaults for StackQL command options, such as the output format, can be set usin
 # Specifying an Initialization (.stackqlrc) File
 ./stackql shell --configfile /tmp/.stackqlrc
 ```
+
+The file holds flag names and values.  A file whose name ends in `.toml`, `.yaml`, `.yml` or `.json` is read as one flat mapping of flag names to scalar values (from `v1.1.959`); any other name, including the default `.stackqlrc`, is read as a Java properties file with one `name=value` per line.  A flag given on the command line overrides the file, a `configfile` entry in the file is ignored, and a file that cannot be parsed stops StackQL at startup.  For example, `stackql.yaml`:
+
+```yaml
+output: json
+http.response.pageLimit: 50
+```
+
+used as:
+
+```shell
+./stackql exec --configfile stackql.yaml "SELECT 1 AS x"
+```
+
 More information about command options is available in [Global Flags](/command-line-usage/global-flags).
 
 ### Using the StackQL Command Line Utility {#using-the-stackql-command-line-utility}

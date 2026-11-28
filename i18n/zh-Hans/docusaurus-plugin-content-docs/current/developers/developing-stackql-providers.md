@@ -122,7 +122,7 @@ components:
 
 ### config 块 {#the-config-block}
 
-`provider.yaml` 中的 `config` 和服务文档中的 `x-stackQL-config` 共用一个 schema。允许的键有 `auth`、`pagination`、`queryParamPushdown`、`queryParamTranspose`、`requestTranslate`、`requestBodyTranslate`、`variations`、`views`、`sqlExternalTables`、`retry`、`minStackQLVersion` 和 `snake_case_aliases`。config 从最具体的级别向外解析，即方法 -> 资源 -> 服务 -> Provider 服务 -> Provider，因此 Provider 范围的默认值可以针对某个资源或方法被覆盖。
+`provider.yaml` 中的 `config` 和服务文档中的 `x-stackQL-config` 共用一个 schema。允许的键有 `auth`、`pagination`、`queryParamPushdown`、`queryParamTranspose`、`requestTranslate`、`requestBodyTranslate`、`variations`、`views`、`sqlExternalTables`、`retry`、`minStackQLVersion`、`snake_case_aliases` 和 `lifecycle`（[原生 IaC](/getting-started/native-iac) 引擎在变更后如何等待资源稳定：`state_derivation`、`interval`、`max_attempts`、`bind`；普通 SQL 语句不使用它）。config 从最具体的级别向外解析，即方法 -> 资源 -> 服务 -> Provider 服务 -> Provider，因此 Provider 范围的默认值可以针对某个资源或方法被覆盖。
 
 ## Provider 负责处理的内容 {#what-providers-handle}
 
@@ -139,10 +139,10 @@ Provider 负责那些屏蔽 API 复杂性的功能，因此用户无需管理底
 | `basic` | `username_var`, `password_var` |
 | `custom` | `location`、`name`、`credentialsenvvar`，可选的 `valuePrefix`；使用 `successor` 串联第二个凭据 |
 | `oauth2` | `client_id_env_var`, `client_secret_env_var`, `grant_type: client_credentials`, `token_url`, `scopes` |
-| `service_account` | `credentialsenvvar` 或 `credentialsfilepathenvvar`、`scopes` |
-| `aws_signing_v4`, `aws_assume_role` | `keyIDenvvar`, `credentialsenvvar` |
+| `service_account` | `credentialsenvvar`、`scopes`（`credentialsfilepathenvvar` 仅在运行时的 `--auth` 上下文中被接受） |
+| `aws_signing_v4`, `aws_assume_role` | `keyIDenvvar`, `credentialsenvvar`；`aws_assume_role` 的角色键（`aws_role_arn` 等）在运行时通过 `--auth` 提供，参阅[担任 AWS 角色](/ai/how-tos/authenticate-stackql-to-aws#assume-a-role) |
 | `azure_default` | 无 |
-| `oci_signing_v1` | `tenancy_ocid_envvar`, `user_ocid_envvar`, `oci_fingerprint_envvar`, `oci_private_key_envvar`, `oci_region_envvar` |
+| `oci_signing_v1` | `tenancy_ocid_envvar`, `user_ocid_envvar`, `oci_fingerprint_envvar`, `oci_private_key_path_envvar` |
 | `interactive` | 无 |
 | `null_auth` | 无（明确不进行身份验证） |
 <br/>
@@ -178,12 +178,33 @@ Provider 声明厂商的分页方案，引擎会遍历每一页，因此用户�
 ### 响应和请求转换 {#response-and-request-transformation}
 
 - `response.objectKey` 是一个 JSONPath（对于 XML API 则是 XPath），用于从信封中选出承载行的条目，例如 `$.data[*]` 或 `$.value`。
-- `response.transform` 在响应体被暂存为行之前，对其应用 Go 文本模板；转换类型涵盖 JSON、XML 和纯文本，AWS XML API 和 CLI 输出就是这样变成表的。
+- `response.transform` 在响应体被暂存为行之前，对其应用 Go 文本模板；转换类型涵盖 JSON、XML 和纯文本，AWS XML API 和 CLI 输出就是这样变成表的。转换也可以是沙盒化的 Starlark 程序（`type: starlark`，限制为 100,000 步和 1 MiB），并且每个转换程序都会在任何内容运行之前接受检查。在 `x-stackQL-graphQL` 方法上，转换在行选择和游标处理之前运行。
 - `requestBodyTranslate: {algorithm: naive}` 让 `INSERT` 以普通列名的形式接受请求体字段，而不是带 `data__` 前缀的形式。
 - Provider 级别的 `snake_case_aliases: true` 将 camelCase 线路级名称公开为 snake_case 的列和参数。
-- `retry` 设置指数退避策略（`max_attempts`、`initial_delay_ms`、`max_delay_ms`、`multiplier`、`jitter_fraction`、`retryable_methods`、`retryable_conditions.status_codes`）。第一个声明了该策略的级别胜出；见 any-sdk 的[重试策略](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md)。
+- `retry` 设置指数退避策略（`max_attempts`、`initial_delay_ms`、`max_delay_ms`、`multiplier`、`jitter_fraction`、`retryable_methods`、`retryable_conditions.status_codes`）。与每个 config 键一样，它在引擎内置默认值的基础上，从 Provider 到方法逐键合并，因此方法可以只覆盖单个字段；较早的引擎使用第一个声明了 `retry` 块的级别。参阅 any-sdk 的[重试策略](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md)。
 
-列类型遵循 OpenAPI schema：`string` -> text，`integer` -> integer，`number` -> numeric，`boolean` -> boolean。`object` 和 `array` 属性以 JSON 文本存储，这就是在查询中用 `json_extract` 读取嵌套字段的原因，也是 Provider 常常为常见的嵌套投影提供视图（`config.views`，带有按方言区分的 `ddl` 和一个 `fallback`）的原因。
+列类型遵循 OpenAPI schema：`string` -> text，`integer` -> integer，`number` -> numeric，`boolean` -> boolean。`object` 和 `array` 属性以 JSON 文本存储，这就是在查询中用 `json_extract` 读取嵌套字段的原因，也是 Provider 常常为常见的嵌套投影提供视图（`config.views`，带有按方言区分的 `ddl` 和一个 `fallback`）的原因。视图变体通过其 `predicate` 选择，例如 `sqlDialect == "sqlite3" && requiredParams == [ Identifier ]`；`requiredParams` 中的名称是视图声明的输入，自 `v1.1.959` 起，调用方在 `WHERE` 中为声明的输入提供的值（不仅限于 `region` 和 `data__` 字段）会替换视图 DDL 中写入的默认值。
+
+### 事务逆操作 {#transaction-inverses}
+
+创建方法可以声明其 `inverse`，即撤销它的方法，这样通过它执行的 `INSERT` 就可以在[事务](/language-spec/transactions)中得到补偿。该声明位于 `x-stackQL-resources` 中的方法上，通过 `sqlVerb` 指定删除方法，并在 `tokens` 下说明如何根据创建操作的响应填充删除方法的参数：
+
+```yaml
+methods:
+  create:
+    operation:
+      $ref: '#/paths/~1items/post'
+    inverse:
+      sqlVerb:
+        $ref: '#/components/x-stackQL-resources/items/methods/delete'
+      tokens:
+        id:
+          key: id
+          location: body
+          algorithm: toString
+```
+
+所创建资源的标识由使用 `toString` 算法的单个 `body` 令牌派生；没有声明的方法，或带有无法解析的令牌的方法，会在事务中发送任何内容之前被拒绝。
 
 ### 非 HTTP Provider {#non-http-providers}
 

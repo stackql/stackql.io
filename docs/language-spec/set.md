@@ -64,9 +64,16 @@ Assignments in one `SET` list apply in order and are not a transaction: if the s
 |--|--|
 | `name` or `"name"` | Stores a scalar session variable, dereferenced as `$name` in later statements.  Dots alone do not select configuration: `"providers.saved"` is a variable named `providers.saved`.  The older `"variables.name"` spelling is an alias for `name`. |
 | `"$.auth.<provider>.<field>"` | Sets one field of the provider's authentication context for this session.  Fields are the keys of the [`--auth`](/command-line-usage/global-flags) object for that provider, for example `credentialsenvvar`, `password` or `token_url`. |
+| `"$.auth.<provider>"` | Replaces the provider's whole authentication document for this session, in the `--auth` format. |
 | `"$.providers.<alias>"` | Binds a provider alias with its own credentials, tenancy label, parameter defaults and tuning.  The value is a JSON document in a string, see [Provider Sessions](/getting-started/provider-sessions#provider-aliases). |
+| `"$.tuning_by_provider.<provider>"` | Request tuning for a canonical provider, for example `{"page_limit": 3}`.  See [Provider defaults](/getting-started/provider-sessions#provider-defaults).  From `v1.1.959`. |
+| `"$.params_by_provider.<provider>"` | Default request parameter values for a canonical provider, for example `{"maxResults": "200"}`.  See [Provider defaults](/getting-started/provider-sessions#provider-defaults).  From `v1.1.959`. |
+| `"$.document_merge"` | Overlays patches on the provider documents for this session, as a JSON object with a `patches` array or `@` followed by a file path.  See [Document merge](/getting-started/provider-sessions#document-merge).  From `v1.1.959`. |
+| `"$.transaction"` | Configuration of the session's next transaction, as a complete JSON object with at least `collection`.  Cannot change while a transaction is open.  See [Transactions](/language-spec/transactions#transaction-configuration).  From `v1.1.959`. |
 | `"$.secrets.<name>"` | Stores a secret in the session's secret store.  The value is a literal string, typically a JSON `auth` document, referenced from a provider alias as `auth_secret`. |
 | `"$.secret_store"` | Selects a persistent OS secret store, `{"backend":"os","namespace":"..."}`.  Requires the operator flag `--allow-persistent-secrets`. |
+
+Any other dollar-prefixed path fails with `unknown intrinsic session configuration`.
 
 Every form affects the current session only.  Independent connections to a [`srv`](/command-line-usage/srv) server do not see each other's assignments, and each MCP request is its own session, so configure and query in one statement batch when using the MCP server.
 

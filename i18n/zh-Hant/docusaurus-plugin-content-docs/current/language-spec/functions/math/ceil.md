@@ -10,7 +10,7 @@ keywords:
 description: "StackQL 中的 CEIL 函式：將數值引數無條件進位至最接近的整數。"
 image: "/img/stackql-featured-image.png"
 ---
-將數值引數無條件進位至最接近的整數。  
+將數值引數無條件進位至最接近的整數。`CEILING` 可作為別名使用。
 
 另請參閱：  
 [[`SELECT`]](/language-spec/select) 

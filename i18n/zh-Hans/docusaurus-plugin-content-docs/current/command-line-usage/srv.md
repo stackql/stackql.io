@@ -75,7 +75,7 @@ image: "/img/stackql-featured-image.png"
 
 :::
 
-对于长时间运行的服务器，[`--env.file`](/command-line-usage/global-flags) 标志让你可以在启动前把凭据写入磁盘上的 dotenv 风格文件或在其中轮换凭据，而不必将变量导出到 shell 中：
+对于长时间运行的服务器，[`--env.file`](/command-line-usage/global-flags) 标志让你可以在启动前把凭据写入磁盘上的文件（dotenv，或按文件后缀选择的 TOML、YAML 或 JSON）或在其中轮换凭据，而不必将变量导出到 shell 中：
 
 ```bash
 stackql srv --pgsrv.port 5444 --env.file /etc/stackql/credentials.env

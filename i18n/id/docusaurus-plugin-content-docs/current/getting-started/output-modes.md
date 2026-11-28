@@ -49,6 +49,8 @@ and zone = 'australia-southeast1-a'" \
 ,{"id":"2586731219281477960","name":"demo-instance-2"}]
 ```
 
+Seluruh hasil ditulis sebagai satu array JSON, berapa pun jumlah batch tempat baris tersebut tiba.  Jika aliran hasil gagal di tengah jalan, baris yang sudah dibaca ditulis sebagai satu array yang valid dan error dikirim ke stderr.  Rilis hingga `v1.0.888` dapat mencetak beberapa array yang digabungkan untuk kueri provider yang mengembalikan lebih dari 100 baris.
+
 
 ### Output `jsonl` {#jsonl-output}
 Hasil dapat dikembalikan dalam format JSON yang dibatasi baris baru (JSON Lines) menggunakan nilai `jsonl` untuk parameter `--output` seperti yang ditunjukkan di bawah ini (`ndjson` diterima sebagai alias).  Setiap baris hasil ditulis sebagai satu objek JSON di baris teksnya sendiri, dan baris langsung di-flush saat ditulis, sehingga format output ini berguna untuk mengalirkan hasil ke alat yang berorientasi baris atau menyalurkan kumpulan hasil yang besar ke program lain:
@@ -79,6 +81,8 @@ id,name
 2586731219281477960,demo-instance-2
 5584456226809282885,demo-instance-3
 ```
+
+Jika aliran hasil gagal di tengah jalan, atau potongan baris berikutnya tidak dapat didekode, header dan baris yang sudah lengkap tetap ditulis sebelum error dilaporkan.
 
 #### Contoh output CSV (dengan pembatas alternatif) {#csv-output-example-with-alternative-delimiter}
 Pembatas alternatif dapat ditentukan untuk format output `csv` menggunakan flag `-d` seperti yang ditunjukkan di bawah ini:

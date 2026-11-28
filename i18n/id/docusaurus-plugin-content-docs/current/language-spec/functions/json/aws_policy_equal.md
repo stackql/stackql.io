@@ -31,7 +31,7 @@ __*policy2*__
 String JSON lain yang merepresentasikan dokumen kebijakan IAM AWS atau array tag untuk dibandingkan dengan argumen pertama.  
 > Kedua argumen harus berupa JSON yang valid. Saat membandingkan dokumen kebijakan, keduanya harus berupa JSON kebijakan IAM AWS yang valid.
 ## Nilai yang dikembalikan {#return-values}
-Nilai bilangan bulat: __1__ jika dokumen setara secara semantik, __0__ jika tidak.
+Nilai bilangan bulat: __1__ jika dokumen setara secara semantik, __0__ jika tidak.  `NULL` jika salah satu argumen bernilai `NULL` SQL (rilis hingga `v1.0.888` menghasilkan error sebagai gantinya).
 * * *
 ## Contoh {#examples}
 ### Membandingkan kebijakan IAM AWS {#compare-aws-iam-policies}

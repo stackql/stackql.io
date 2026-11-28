@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - 클라우드 인벤토리
-description: "AI 에이전트용 Model Context Protocol 서버로 StackQL을 실행하는 stackql mcp 명령: 배포 모드, 안전 모드, 자격 증명 다시 로드, 감사 로그."
+description: "AI 에이전트용 Model Context Protocol 서버로 StackQL을 실행하는 stackql mcp 명령: 배포 모드, 클라이언트 인증, 안전 모드, 요청 제한, 확장, 자격 증명 다시 로드, 감사 로그."
 image: "/img/stackql-featured-image.png"
 ---
 
@@ -116,13 +116,19 @@ TLS는 통신을 암호화하지만 클라이언트를 인증하지는 않으므
 |`server.address`|MCP 서버를 바인딩할 주소와 포트입니다(예: `127.0.0.1:9912`). HTTP 전송 방식 전용입니다.|`http`인 경우|
 |`server.tls_cert_file`|HTTPS용 TLS 인증서 파일의 경로입니다.|아니요|
 |`server.tls_key_file`|HTTPS용 TLS 개인 키 파일의 경로입니다.|아니요|
-|`server.auth_token_env_var`|사전 공유 Bearer 토큰을 저장한 환경 변수의 이름입니다. 설정하면 모든 HTTP 요청에 `Authorization: Bearer <token>` 헤더가 있어야 합니다. 변수가 설정되지 않았거나 비어 있으면 서버가 시작되지 않습니다. [HTTP 클라이언트 인증](#http-client-authentication)을 참조하세요.|`http`인 경우 이 필드 또는 `allow_unauthenticated` 필드 중 하나|
-|`server.allow_unauthenticated`|클라이언트 인증 없이 HTTP 전송 방식을 제공하기 위한 명시적 옵트인입니다. 기본값은 `false`입니다.|`http`인 경우 이 필드 또는 `auth_token_env_var` 필드 중 하나|
+|`server.auth_token_env_var`|사전 공유 Bearer 토큰을 저장한 환경 변수의 이름입니다. 설정하면 모든 HTTP 요청에 `Authorization: Bearer <token>` 헤더가 있어야 합니다. 변수가 설정되지 않았거나 비어 있으면 서버가 시작되지 않습니다. [HTTP 클라이언트 인증](#http-client-authentication)을 참조하세요.|`http`인 경우 이 필드, `oauth` 필드 또는 `allow_unauthenticated` 필드 중 하나|
+|`server.oauth`|OAuth 리소스 서버 구성입니다. 모든 HTTP 요청에는 신뢰할 수 있는 외부 권한 부여 서버가 발급한 서명된 JWT가 있어야 합니다. `auth_token_env_var` 또는 `allow_unauthenticated` 필드와 함께 사용할 수 없습니다. [OAuth JWT 인증](#oauth-jwt-authentication)을 참조하세요.|`http`인 경우 이 필드, `auth_token_env_var` 필드 또는 `allow_unauthenticated` 필드 중 하나|
+|`server.allow_unauthenticated`|클라이언트 인증 없이 HTTP 전송 방식을 제공하기 위한 명시적 옵트인입니다. 기본값은 `false`입니다.|`http`인 경우 이 필드, `auth_token_env_var` 필드 또는 `oauth` 필드 중 하나|
+|`server.approval_key_env_var`|[승인 요청](#server-modes)과 함께 반환되는 요청 상태에 서명하는 HMAC-SHA256 키를 저장한 환경 변수의 이름입니다. 값은 32바이트 이상이어야 하며, 로그에 기록되거나 감사되지 않습니다. 설정하지 않으면 각 프로세스가 임의의 키를 사용하며, 이는 `stdio`와 단일 HTTP 인스턴스에 적합합니다. 부하 분산 장치 뒤에 있는 세션 없는 HTTP 배포에서는 모든 인스턴스에 같은 값을 설정하세요.|아니요|
 |`server.mode`|변경 작업과 수명 주기 작업을 게이트 제어하는 안전 계약입니다. `read_only`, `safe`(기본값), `delete_safe`, `full_access` 중 하나입니다. [서버 모드](#server-modes)를 참조하세요.|아니요|
 |`server.read_only`|`mode: read_only`의 **레거시** 부울 별칭입니다. 두 필드가 모두 설정되면 `mode` 필드가 우선합니다.|아니요|
+|`server.max_concurrent_requests`|프로세스의 모든 클라이언트에 걸쳐 동시에 진행 중인 백엔드 호출의 최대 수입니다. 이를 초과하는 호출은 큐에서 대기합니다. 기본값은 `100`이며, `0` 또는 음수 값을 지정하면 상한이 제거됩니다. [요청 제한](#request-limits)을 참조하세요.|아니요|
+|`server.request_timeout`|백엔드 호출 하나에 허용되는 시간(큐 대기 시간 포함)으로, `"30s"` 또는 `"2m"` 같은 기간 문자열로 지정합니다. 기본값은 `"30s"`이며, `"0s"` 또는 음수 값을 지정하면 기한이 제거됩니다. [요청 제한](#request-limits)을 참조하세요.|아니요|
+|`server.render`|도구 결과 텍스트의 기본 렌더링 형식: `markdown`(기본값) 또는 `json`. 도구 호출의 `format` 인수가 이 설정을 재정의합니다.|아니요|
 |`server.stateless`|세션 없이(`Mcp-Session-Id` 없이) Streamable HTTP를 제공합니다. HTTP에서는 이 방식으로 프로토콜 리비전 `2026-07-28`을 제공합니다. 기본값은 `false`입니다. `stdio`에서는 무시됩니다. [프로토콜 리비전 지원](#protocol-revision-support)을 참조하세요.|아니요|
 |`server.protocol_version`|알리는 최신 프로토콜 리비전: `auto`(기본값), `2026-07-28` 또는 `2025-11-25` 같은 이전 리비전. `2026-07-28` 리비전을 지정하면 Streamable HTTP에서 `stateless` 설정이 암시적으로 적용됩니다. [리비전 고정](#pinning-the-revision)을 참조하세요.|아니요|
 |`server.audit`|감사 하위 시스템 구성입니다. `audit.format` 키(`jsonl` 또는 `otel`)를 포함합니다. [감사 로그](#audit-log)를 참조하세요.|아니요|
+|`server.extensions`|옵트인 MCP 확장: `skills`, `tasks`, `files`이며, 각각 기본적으로 꺼져 있습니다. [MCP 확장](#mcp-extensions)을 참조하세요.|아니요|
 
 ##### 백엔드 구성(역방향 프록시 모드 전용) {#backend-configuration-reverse-proxy-mode-only}
 
@@ -144,6 +150,7 @@ TLS는 통신을 암호화하지만 클라이언트를 인증하지는 않으므
 |--|--|
 |`enabled_tools`|서버가 게시할 수 있는 도구 이름의 배열입니다. 생략하거나 비어 있으면 모든 기본 제공 도구가 등록됩니다. 좁은 범위의 하위 집합(예: 읽기 전용 인벤토리 서버)을 노출할 때 사용합니다.|
 |`enabled_prompts`|프롬프트 이름의 배열입니다. `enabled_tools` 필드와 같은 방식으로 동작하지만 프롬프트에 적용됩니다.|
+|`enabled_resources`|리소스 이름의 배열입니다. `enabled_tools` 필드와 같은 방식으로 동작하지만 리소스에 적용됩니다. 모든 리소스가 필터링되어 제외되면 리소스 기능이 선언되지 않습니다.|
 
 <br/>
 
@@ -155,6 +162,13 @@ TLS는 통신을 암호화하지만 클라이언트를 인증하지는 않으므
   "enabled_tools": ["server_info", "list_providers"]
 }
 ```
+
+##### 기타 최상위 필드 {#other-top-level-fields}
+
+| 필드 | 설명 |
+|--|--|
+|`disable_instructions`|`true`로 설정하면 원래 `initialize` 결과(및 `stackql://docs/instructions` 리소스)에 반환되는 서버 지침이 반환되지 않습니다. 기본값은 `false`입니다.|
+|`query_library`|[`query_library_search`](/mcp/query_library_search) 도구와 [`query_library_get`](/mcp/query_library_get) 도구가 게시된 Query Library를 읽는 위치입니다. 키: `base_url`(기본값 `https://stackql.io/docs/query-library` 또는 `STACKQL_QUERY_LIBRARY_BASE_URL` 환경 변수), `fallback_url`(기본값은 원시 GitHub 미러), `offline`(`true`이면 바이너리에 내장된 스냅샷만 제공, `STACKQL_QUERY_LIBRARY_OFFLINE` 환경 변수로도 설정 가능), `ttl_seconds`(매니페스트 캐시 수명, 기본값 `300`, `STACKQL_QUERY_LIBRARY_TTL` 환경 변수로도 설정 가능). 구성 값이 환경 변수보다 우선합니다. 모든 가져오기가 실패하면 도구는 캐시된 사본이나 내장된 사본을 제공하고 응답에 `stale` 플래그를 지정합니다.|
 
 * * *
 
@@ -215,6 +229,36 @@ stackql mcp --mcp.server.type=stdio --mcp.protocol.version=2025-11-25
 
 Streamable HTTP 요청 본문은 4MiB로 제한되며(초과 시 HTTP 413), 1000단계보다 깊게 중첩된 JSON은 구문 분석 전에 거부되고, 단일 `stdio` 프레임은 8MiB로 제한됩니다. 이 제한은 구성할 수 없으며, 모두 서버가 받아들이는 어떤 SQL 문보다도 훨씬 큽니다.
 
+Streamable HTTP 리스너는 고정된 연결 제한도 적용합니다. 요청 헤더 읽기 시간 제한은 10초, 전체 요청 읽기 시간 제한은 30초, keep-alive 유휴 시간 제한은 60초이며, 요청 헤더의 최대 크기는 1MiB입니다. Streamable HTTP 응답은 이벤트를 전달하는 동안 열린 상태로 유지될 수 있으므로 쓰기 시간 제한은 없습니다. 이 제한은 아래의 [요청 제한](#request-limits)과 별개로 적용됩니다.
+
+#### 응답 캐시 메타데이터 {#response-cache-metadata}
+
+리비전 `2026-07-28`에서 목록 결과(`tools/list`, `prompts/list`, `resources/list` 및 스킬 목록)에는 수명이 30초인 비공개 캐시 메타데이터가 포함됩니다. 리소스 콘텐츠와 `server/discover` 결과는 비공개이며 즉시 만료된 것으로 표시됩니다. 쿼리 결과는 캐시되지 않습니다.
+
+* * *
+
+### 요청 제한 {#request-limits}
+
+:::note
+
+이 제한은 StackQL `v1.1.959` 이상에서 적용됩니다.
+
+:::
+
+`server.max_concurrent_requests` 필드와 `server.request_timeout` 필드는 서버의 백엔드 작업을 제한합니다. 기본값은 동시 백엔드 호출 100개와 30초 시간 제한이며, `server` 객체에 다른 필드를 설정하더라도 생략된 설정은 기본값을 유지합니다. 명시적인 `0`(시간 제한의 경우 `"0s"`) 또는 음수 값은 해당 제한을 비활성화합니다.
+
+```bash
+stackql mcp \
+  --mcp.server.type=http \
+  --mcp.config '{"server": {"transport": "http", "address": "127.0.0.1:9912", "allow_unauthenticated": true, "max_concurrent_requests": 8, "request_timeout": "2m"}}'
+```
+
+- 이 제한은 백엔드 작업(쿼리, 탐색, 레지스트리 및 자격 증명 호출)에 적용되며 프로세스의 모든 클라이언트가 공유합니다. `server_info` 도구는 백엔드 작업을 수행하지 않으므로 제한되지 않습니다.
+- `max_concurrent_requests` 설정은 동시에 진행 중인 호출 수의 상한을 정하며, 이를 초과하는 호출은 큐에서 대기합니다. `request_timeout` 설정은 큐 대기 시간을 포함하여 호출 하나에 허용되는 시간이므로 두 설정을 모두 지정하세요. 시간 제한이 없으면 큐에 있는 호출은 클라이언트가 포기할 때까지 대기합니다.
+- [모드](#server-modes)에 의해 거부된 호출이나 사용자 승인을 기다리는 호출은 슬롯을 점유하지 않으며 허용 시간도 소비하지 않습니다.
+- 두 결과 모두 해당 설정의 이름을 표시하는 도구 오류이며 감사 로그에 기록됩니다. `server busy` 오류는 호출이 실행되지 않았음을 의미하므로 안전하게 다시 시도할 수 있습니다. 시간 제한을 초과한 변경 작업 호출이나 수명 주기 작업 호출은 이미 프로바이더에 적용되었을 수 있으므로, 다시 시도하기 전에 상태를 확인하세요.
+- `request_timeout` 값은 예상되는 가장 느린 호출보다 크게 설정하세요. 이 값을 초과하는 호출은 취소됩니다. 오래 걸리는 네이티브 IaC 실행은 자체 시간 제한이 있는 [태스크](#tasks)로 실행할 수 있습니다.
+
 * * *
 
 ### 자격 증명 로드 및 다시 로드(`--env.file` + `reload_credentials`) {#credential-resourcing---envfile--reload_credentials}
@@ -230,7 +274,7 @@ Streamable HTTP 요청 본문은 4MiB로 제한되며(초과 시 HTTP 413), 1000
 - 자격 증명 환경 변수 없이 데스크톱 클라이언트(Claude Desktop, Cursor 등)가 생성한 MCP `stdio` 서버는 해당 변수를 볼 수 없습니다. 클라이언트가 자체 환경을 하위 프로세스에 전달하기 때문입니다.
 - 교체된 단기 자격 증명이 장기 실행 서버 세션에 전달되지 않습니다.
 
-`--env.file` 플래그는 변경 가능한 자격 증명 저장소 역할을 하는 dotenv 형식 파일을 지정하여 두 문제를 모두 해결합니다:
+`--env.file` 플래그는 변경 가능한 자격 증명 저장소 역할을 하는 자격 증명 파일을 지정하여 두 문제를 모두 해결합니다:
 
 ```bash
 stackql mcp --mcp.server.type=stdio --env.file /path/to/stackql-credentials.env
@@ -241,18 +285,26 @@ stackql mcp --mcp.server.type=stdio --env.file /path/to/stackql-credentials.env
 파일은 모든 진입점(`exec`, `shell`, `srv`, `registry`, `mcp`)에서 시작 시 프로세스 환경으로 로드됩니다:
 
 - 플래그가 비어 있거나 설정되지 않은 경우 아무 작업도 수행하지 않습니다. 자격 증명은 요청 시점에 프로세스 환경에서 지연 방식으로 확인되며, 이는 기존 동작과 정확히 같습니다.
-- 지정된 경로에 파일이 없으면 오류 없이 무시됩니다(파일은 나중에 생성될 수 있음).
-- 형식이 잘못되었거나 읽을 수 없는 파일은 시작 시 치명적 오류가 됩니다.
+- 파일이 없으면 시작 시 접미사에 따라 선택된 형식의 빈 파일로 생성됩니다(Unix에서는 모드 `0600`, 상위 디렉터리 포함). 따라서 패키지 설치에서는 이 플래그를 조건 없이 전달할 수 있습니다. 기존 파일은 수정되지 않습니다.
+- 형식이 잘못되었거나 읽을 수 없는 파일은 시작 시 치명적 오류가 됩니다. dotenv 파일에서 빈 줄이나 주석이 아니면서 `=` 문자가 없는 줄이 있으면 `expected KEY=VALUE on line N` 오류와 함께 시작이 중단됩니다(`v1.0.888`까지의 릴리스에서는 이러한 줄을 건너뛰었습니다).
 - 값이 비어 있지 않은 키만 설정합니다. 기존 프로세스 환경 변수는 **덮어씁니다**(파일이 단일 정보 출처입니다). 변수를 해제하는 일은 없습니다.
 - 이 플래그는 명령줄 전용이며, `.stackqlrc` 파일에서 로드되지 않습니다.
 
-파일 형식은 한 줄에 하나의 `KEY=VALUE` 쌍입니다. `#` 주석, 빈 줄, 선택적 `export ` 접두사, 값을 감싸는 선택적 작은따옴표 또는 큰따옴표, CRLF 줄 끝을 모두 허용합니다:
+형식은 파일 접미사로 결정됩니다. `.toml`, `.yaml`, `.yml` 또는 `.json`으로 끝나는 파일에는 문자열 키를 스칼라 값에 매핑하는 단일 평면 매핑이 있어야 합니다(구조화된 `null`은 텍스트 `null`이 됩니다). 구조화된 형식은 StackQL `v1.1.959` 이상에서 사용할 수 있습니다. 그 밖의 접미사는 dotenv로 읽으며, 한 줄에 하나의 `KEY=VALUE` 쌍을 지정합니다. `#` 주석, 빈 줄, 선택적 `export ` 접두사, 값을 감싸는 선택적 작은따옴표 또는 큰따옴표, CRLF 줄 끝을 모두 허용합니다:
 
 ```bash
 # stackql-credentials.env
 export OKTA_SECRET_KEY="00abc...xyz"
 STACKQL_GITHUB_USERNAME=myuser
 STACKQL_GITHUB_PASSWORD='ghp_mytoken'
+```
+
+다음은 같은 자격 증명을 `stackql-credentials.yaml` 파일에 YAML로 작성한 예입니다:
+
+```yaml
+OKTA_SECRET_KEY: "00abc...xyz"
+STACKQL_GITHUB_USERNAME: myuser
+STACKQL_GITHUB_PASSWORD: ghp_mytoken
 ```
 
 #### `reload_credentials` {#reload_credentials}
@@ -289,7 +341,7 @@ stackql mcp \
 
 :::info[서버 인증 필요]
 
-토큰 없이 제공하려면 명시적으로 옵트인해야 합니다. `server` 객체에 `"allow_unauthenticated": true` 값을 설정하세요. 두 키가 모두 없으면 서버는 시작 시 두 키의 이름을 표시하는 메시지와 함께 종료됩니다. 토큰 변수가 설정되지 않았거나 비어 있는 경우에도 종료됩니다. `v0.12.742` 릴리스부터는 `http` 전송 방식을 사용할 때 `server` 객체에 `auth_token_env_var` 키 또는 `"allow_unauthenticated": true` 값을 추가하세요.
+클라이언트 인증 없이 제공하려면 명시적으로 옵트인해야 합니다. `server` 객체에 `"allow_unauthenticated": true` 값을 설정하세요. `auth_token_env_var`, [`oauth`](#oauth-jwt-authentication), `allow_unauthenticated` 키가 모두 없으면 서버는 시작 시 `auth_token_env_var` 키와 `allow_unauthenticated` 키의 이름을 표시하는 메시지와 함께 종료됩니다. 토큰 변수가 설정되지 않았거나 비어 있는 경우에도 종료됩니다. `v0.12.742` 릴리스부터는 `http` 전송 방식을 사용할 때 `server` 객체에 이 중 하나를 추가해야 합니다.
 
 :::
 
@@ -297,11 +349,61 @@ TLS(`tls_cert_file` / `tls_key_file`)는 통신을 암호화하지만 클라이�
 
 `v1.0`부터 [`--access.config`](/command-line-usage/access-management) 플래그로 서버를 시작하면 공유 토큰 게이트 대신 호출자별 인증이 적용됩니다. 각 HTTPS 요청은 구성된 JWT, 정적 Bearer 또는 상호 TLS(mTLS) 방식으로 확인되고, 정책 규칙에 따라 권한이 부여됩니다. 이 경우 서버 TLS는 필수입니다. HTTP를 통한 `local_os` 인증은 거부되며, 자격 증명이 없는 요청은 서버의 환경 토큰으로 대체되지 않습니다. 액세스 관리는 `reverse_proxy` 서버 유형에서 사용할 수 없습니다.
 
+#### OAuth JWT 인증 {#oauth-jwt-authentication}
+
+:::note
+
+`server.oauth` 필드는 StackQL `v1.1.959` 이상에서 사용할 수 있습니다.
+
+:::
+
+`server.oauth` 필드를 설정하면 HTTP 전송 방식이 OAuth 리소스 서버가 됩니다. 모든 MCP 요청은 신뢰할 수 있는 외부 권한 부여 서버가 발급한 서명된 JWT를 `Authorization: Bearer` 헤더에 포함해야 합니다. StackQL은 토큰 검증만 수행하며, 토큰을 획득하거나 권한 부여 서버 역할을 하지 않습니다. `jwks_ca_file`, `cache_ttl`, `clock_skew`를 제외한 모든 키는 필수입니다:
+
+```yaml
+server:
+  transport: http
+  address: 127.0.0.1:9912
+  tls_cert_file: /etc/stackql/server_cert.pem
+  tls_key_file: /etc/stackql/server_key.pem
+  oauth:
+    issuer: https://auth.example.com/
+    audience: https://mcp.example.com/
+    resource: https://mcp.example.com/
+    jwks_url: https://auth.example.com/.well-known/jwks.json
+    # jwks_ca_file: /etc/stackql/oauth-issuer-ca.pem
+    metadata_url: https://mcp.example.com/.well-known/oauth-protected-resource
+    scopes: [stackql:query]
+    algorithms: [RS256]
+    cache_ttl: 5m
+    clock_skew: 30s
+```
+
+| 키 | 설명 |
+|--|--|
+|`issuer`|예상되는 `iss` 클레임입니다.|
+|`audience`|예상되는 `aud` 클레임입니다.|
+|`resource`|리소스 메타데이터에 게시되는 보호된 리소스 URI입니다.|
+|`jwks_url`|권한 부여 서버가 서명 키를 게시하는 위치입니다. 리디렉션은 따르지 않습니다.|
+|`jwks_ca_file`|비공개 권한 부여 서버용 선택적 PEM CA 번들입니다. 생략하면 시스템 신뢰 루트를 사용합니다.|
+|`metadata_url`|보호된 리소스 메타데이터 문서의 URL입니다. 이 URL의 경로는 루트가 아니어야 하며, 자격 증명 없이 제공됩니다.|
+|`scopes`|모든 토큰이 포함해야 하는 범위입니다.|
+|`algorithms`|허용되는 서명 알고리즘입니다(예: `RS256`). RSA 키는 2048비트에서 4096비트 사이여야 합니다.|
+|`cache_ttl`|가져온 서명 키를 캐시하는 기간입니다(범위가 제한됨).|
+|`clock_skew`|토큰 시간 클레임에 적용되는 허용 오차입니다(범위가 제한됨).|
+
+<br/>
+
+- 토큰에는 구성된 발급자와 대상, 만료 시간, 구성된 모든 범위가 포함되어야 합니다. 발급자, JWKS, 리소스, 메타데이터 URL은 모두 HTTPS여야 합니다.
+- 알 수 없는 키 ID가 있으면 키 캐시를 새로 고치며, 새로 고침은 최대 초당 1번 수행됩니다. 따라서 이전 키를 사용 중지하기 전에 대체 키를 게시하세요.
+- JWKS 응답을 사용할 수 없거나 응답이 유효하지 않으면 서버 오류로 처리되어 요청이 차단됩니다. 유효하지 않은 토큰은 인증 거부를 받습니다.
+- `oauth` 설정은 `transport: http`에서만 지원되며, `auth_token_env_var`, `allow_unauthenticated` 또는 클라이언트 인증서 인증과 함께 사용할 수 없습니다. 신뢰할 수 있는 역방향 프록시에서 TLS가 종료되는 경우를 포함하여 엔드포인트는 HTTPS로 제공하세요.
+- 불투명 토큰 인트로스펙션, 즉시 해지, DPoP 또는 mTLS 바인딩 액세스 토큰은 지원되지 않습니다. `oauth` 설정이 없으면 사전 공유 Bearer 토큰과 `stdio`는 이전과 같이 동작합니다.
+
 * * *
 
 ### 서버 모드 {#server-modes}
 
-`server.mode` 필드는 4가지 안전 계약 중 하나를 선택합니다. 4가지 모두 `SELECT` 문과 메타데이터 읽기를 허용하며, 변경 작업과 수명 주기 작업을 처리하는 방식이 다릅니다.
+`server.mode` 필드는 4가지 안전 계약 중 하나를 선택합니다. 4가지 모두 메타데이터 읽기와 읽기 전용으로 분류된 `SELECT` 문을 허용하며, 변경 작업, 수명 주기 작업, 효과를 분류할 수 없는 문을 처리하는 방식이 다릅니다.
 
 | 모드 | `SELECT` / 메타데이터 | `INSERT` / `UPDATE` / `REPLACE` | `DELETE` | `EXEC`(수명 주기) |
 |--|--|--|--|--|
@@ -330,6 +432,14 @@ TLS(`tls_cert_file` / `tls_key_file`)는 통신을 암호화하지만 클라이�
 `v0.12.742` 릴리스부터는 여러 문을 담은 페이로드가 모든 모드에서 가장 높은 권한의 문에 의해 게이트 제어됩니다. 따라서 `SELECT 1; DELETE ...` 페이로드는 `DELETE` 문으로 처리되며, 감사 레코드의 `query_class` 값은 `mutation_delete`입니다. `validate_select_query` 도구는 정확히 1개의 문만 받습니다.
 
 :::
+
+#### 문 분류 {#statement-classification}
+
+게이트는 하위 쿼리, 중첩된 `EXEC`, 같은 문에서 정의된 공통 테이블 식을 따라가며 구문 분석된 문을 기준으로 SQL을 분류합니다. `v1.1.959`부터는 효과를 확정할 수 없는 문이 `unknown`으로 분류됩니다. 여기에는 프로바이더 없이 관계 이름을 지정하는 `SELECT` 문(`USE aws` 다음의 `ec2.instances`, 또는 같은 문의 CTE가 아닌 단순 이름), `WITH RECURSIVE` 쿼리, 구문 분석할 수 없는 `SELECT` 또는 `WITH` 문, 그리고 게이트가 인식하지 못하는 키워드로 시작하는 그 밖의 모든 문(`SET`과 `UNSET` 포함)이 해당됩니다. `read_only` 모드는 `unknown` 문을 거부하고, `safe` 모드와 `delete_safe` 모드는 승인을 요청하며, `full_access` 모드는 허용합니다. 일반적인 읽기에는 정규화된 `provider.service.resource` 이름을 사용하고, `SET`으로 시작하는 배치(예: 같은 호출에서 구성한 [프로바이더 세션](/getting-started/provider-sessions))는 `full_access` 모드가 아니면 승인이 필요하다는 점을 고려하세요.
+
+[네이티브 IaC](/getting-started/native-iac) 문은 SQL 동사에 의해 게이트 제어됩니다. `INSERT INTO stackql_preview.iac.run`, `INSERT INTO stackql_preview.iac.plan`, `UPDATE stackql_preview.iac.recover`는 `mutation_create`이고, `DELETE FROM stackql_preview.iac.run`은 `mutation_delete`이며, `stackql_preview.iac.plan` 또는 `stackql_preview.iac.ledger`에 대한 `SELECT` 문은 읽기입니다.
+
+분류는 완전한 효과 분석이 아닙니다. 정규화된 이름이라도 게이트가 효과를 확인할 수 없는 뷰, 프로바이더 별칭 또는 세션 변수 대체로 확인될 수 있습니다. 따라서 클라우드 효과에 대한 보안 경계로 `read_only` 모드에만 의존하지 말고, 게시되는 도구와 프로바이더 자격 증명도 제한하세요.
 
 #### 기본 모드 동작 변경 {#default-mode-behaviour-change}
 
@@ -373,9 +483,10 @@ stackql mcp \
 |`decision`|`allow` / `refuse_immediate` / `needs_approval_accepted` / `needs_approval_declined` / `needs_approval_cancelled` / `needs_approval_unavailable`.|
 |`query_class`|`select` / `mutation_create` / `mutation_delete` / `lifecycle` / `unknown`. 여러 문을 담은 페이로드의 경우 가장 높은 권한을 가진 문의 클래스.|
 |`sql`|쿼리 도구(`run_select_query`, `run_mutation_query`, `run_lifecycle_operation`, `validate_select_query`)의 SQL 문자열.|
-|`args`|메타데이터 도구(`list_*`, `describe_method`)의 경우 계층 구조 필드, 쿼리 도구의 경우 SQL + `row_limit`.|
+|`args`|메타데이터 도구(`list_*`, `describe_method`)의 경우 계층 구조 필드, 쿼리 도구의 경우 SQL + `row_limit`. [`attach_policy_document`](/mcp/attach_policy_document) 도구의 경우 문서의 이름, 미디어 형식, 크기, 다이제스트만 포함되며 콘텐츠는 포함되지 않습니다.|
 |`duration_ms`|게이트 + 핸들러의 실제 소요 시간.|
 |`error`|도구에서 오류가 발생했거나 도구가 거부된 경우의 오류 메시지.|
+|`task_id`, `task_status`|[태스크](#tasks)로 실행된 호출의 경우: 태스크 ID, 그리고 태스크 시작 시 기록되는 결정 레코드에는 `working`, 완료 시 기록되는 레코드에는 최종 상태.|
 
 <br />
 
@@ -504,16 +615,17 @@ MCP 서버로 실행할 때 StackQL은 구성된 `enabled_tools` 허용 목록�
 |[`list_services`](/mcp/list_services)|테이블|프로바이더 아래의 서비스.|`provider`|
 |[`list_resources`](/mcp/list_resources)|테이블|`provider`.`service` 아래의 리소스.|`provider`, `service`|
 |[`list_methods`](/mcp/list_methods)|테이블|리소스의 액세스 메서드(HTTP 작업)와 각 메서드에 매핑되는 SQL 동사 및 필수 매개 변수. 쿼리를 작성하기 전에 호출하세요. 필수 `WHERE` 매개 변수는 여기서 추론합니다.|`provider`, `service`, `resource`|
-|[`describe_method`](/mcp/describe_method)|KV|하나의 메서드에 대한 전체 I/O 계약(항상 EXTENDED): 필수 입력과 선택적 입력, `SELECT` 문이 참조할 수 있는 출력 필드.|`provider`, `service`, `resource`, `method`|
+|[`describe_method`](/mcp/describe_method)|KV|하나의 메서드에 대한 형식이 지정된 I/O 계약: 필수 입력과 선택적 입력, `SELECT` 문이 참조할 수 있는 출력 필드. 중첩 스키마는 기본적으로 한 수준만 확장되며, `depth`와 `path`로 더 깊이 살펴볼 수 있습니다.|`provider`, `service`, `resource`, `method`, `depth?`, `path?`, `descriptions?`, `param_type?`, `include_global?`|
 |[`query_library_search`](/mcp/query_library_search)|테이블|자연어 의도로 엄선된 쿼리 템플릿을 찾습니다. 읽기 전용이며, 변경 작업 항목은 옵트인이 필요하고 `read_only` 모드에서는 제외됩니다.|`intent`, `provider?`, `service?`, `tags?`, `include_mutations?`, `limit?`|
 |[`query_library_get`](/mcp/query_library_get)|KV|템플릿과 해당 매개 변수 선언을 조회합니다. `params` 인수가 비어 있지 않으면 실행하지 않고 값의 유효성을 검사한 후 렌더링된 SQL과 `next_tool` 값을 반환합니다.|`id`, `params?`|
 |[`validate_select_query`](/mcp/validate_select_query)|KV|단일 `SELECT` 문을 실행하지 않고 구문 분석하고 실행 계획을 수립합니다. `{valid, errors}`를 반환합니다. `SELECT` 문만 지원하며 정확히 1개의 문이어야 합니다.|`sql`|
-|[`run_select_query`](/mcp/run_select_query)|테이블|`SELECT` 문을 실행합니다. `{rows}`를 반환합니다. 읽기만 수행합니다.|`sql`, `row_limit?`|
-|[`run_mutation_query`](/mcp/run_mutation_query)|KV|프로바이더에 대해 `INSERT`/`UPDATE`/`REPLACE`/`DELETE` 문을 실행합니다. **실제 부작용이 있습니다.** `{messages, timestamp}`를 반환합니다. 서버 [모드](#server-modes)에 의해 게이트 제어됩니다.|`sql`|
-|[`run_lifecycle_operation`](/mcp/run_lifecycle_operation)|KV|stackql `EXEC` 수명 주기 작업을 실행합니다. `{messages, timestamp}`를 반환합니다. 서버 [모드](#server-modes)에 의해 게이트 제어됩니다.|`sql`|
+|[`run_select_query`](/mcp/run_select_query)|테이블|`SELECT` 문을 실행합니다. `{rows}`를 반환하며, 엔진이 프로바이더 404 같은 문별 메시지를 보고한 경우 `{messages}`도 반환합니다. 읽기만 수행합니다.|`sql`, `row_limit?`|
+|[`run_mutation_query`](/mcp/run_mutation_query)|KV|프로바이더에 대해 `INSERT`/`UPDATE`/`REPLACE`/`DELETE` 문을 실행합니다. **실제 부작용이 있습니다.** `{messages, timestamp}`를 반환하며, 문이 결과를 반환하는 경우(예: `RETURNING` 사용) `rows`도 반환합니다. 서버 [모드](#server-modes)에 의해 게이트 제어됩니다.|`sql`|
+|[`run_lifecycle_operation`](/mcp/run_lifecycle_operation)|KV|stackql `EXEC` 수명 주기 작업을 실행합니다. `{messages, timestamp}`를 반환하며, 문이 결과를 반환하는 경우 `rows`도 반환합니다. 서버 [모드](#server-modes)에 의해 게이트 제어됩니다.|`sql`|
 |[`list_registry`](/mcp/list_registry)|테이블|구성된 레지스트리에서 사용할 수 있는 프로바이더(및 해당 버전). 이미 가져온 프로바이더만 나열하는 `list_providers` 도구와 다릅니다.|`provider?`|
 |[`pull_provider`](/mcp/pull_provider)|KV|레지스트리에서 단일 프로바이더를 로컬 캐시에 설치합니다. 로컬 캐시 상태에만 영향을 주며, 클라우드 컨트롤 플레인이나 데이터 플레인에는 영향이 없습니다.|`provider`, `version?`|
-|[`reload_credentials`](/mcp/reload_credentials)|테이블|`--env.file` dotenv 파일에서 자격 증명을 프로세스 환경으로 다시 로드하고 프로바이더별 확인 상태(`ok`, `unresolved`, `not_checked`)를 보고합니다. 시크릿 값은 반환하지 않습니다. 모든 모드에서 허용됩니다.|`provider?`|
+|[`reload_credentials`](/mcp/reload_credentials)|테이블|`--env.file` 파일에서 자격 증명을 프로세스 환경으로 다시 로드하고 프로바이더별 확인 상태(`ok`, `unresolved`, `not_checked`)를 보고합니다. 시크릿 값은 반환하지 않습니다. 모든 모드에서 허용됩니다.|`provider?`|
+|[`attach_policy_document`](/mcp/attach_policy_document)|텍스트 + 리소스 링크|[파일 확장](#file-uploads)이 활성화된 경우에만 게시됩니다. 정책 또는 규정 준수 문서 하나를 인라인으로 받아 리소스 `stackql://policies/<id>`로 노출합니다. 서버 메모리에만 보관합니다. 모든 모드에서 허용됩니다.|`document`, `label?`|
 
 SQL을 처음부터 작성하기 전에 `query_library_search` 도구를 먼저 확인하고, `query_library_get` 도구로 일치하는 템플릿을 검사하고 렌더링하세요. 쿼리 도구는 출처 표시만을 위해 라이브러리 항목 ID를 담은 선택적 `source` 인수도 받습니다. 실행은 여전히 일반 서버 모드와 승인 정책을 따릅니다.
 
@@ -537,6 +649,100 @@ SQL을 처음부터 작성하기 전에 `query_library_search` 도구를 먼저 
 |`public_exposure_scan`|인터넷에서 연결할 수 있는 리소스(공용 스토리지, 열린 보안 그룹, 공용 IP 주소, 공용 데이터베이스 엔드포인트, 노출된 Kubernetes 서비스)를 찾는 검사입니다. 우선순위가 지정된 노출 표를 반환합니다.|
 |`create_deploy_stack`|실시간으로 테스트한 쿼리를 사용하여 `stackql-deploy` 스택(매니페스트와 `.iql` 리소스 파일)을 생성하는 과정을 사용자에게 안내합니다. 변경 작업은 `stackql-deploy`용으로 렌더링될 뿐 실행되지 않습니다.|
 
+### 사용 가능한 MCP 리소스 {#available-mcp-resources}
+
+구성된 `enabled_resources` 허용 목록에 따라 참조 문서 4개가 `resources/list` 및 `resources/read`를 통해 제공됩니다.
+
+| 리소스 | URI | 설명 |
+|--|--|--|
+|`stackql_scope_discovery`|`stackql://docs/scope_discovery`|클라우드별로 감사 스윕의 범위(리전, 프로젝트, 구독)를 탐색하는 방법과 테스트된 쿼리가 있는 Query Library 항목을 설명합니다.|
+|`stackql_server_instructions`|`stackql://docs/instructions`|`initialize` 페이로드와 동일한 서버 지침으로, 해당 지침을 모델에 전달하지 않는 클라이언트를 위한 것입니다.|
+|`stackql_audit_rubric`|`stackql://docs/audit_rubric`|감사 프롬프트가 공유하는 심각도, 드리프트, 삭제 신뢰도 정의로, 각 보고서를 서로 비교할 수 있게 합니다.|
+|`stackql_deploy_stack_authoring`|`stackql://docs/deploy_stack_authoring`|`create_deploy_stack` 프롬프트에서 사용하는, `stackql-deploy` 스택을 작성하는 방법입니다.|
+
+<br/>
+
+[파일 확장](#file-uploads)을 활성화하면 `attach_policy_document` 도구로 첨부한 문서도 `stackql://policies/<id>`로 읽을 수 있으며, [스킬 확장](#skills)을 활성화하면 `skill://{+path}` 리소스 템플릿을 통해 스킬 파일을 읽을 수 있습니다.
+
+* * *
+
+### MCP 확장 {#mcp-extensions}
+
+:::note
+
+MCP 확장은 StackQL `v1.1.975` 이상에서 사용할 수 있습니다.
+
+:::
+
+서버는 MCP 확장 3개를 구현합니다. 각 확장은 기본적으로 꺼져 있으며 `--mcp.config`의 `server.extensions` 블록에서 활성화합니다. 3개가 모두 꺼져 있으면 알리는 기능, 도구, 프롬프트, 리소스 목록, 모든 결과가 이 블록이 없을 때와 같으므로 확장을 지원하지 않는 클라이언트는 영향을 받지 않습니다.
+
+```json
+{"server": {"extensions": {
+  "skills": {"enabled": false, "enabled_skills": []},
+  "tasks":  {"enabled": false, "timeout": "30m", "retention": "1h", "poll_interval": "5s"},
+  "files":  {"enabled": false, "max_inline_bytes": 1048576}
+}}}
+```
+
+| 키 | 기본값 | 설명 |
+|--|--|--|
+|`skills.enabled`|`false`|스킬 확장을 통해 내장된 스킬을 제공합니다.|
+|`skills.enabled_skills`|모두|스킬 이름의 허용 목록으로, `enabled_prompts`와 같은 방식입니다.|
+|`tasks.enabled`|`false`|확장을 선언한 클라이언트에 대해 `run_mutation_query` 도구의 오래 걸리는 네이티브 IaC 호출을 태스크로 실행합니다.|
+|`tasks.timeout`|`30m`|태스크 하나의 백엔드 작업에 허용되는 실제 시간입니다. 태스크에는 `server.request_timeout` 대신 이 값이 적용됩니다.|
+|`tasks.retention`|`1h`|완료된 태스크를 읽을 수 있는 기간입니다.|
+|`tasks.poll_interval`|`5s`|알리는 폴링 간격입니다.|
+|`files.enabled`|`false`|인라인 파일 전송 기능을 알리고 `attach_policy_document` 도구를 게시합니다.|
+|`files.max_inline_bytes`|`1048576`|허용되는 최대 파일 크기(바이트)입니다. 최대 2MiB이며, 이를 통해 인코딩된 파일이 4MiB HTTP 요청 제한 안에 들어갑니다.|
+
+<br/>
+
+활성화된 확장은 `server/discover` 및 `initialize` 결과의 `capabilities.extensions` 아래에 알려집니다. 클라이언트는 지원하는 확장을 클라이언트 기능에서 선언합니다(`2026-07-28`에서는 요청별로, 이전 리비전에서는 `initialize`에서). 서버는 각 확장의 초기 리비전을 구현하므로, `revision` 필드가 포함된 클라이언트 선언은 선언되지 않은 것으로 처리됩니다. `stdio`는 모든 프로토콜 리비전을 제공합니다. Streamable HTTP에서는 `2026-07-28` 클라이언트에 `"stateless": true` 설정으로 제공하세요. 상태 저장 서버는 이러한 클라이언트를 `2025-11-25`로 낮춰 협상하며, 이 리비전에서는 `initialize`에서 확장을 선언한 클라이언트만 확장을 사용하기 때문입니다.
+
+#### 스킬 {#skills}
+
+스킬 확장(`io.modelcontextprotocol/skills`)은 바이너리에 내장된 스킬 2개를 제공합니다. 실시간으로 테스트한 쿼리로 [stackql-deploy](https://stackql-deploy.io/) 스택을 작성하기 위한 `stackql-deploy` 스킬과, [네이티브 IaC](/getting-started/native-iac) SQL 문을 위한 `stackql-iac` 스킬입니다.
+
+```bash
+stackql mcp --mcp.server.type=stdio \
+  --mcp.config '{"server": {"transport": "stdio", "extensions": {"skills": {"enabled": true}}}}'
+```
+
+- `skills/list` 요청은 활성화된 각 스킬을 하나의 완전한 항목으로 반환합니다. 항목에는 URI(`skill://<name>/SKILL.md`), YAML 프런트 매터, 파일 매니페스트가 포함되며, 매니페스트의 각 파일에는 제공되는 바이트의 `sha256:` 다이제스트와 크기가 있습니다.
+- `skills/get` 요청은 `{"uri": ...}` 인수를 받아 해당 스킬의 항목을 반환합니다. 알 수 없는 URI는 오류 `-32602`가 됩니다.
+- 스킬 파일은 리소스 템플릿 `skill://{+path}`를 통해 `resources/read`로 읽으므로 `resources/list`는 변경되지 않습니다.
+
+Claude Code는 버전 2.1.331부터 프로토콜 리비전 `2026-07-28`에서 MCP 서버의 스킬을 로드합니다.
+
+#### 태스크 {#tasks}
+
+오래 걸리는 IaC 수렴은 태스크를 사용하지 않으면 `server.request_timeout`에 의해 중단됩니다. 태스크 확장(`io.modelcontextprotocol/tasks`)을 활성화하면, 요청이 확장을 선언하고 도구가 `run_mutation_query`이며 SQL이 `stackql_preview.iac.run`에 대한 단일 `INSERT` 또는 `DELETE` 문이거나 `stackql_preview.iac.plan`에 대한 `INSERT` 문인 경우에만 `tools/call`이 태스크가 됩니다. 그 밖의 모든 호출은 동기적으로 유지됩니다.
+
+```bash
+stackql mcp --mcp.server.type=stdio --preview '{"unstable":true}' \
+  --mcp.config '{"server": {"transport": "stdio", "mode": "safe", "extensions": {"tasks": {"enabled": true, "timeout": "45m"}}}}'
+```
+
+- 승인 왕복을 포함한 모드 게이트가 먼저 완료되며, 실행이 허가된 호출만 태스크가 됩니다.
+- 호출은 태스크(`resultType: "task"`, `taskId`, `status: "working"`, 폴링 간격, 시간 제한과 보존 기간을 더한 수명)를 반환합니다. 작업은 동기 호출과 같은 동시성 슬롯을 통해 백그라운드에서 실행되며, `server.request_timeout` 대신 `tasks.timeout`이 적용됩니다.
+- `tasks/get` 요청은 태스크를 반환합니다. `completed` 태스크에는 프로바이더나 SQL에서 발생한 도구 오류를 포함하여 동기 호출이 반환했을 결과와 같은 결과가 담깁니다. 태스크는 프로토콜 오류, 내부 오류 또는 엄격한 [실패 모드](#failure-modes)에서의 감사 기록 실패가 발생한 경우에만 `failed`가 됩니다.
+- `tasks/cancel` 요청은 수신 확인되고 기록되지만 실행을 중단하지는 않습니다. 수렴을 중간에 멈추면 배포가 일부만 완료된 상태로 남을 수 있기 때문입니다. `tasks/update` 요청은 알려진 태스크에 대해 수신 확인을 반환합니다. `tasks/list`, `tasks/result`, 태스크 알림은 구현되어 있지 않습니다.
+- 태스크는 해당 태스크를 생성한 호출자(OAuth 주체, Bearer 토큰 클라이언트 또는 `stdio` 프로세스)에 속합니다. 다른 호출자의 태스크나 알 수 없거나 만료된 태스크에 대한 요청은 오류 `-32602`가 됩니다.
+- 태스크는 메모리에 보관됩니다. 재시작 후에는 유지되지 않으며 HTTP 인스턴스 간에 공유되지 않으므로, 여러 인스턴스로 구성된 HTTP 배포에서는 태스크를 지원하지 않습니다.
+
+Claude Code는 CLI 버전 2.1.304부터 기본 대화에서 MCP 태스크를 실행합니다.
+
+#### 파일 업로드 {#file-uploads}
+
+파일 확장(`io.modelcontextprotocol/files`)은 인라인 전송에 대해서만 구현됩니다. 이 확장은 `maxInlineBytes` 값과 함께 업로드 대상 없이 알려지므로, 클라이언트는 파일을 base64로 인코딩하여 도구 호출 안에 담아 보냅니다. 이 확장을 활성화하면 [`attach_policy_document`](/mcp/attach_policy_document) 도구 하나가 추가로 게시됩니다. 이 도구는 정책 또는 규정 준수 문서(UTF-8 텍스트 형식의 OPA/Rego 정책, 통제 세트 또는 기타 GRC 문서)를 서버 메모리에 저장하고 `stackql://policies/<id>`로 노출합니다.
+
+```bash
+stackql mcp --mcp.server.type=stdio \
+  --mcp.config '{"server": {"transport": "stdio", "extensions": {"files": {"enabled": true}}}}'
+```
+
+Claude는 승인된 스토리지 호스트가 있으며 Connector Directory에 등재된 커넥터에 대해서만 파일을 전송하므로, 로컬에서 실행하는 StackQL 서버는 아직 Claude로부터 파일을 받지 않습니다.
+
 * * *
 
 ### 플래그 {#flags}
@@ -547,7 +753,7 @@ SQL을 처음부터 작성하기 전에 `query_library_search` 도구를 먼저 
 |`--mcp.config`|MCP 서버의 JSON 구성 객체입니다. YAML도 허용됩니다.|
 |`--mcp.log.format`|감사 로그 인코딩: `jsonl`(기본값) 또는 `otel`(OpenTelemetry OTLP/JSON 로그 레코드). `server.audit.format` 설정을 재정의합니다. [로그 형식](#log-format)을 참조하세요.|
 |`--mcp.protocol.version`|알리는 최신 프로토콜 리비전: `auto`(기본값), `2026-07-28` 또는 `2025-11-25` 같은 이전 리비전. [리비전 고정](#pinning-the-revision)을 참조하세요.|
-|`--env.file`|시작 시 로드되고 `reload_credentials` 도구가 요청 시 다시 로드하는 dotenv 형식 자격 증명 파일입니다. [자격 증명 로드 및 다시 로드](#credential-resourcing---envfile--reload_credentials)를 참조하세요.|
+|`--env.file`|시작 시 로드되고 `reload_credentials` 도구가 요청 시 다시 로드하는 자격 증명 파일(dotenv, 또는 파일 접미사에 따라 TOML, YAML, JSON)입니다. [자격 증명 로드 및 다시 로드](#credential-resourcing---envfile--reload_credentials)를 참조하세요.|
 |`--pgsrv.port`|PostgreSQL 와이어 프로토콜 서버의 TCP 포트(`stackql srv` 명령과 함께 사용).|
 |`-h`, `--help`|도움말 정보를 출력합니다.|
 |`-v`, `--verbose`|추가 출력이 포함된 자세한 정보 표시 모드로 실행합니다.|
@@ -558,7 +764,7 @@ SQL을 처음부터 작성하기 전에 `query_library_search` 도구를 먼저 
 
 :::info
 
-MCP 서버를 시작하기 전에 프로바이더 인증에 필요한 환경 변수를 설정하거나, [`--env.file`](#credential-resourcing---envfile--reload_credentials) 플래그로 dotenv 형식 자격 증명 파일을 지정하세요. 자세한 내용은 [프로바이더 사용](/getting-started/using-a-provider)을 참조하세요.
+MCP 서버를 시작하기 전에 프로바이더 인증에 필요한 환경 변수를 설정하거나, [`--env.file`](#credential-resourcing---envfile--reload_credentials) 플래그로 자격 증명 파일을 지정하세요. 자세한 내용은 [프로바이더 사용](/getting-started/using-a-provider)을 참조하세요.
 
 :::
 
@@ -839,7 +1045,8 @@ Anthropic Connector Directory 목록(권장 설치 방법), 다운로드 가능�
 - 쓰기를 절대 수행하지 않아야 하는 인벤토리 또는 분석 에이전트에는 `mode: read_only`로 고정하세요.
 - 생성/업데이트는 자유롭게 허용하되 파괴적 작업에는 사람이 개입하도록 하려면 `mode: delete_safe`로 고정하세요.
 - `mode: full_access`는 신뢰할 수 있는 자동화 파이프라인에만 사용하고, 반드시 누군가가 검토하는 감사 로그와 함께 사용하세요.
-- 다른 프로세스나 호스트가 접근할 수 있는 모든 HTTP 리스너에는 `server.auth_token_env_var` 필드를 설정하세요. `allow_unauthenticated` 설정은 로컬 개발용입니다. TLS만으로는 클라이언트를 인증하지 않습니다.
+- 다른 프로세스나 호스트가 접근할 수 있는 모든 HTTP 리스너에는 `server.auth_token_env_var` 필드 또는 `server.oauth` 필드를 설정하세요. `allow_unauthenticated` 설정은 로컬 개발용입니다. TLS만으로는 클라이언트를 인증하지 않습니다.
+- `server.request_timeout` 값은 예상되는 가장 느린 호출보다 크게 설정하고, 오래 걸리는 네이티브 IaC 실행에는 [태스크](#tasks)를 활성화하세요.
 
 :::caution
 

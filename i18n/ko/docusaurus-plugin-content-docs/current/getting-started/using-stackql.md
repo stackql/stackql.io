@@ -40,6 +40,20 @@ stackql shell --auth="${AUTH}"
 # Specifying an Initialization (.stackqlrc) File
 ./stackql shell --configfile /tmp/.stackqlrc
 ```
+
+이 파일에는 플래그 이름과 값이 들어 있습니다. 이름이 `.toml`, `.yaml`, `.yml` 또는 `.json`으로 끝나는 파일은 플래그 이름을 스칼라 값에 매핑하는 하나의 평면 매핑으로 읽습니다(`v1.1.959`부터). 기본값인 `.stackqlrc`를 포함한 그 밖의 이름은 한 줄에 하나의 `name=value`를 지정하는 Java 속성 파일로 읽습니다. 명령줄에서 지정한 플래그는 파일보다 우선하며, 파일 안의 `configfile` 항목은 무시되고, 구문 분석할 수 없는 파일은 시작 시 StackQL을 중단시킵니다. 예를 들어 `stackql.yaml` 파일은 다음과 같습니다:
+
+```yaml
+output: json
+http.response.pageLimit: 50
+```
+
+다음과 같이 사용합니다:
+
+```shell
+./stackql exec --configfile stackql.yaml "SELECT 1 AS x"
+```
+
 명령 옵션에 대한 자세한 내용은 [전역 플래그](/command-line-usage/global-flags)에서 확인할 수 있습니다.
 
 ### StackQL 명령줄 유틸리티 사용 {#using-the-stackql-command-line-utility}

@@ -51,7 +51,17 @@ Xem thêm:
 
 | Trình hiển thị | Dạng |
 |--|--|
-| KV | `{messages: [...], timestamp}` - xác nhận đã gửi đi, không phải phần thân phản hồi của API |
+| KV | `{messages: [...], timestamp}` - xác nhận đã gửi đi, không phải phần thân phản hồi của API; thêm `rows` khi câu lệnh trả về kết quả |
+
+<br/>
+
+Từ `v1.1.975`, một câu lệnh trả về hàng, chẳng hạn `INSERT ... RETURNING` hoặc một câu lệnh [IaC gốc](/getting-started/native-iac) với `RETURNING *`, sẽ đưa các hàng đó vào `rows`.
+
+* * *
+
+## Câu lệnh IaC gốc {#native-iac-statements}
+
+Khi máy chủ được khởi động với `--preview '{"unstable":true}'`, công cụ này chạy các câu lệnh IaC gốc: `INSERT INTO` và `DELETE FROM stackql_preview.iac.run`, `INSERT INTO stackql_preview.iac.plan` và `UPDATE stackql_preview.iac.recover`.  Các câu lệnh này được kiểm soát theo động từ SQL của chúng như mọi thao tác thay đổi dữ liệu khác.  Khi máy chủ bật [phần mở rộng tác vụ](/command-line-usage/mcp#tasks) và ứng dụng khách khai báo phần mở rộng này, một câu lệnh `INSERT` hoặc `DELETE` đơn lẻ trên `stackql_preview.iac.run` hoặc `INSERT` trên `stackql_preview.iac.plan` sẽ chạy dưới dạng một tác vụ mà ứng dụng khách thăm dò, sau bước phê duyệt nếu có; các lệnh gọi khác là đồng bộ và chịu giới hạn `server.request_timeout`.  Mỗi lệnh gọi công cụ là một phiên mới, vì vậy câu lệnh `SET "$.document_merge" = ...;` mà một quá trình triển khai cần phải nằm trong cùng lô `sql`.
 
 * * *
 

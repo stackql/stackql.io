@@ -122,7 +122,7 @@ Hợp đồng đầy đủ, bao gồm mọi khóa và ý nghĩa của chúng, n�
 
 ### Khối cấu hình {#the-config-block}
 
-`config` trong `provider.yaml` và `x-stackQL-config` trong các tài liệu dịch vụ dùng chung một lược đồ. Các khóa được phép là `auth`, `pagination`, `queryParamPushdown`, `queryParamTranspose`, `requestTranslate`, `requestBodyTranslate`, `variations`, `views`, `sqlExternalTables`, `retry`, `minStackQLVersion` và `snake_case_aliases`. Cấu hình được phân giải từ cấp cụ thể nhất ra ngoài, phương thức -> tài nguyên -> dịch vụ -> dịch vụ provider -> provider, vì vậy một giá trị mặc định trên toàn provider có thể được ghi đè cho một tài nguyên hoặc phương thức.
+`config` trong `provider.yaml` và `x-stackQL-config` trong các tài liệu dịch vụ dùng chung một lược đồ. Các khóa được phép là `auth`, `pagination`, `queryParamPushdown`, `queryParamTranspose`, `requestTranslate`, `requestBodyTranslate`, `variations`, `views`, `sqlExternalTables`, `retry`, `minStackQLVersion`, `snake_case_aliases` và `lifecycle` (cách công cụ [IaC gốc](/getting-started/native-iac) chờ một tài nguyên ổn định sau một thay đổi: `state_derivation`, `interval`, `max_attempts`, `bind`; các câu lệnh SQL thông thường không dùng khóa này). Cấu hình được phân giải từ cấp cụ thể nhất ra ngoài, phương thức -> tài nguyên -> dịch vụ -> dịch vụ provider -> provider, vì vậy một giá trị mặc định trên toàn provider có thể được ghi đè cho một tài nguyên hoặc phương thức.
 
 ## Những việc provider đảm nhận {#what-providers-handle}
 
@@ -139,10 +139,10 @@ Mỗi provider đi kèm một khối `auth` mặc định chỉ định các bi�
 | `basic` | `username_var`, `password_var` |
 | `custom` | `location`, `name`, `credentialsenvvar`, `valuePrefix` không bắt buộc; nối thêm thông tin xác thực thứ hai bằng `successor` |
 | `oauth2` | `client_id_env_var`, `client_secret_env_var`, `grant_type: client_credentials`, `token_url`, `scopes` |
-| `service_account` | `credentialsenvvar` hoặc `credentialsfilepathenvvar`, `scopes` |
-| `aws_signing_v4`, `aws_assume_role` | `keyIDenvvar`, `credentialsenvvar` |
+| `service_account` | `credentialsenvvar`, `scopes` (`credentialsfilepathenvvar` chỉ được chấp nhận trong ngữ cảnh `--auth` lúc chạy) |
+| `aws_signing_v4`, `aws_assume_role` | `keyIDenvvar`, `credentialsenvvar`; các khóa vai trò của `aws_assume_role` (`aws_role_arn` và các khóa còn lại) được cung cấp lúc chạy trong `--auth`, xem [đảm nhận một vai trò AWS](/ai/how-tos/authenticate-stackql-to-aws#assume-a-role) |
 | `azure_default` | không có |
-| `oci_signing_v1` | `tenancy_ocid_envvar`, `user_ocid_envvar`, `oci_fingerprint_envvar`, `oci_private_key_envvar`, `oci_region_envvar` |
+| `oci_signing_v1` | `tenancy_ocid_envvar`, `user_ocid_envvar`, `oci_fingerprint_envvar`, `oci_private_key_path_envvar` |
 | `interactive` | không có |
 | `null_auth` | không có (khai báo rõ ràng là không xác thực) |
 <br/>
@@ -178,12 +178,33 @@ Ngoài các tham số thông thường, `queryParamPushdown` viết lại các c
 ### Biến đổi phản hồi và yêu cầu {#response-and-request-transformation}
 
 - `response.objectKey` là một JSONPath (hoặc XPath đối với API XML) chọn các mục chứa hàng từ lớp bao của phản hồi, ví dụ `$.data[*]` hoặc `$.value`.
-- `response.transform` áp dụng một template văn bản Go cho phần thân trước khi phần thân đó được đưa vào staging dưới dạng hàng; các loại biến đổi bao gồm JSON, XML và văn bản thuần, đây là cách các API XML của AWS và đầu ra CLI trở thành bảng.
+- `response.transform` áp dụng một template văn bản Go cho phần thân trước khi phần thân đó được đưa vào staging dưới dạng hàng; các loại biến đổi bao gồm JSON, XML và văn bản thuần, đây là cách các API XML của AWS và đầu ra CLI trở thành bảng.  Một phép biến đổi cũng có thể là một chương trình Starlark chạy trong sandbox (`type: starlark`, giới hạn 100,000 bước và 1 MiB), và mọi chương trình biến đổi đều được kiểm tra trước khi bất cứ thứ gì chạy.  Trên các phương thức `x-stackQL-graphQL`, phép biến đổi chạy trước bước chọn hàng và xử lý con trỏ.
 - `requestBodyTranslate: {algorithm: naive}` cho phép `INSERT` nhận các trường của phần thân yêu cầu dưới dạng tên cột thông thường thay vì dạng có tiền tố `data__`.
 - `snake_case_aliases: true` ở cấp provider cung cấp các tên wire dạng camelCase dưới dạng cột và tham số snake_case.
-- `retry` đặt chính sách backoff theo cấp số nhân (`max_attempts`, `initial_delay_ms`, `max_delay_ms`, `multiplier`, `jitter_fraction`, `retryable_methods`, `retryable_conditions.status_codes`). Cấp đầu tiên khai báo chính sách này sẽ được ưu tiên; xem [chính sách thử lại](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md) của any-sdk.
+- `retry` đặt chính sách backoff theo cấp số nhân (`max_attempts`, `initial_delay_ms`, `max_delay_ms`, `multiplier`, `jitter_fraction`, `retryable_methods`, `retryable_conditions.status_codes`).  Giống như mọi khóa cấu hình, khóa này được hợp nhất theo từng khóa từ provider xuống đến phương thức, chồng lên các giá trị mặc định tích hợp sẵn của công cụ truy vấn, vì vậy một phương thức có thể ghi đè một trường duy nhất; các công cụ truy vấn trước đây dùng cấp đầu tiên khai báo một khối `retry`.  Xem [chính sách thử lại](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md) của any-sdk.
 
-Kiểu cột tuân theo lược đồ OpenAPI: `string` -> text, `integer` -> integer, `number` -> numeric, `boolean` -> boolean. Các thuộc tính `object` và `array` được lưu dưới dạng văn bản JSON, đó là lý do các trường lồng nhau được đọc bằng `json_extract` trong truy vấn và lý do các provider thường đi kèm dạng xem (`config.views`, với `ddl` theo từng phương ngữ và một `fallback`) cho các phép chiếu lồng nhau phổ biến.
+Kiểu cột tuân theo lược đồ OpenAPI: `string` -> text, `integer` -> integer, `number` -> numeric, `boolean` -> boolean. Các thuộc tính `object` và `array` được lưu dưới dạng văn bản JSON, đó là lý do các trường lồng nhau được đọc bằng `json_extract` trong truy vấn và lý do các provider thường đi kèm dạng xem (`config.views`, với `ddl` theo từng phương ngữ và một `fallback`) cho các phép chiếu lồng nhau phổ biến.  Một biến thể dạng xem được chọn theo `predicate` của nó, ví dụ `sqlDialect == "sqlite3" && requiredParams == [ Identifier ]`; các tên trong `requiredParams` là các đầu vào đã khai báo của dạng xem, và từ `v1.1.959`, giá trị `WHERE` của bên gọi cho một đầu vào đã khai báo (không chỉ `region` và các trường `data__`) sẽ thay thế giá trị mặc định được viết trong DDL của dạng xem.
+
+### Thao tác đảo ngược trong giao dịch {#transaction-inverses}
+
+Một phương thức tạo có thể khai báo `inverse` của nó, tức phương thức hoàn tác nó, để một `INSERT` thông qua phương thức đó có thể được bù trừ bên trong một [giao dịch](/language-spec/transactions).  Khai báo nằm trên phương thức trong `x-stackQL-resources` và chỉ định phương thức xóa bằng `sqlVerb` và, dưới `tokens`, cách tham số của phương thức xóa được điền từ phản hồi của phương thức tạo:
+
+```yaml
+methods:
+  create:
+    operation:
+      $ref: '#/paths/~1items/post'
+    inverse:
+      sqlVerb:
+        $ref: '#/components/x-stackQL-resources/items/methods/delete'
+      tokens:
+        id:
+          key: id
+          location: body
+          algorithm: toString
+```
+
+Danh tính của tài nguyên được tạo được suy ra từ một token `body` duy nhất với thuật toán `toString`; một phương thức không có khai báo, hoặc có token không thể phân giải, sẽ bị từ chối trong giao dịch trước khi bất cứ thứ gì được gửi đi.
 
 ### Provider không dùng HTTP {#non-http-providers}
 

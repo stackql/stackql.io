@@ -51,7 +51,17 @@ Lihat juga:
 
 | Perender | Bentuk |
 |--|--|
-| KV | `{messages: [...], timestamp}` - konfirmasi pengiriman, bukan isi respons API |
+| KV | `{messages: [...], timestamp}` - konfirmasi pengiriman, bukan isi respons API; ditambah `rows` jika pernyataan mengembalikan hasil |
+
+<br/>
+
+Mulai `v1.1.975`, pernyataan yang mengembalikan baris, seperti `INSERT ... RETURNING` atau pernyataan [IaC native](/getting-started/native-iac) dengan `RETURNING *`, menyertakan baris tersebut sebagai `rows`.
+
+* * *
+
+## Pernyataan IaC native {#native-iac-statements}
+
+Jika server dimulai dengan `--preview '{"unstable":true}'`, alat ini menjalankan pernyataan IaC native: `INSERT INTO` dan `DELETE FROM stackql_preview.iac.run`, `INSERT INTO stackql_preview.iac.plan`, serta `UPDATE stackql_preview.iac.recover`.  Pernyataan ini dikendalikan berdasarkan verba SQL-nya seperti mutasi lainnya.  Jika server mengaktifkan [ekstensi tugas](/command-line-usage/mcp#tasks) dan klien menyatakannya, satu `INSERT` atau `DELETE` pada `stackql_preview.iac.run` atau `INSERT` pada `stackql_preview.iac.plan` berjalan sebagai tugas yang statusnya diperiksa secara berkala oleh klien, setelah persetujuan apa pun; panggilan lain berjalan secara sinkron dan tunduk pada `server.request_timeout`.  Setiap panggilan alat adalah sesi baru, jadi `SET "$.document_merge" = ...;` yang diperlukan deployment harus berada dalam batch `sql` yang sama.
 
 * * *
 

@@ -25,6 +25,8 @@ FROM <multipartIdentifier>;
 ```
 > Функция `iif()` логически эквивалентна выражению `CASE` вида `CASE WHEN expression THEN result_if_true ELSE result_if_false END`
 
+> `IF` принимается как псевдоним `IIF`, например `IF(stargazers_count >= 10, 'popular', 'other')`.
+
 ## Аргументы {#arguments}
 
 __*expression*__  

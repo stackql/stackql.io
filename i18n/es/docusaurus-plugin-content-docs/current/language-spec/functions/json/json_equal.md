@@ -40,7 +40,7 @@ Otra cadena JSON para comparar con la primera.
 > Ambos argumentos deben ser cadenas JSON válidas.
 
 ## Valor(es) devuelto(s) {#return-values}
-Un valor entero: 1 si las cadenas JSON son equivalentes, 0 si no lo son.
+Un valor entero: 1 si las cadenas JSON son equivalentes, 0 si no lo son.  `NULL` si alguno de los argumentos es el `NULL` de SQL, por lo que un filtro `WHERE JSON_EQUAL(...) = 1` descarta una fila en la que falta la propiedad comparada; las versiones hasta `v1.0.888` generaban un error en su lugar.  El literal JSON `'null'` sigue siendo un documento que se puede comparar.
 
 * * *
 

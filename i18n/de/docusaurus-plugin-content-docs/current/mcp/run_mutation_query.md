@@ -51,7 +51,17 @@ Siehe auch:
 
 | Renderer | Struktur |
 |--|--|
-| KV | `{messages: [...], timestamp}` - Bestätigung des Absendens, nicht der Antworttext der API |
+| KV | `{messages: [...], timestamp}` - Bestätigung des Absendens, nicht der Antworttext der API; plus `rows`, wenn die Anweisung Ergebnisse liefert |
+
+<br/>
+
+Ab `v1.1.975` liefert eine Anweisung, die Zeilen zurückgibt, etwa ein `INSERT ... RETURNING` oder eine Anweisung des [nativen IaC](/getting-started/native-iac) mit `RETURNING *`, diese als `rows` mit.
+
+* * *
+
+## Anweisungen des nativen IaC {#native-iac-statements}
+
+Wurde der Server mit `--preview '{"unstable":true}'` gestartet, führt dieses Tool die Anweisungen des nativen IaC aus: `INSERT INTO` und `DELETE FROM stackql_preview.iac.run`, `INSERT INTO stackql_preview.iac.plan` und `UPDATE stackql_preview.iac.recover`.  Sie werden wie jede andere Mutation nach ihrem SQL-Verb abgesichert.  Hat der Server die [Tasks-Erweiterung](/command-line-usage/mcp#tasks) aktiviert und deklariert der Client sie, läuft ein einzelnes `INSERT` oder `DELETE` auf `stackql_preview.iac.run` oder `INSERT` auf `stackql_preview.iac.plan` nach einer etwaigen Genehmigung als Task, dessen Status der Client per Polling abruft; andere Aufrufe sind synchron und unterliegen `server.request_timeout`.  Jeder Tool-Aufruf ist eine neue Sitzung, daher muss ein `SET "$.document_merge" = ...;`, das ein Deployment braucht, im selben `sql`-Batch stehen.
 
 * * *
 

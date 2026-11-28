@@ -35,7 +35,11 @@ Siehe auch:
 
 | Renderer | Struktur |
 |--|--|
-| Tabelle | `{rows: [...]}` - ein Objekt pro Zeile, mit Spaltennamen als Schlüssel |
+| Tabelle | `{rows: [...]}` - ein Objekt pro Zeile, mit Spaltennamen als Schlüssel; plus `{messages: [...]}`, wenn die Engine Meldungen zur Anweisung gemeldet hat |
+
+<br/>
+
+Ab `v1.1.959` werden Engine-Meldungen pro Anweisung, etwa ein HTTP-Fehler des Providers, im Tool-Ergebnis zurückgegeben: als Array `messages` neben `rows` in der strukturierten Payload und als beschrifteter `messages`-Block nach den gerenderten Zeilen.  Lange Meldungen werden gekürzt und die Liste ist begrenzt, wobei eine Markierung alles Abgeschnittene meldet; eine Anweisung ohne Meldungen hat kein Feld `messages`.  Ein leeres Ergebnis mit einer 404-Meldung ist die normale Antwort für ein Objekt, das nicht existiert.  Über das Backend `reverse_proxy` stehen Engine-Meldungen dem Client nicht zur Verfügung.
 
 * * *
 

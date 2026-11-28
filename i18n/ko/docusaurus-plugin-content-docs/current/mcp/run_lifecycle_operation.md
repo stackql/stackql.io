@@ -51,7 +51,7 @@ StackQL `EXEC` 수명 주기 작업을 실행합니다. 수명 주기 작업은 
 
 | 렌더러 | 형태 |
 |--|--|
-| KV | `{messages: [...], timestamp}` |
+| KV | `{messages: [...], timestamp}`(`v1.1.975`부터는 문이 결과를 반환하면 `rows` 추가) |
 
 * * *
 

@@ -49,6 +49,8 @@ and zone = 'australia-southeast1-a'" \
 ,{"id":"2586731219281477960","name":"demo-instance-2"}]
 ```
 
+L'ensemble du résultat est écrit sous la forme d'un seul tableau JSON, quel que soit le nombre de lots dans lesquels les lignes arrivent. Si le flux de résultats échoue en cours de route, les lignes lues jusque-là sont écrites sous la forme d'un seul tableau valide et l'erreur est envoyée sur stderr. Les versions jusqu'à `v1.0.888` incluse pouvaient afficher plusieurs tableaux concaténés pour une requête de provider renvoyant plus de 100 lignes.
+
 
 ### Sortie `jsonl` {#jsonl-output}
 Les résultats peuvent être renvoyés au format JSON délimité par des sauts de ligne (JSON Lines) en donnant la valeur `jsonl` au paramètre `--output`, comme indiqué ci-dessous (`ndjson` est accepté comme alias). Chaque ligne du jeu de résultats est écrite sous la forme d'un seul objet JSON sur sa propre ligne de texte, et les lignes sont vidées du tampon au fur et à mesure de leur écriture, ce qui rend ce format de sortie utile pour diffuser les résultats en continu vers des outils orientés ligne ou pour transmettre de grands jeux de résultats à d'autres programmes par un pipe :
@@ -79,6 +81,8 @@ id,name
 2586731219281477960,demo-instance-2
 5584456226809282885,demo-instance-3
 ```
+
+Si le flux de résultats échoue en cours de route, ou si un bloc de lignes ultérieur ne peut pas être décodé, l'en-tête et les lignes déjà complètes sont tout de même écrits avant que l'erreur soit signalée.
 
 #### Exemple de sortie CSV (avec un autre délimiteur) {#csv-output-example-with-alternative-delimiter}
 Un autre délimiteur peut être spécifié pour le format de sortie `csv` avec l'option `-d`, comme indiqué ci-dessous :

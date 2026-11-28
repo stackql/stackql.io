@@ -147,7 +147,8 @@ Grup `readers` secara implisit memiliki kemampuan SQL baca aman milik host.  Ope
 |--|--|--|
 | `host/sql/read` | `execute` | Pernyataan baca di luar grup pembaca implisit |
 | `host/sql/exec` | `execute` | `EXEC` native, termasuk `EXEC` bersarang |
-| `host/iac/run`, `host/iac/destroy` | `execute` | Relasi IaC pratinjau, meskipun menggunakan sintaksis `SELECT` |
+| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | Pernyataan penyelarasan (`INSERT`), pembongkaran (`DELETE`), dan pemulihan (`UPDATE`) [IaC native](/getting-started/native-iac), yang diperlukan selain `host/sql/insert`, `host/sql/delete`, atau `host/sql/update` (mulai `v1.1.975`; rilis sebelumnya menggunakan sintaksis `SELECT`) |
+| `host/sql/begin`, `host/sql/commit`, `host/sql/rollback` | `execute` | Pernyataan kontrol [transaksi](/language-spec/transactions); pemeriksaan kepemilikan dan izin kemudian berlaku untuk setiap operasi dalam transaksi |
 | `host/function/<name>` | `execute` | Fungsi di luar daftar izin kecil berisi fungsi yang diketahui murni |
 | `host/backend` | `read` | Relasi backend tersimpan dan eksternal yang opak |
 | `host/credentials` | `reload` | Alat MCP `reload_credentials` |

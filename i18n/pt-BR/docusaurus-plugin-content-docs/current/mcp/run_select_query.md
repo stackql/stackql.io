@@ -35,7 +35,11 @@ Veja também:
 
 | Renderizador | Formato |
 |--|--|
-| Tabela | `{rows: [...]}` - um objeto por linha, indexado pelo nome da coluna |
+| Tabela | `{rows: [...]}` - um objeto por linha, indexado pelo nome da coluna; mais `{messages: [...]}` quando o mecanismo informou mensagens para a instrução |
+
+<br/>
+
+A partir da `v1.1.959`, as mensagens do mecanismo por instrução, como um erro HTTP do provider, são retornadas no resultado da ferramenta: um array `messages` ao lado de `rows` no payload estruturado e um bloco `messages` rotulado depois das linhas renderizadas.  Mensagens longas são truncadas e a lista é limitada, com um marcador que informa o que foi cortado; uma instrução sem mensagens não tem o campo `messages`.  Um resultado vazio com uma mensagem 404 é a resposta normal para um objeto que não existe.  No backend `reverse_proxy`, as mensagens do mecanismo não ficam disponíveis para o cliente.
 
 * * *
 

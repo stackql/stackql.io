@@ -174,7 +174,7 @@ AWS_SECRET_ACCESS_KEY=your-aws-secret-access-key
 `env` ブロックより優れている理由は次のとおりです。
 
 - `env` ブロックの変更を MCP サブプロセスに反映するには、Claude Desktop を完全に再起動する必要があります（トレイアイコンの終了を含む）。また、Windows の `setx` はレジストリに書き込むだけで、実行中の Desktop プロセスには反映されません。
-- `--env.file` のファイルはいつでも作成やローテーションができます（サーバーの起動時に存在している必要すらありません）。エージェントに [`reload_credentials`](/mcp/reload_credentials) の実行を依頼すれば、再起動せずに変更が反映されます。
+- `--env.file` のファイルはいつでも編集やローテーションができます（サーバーの起動時に存在しない場合は、サーバーが空のファイルを作成します）。エージェントに [`reload_credentials`](/mcp/reload_credentials) の実行を依頼すれば、再起動せずに変更が反映されます。
 
 :::note
 

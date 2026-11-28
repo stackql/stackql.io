@@ -40,7 +40,7 @@ Outra string JSON para comparar com a primeira.
 > Os dois argumentos devem ser strings JSON válidas.
 
 ## Valor(es) retornado(s) {#return-values}
-Um valor inteiro: 1 se as strings JSON forem equivalentes, 0 se não forem.
+Um valor inteiro: 1 se as strings JSON forem equivalentes, 0 se não forem.  `NULL` se qualquer um dos argumentos for `NULL` do SQL, de modo que uma linha cuja propriedade comparada esteja ausente é descartada por um filtro `WHERE JSON_EQUAL(...) = 1`; as versões até a `v1.0.888` geravam um erro nesse caso.  O literal JSON `'null'` continua sendo um documento que pode ser comparado.
 
 * * *
 

@@ -7,11 +7,11 @@ keywords:
   - mcp
   - reload_credentials
   - model context protocol
-description: MCP-Tool, das Anmeldedaten aus der dotenv-Datei --env.file erneut einliest und den Auflösungsstatus pro Provider meldet
+description: MCP-Tool, das Anmeldedaten aus der Anmeldedatendatei --env.file erneut einliest und den Auflösungsstatus pro Provider meldet
 image: "/img/stackql-featured-image.png"
 ---
 
-Liest die mit dem Flag [`--env.file`](/command-line-usage/global-flags) angegebene Datei im dotenv-Format erneut in die Prozessumgebung des Servers ein und meldet anschließend den Status der Anmeldedaten-Auflösung für jeden Provider.  Das löst das Problem der beim Start festgelegten Umgebung: Anmeldedaten, die mitten in der Sitzung auf die Festplatte geschrieben oder rotiert werden, erreichen den laufenden Server ohne Neustart.
+Liest die mit dem Flag [`--env.file`](/command-line-usage/global-flags) angegebene Datei mit Anmeldedaten (dotenv oder, je nach Suffix, TOML, YAML oder JSON) erneut in die Prozessumgebung des Servers ein und meldet anschließend den Status der Anmeldedaten-Auflösung für jeden Provider.  Das löst das Problem der beim Start festgelegten Umgebung: Anmeldedaten, die mitten in der Sitzung auf die Festplatte geschrieben oder rotiert werden, erreichen den laufenden Server ohne Neustart.
 
 Die Env-Datei überlagert die Prozessumgebung, statt sie zu ersetzen: Die Anmeldedaten-Auflösung liest zum Zeitpunkt der Anfrage immer die aktuelle Prozessumgebung, sodass beim Start bereits vorhandene Variablen (aus der Shell oder dem `env`-Block des Clients) mit oder ohne `--env.file` weiterhin funktionieren.  Beim Neuladen werden nur in der Datei vorhandene Schlüssel mit nicht leeren Werten geschrieben, und nichts wird jemals entfernt, sodass ein fehlgeschlagenes oder teilweises Neuladen zuvor funktionierende Anmeldedaten erhält.
 

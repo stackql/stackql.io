@@ -49,6 +49,8 @@ and zone = 'australia-southeast1-a'" \
 ,{"id":"2586731219281477960","name":"demo-instance-2"}]
 ```
 
+Das gesamte Ergebnis wird als ein einziges JSON-Array geschrieben, unabhängig davon, in wie vielen Batches die Zeilen eintreffen.  Bricht der Ergebnisstrom mittendrin ab, werden die bis dahin gelesenen Zeilen als ein gültiges Array geschrieben, und der Fehler geht an stderr.  Releases bis `v1.0.888` konnten bei einer Provider-Abfrage, die mehr als 100 Zeilen zurückgab, mehrere aneinandergehängte Arrays ausgeben.
+
 
 ### Ausgabe `jsonl` {#jsonl-output}
 Ergebnisse können mit dem Wert `jsonl` für den Parameter `--output` wie unten gezeigt im Format newline delimited JSON (JSON Lines) zurückgegeben werden (`ndjson` wird als Alias akzeptiert). Jede Zeile wird als einzelnes JSON-Objekt in eine eigene Zeile geschrieben, und die Zeilen werden beim Schreiben sofort geflusht, was dieses Ausgabeformat nützlich macht, um Ergebnisse an zeilenorientierte Tools zu streamen oder große Ergebnismengen per Pipe an andere Programme zu übergeben:
@@ -79,6 +81,8 @@ id,name
 2586731219281477960,demo-instance-2
 5584456226809282885,demo-instance-3
 ```
+
+Bricht der Ergebnisstrom mittendrin ab oder lässt sich ein späterer Block von Zeilen nicht dekodieren, werden die Kopfzeile und die bereits vollständigen Zeilen trotzdem geschrieben, bevor der Fehler gemeldet wird.
 
 #### Beispiel für die CSV-Ausgabe (mit alternativem Trennzeichen) {#csv-output-example-with-alternative-delimiter}
 Für das Ausgabeformat `csv` kann mit dem Schalter `-d` wie unten gezeigt ein alternatives Trennzeichen angegeben werden:

@@ -174,7 +174,7 @@ AWS_SECRET_ACCESS_KEY=your-aws-secret-access-key
 이 방법이 `env` 블록보다 나은 이유:
 
 - `env` 블록의 변경 사항은 Claude Desktop을 완전히 다시 시작해야(트레이 아이콘 종료 포함) MCP 하위 프로세스에 반영됩니다. 또한 Windows에서 `setx` 명령은 레지스트리에 기록하므로 실행 중인 Desktop 프로세스에는 전달되지 않습니다.
-- `--env.file` 플래그로 지정한 파일은 언제든지 생성하거나 교체할 수 있으며(서버가 시작될 때 존재하지 않아도 됩니다), 에이전트에게 [`reload_credentials`](/mcp/reload_credentials) 도구를 실행하도록 요청하면 다시 시작하지 않고도 변경 사항이 적용됩니다.
+- `--env.file` 플래그로 지정한 파일은 언제든지 편집하거나 교체할 수 있으며(서버가 시작될 때 파일이 없으면 서버가 빈 파일을 생성합니다), 에이전트에게 [`reload_credentials`](/mcp/reload_credentials) 도구를 실행하도록 요청하면 다시 시작하지 않고도 변경 사항이 적용됩니다.
 
 :::note
 

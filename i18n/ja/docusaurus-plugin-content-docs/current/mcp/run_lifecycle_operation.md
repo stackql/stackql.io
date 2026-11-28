@@ -51,7 +51,7 @@ StackQL の `EXEC` ライフサイクル操作を実行します。これは CRU
 
 | レンダラー | 形状 |
 |--|--|
-| KV | `{messages: [...], timestamp}` |
+| KV | `{messages: [...], timestamp}`、`v1.1.975` 以降は文が結果を返す場合に `rows` も含む |
 
 * * *
 

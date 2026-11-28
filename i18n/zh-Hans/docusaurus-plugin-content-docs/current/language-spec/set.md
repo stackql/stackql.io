@@ -64,9 +64,16 @@ __*SESSION*__
 |--|--|
 | `name` 或 `"name"` | 存储一个标量会话变量，在后续语句中以 `$name` 解引用。仅有点号并不表示配置：`"providers.saved"` 是一个名为 `providers.saved` 的变量。较早的 `"variables.name"` 写法是 `name` 的别名。 |
 | `"$.auth.<provider>.<field>"` | 为本会话设置该 Provider 身份验证上下文中的一个字段。字段是该 Provider 的 [`--auth`](/command-line-usage/global-flags) 对象的键，例如 `credentialsenvvar`、`password` 或 `token_url`。 |
+| `"$.auth.<provider>"` | 为本会话替换该 Provider 的整个身份验证文档，采用 `--auth` 格式。 |
 | `"$.providers.<alias>"` | 绑定一个 Provider 别名，该别名拥有自己的凭据、租户标签、参数默认值和调优设置。值是字符串形式的 JSON 文档，参阅 [Provider 会话](/getting-started/provider-sessions#provider-aliases)。 |
+| `"$.tuning_by_provider.<provider>"` | 规范 Provider 的请求调优，例如 `{"page_limit": 3}`。参阅 [Provider 默认值](/getting-started/provider-sessions#provider-defaults)。自 `v1.1.959` 起。 |
+| `"$.params_by_provider.<provider>"` | 规范 Provider 的默认请求参数值，例如 `{"maxResults": "200"}`。参阅 [Provider 默认值](/getting-started/provider-sessions#provider-defaults)。自 `v1.1.959` 起。 |
+| `"$.document_merge"` | 为本会话以补丁覆盖 Provider 文档，值为带 `patches` 数组的 JSON 对象，或 `@` 后跟文件路径。参阅[文档合并](/getting-started/provider-sessions#document-merge)。自 `v1.1.959` 起。 |
+| `"$.transaction"` | 会话下一个事务的配置，值为至少包含 `collection` 的完整 JSON 对象。事务处于打开状态时不能更改。参阅[事务](/language-spec/transactions#transaction-configuration)。自 `v1.1.959` 起。 |
 | `"$.secrets.<name>"` | 在会话的机密存储中存储一个机密。值是字符串字面量，通常是 JSON `auth` 文档，在 Provider 别名中通过 `auth_secret` 引用。 |
 | `"$.secret_store"` | 选择持久化的 OS 机密存储，`{"backend":"os","namespace":"..."}`。需要运维人员标志 `--allow-persistent-secrets`。 |
+
+其他任何以美元符号开头的路径都会失败，并报错 `unknown intrinsic session configuration`。
 
 每种形式都只影响当前会话。连接到 [`srv`](/command-line-usage/srv) 服务器的各个独立连接看不到彼此的赋值，并且每个 MCP 请求都是一个独立的会话，因此在使用 MCP 服务器时，应在同一批语句中完成配置和查询。
 

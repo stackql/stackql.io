@@ -32,7 +32,7 @@ export const MCP_TOOL_CATEGORIES = [
       {
         name: 'reload_credentials',
         href: '/mcp/reload_credentials',
-        description: 'Tải lại thông tin xác thực từ tệp dotenv của --env.file và báo cáo trạng thái theo từng provider'
+        description: 'Tải lại thông tin xác thực từ tệp --env.file và báo cáo trạng thái theo từng provider'
       }
     ]
   },
@@ -63,7 +63,7 @@ export const MCP_TOOL_CATEGORIES = [
       {
         name: 'describe_method',
         href: '/mcp/describe_method',
-        description: 'Hợp đồng I/O đầy đủ của một phương thức truy cập: đầu vào và các trường đầu ra'
+        description: 'Hợp đồng I/O có kiểu của một phương thức truy cập: đầu vào và các trường đầu ra, được mở rộng theo độ sâu hoặc đường dẫn'
       }
     ]
   },
@@ -128,6 +128,17 @@ export const MCP_TOOL_CATEGORIES = [
         name: 'run_lifecycle_operation',
         href: '/mcp/run_lifecycle_operation',
         description: 'Thực thi một thao tác vòng đời EXEC của StackQL'
+      }
+    ]
+  },
+  {
+    id: 'files',
+    name: 'Tệp (phần mở rộng)',
+    tools: [
+      {
+        name: 'attach_policy_document',
+        href: '/mcp/attach_policy_document',
+        description: 'Đính kèm một tài liệu chính sách hoặc tài liệu tuân thủ dưới dạng tài nguyên MCP (chỉ với phần mở rộng tệp)'
       }
     ]
   }

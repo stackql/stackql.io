@@ -23,14 +23,12 @@ image: "/img/stackql-featured-image.png"
 | <span class="nowrap">`--approotfilemode`</span> | uint32 | وضع ملفات تكوين التطبيق وذاكرة التخزين المؤقت | `493` |
 | <span class="nowrap">`--auth`</span> | string | أزواج المفاتيح والقيم لسياق `auth` بتنسيق json |  |
 | <span class="nowrap">`--cachekeycount`</span> | integer | العدد الأولي لمفاتيح ذاكرة التخزين المؤقت | `100` |
-| <span class="nowrap">`--configfile`</span> | string | المسار الكامل لملف التكوين | `{cwd}/.stackqlrc` |
+| <span class="nowrap">`--configfile`</span> | string | مسار ملف التكوين.  يُقرأ الملف الذي ينتهي اسمه بـ `.toml` أو `.yaml` أو `.yml` أو `.json` كتعيين مسطح من أسماء العلامات إلى قيم مفردة (من الإصدار `v1.1.959`)؛ ويُقرأ الملف بأي اسم آخر كملف خصائص Java.  يتم تجاهل الإدخال `configfile` داخل الملف، ويؤدي الملف الذي يتعذر تحليله إلى إيقاف بدء التشغيل.  راجع [ملف التهيئة `.stackqlrc`](/getting-started/using-stackql#the-stackqlrc-initialization-file). | `{cwd}/.stackqlrc` |
 | <span class="nowrap">`--cpuprofile`</span> | string | ملف `cpuprofile`، لا يوجد ملف إذا كانت القيمة فارغة | `null` |
-| <span class="nowrap">`--dataflow.dependency.max`</span> | integer | الحد الأقصى لعمق تبعيات تدفق البيانات لاستعلام معين | `50` |
-| <span class="nowrap">`--dataflow.components.max`</span> | integer | الحد الأقصى لعدد المكونات ضعيفة الاتصال في تدفق البيانات لاستعلام معين | `50` |
 | <span class="nowrap">`--dbInternal`</span> | string | سلسلة نصية بتنسيق JSON / YAML لتكوين معالجة استعلامات الصيانة الداخلية في DBMS | `{}` |
 | <span class="nowrap">`-d`, `--delimiter`</span> | string | الفاصل لإخراج csv. حرف واحد فقط.  يتم تجاهله لكل إخراج غير csv | `,` |
 | <span class="nowrap">`--dryrun`</span> | flag | علامة `dryrun`؛ تشغيل المعالج المسبق فقط، ويعاد الإخراج الناتج عن القوالب | `false` |
-| <span class="nowrap">`--env.file`</span> | string | ملف اختياري بنمط dotenv يتم تحميله في بيئة العملية عند بدء التشغيل (جميع الأوامر)؛ وتعيد الأداة [`reload_credentials`](/mcp/reload_credentials) في MCP تحميله عند الطلب. لا يعد غياب الملف خطأ؛ ويتم تخطي المفاتيح ذات القيم الفارغة؛ وتتم الكتابة فوق المتغيرات الموجودة. لا يؤخذ من الملف `.stackqlrc`. متاح في إصدارات StackQL بعد `v0.10.542`. | `null` |
+| <span class="nowrap">`--env.file`</span> | string | ملف بيانات اعتماد اختياري يتم تحميله في بيئة العملية عند بدء التشغيل (جميع الأوامر)؛ وتعيد الأداة [`reload_credentials`](/mcp/reload_credentials) في MCP تحميله عند الطلب.  يكون الملف بتنسيق dotenv، أو بتنسيق TOML أو YAML أو JSON (تعيين مسطح) عندما ينتهي الاسم بـ `.toml` أو `.yaml` أو `.yml` أو `.json` (من الإصدار `v1.1.959`).  يتم إنشاء الملف فارغًا إذا لم يكن موجودًا؛ ويتم تخطي المفاتيح ذات القيم الفارغة؛ وتتم الكتابة فوق المتغيرات الموجودة.  لا يؤخذ من الملف `.stackqlrc`.  راجع [(إعادة) تحميل بيانات الاعتماد](/command-line-usage/mcp#credential-resourcing---envfile--reload_credentials).  متاح في إصدارات StackQL بعد `v0.10.542`. | `null` |
 | <span class="nowrap">`--execution.concurrency.limit`</span> | integer | حد التزامن لتنفيذ الاستعلامات | `1` |
 | <span class="nowrap">`--export.alias`</span> | string | بادئة الاسم المستعار للتصدير (مساحة الاسم أو المخطط) | |
 | <span class="nowrap">`--gc`</span> | string | سلسلة نصية بتنسيق JSON / YAML تمثل تكوين GC | `{}` |
@@ -43,7 +41,7 @@ image: "/img/stackql-featured-image.png"
 | <span class="nowrap">`--http.proxy.user`</span> | string | مستخدم الخادم الوكيل | `null` |
 | <span class="nowrap">`--http.response.maxResults`</span> | integer | الحد الأقصى للنتائج لكل طلب http، وأي رقم أقل من 0 أو يساويه يعني عدم وجود حد | `-1` |
 | <span class="nowrap">`--http.response.pageLimit`</span> | integer | الحد الأقصى لعدد صفحات النتائج التي تعاد لكل مورد، وأي رقم أقل من 0 أو يساويه يعني عدم وجود حد | `20` |
-| <span class="nowrap">`--indirect.depth.max`</span> | integer | الحد الأقصى لعمق الاستعلامات غير المباشرة: طرق العرض والاستعلامات الفرعية | `5` |
+| <span class="nowrap">`--indirect.depth.max`</span> | integer | الحد الأقصى لعمق الاستعلامات غير المباشرة: طرق العرض والاستعلامات الفرعية.  يصفها نص المساعدة بأنها مهملة من الإصدار `v1.1.959`، لكن الحد لا يزال يطبق. | `5` |
 | <span class="nowrap">`-i`, `--infile`</span> | string | ملف الإدخال (ملف IQL) الذي تقرأ منه الاستعلامات | `{stdin}` |
 | <span class="nowrap">`-q`, `--iqldata`</span> | string | ملف السياق (البيانات) لاستخدام القوالب (ملف `json` أو `jsonnet`)| |
 | <span class="nowrap">`--loglevel`</span> | string | مستوى السجل، ويجب أن يكون أحد \{`panic`, `fatal`, `error`, `warn`, `info`, `debug`, `trace`\} (ويُقبل `warning` كاسم مستعار لـ `warn`) | `fatal` |
@@ -53,15 +51,14 @@ image: "/img/stackql-featured-image.png"
 | <span class="nowrap">`--mcp.server.type`</span> | string | نوع خادم MCP، أحد \{`http`, `stdio`, `reverse_proxy`\}.  راجع [نوع خادم MCP](/command-line-usage/mcp#mcp-server-type). | `http` |
 | <span class="nowrap">`--metadatattl`</span> | integer | مدة صلاحية (TTL) مستندات بيانات التعريف المخزنة مؤقتًا، بالثواني | `3600` |
 | <span class="nowrap">`--namespaces`</span> | string | سلسلة نصية بتنسيق JSON / YAML تمثل مساحات الأسماء للتخزين المؤقت وطرق العرض وغيرها | `{}` |
-| <span class="nowrap">`--offline`</span> | flag | العمل دون اتصال باستخدام البيانات المخزنة مؤقتًا | `false` |
 | <span class="nowrap">`-f`, `--outfile`</span> | string | ملف الإخراج الذي تكتب فيه النتائج | `{stdout}` |
 | <span class="nowrap">`-o`, `--output`</span> | string | تنسيق الإخراج، ويجب أن يكون أحد \{`json`, `jsonl`, `table`, `csv`, `text`, `otel`\} (ويُقبل `ndjson` كاسم مستعار لـ `jsonl`).  يصدر التنسيق `otel` إدخالات سجل OpenTelemetry، راجع [أوضاع الإخراج](/getting-started/output-modes#otel-output)؛ وهو متاح في StackQL من الإصدار `v0.11.660` فصاعدًا.  عند تكوين exporter في `--otel.config`، يتم أيضًا دفع إدخالات `otel` إلى نقطة النهاية تلك | `table` |
 | <span class="nowrap">`--otel.config`</span> | string | سلسلة نصية بتنسيق JSON / YAML لتكوين تنسيق الإخراج `otel`؛ تدفع المفاتيح `exporter.endpoint` و`exporter.headers` و`exporter.timeout_ms` و`exporter.batch_size` الإدخالات إلى نقطة نهاية سجلات OTLP/HTTP، راجع [الدفع إلى نقطة نهاية OTLP](/getting-started/output-modes#pushing-to-an-otlp-endpoint).  متاح في StackQL من الإصدار `v0.12.732` فصاعدًا | `{}` |
-| <span class="nowrap">`--preview`</span> | string | سلسلة نصية بتنسيق JSON لتمكين ميزات المعاينة.  يعرض `{"unstable": true}` العلاقات `stackql_unstable_<provider>.<service>.<resource>` المبنية على مستندات، والتي يحلها `omnisdk` ويشغلها مباشرة من مستندات الموفرين مع بث الصفوف فور إنتاجها؛ وتضبط المفاتيح المتبقية (`batchSize` و`flushInterval` و`endpoint` و`insecureSkipTLSVerify`) تلك الواجهة الخلفية.  ميزات المعاينة غير مستقرة: قد يتغير السلوك وبناء الجملة والإخراج أو يتعطل بين الإصدارات دون سابق إنذار، لذا لا تعتمد عليها في بيئة الإنتاج.  من الإصدار `v1.0`، يعرض التفعيل الاختياري نفسه العلاقتين `stackql_preview.iac.run` و`stackql_preview.iac.destroy`، اللتين تطبقان مجموعة موارد معلنة وتزيلانها عبر `omnisdk` مع الاحتفاظ بالحالة تحت المسار الجذر للتطبيق.  راجع [ميزات المعاينة](https://github.com/stackql/stackql/blob/main/docs/preview.md) | `{}` |
+| <span class="nowrap">`--preview`</span> | string | سلسلة نصية بتنسيق JSON لتمكين ميزات المعاينة.  يعرض `{"unstable": true}` العلاقات `stackql_unstable_<provider>.<service>.<resource>` المبنية على مستندات، والتي يحلها `omnisdk` ويشغلها مباشرة من مستندات الموفرين مع بث الصفوف فور إنتاجها؛ وتضبط المفاتيح `batchSize` و`flushInterval` و`endpoint` و`insecureSkipTLSVerify` تلك الواجهة الخلفية.  ميزات المعاينة غير مستقرة: قد يتغير السلوك وبناء الجملة والإخراج أو يتعطل بين الإصدارات دون سابق إنذار، لذا لا تعتمد عليها في بيئة الإنتاج.  يعرض التفعيل الاختياري نفسه علاقات [IaC الأصلية](/getting-started/native-iac) ضمن `stackql_preview.iac`، والتي تنفذ المواءمة والمعاينة والإزالة والاستعادة لمجموعة موارد معلنة عبر `omnisdk` (باستخدام `INSERT` و`SELECT` و`DELETE` و`UPDATE` من الإصدار `v1.1.975`؛ وكانت الإصدارات من `v1.0` إلى `v1.1.959` تستخدم `SELECT` على `stackql_preview.iac.run` و`stackql_preview.iac.destroy`)، مع الاحتفاظ بدفتر الأستاذ الخاص بها تحت `<approot>/iac` أو الدليل الذي يحدده المفتاح `iacStateRoot`.  راجع [ميزات المعاينة](https://github.com/stackql/stackql/blob/main/docs/preview.md) | `{}` |
 | <span class="nowrap">`--provider`</span> | string | الموفر الافتراضي الأولي. على سبيل المثال، مع `--provider github`، يُحل `repos.repos` إلى `github.repos.repos` دون جملة `USE` سابقة. لا يجري المصادقة مع الموفر. | لا يوجد |
 | <span class="nowrap">`--querycachesize`</span> | integer | حجم ذاكرة التخزين المؤقت LRU لخطط الاستعلامات بعدد الإدخالات | `10000` |
 | <span class="nowrap">`--registry`</span> | string | سلسلة نصية بتنسيق JSON / YAML لتكوين موقع سجل الموفرين والتحقق من توقيعات مستندات الموفرين | راجع [`--registry`](#--registry) |
-| <span class="nowrap">`--session`</span> | string | سلسلة نصية بتنسيق JSON / YAML تمثل تكوين الجلسة | `{}` |
+| <span class="nowrap">`--session`</span> | string | سلسلة نصية بتنسيق JSON / YAML تمثل تكوين الجلسة.  تكون قيمة `rollback_type` إما `nop` (الافتراضية) أو `eager`، وتحدد وضع التنفيذ الافتراضي [للمعاملات](/language-spec/transactions#transaction-configuration) (`lazy` أو `eager`) عندما لا تحدده الجملة `SET "$.transaction"`.  يتم التحقق من صحة `isolation_level` (`read uncommitted`، وهي القيمة الافتراضية، أو `read committed` أو `repeatable read` أو `serializable`) لكن لا تتم محاكاة أي عزل. | `{}` |
 | <span class="nowrap">`--sqlBackend`</span> | string | سلسلة نصية بتنسيق JSON / YAML تمثل تكوين نظام واجهة SQL الخلفية | راجع [`--sqlBackend`](#--sqlbackend) |
 | <span class="nowrap">`--store.txn`</span> | string | سلسلة نصية بتنسيق JSON / YAML تمثل تكوين مخزن Txn | `{}` |
 | <span class="nowrap">`--tls.CABundle`</span> | string | مسار حزمة شهادات CA، وإذا لم يتم تحديده تستخدم الإعدادات الافتراضية للنظام |  |
@@ -72,7 +69,7 @@ image: "/img/stackql-featured-image.png"
 | <span class="nowrap">`-h`, `--help`</span> | | تعليمات خاصة بالسياق لـ stackql | |
 | <span class="nowrap">`--version`</span> | | يعرض إصدار برنامج StackQL | |
 
-العلامة `--colorscheme` مهملة ولم تعد تغير ألوان واجهة الأوامر. ويتم قبول العلامة `--usenonpreferredapis` لكنها لا تغير اختيار واجهة API في المحرك الحالي.
+العلامة `--colorscheme` مهملة ولم تعد تغير ألوان واجهة الأوامر. ويتم قبول العلامة `--usenonpreferredapis` لكنها لا تغير اختيار واجهة API في المحرك الحالي.  بدءًا من الإصدار `v1.1.959`، أصبحت العلامات `--offline` و`--dataflow.dependency.max` و`--dataflow.components.max` مهملة: يتم قبولها لكن ليس لها أي تأثير.  تمت إزالة العلامة `--acid` في الإصدار `v1.1.959`، عندما انتقلت المعاملات إلى دعم المعاملات الخاص بالمحرك (راجع [المعاملات](/language-spec/transactions)).
 
 ## `--registry` {#--registry}
 

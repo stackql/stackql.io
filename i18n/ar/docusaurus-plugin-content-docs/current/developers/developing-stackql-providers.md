@@ -122,7 +122,7 @@ components:
 
 ### كتلة التكوين {#the-config-block}
 
-يشترك المفتاح `config` في `provider.yaml` والملحق `x-stackQL-config` في مستندات الخدمات في مخطط واحد. المفاتيح المسموح بها هي `auth` و`pagination` و`queryParamPushdown` و`queryParamTranspose` و`requestTranslate` و`requestBodyTranslate` و`variations` و`views` و`sqlExternalTables` و`retry` و`minStackQLVersion` و`snake_case_aliases`. يُحل التكوين من المستوى الأخص إلى المستويات الأعم، الأسلوب -> المورد -> الخدمة -> خدمة الموفر -> الموفر، لذا يمكن تجاوز القيمة الافتراضية على مستوى الموفر لمورد واحد أو أسلوب واحد.
+يشترك المفتاح `config` في `provider.yaml` والملحق `x-stackQL-config` في مستندات الخدمات في مخطط واحد. المفاتيح المسموح بها هي `auth` و`pagination` و`queryParamPushdown` و`queryParamTranspose` و`requestTranslate` و`requestBodyTranslate` و`variations` و`views` و`sqlExternalTables` و`retry` و`minStackQLVersion` و`snake_case_aliases` و`lifecycle` (الطريقة التي ينتظر بها محرك [IaC الأصلية](/getting-started/native-iac) استقرار مورد بعد تغييره: `state_derivation` و`interval` و`max_attempts` و`bind`؛ ولا تستخدمه جمل SQL العادية). يُحل التكوين من المستوى الأخص إلى المستويات الأعم، الأسلوب -> المورد -> الخدمة -> خدمة الموفر -> الموفر، لذا يمكن تجاوز القيمة الافتراضية على مستوى الموفر لمورد واحد أو أسلوب واحد.
 
 ## ما يتولاه الموفرون {#what-providers-handle}
 
@@ -139,10 +139,10 @@ components:
 | `basic` | `username_var` و`password_var` |
 | `custom` | `location` و`name` و`credentialsenvvar`، و`valuePrefix` الاختياري؛ اربط بيانات اعتماد ثانية بالأولى باستخدام `successor` |
 | `oauth2` | `client_id_env_var` و`client_secret_env_var` و`grant_type: client_credentials` و`token_url` و`scopes` |
-| `service_account` | `credentialsenvvar` أو `credentialsfilepathenvvar`، و`scopes` |
-| `aws_signing_v4`، `aws_assume_role` | `keyIDenvvar` و`credentialsenvvar` |
+| `service_account` | `credentialsenvvar` و`scopes` (يُقبل `credentialsfilepathenvvar` في سياق `--auth` في وقت التشغيل فقط) |
+| `aws_signing_v4`، `aws_assume_role` | `keyIDenvvar` و`credentialsenvvar`؛ ويتم توفير مفاتيح الدور الخاصة بـ `aws_assume_role` (`aws_role_arn` والمفاتيح الأخرى) في وقت التشغيل في `--auth`، راجع [تولي دور في AWS](/ai/how-tos/authenticate-stackql-to-aws#assume-a-role) |
 | `azure_default` | لا يوجد |
-| `oci_signing_v1` | `tenancy_ocid_envvar` و`user_ocid_envvar` و`oci_fingerprint_envvar` و`oci_private_key_envvar` و`oci_region_envvar` |
+| `oci_signing_v1` | `tenancy_ocid_envvar` و`user_ocid_envvar` و`oci_fingerprint_envvar` و`oci_private_key_path_envvar` |
 | `interactive` | لا يوجد |
 | `null_auth` | لا يوجد (بدون مصادقة بشكل صريح) |
 <br/>
@@ -178,12 +178,33 @@ config:
 ### تحويل الاستجابات والطلبات {#response-and-request-transformation}
 
 - المفتاح `response.objectKey` هو تعبير JSONPath (أو XPath لواجهات API بتنسيق XML) يحدد العناصر الحاملة للصفوف من المغلف، على سبيل المثال `$.data[*]` أو `$.value`.
-- يطبق المفتاح `response.transform` قالب نصوص بلغة Go على نص الاستجابة قبل تخزينه مرحليًا كصفوف؛ وتشمل أنواع التحويل JSON وXML والنص العادي، وهكذا تصبح واجهات AWS API بتنسيق XML وإخراج CLI جداول.
+- يطبق المفتاح `response.transform` قالب نصوص بلغة Go على نص الاستجابة قبل تخزينه مرحليًا كصفوف؛ وتشمل أنواع التحويل JSON وXML والنص العادي، وهكذا تصبح واجهات AWS API بتنسيق XML وإخراج CLI جداول.  يمكن أن يكون التحويل أيضًا برنامج Starlark يعمل في بيئة معزولة (`type: starlark`، بحد أقصى 100,000 خطوة و1 MiB)، ويتم فحص كل برنامج تحويل قبل تشغيل أي شيء.  في أساليب `x-stackQL-graphQL`، يعمل التحويل قبل تحديد الصفوف ومعالجة المؤشر.
 - يتيح `requestBodyTranslate: {algorithm: naive}` لجملة `INSERT` قبول حقول نص الطلب كأسماء أعمدة عادية بدلًا من الشكل المسبوق بالبادئة `data__`.
 - يعرض `snake_case_aliases: true` على مستوى الموفر أسماء camelCase على مستوى الاتصال كأعمدة ومعلمات بصيغة snake_case.
-- يعين المفتاح `retry` سياسة تراجع أسي (`max_attempts` و`initial_delay_ms` و`max_delay_ms` و`multiplier` و`jitter_fraction` و`retryable_methods` و`retryable_conditions.status_codes`). يسري أول مستوى يعلن عنها؛ راجع [سياسة إعادة المحاولة](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md) في any-sdk.
+- يعين المفتاح `retry` سياسة تراجع أسي (`max_attempts` و`initial_delay_ms` و`max_delay_ms` و`multiplier` و`jitter_fraction` و`retryable_methods` و`retryable_conditions.status_codes`).  مثل كل مفتاح تكوين، يتم دمجه مفتاحًا بمفتاح من الموفر وصولًا إلى الأسلوب، فوق القيم الافتراضية المدمجة في المحرك، لذا يمكن للأسلوب تجاوز حقل واحد فقط؛ وكانت المحركات السابقة تستخدم أول مستوى يعلن كتلة `retry`.  راجع [سياسة إعادة المحاولة](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md) في any-sdk.
 
-تتبع أنواع الأعمدة مخطط OpenAPI: `string` -> text، و`integer` -> integer، و`number` -> numeric، و`boolean` -> boolean. يتم تخزين خصائص `object` و`array` كنص JSON، ولهذا تتم قراءة الحقول المتداخلة باستخدام الدالة `json_extract` في الاستعلامات، ولهذا أيضًا غالبًا ما يقدم الموفرون طرق عرض (`config.views`، مع `ddl` لكل لهجة و`fallback`) للإسقاطات المتداخلة الشائعة.
+تتبع أنواع الأعمدة مخطط OpenAPI: `string` -> text، و`integer` -> integer، و`number` -> numeric، و`boolean` -> boolean. يتم تخزين خصائص `object` و`array` كنص JSON، ولهذا تتم قراءة الحقول المتداخلة باستخدام الدالة `json_extract` في الاستعلامات، ولهذا أيضًا غالبًا ما يقدم الموفرون طرق عرض (`config.views`، مع `ddl` لكل لهجة و`fallback`) للإسقاطات المتداخلة الشائعة.  يتم اختيار كل بديل من بدائل طريقة العرض حسب `predicate` الخاص به، على سبيل المثال `sqlDialect == "sqlite3" && requiredParams == [ Identifier ]`؛ والأسماء الواردة في `requiredParams` هي الإدخالات المعلنة لطريقة العرض، وبدءًا من الإصدار `v1.1.959` تحل قيمة `WHERE` التي تحددها الجهة المستدعية لإدخال معلن (وليس الحقلين `region` و`data__` فقط) محل القيمة الافتراضية المكتوبة في DDL الخاص بطريقة العرض.
+
+### العمليات العكسية في المعاملات {#transaction-inverses}
+
+يمكن لأسلوب الإنشاء أن يعلن عمليته العكسية في تعريف `inverse`، وهي الأسلوب الذي يلغي أثره، بحيث يمكن التعويض عن جملة `INSERT` التي تمر عبره داخل [معاملة](/language-spec/transactions).  يوضع التعريف على الأسلوب في `x-stackQL-resources`، ويحدد أسلوب الحذف باستخدام `sqlVerb`، ويحدد ضمن `tokens` كيفية ملء معلمة أسلوب الحذف من استجابة أسلوب الإنشاء:
+
+```yaml
+methods:
+  create:
+    operation:
+      $ref: '#/paths/~1items/post'
+    inverse:
+      sqlVerb:
+        $ref: '#/components/x-stackQL-resources/items/methods/delete'
+      tokens:
+        id:
+          key: id
+          location: body
+          algorithm: toString
+```
+
+يتم اشتقاق هوية المورد الذي تم إنشاؤه من رمز مميز واحد من نوع `body` باستخدام الخوارزمية `toString`؛ ويتم رفض الأسلوب الذي لا يحتوي على تعريف، أو الذي يحتوي على رمز مميز لا يمكن حله، داخل المعاملة قبل إرسال أي شيء.
 
 ### الموفرون غير المعتمدين على HTTP {#non-http-providers}
 

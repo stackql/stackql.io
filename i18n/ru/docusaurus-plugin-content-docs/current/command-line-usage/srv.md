@@ -75,7 +75,7 @@ image: "/img/stackql-featured-image.png"
 
 :::
 
-Для долго работающих серверов флаг [`--env.file`](/command-line-usage/global-flags) позволяет перед запуском разместить или сменить учетные данные в файле в стиле dotenv на диске, а не экспортировать переменные в оболочку:
+Для долго работающих серверов флаг [`--env.file`](/command-line-usage/global-flags) позволяет перед запуском разместить или сменить учетные данные в файле на диске (dotenv либо TOML, YAML или JSON в зависимости от расширения файла), а не экспортировать переменные в оболочку:
 
 ```bash
 stackql srv --pgsrv.port 5444 --env.file /etc/stackql/credentials.env

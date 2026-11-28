@@ -51,7 +51,7 @@ image: "/img/stackql-featured-image.png"
 
 | Засіб відображення | Форма |
 |--|--|
-| KV | `{messages: [...], timestamp}` |
+| KV | `{messages: [...], timestamp}`; починаючи з `v1.1.975`, також `rows`, якщо інструкція повертає результати |
 
 * * *
 

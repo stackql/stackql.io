@@ -48,6 +48,9 @@ Opsional, dan merupakan satu-satunya cakupan yang ada: `UNSET SESSION name` dan 
 | `name` | Menghapus variabel sesi. |
 | `"$.auth.<provider>.<field>"` | Menghapus field tersebut dari konteks autentikasi sesi provider.  Nilai yang berlaku sebelum penggantian tidak dipulihkan. |
 | `"$.providers.<alias>"` | Menghapus pengikatan alias provider. |
+| `"$.tuning_by_provider.<provider>"`, `"$.params_by_provider.<provider>"` | Memulihkan nilai default penyetelan atau parameter yang diwarisi untuk provider tersebut. |
+| `"$.document_merge"` | Memulihkan dokumen provider dasar untuk sesi. |
+| `"$.transaction"` | Memulihkan konfigurasi transaksi default.  Ditolak selama transaksi terbuka. |
 | `"$.secrets.<name>"` | Menghapus rahasia dari penyimpanan sesi.  Untuk penyimpanan OS yang persisten, tindakan ini menghapus nilai yang tersimpan. |
 | `"$.secret_store"` | Membuang pengikatan penyimpanan saat ini dan memulai dengan memori sesi yang kosong.  Nilai yang sudah tersimpan secara persisten di penyimpanan OS tidak dihapus. |
 

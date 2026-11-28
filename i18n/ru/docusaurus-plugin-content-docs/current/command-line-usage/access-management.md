@@ -147,7 +147,8 @@ stackql --access.config '{"path":"/etc/stackql/access.json"}' \
 |--|--|--|
 | `host/sql/read` | `execute` | Инструкции чтения вне неявной группы читателей |
 | `host/sql/exec` | `execute` | Нативная инструкция `EXEC`, включая вложенную `EXEC` |
-| `host/iac/run`, `host/iac/destroy` | `execute` | Отношения IaC предварительной версии, несмотря на их синтаксис `SELECT` |
+| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | Инструкции [нативной IaC](/getting-started/native-iac) для приведения в соответствие (`INSERT`), уничтожения (`DELETE`) и восстановления (`UPDATE`); требуются в дополнение к `host/sql/insert`, `host/sql/delete` или `host/sql/update` (начиная с `v1.1.975`; в более ранних выпусках использовался синтаксис `SELECT`) |
+| `host/sql/begin`, `host/sql/commit`, `host/sql/rollback` | `execute` | Инструкции управления [транзакциями](/language-spec/transactions); после этого проверки владения и разрешений применяются к каждой операции в транзакции |
 | `host/function/<name>` | `execute` | Функции вне небольшого списка разрешенных заведомо чистых функций |
 | `host/backend` | `read` | Непрозрачные хранимые и внешние отношения бэкенда |
 | `host/credentials` | `reload` | MCP-инструмент `reload_credentials` |

@@ -35,7 +35,11 @@ See also:
 
 | Renderer | Shape |
 |--|--|
-| Table | `{rows: [...]}` - one object per row, keyed by column name |
+| Table | `{rows: [...]}` - one object per row, keyed by column name; plus `{messages: [...]}` when the engine reported messages for the statement |
+
+<br/>
+
+From `v1.1.959`, per-statement engine messages, such as a provider HTTP error, are returned in the tool result: a `messages` array beside `rows` in the structured payload and a labelled `messages` block after the rendered rows.  Long messages are truncated and the list is capped, with a marker reporting anything cut; a statement with no messages has no `messages` field.  An empty result with a 404 message is the normal answer for an object that does not exist.  Over the `reverse_proxy` backend, engine messages are not available to the client.
 
 * * *
 

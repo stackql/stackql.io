@@ -64,9 +64,16 @@ __*SESSION*__
 |--|--|
 | `name` または `"name"` | スカラーのセッション変数を保存します。この変数は、後続の文で `$name` として参照します。ドットだけでは設定は選択されません。`"providers.saved"` は `providers.saved` という名前の変数です。古い `"variables.name"` という表記は `name` のエイリアスです。 |
 | `"$.auth.<provider>.<field>"` | このセッションについて、プロバイダーの認証コンテキストのフィールドを 1 つ設定します。フィールドは、そのプロバイダーの [`--auth`](/command-line-usage/global-flags) オブジェクトのキーです（たとえば `credentialsenvvar`、`password`、`token_url`）。 |
+| `"$.auth.<provider>"` | このセッションについて、プロバイダーの認証ドキュメント全体を `--auth` 形式で置き換えます。 |
 | `"$.providers.<alias>"` | 独自の認証情報、テナンシーラベル、パラメーターのデフォルト値、チューニング設定を持つプロバイダーエイリアスをバインドします。値は文字列に格納した JSON ドキュメントです。[プロバイダーセッション](/getting-started/provider-sessions#provider-aliases)を参照してください。 |
+| `"$.tuning_by_provider.<provider>"` | 正規のプロバイダーに対するリクエストのチューニング（たとえば `{"page_limit": 3}`）。[プロバイダーのデフォルト](/getting-started/provider-sessions#provider-defaults)を参照してください。`v1.1.959` 以降で利用できます。 |
+| `"$.params_by_provider.<provider>"` | 正規のプロバイダーに対するリクエストパラメーターのデフォルト値（たとえば `{"maxResults": "200"}`）。[プロバイダーのデフォルト](/getting-started/provider-sessions#provider-defaults)を参照してください。`v1.1.959` 以降で利用できます。 |
+| `"$.document_merge"` | このセッションについて、プロバイダードキュメントにパッチをオーバーレイします。値は、`patches` 配列を持つ JSON オブジェクト、または `@` に続けてファイルパスを指定したものです。[ドキュメントのマージ](/getting-started/provider-sessions#document-merge)を参照してください。`v1.1.959` 以降で利用できます。 |
+| `"$.transaction"` | セッションの次のトランザクションの設定。少なくとも `collection` を含む完全な JSON オブジェクトで指定します。トランザクションが開いている間は変更できません。[トランザクション](/language-spec/transactions#transaction-configuration)を参照してください。`v1.1.959` 以降で利用できます。 |
 | `"$.secrets.<name>"` | セッションのシークレットストアにシークレットを保存します。値はリテラル文字列で、通常は JSON の `auth` ドキュメントです。プロバイダーエイリアスからは `auth_secret` として参照します。 |
 | `"$.secret_store"` | 永続的な OS のシークレットストア（`{"backend":"os","namespace":"..."}`）を選択します。運用者が設定するフラグ `--allow-persistent-secrets` が必要です。 |
+
+ドル記号で始まるそれ以外のパスは、`unknown intrinsic session configuration` で失敗します。
 
 どの形式も現在のセッションにのみ影響します。[`srv`](/command-line-usage/srv) サーバーへの独立した接続は、互いの割り当てを参照できません。また、MCP リクエストはそれぞれが独立したセッションです。そのため、MCP サーバーを使用する場合は、1 つの文のバッチで設定とクエリを行ってください。
 

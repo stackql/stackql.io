@@ -51,7 +51,7 @@ Consulte también:
 
 | Renderizador | Forma |
 |--|--|
-| KV | `{messages: [...], timestamp}` |
+| KV | `{messages: [...], timestamp}`; a partir de `v1.1.975`, además `rows` cuando la instrucción devuelve resultados |
 
 * * *
 

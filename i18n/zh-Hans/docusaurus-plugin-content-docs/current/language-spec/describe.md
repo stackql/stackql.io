@@ -64,7 +64,7 @@ DESC [ EXTENDED ] <multipartIdentifier> ;
 | `name` | 字段名称 |
 | `type` | 数据类型（`string`、`integer`、`boolean`、`number`、`object`、`array`） |
 | `param_type` | `input_required`、`input_optional` 或 `output` |
-| `shape` | 对象和数组字段的 JSON Schema 子集；标量字段为空。包括嵌套的 `properties`、`items`、`required`、`enum`、`default`、`description`，如果 Provider 提供，还可包括布尔值（`readOnly`、`writeOnly`、`deprecated`） |
+| `shape` | 描述该字段的 JSON 对象：`type`，以及适用时的 `format`、`enum`、`wire_name`（API 自身对该字段的命名）、`child_count`、`properties`、`required` 和 `items`。嵌套的对象和数组展开一级；schema 还有后续层级的节点带有 `truncated: true`。使用 `EXTENDED` 时还包括 `description` |
 | `description` | 字段说明（如果提供了 `EXTENDED`） |
 
 </TabItem>
@@ -99,7 +99,7 @@ DESC EXTENDED google.compute.instances;
 ```
 
 ### 基本 `DESCRIBE METHOD` 语句 {#basic-describe-method-statement}
-对资源上的单个方法进行内省。结果包括输入参数和响应字段，嵌套结构呈现在 `shape` 列中。
+对资源上的单个方法进行内省。结果包括输入参数和响应字段，嵌套结构的第一级呈现在 `shape` 列中。自 `v1.1.959` 起，`DESCRIBE METHOD` 返回这种带类型的浅层视图，并且只读取经过验证的 Provider 文档，不调用任何 Provider API；`EXTENDED` 会添加说明。
 
 ```sql
 -- Show the inputs and outputs for the buckets.get method
@@ -115,9 +115,22 @@ DESCRIBE METHOD EXTENDED google.storage.buckets.insert;
 ```
 
 ### 发现 `INSERT` 负载 {#discovering-an-insert-payload}
-`DESCRIBE METHOD` 是发现 `INSERT`（或任何变更方法）接受哪些字段的标准方式。`shape` 列包含嵌套结构，智能体和人都可以借助它在一次查询中构造出负载。
+`DESCRIBE METHOD` 是发现 `INSERT`（或任何变更方法）接受哪些字段的标准方式。请求体字段以带有声明类型的 `data__` 输入形式出现，`shape` 列显示每个嵌套字段的第一级。
 
 ```sql
--- See what google.compute.instances.insert requires
+-- See what google.compute.instances.insert accepts
 DESCRIBE METHOD EXTENDED google.compute.instances.insert;
+```
+
+### 深入查看嵌套字段 {#drilling-into-a-nested-field}
+`stackql_preview.metadata.method_fields` 关系返回相同的视图，并允许控制展开方式，且无需 `--preview` 标志。它接受 `SELECT *`，并要求提供 `provider`、`service`、`resource` 和 `method` 谓词。可选谓词有 `path`（指向要展开字段的点分路径，数组项会被隐式遍历）、`depth`（展开的层级数，默认为 `1`，最大为 `32`）、`descriptions`（`'true'` 表示包含说明）、`param_type`（`input`、`output`、`input_required` 或 `input_optional`）和 `include_global`（`'true'` 表示包含 Provider 文档全局声明的可选查询参数）。一个视图最多包含 4096 个 schema 节点。MCP [`describe_method`](/mcp/describe_method) 工具接受相同的选项。
+
+以下查询将实例网络接口的访问配置展开两级，包含说明，并且只显示请求输入：
+
+```sql
+SELECT * FROM stackql_preview.metadata.method_fields
+WHERE provider = 'google' AND service = 'compute'
+  AND resource = 'instances' AND method = 'insert'
+  AND path = 'data__networkInterfaces.accessConfigs'
+  AND depth = 2 AND descriptions = 'true' AND param_type = 'input';
 ```

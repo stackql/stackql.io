@@ -10,7 +10,7 @@ keywords:
 description: "Função CEIL no StackQL: arredondar um argumento numérico para cima até o inteiro mais próximo."
 image: "/img/stackql-featured-image.png"
 ---
-Arredonda um argumento numérico para cima até o inteiro mais próximo.  
+Arredonda um argumento numérico para cima até o inteiro mais próximo.  `CEILING` é aceito como alias.
 
 Veja também:  
 [[`SELECT`]](/language-spec/select) 

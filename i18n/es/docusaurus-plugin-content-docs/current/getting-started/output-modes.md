@@ -49,6 +49,8 @@ and zone = 'australia-southeast1-a'" \
 ,{"id":"2586731219281477960","name":"demo-instance-2"}]
 ```
 
+El resultado completo se escribe como un único array JSON, sea cual sea el número de lotes en que lleguen las filas.  Si el flujo de resultados falla a mitad, las filas leídas hasta ese momento se escriben como un único array válido y el error se envía a stderr.  Las versiones hasta `v1.0.888` podían imprimir varios arrays concatenados para una consulta de provider que devolviera más de 100 filas.
+
 
 ### Salida `jsonl` {#jsonl-output}
 Los resultados se pueden devolver en formato JSON delimitado por saltos de línea (JSON Lines) con el valor `jsonl` del parámetro `--output`, como se muestra a continuación (`ndjson` se acepta como alias). Cada fila se escribe como un único objeto JSON en su propia línea y las filas se vuelcan a la salida a medida que se escriben, por lo que este formato de salida es útil para transmitir resultados de forma continua a herramientas orientadas a líneas o para redirigir conjuntos de resultados grandes a otros programas:
@@ -79,6 +81,8 @@ id,name
 2586731219281477960,demo-instance-2
 5584456226809282885,demo-instance-3
 ```
+
+Si el flujo de resultados falla a mitad, o no se puede decodificar un bloque posterior de filas, el encabezado y las filas ya completadas se escriben igualmente antes de que se notifique el error.
 
 #### Ejemplo de salida CSV (con delimitador alternativo) {#csv-output-example-with-alternative-delimiter}
 Se puede especificar un delimitador alternativo para el formato de salida `csv` con la opción `-d`, como se muestra a continuación:

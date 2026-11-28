@@ -48,6 +48,9 @@ Opcional, y el único ámbito que existe: `UNSET SESSION name` y `UNSET name` so
 | `name` | Elimina la variable de sesión. |
 | `"$.auth.<provider>.<field>"` | Elimina ese campo del contexto de autenticación de sesión del provider.  El valor vigente antes de la sobrescritura no se restaura. |
 | `"$.providers.<alias>"` | Elimina la vinculación del alias de provider. |
+| `"$.tuning_by_provider.<provider>"`, `"$.params_by_provider.<provider>"` | Restablece los valores predeterminados heredados de ajuste o de parámetros para ese provider. |
+| `"$.document_merge"` | Restablece los documentos base del provider para la sesión. |
+| `"$.transaction"` | Restablece la configuración predeterminada de las transacciones.  Se rechaza mientras hay una transacción abierta. |
 | `"$.secrets.<name>"` | Elimina el secreto del almacén de la sesión.  En un almacén persistente del sistema operativo, esto elimina el valor almacenado. |
 | `"$.secret_store"` | Descarta la vinculación actual del almacén y comienza con la memoria de sesión vacía.  Los valores ya persistidos en un almacén del sistema operativo no se eliminan. |
 

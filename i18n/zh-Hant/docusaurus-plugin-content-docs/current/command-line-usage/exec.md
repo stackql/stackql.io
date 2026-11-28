@@ -73,4 +73,4 @@ stackql exec -i getservices.iql -o json -f services.json
 
 ### 結束狀態 {#exit-status}
 
-`exec` 在處理完輸入後會以狀態 `0` 結束；個別陳述式的錯誤會寫入主控台，因此指令碼應檢查輸出。自 `v1.0` 起，當 [`SET`](/language-spec/set) 或 [`UNSET`](/language-spec/unset) 設定陳述式失敗、預覽 IaC 執行回報資源失敗，或在已啟用[存取管理](/command-line-usage/access-management)的情況下有任何陳述式失敗或遭拒時，此命令會以狀態 `1` 結束。
+`exec` 在處理完輸入後會以狀態 `0` 結束；個別陳述式的錯誤會寫入主控台，因此指令碼應檢查輸出。自 `v1.0` 起，當 [`SET`](/language-spec/set) 或 [`UNSET`](/language-spec/unset) 設定陳述式失敗、[原生 IaC](/getting-started/native-iac) 陳述式回報資源失敗或尚未完成，或在已啟用[存取管理](/command-line-usage/access-management)的情況下有任何陳述式失敗或遭拒時，此命令會以狀態 `1` 結束。自 `v1.1.959` 起，當[交易](/language-spec/transactions)內的陳述式失敗，以及 [`--configfile`](/command-line-usage/global-flags) 檔案無法剖析時，此命令也會以狀態 `1` 結束。

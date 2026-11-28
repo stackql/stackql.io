@@ -48,6 +48,9 @@ Optional und der einzige Gültigkeitsbereich, den es gibt: `UNSET SESSION name` 
 | `name` | Entfernt die Sitzungsvariable. |
 | `"$.auth.<provider>.<field>"` | Löscht dieses Feld aus dem Sitzungs-Authentifizierungskontext des Providers.  Der vor der Überschreibung geltende Wert wird nicht wiederhergestellt. |
 | `"$.providers.<alias>"` | Entfernt die Provider-Alias-Bindung. |
+| `"$.tuning_by_provider.<provider>"`, `"$.params_by_provider.<provider>"` | Stellt das geerbte Tuning bzw. die geerbten Parameter-Standardwerte für diesen Provider wieder her. |
+| `"$.document_merge"` | Stellt die Basis-Provider-Dokumente für die Sitzung wieder her. |
+| `"$.transaction"` | Stellt die Standardkonfiguration für Transaktionen wieder her.  Wird abgelehnt, solange eine Transaktion offen ist. |
 | `"$.secrets.<name>"` | Löscht das Secret aus dem Store der Sitzung.  Bei einem persistenten Store des Betriebssystems wird der gespeicherte Wert gelöscht. |
 | `"$.secret_store"` | Verwirft die aktuelle Store-Bindung und beginnt mit leerem Sitzungsspeicher.  Bereits in einem Store des Betriebssystems persistierte Werte werden nicht gelöscht. |
 

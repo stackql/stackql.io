@@ -40,6 +40,20 @@ StackQL 命令選項的預設值（例如輸出格式）可以使用 `.stackqlrc
 # Specifying an Initialization (.stackqlrc) File
 ./stackql shell --configfile /tmp/.stackqlrc
 ```
+
+此檔案包含旗標名稱和值。名稱以 `.toml`、`.yaml`、`.yml` 或 `.json` 結尾的檔案，會讀取為旗標名稱對應純量值的單一平面對應（從 `v1.1.959` 起）；其他任何名稱（包括預設的 `.stackqlrc`）則讀取為 Java properties 檔案，每行一個 `name=value`。命令列上指定的旗標會覆寫檔案中的設定，檔案中的 `configfile` 項目會被忽略，而無法剖析的檔案會讓 StackQL 在啟動時停止。例如 `stackql.yaml`：
+
+```yaml
+output: json
+http.response.pageLimit: 50
+```
+
+用法如下：
+
+```shell
+./stackql exec --configfile stackql.yaml "SELECT 1 AS x"
+```
+
 如需命令選項的詳細資訊，請參閱[全域旗標](/command-line-usage/global-flags)。
 
 ### 使用 StackQL 命令列公用程式 {#using-the-stackql-command-line-utility}

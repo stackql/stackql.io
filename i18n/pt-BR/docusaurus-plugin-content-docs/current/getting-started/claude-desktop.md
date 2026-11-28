@@ -174,7 +174,7 @@ AWS_SECRET_ACCESS_KEY=your-aws-secret-access-key
 Por que isso é melhor que o bloco `env`:
 
 - Alterações no bloco `env` exigem uma reinicialização completa do Claude Desktop (incluindo encerrar o ícone da bandeja do sistema) antes que o subprocesso MCP as veja, e no Windows o `setx` grava no registro - ele nunca chega ao processo do Desktop em execução.
-- O arquivo do `--env.file` pode ser criado ou rotacionado a qualquer momento - ele nem precisa existir quando o servidor inicia - e pedir ao agente que execute [`reload_credentials`](/mcp/reload_credentials) carrega as alterações sem nenhuma reinicialização.
+- O arquivo do `--env.file` pode ser editado ou rotacionado a qualquer momento - se ele não existir quando o servidor iniciar, o servidor o cria vazio - e pedir ao agente que execute [`reload_credentials`](/mcp/reload_credentials) carrega as alterações sem nenhuma reinicialização.
 
 :::note
 

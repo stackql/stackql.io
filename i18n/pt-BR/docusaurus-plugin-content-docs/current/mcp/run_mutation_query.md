@@ -51,7 +51,17 @@ Veja também:
 
 | Renderizador | Formato |
 |--|--|
-| KV | `{messages: [...], timestamp}` - confirmação de envio, não o corpo da resposta da API |
+| KV | `{messages: [...], timestamp}` - confirmação de envio, não o corpo da resposta da API; mais `rows` quando a instrução retorna resultados |
+
+<br/>
+
+A partir da `v1.1.975`, uma instrução que retorna linhas, como um `INSERT ... RETURNING` ou uma instrução da [IaC nativa](/getting-started/native-iac) com `RETURNING *`, as inclui como `rows`.
+
+* * *
+
+## Instruções da IaC nativa {#native-iac-statements}
+
+Com o servidor iniciado com `--preview '{"unstable":true}'`, esta ferramenta executa as instruções da IaC nativa: `INSERT INTO` e `DELETE FROM stackql_preview.iac.run`, `INSERT INTO stackql_preview.iac.plan` e `UPDATE stackql_preview.iac.recover`.  Elas são controladas pelo verbo SQL, como qualquer outra mutação.  Quando o servidor tem a [extensão de tarefas](/command-line-usage/mcp#tasks) habilitada e o cliente a declara, um único `INSERT` ou `DELETE` em `stackql_preview.iac.run` ou um `INSERT` em `stackql_preview.iac.plan` é executado como uma tarefa que o cliente sonda, depois de qualquer aprovação; as outras chamadas são síncronas e sujeitas a `server.request_timeout`.  Cada chamada de ferramenta é uma sessão nova, então um `SET "$.document_merge" = ...;` de que uma implantação precisa deve estar no mesmo lote `sql`.
 
 * * *
 

@@ -48,6 +48,9 @@ Không bắt buộc, và là phạm vi duy nhất hiện có: `UNSET SESSION nam
 | `name` | Xóa biến phiên. |
 | `"$.auth.<provider>.<field>"` | Xóa trường đó khỏi ngữ cảnh xác thực phiên của provider.  Giá trị có hiệu lực trước khi ghi đè không được khôi phục. |
 | `"$.providers.<alias>"` | Xóa liên kết bí danh provider. |
+| `"$.tuning_by_provider.<provider>"`, `"$.params_by_provider.<provider>"` | Khôi phục thiết lập tinh chỉnh hoặc giá trị mặc định của tham số được kế thừa cho provider đó. |
+| `"$.document_merge"` | Khôi phục tài liệu provider cơ sở cho phiên. |
+| `"$.transaction"` | Khôi phục cấu hình giao dịch mặc định.  Bị từ chối khi một giao dịch đang mở. |
 | `"$.secrets.<name>"` | Xóa bí mật khỏi kho của phiên.  Với một kho lưu trữ lâu dài của hệ điều hành, thao tác này xóa giá trị đã lưu. |
 | `"$.secret_store"` | Hủy liên kết kho hiện tại và bắt đầu với bộ nhớ phiên trống.  Các giá trị đã được lưu lâu dài trong kho của hệ điều hành không bị xóa. |
 

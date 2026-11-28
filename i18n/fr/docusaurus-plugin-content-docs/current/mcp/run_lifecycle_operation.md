@@ -51,7 +51,7 @@ Voir aussi :
 
 | Rendu | Forme |
 |--|--|
-| KV | `{messages: [...], timestamp}` |
+| KV | `{messages: [...], timestamp}` ; à partir de `v1.1.975`, plus `rows` lorsque l'instruction renvoie des résultats |
 
 * * *
 

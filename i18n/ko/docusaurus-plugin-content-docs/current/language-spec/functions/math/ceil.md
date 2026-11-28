@@ -10,7 +10,7 @@ keywords:
 description: "StackQL의 CEIL 함수: 숫자 인수를 가장 가까운 정수로 올림합니다."
 image: "/img/stackql-featured-image.png"
 ---
-숫자 인수를 가장 가까운 정수로 올림합니다.  
+숫자 인수를 가장 가까운 정수로 올림합니다. `CEILING` 함수도 별칭으로 허용됩니다.
 
 참고 항목:  
 [[`SELECT`]](/language-spec/select) 

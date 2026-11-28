@@ -40,6 +40,20 @@ stackql shell --auth="${AUTH}"
 # Specifying an Initialization (.stackqlrc) File
 ./stackql shell --configfile /tmp/.stackqlrc
 ```
+
+يحتوي الملف على أسماء العلامات وقيمها.  يُقرأ الملف الذي ينتهي اسمه بـ `.toml` أو `.yaml` أو `.yml` أو `.json` كتعيين مسطح واحد من أسماء العلامات إلى قيم مفردة (من الإصدار `v1.1.959`)؛ ويُقرأ الملف بأي اسم آخر، بما في ذلك الاسم الافتراضي `.stackqlrc`، كملف خصائص Java يحتوي على `name=value` واحد في كل سطر.  تتجاوز العلامة المحددة في سطر الأوامر قيمة الملف، ويتم تجاهل الإدخال `configfile` في الملف، ويؤدي الملف الذي يتعذر تحليله إلى إيقاف StackQL عند بدء التشغيل.  على سبيل المثال، الملف `stackql.yaml`:
+
+```yaml
+output: json
+http.response.pageLimit: 50
+```
+
+ويستخدم كما يلي:
+
+```shell
+./stackql exec --configfile stackql.yaml "SELECT 1 AS x"
+```
+
 تتوفر مزيد من المعلومات حول خيارات الأوامر في [العلامات العامة](/command-line-usage/global-flags).
 
 ### استخدام أداة سطر الأوامر في StackQL {#using-the-stackql-command-line-utility}

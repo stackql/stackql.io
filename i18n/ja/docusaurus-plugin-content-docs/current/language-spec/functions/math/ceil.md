@@ -10,7 +10,7 @@ keywords:
 description: "StackQL の CEIL 関数：数値引数を最も近い整数に切り上げます。"
 image: "/img/stackql-featured-image.png"
 ---
-数値引数を最も近い整数に切り上げます。  
+数値引数を最も近い整数に切り上げます。`CEILING` はエイリアスとして受け付けられます。
 
 関連項目：  
 [[`SELECT`]](/language-spec/select) 

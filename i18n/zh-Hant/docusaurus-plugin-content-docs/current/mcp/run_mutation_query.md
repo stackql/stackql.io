@@ -51,7 +51,17 @@ image: "/img/stackql-featured-image.png"
 
 | 轉譯器 | 結構 |
 |--|--|
-| KV | `{messages: [...], timestamp}`：分派確認，而非 API 回應本文 |
+| KV | `{messages: [...], timestamp}`：分派確認，而非 API 回應本文；陳述式傳回結果時另含 `rows` |
+
+<br/>
+
+從 `v1.1.975` 起，傳回資料列的陳述式，例如 `INSERT ... RETURNING`，或帶有 `RETURNING *` 的[原生 IaC](/getting-started/native-iac) 陳述式，會以 `rows` 納入這些資料列。
+
+* * *
+
+## 原生 IaC 陳述式 {#native-iac-statements}
+
+伺服器以 `--preview '{"unstable":true}'` 啟動時，此工具會執行原生 IaC 陳述式：`INSERT INTO` 和 `DELETE FROM stackql_preview.iac.run`、`INSERT INTO stackql_preview.iac.plan`，以及 `UPDATE stackql_preview.iac.recover`。這些陳述式與其他任何變更一樣，依其 SQL 動詞受管控。當伺服器啟用[工作擴充功能](/command-line-usage/mcp#tasks)且用戶端也宣告支援時，對 `stackql_preview.iac.run` 的單一 `INSERT` 或 `DELETE`，或對 `stackql_preview.iac.plan` 的 `INSERT`，會在任何核准之後，以由用戶端輪詢的工作執行；其他呼叫則為同步執行，並受 `server.request_timeout` 限制。每次工具呼叫都是全新的工作階段，因此部署所需的 `SET "$.document_merge" = ...;` 必須放在同一個 `sql` 批次中。
 
 * * *
 

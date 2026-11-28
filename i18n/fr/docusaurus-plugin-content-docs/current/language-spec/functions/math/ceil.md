@@ -10,7 +10,7 @@ keywords:
 description: "Fonction CEIL dans StackQL : arrondir un argument numérique à l'entier supérieur le plus proche."
 image: "/img/stackql-featured-image.png"
 ---
-Arrondit un argument numérique à l'entier supérieur le plus proche.  
+Arrondit un argument numérique à l'entier supérieur le plus proche.  `CEILING` est accepté comme alias.
 
 Voir aussi :  
 [[`SELECT`]](/language-spec/select) 

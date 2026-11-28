@@ -32,7 +32,7 @@ export const MCP_TOOL_CATEGORIES = [
       {
         name: 'reload_credentials',
         href: '/mcp/reload_credentials',
-        description: 'Повторне завантаження облікових даних із файлу dotenv, вказаного в --env.file, і звіт про стан для кожного провайдера'
+        description: 'Повторне завантаження облікових даних із файлу, вказаного в --env.file, і звіт про стан для кожного провайдера'
       }
     ]
   },
@@ -63,7 +63,7 @@ export const MCP_TOOL_CATEGORIES = [
       {
         name: 'describe_method',
         href: '/mcp/describe_method',
-        description: 'Повний контракт вхідних і вихідних даних одного методу доступу: вхідні параметри й вихідні поля'
+        description: 'Типізований контракт вхідних і вихідних даних одного методу доступу: вхідні параметри й вихідні поля з розгортанням за глибиною або шляхом'
       }
     ]
   },
@@ -128,6 +128,17 @@ export const MCP_TOOL_CATEGORIES = [
         name: 'run_lifecycle_operation',
         href: '/mcp/run_lifecycle_operation',
         description: 'Виконання операції життєвого циклу StackQL за допомогою EXEC'
+      }
+    ]
+  },
+  {
+    id: 'files',
+    name: 'Файли (розширення)',
+    tools: [
+      {
+        name: 'attach_policy_document',
+        href: '/mcp/attach_policy_document',
+        description: 'Прикріплення документа політики або відповідності вимогам як ресурсу MCP (лише з розширенням файлів)'
       }
     ]
   }

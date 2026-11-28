@@ -64,9 +64,16 @@ Les affectations d'une même liste `SET` s'appliquent dans l'ordre et ne forment
 |--|--|
 | `name` ou `"name"` | Stocke une variable de session scalaire, déréférencée sous la forme `$name` dans les instructions suivantes. Les points seuls ne désignent pas de la configuration : `"providers.saved"` est une variable nommée `providers.saved`. L'ancienne écriture `"variables.name"` est un alias de `name`. |
 | `"$.auth.<provider>.<field>"` | Définit un champ du contexte d'authentification du provider pour cette session. Les champs sont les clés de l'objet [`--auth`](/command-line-usage/global-flags) de ce provider, par exemple `credentialsenvvar`, `password` ou `token_url`. |
+| `"$.auth.<provider>"` | Remplace l'intégralité du document d'authentification du provider pour cette session, au format `--auth`. |
 | `"$.providers.<alias>"` | Lie un alias de provider doté de ses propres identifiants, de son libellé de tenancy, de ses valeurs par défaut de paramètres et de ses réglages. La valeur est un document JSON dans une chaîne ; consultez [Sessions de provider](/getting-started/provider-sessions#provider-aliases). |
+| `"$.tuning_by_provider.<provider>"` | Réglages des requêtes HTTP pour un provider canonique, par exemple `{"page_limit": 3}`. Consultez [Valeurs par défaut des providers](/getting-started/provider-sessions#provider-defaults). À partir de `v1.1.959`. |
+| `"$.params_by_provider.<provider>"` | Valeurs par défaut des paramètres de requête pour un provider canonique, par exemple `{"maxResults": "200"}`. Consultez [Valeurs par défaut des providers](/getting-started/provider-sessions#provider-defaults). À partir de `v1.1.959`. |
+| `"$.document_merge"` | Superpose des correctifs aux documents de provider pour cette session, sous forme d'objet JSON contenant un tableau `patches` ou de `@` suivi d'un chemin de fichier. Consultez [Fusion de documents](/getting-started/provider-sessions#document-merge). À partir de `v1.1.959`. |
+| `"$.transaction"` | Configuration de la prochaine transaction de la session, sous forme d'objet JSON complet contenant au moins `collection`. Ne peut pas être modifiée tant qu'une transaction est ouverte. Consultez [Transactions](/language-spec/transactions#transaction-configuration). À partir de `v1.1.959`. |
 | `"$.secrets.<name>"` | Stocke un secret dans le magasin de secrets de la session. La valeur est une chaîne littérale, généralement un document JSON `auth`, référencée depuis un alias de provider via `auth_secret`. |
 | `"$.secret_store"` | Sélectionne un magasin de secrets persistant du système d'exploitation, `{"backend":"os","namespace":"..."}`. Nécessite l'option d'exploitant `--allow-persistent-secrets`. |
+
+Tout autre chemin préfixé par un dollar échoue avec `unknown intrinsic session configuration`.
 
 Chaque forme n'a d'effet que sur la session en cours. Les connexions indépendantes à un serveur [`srv`](/command-line-usage/srv) ne voient pas les affectations les unes des autres, et chaque requête MCP est sa propre session ; configurez et interrogez donc dans un même lot d'instructions lorsque vous utilisez le serveur MCP.
 

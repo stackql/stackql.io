@@ -16,9 +16,9 @@ image: "/img/stackql-featured-image.png"
 Xem thêm:  
 [[` SET `]](/language-spec/set) [[` UNSET `]](/language-spec/unset) [[ Biến phiên ]](/getting-started/session-variables) [[ Cờ toàn cục ]](/command-line-usage/global-flags)
 
-Một phiên có thể liên kết một provider dưới một bí danh với thông tin xác thực, nhãn tenancy, giá trị mặc định cho tham số và giới hạn số yêu cầu đồng thời riêng, nhờ đó có thể truy vấn nhiều tài khoản hoặc tenant của cùng một provider trong một phiên, và trong một câu lệnh.  Các trường thông tin xác thực cũng có thể được ghi đè cho phiên, và bí mật có thể được lưu trong bộ nhớ phiên hoặc, khi người vận hành chủ động bật, trong kho bí mật của hệ điều hành.  Tất cả những điều này được cấu hình bằng [`SET`](/language-spec/set) và [`UNSET`](/language-spec/unset) và có từ StackQL `v1.0` trở đi.
+Một phiên có thể liên kết một provider dưới một bí danh với thông tin xác thực, nhãn tenancy, giá trị mặc định cho tham số và giới hạn số yêu cầu đồng thời riêng, nhờ đó có thể truy vấn nhiều tài khoản hoặc tenant của cùng một provider trong một phiên, và trong một câu lệnh.  Các trường thông tin xác thực cũng có thể được ghi đè cho phiên, và bí mật có thể được lưu trong bộ nhớ phiên hoặc, khi người vận hành chủ động bật, trong kho bí mật của hệ điều hành.  Từ `v1.1.959`, một phiên cũng có thể đặt giá trị mặc định cho thiết lập tinh chỉnh và tham số của một provider chuẩn tắc, và phủ các bản vá lên tài liệu provider.  Tất cả những điều này được cấu hình bằng [`SET`](/language-spec/set) và [`UNSET`](/language-spec/unset); bí danh, ghi đè thông tin xác thực và bí mật phiên có từ StackQL `v1.0` trở đi.  Cấu hình cho [giao dịch](/language-spec/transactions#transaction-configuration) tiếp theo của phiên, `$.transaction`, được đặt theo cùng cách.
 
-Mọi thứ được mô tả ở đây đều có phạm vi là phiên hiện tại.  Các kết nối độc lập đến một máy chủ `stackql srv` không dùng chung liên kết hoặc bí mật, và mỗi yêu cầu MCP là một phiên riêng, vì vậy hãy cấu hình và truy vấn trong cùng một lô câu lệnh khi dùng máy chủ MCP.
+Mọi thứ được mô tả ở đây đều có phạm vi là phiên hiện tại.  Các kết nối độc lập đến một máy chủ `stackql srv` không dùng chung liên kết hoặc bí mật, và mỗi yêu cầu MCP là một phiên riêng, vì vậy hãy cấu hình và truy vấn trong cùng một lô câu lệnh khi dùng máy chủ MCP.  Máy chủ MCP phân loại một lô như vậy là `unknown`, vì vậy lô đó [cần phê duyệt](/command-line-usage/mcp#statement-classification) trừ khi máy chủ chạy ở chế độ `full_access`, và bị từ chối ở chế độ `read_only`.
 
 ## Bí danh provider {#provider-aliases}
 
@@ -31,7 +31,7 @@ Câu lệnh `SET "$.providers.<alias>"` liên kết một bí danh với một p
 | `auth` | Một trong `auth` hoặc `auth_secret` | Một tài liệu xác thực theo định dạng của bí danh, khác với mục của provider trong đối tượng [`--auth`](/command-line-usage/global-flags): với AWS, các khóa là `access_key_id_env_var` và `secret_access_key_env_var`, không phải `keyIDenvvar` và `credentialsenvvar`, và một khóa mà định dạng của bí danh không biết sẽ thất bại với lỗi `invalid session configuration field or type`.  Bí danh không mượn thông tin xác thực của provider chuẩn tắc. |
 | `auth_secret` | Một trong `auth` hoặc `auth_secret` | Tên của một [bí mật phiên](#session-secrets) chứa tài liệu xác thực. |
 | `params` | Không | Giá trị mặc định cho các tham số provider đã khai báo, bao gồm cả các tham số máy chủ đã khai báo.  Một vị từ trong truy vấn sẽ ghi đè giá trị mặc định. |
-| `tuning` | Không | Giới hạn `max_concurrent` và `max_per_host` cho các yêu cầu của bí danh.  Các bí danh dùng chung provider và tenancy sẽ dùng chung các cơ chế kiểm soát này và phải khai báo thiết lập tuning giống hệt nhau. |
+| `tuning` | Không | Giới hạn `max_concurrent` và `max_per_host` cho các yêu cầu của bí danh, và từ `v1.1.959` có thêm `page_limit`, `proxy_port`, `retry_tries` và `retry_rate` (xem [Giá trị mặc định của provider](#provider-defaults)).  Các bí danh dùng chung provider và tenancy sẽ dùng chung các cơ chế kiểm soát này và phải khai báo thiết lập tuning giống hệt nhau. |
 <br/>
 Ví dụ sau liên kết hai tài khoản AWS dưới các bí danh riêng, mỗi bí danh đọc khóa của nó từ các biến môi trường có tên khác nhau, và truy vấn cả hai trong một câu lệnh:
 
@@ -81,7 +81,50 @@ SELECT name FROM github.repos.repos WHERE org = 'stackql';
 UNSET "$.auth.github.password_var";
 ```
 
+`SET "$.auth.<provider>"` thay thế toàn bộ tài liệu xác thực của provider cho phiên, theo định dạng `--auth`, ví dụ để chuyển sang một [vai trò AWS được đảm nhận](/ai/how-tos/authenticate-stackql-to-aws#assume-a-role):
+
+```sql
+SET "$.auth.aws" = '{"type": "aws_assume_role", "keyIDenvvar": "AWS_ACCESS_KEY_ID", "credentialsenvvar": "AWS_SECRET_ACCESS_KEY", "aws_role_arn": "arn:aws:iam::123456789012:role/StackQLReadOnly"}';
+```
+
 Giống như với bí danh, thay đổi áp dụng cho các truy vấn bắt đầu sau `SET`.  Các truy vấn đối với một provider có phần xác thực đã bị hủy thiết lập, hoặc có bí danh không có `auth` dùng được, sẽ thất bại trước khi bất kỳ yêu cầu nào được gửi đi.
+
+## Giá trị mặc định của provider {#provider-defaults}
+
+Từ `v1.1.959`, `SET "$.tuning_by_provider.<provider>"` và `SET "$.params_by_provider.<provider>"` đặt thiết lập tinh chỉnh yêu cầu và giá trị mặc định của tham số cho một provider chuẩn tắc trong phần còn lại của phiên, mà không cần liên kết bí danh:
+
+```sql
+SET "$.tuning_by_provider.google" = '{"page_limit": 3}';
+SET "$.params_by_provider.google" = '{"maxResults": "200"}';
+```
+
+| Khóa tinh chỉnh | Mô tả |
+|--|--|
+| `page_limit` | Số trang tối đa được đọc cho mỗi tài nguyên.  `0` kế thừa giá trị và một giá trị âm sẽ bỏ giới hạn. |
+| `max_concurrent`, `max_per_host` | Giới hạn số yêu cầu đồng thời. |
+| `retry_tries`, `retry_rate` | Số lần thử lại và tốc độ thử lại HTTP, có cùng ý nghĩa với các thiết lập thử lại toàn cục của công cụ truy vấn. |
+| `proxy_port` | Thay thế cổng của proxy mà phương thức truyền tải HTTP chọn cho một yêu cầu.  `0` kế thừa giá trị và `-1` khôi phục cổng riêng của phương thức truyền tải.  Phương thức truyền tải vẫn quyết định yêu cầu nào dùng proxy, bao gồm cả các trường hợp loại trừ `NO_PROXY`; `--http.proxy.port` vẫn tiếp tục cấu hình phương thức truyền tải của registry. |
+
+<br/>
+
+Giới hạn trang được phân giải lần lượt từ `tuning.page_limit` của bí danh, sau đó là thiết lập tinh chỉnh của provider chuẩn tắc, rồi đến [`--http.response.pageLimit`](/command-line-usage/global-flags).  Đối với các thao tác đọc khai báo tham số truy vấn `maxResults`, giá trị được lấy từ vị từ của chính truy vấn, sau đó là `params.maxResults` của bí danh, rồi đến các tham số của provider chuẩn tắc, rồi đến `--http.response.maxResults`.  Mỗi `SET` thay thế đối tượng của provider đó; `UNSET` trên một trong hai đường dẫn sẽ khôi phục các giá trị mặc định được kế thừa.  Các phiên ứng dụng khách mới của một máy chủ `stackql srv` kế thừa các giá trị mặc định này từ cấu hình của máy chủ, và các thay đổi sau đó chỉ nằm trong phiên.
+
+## Hợp nhất tài liệu {#document-merge}
+
+`SET "$.document_merge"` phủ các bản vá lên tài liệu provider cho phiên hiện tại, để các thao tác mô tả tài liệu, truy vấn dựa trên tài liệu và các lần chạy [IaC gốc](/getting-started/native-iac) sau đó dùng dạng xem đã vá, trong khi bản sao trong registry vẫn không thay đổi.  Giá trị là một đối tượng JSON có mảng `patches`, trong đó mỗi bản vá chỉ định một dịch vụ dựa trên tài liệu và phân đoạn cần hợp nhất vào dịch vụ đó, hoặc `@` theo sau là đường dẫn tuyệt đối của một tệp JSON trên máy chạy StackQL:
+
+```sql
+SET "$.document_merge" = '{"patches":[{"service":"stackql_unstable_google.compute","merge":{"components":{"x-stackQL-resources":{"networks":{"methods":{"list":{"response":{"objectKey":"$.items"}}}}}}}}]}';
+-- or read the same configuration from a file on the StackQL host
+SET "$.document_merge" = '@/absolute/path/merge.json';
+UNSET "$.document_merge";
+```
+
+- Có từ StackQL `v1.1.959` trở đi.
+- Mỗi `SET` thay thế toàn bộ tập bản vá áp lên tài liệu cơ sở, vì vậy hãy đưa vào mọi phân đoạn bạn cần, theo thứ tự.  Một `SET` thất bại sẽ giữ nguyên dạng xem trước đó, một mảng `patches` rỗng bị từ chối, và `UNSET` khôi phục tài liệu cơ sở.
+- Dạng xem hợp nhất được dựng trong `<approot>/cache/document-views` trừ khi một đối tượng `doc_cache` bên cạnh `patches` chỉ định một thư mục khác (`{"patches": [...], "doc_cache": {"dir": "/path/to/cache"}}`); `"fresh": true` bị từ chối, vì vậy hãy dùng một thư mục cache mới.  Hãy giữ cache khả dụng trong khi vẫn còn thao tác đọc dùng đến nó.
+- Việc dựng dạng xem sẽ tạo các liên kết tượng trưng đến tài liệu cơ sở.  Trên Windows, việc này cần một tiến trình được phép tạo liên kết tượng trưng (Developer Mode hoặc một phiên có quyền nâng cao); nếu không, `SET` sẽ thất bại với lỗi `A required privilege is not held by the client`.
+- JSON nội tuyến tuân theo quy tắc thoát chuỗi của SQL; hãy dùng dạng `@file` cho các bản vá nhúng chương trình hoặc nhiều dấu nháy.  Đường dẫn tệp tham chiếu đến hệ thống tệp của tiến trình StackQL, không phải của một ứng dụng khách SQL từ xa.
 
 ## Bí mật phiên {#session-secrets}
 

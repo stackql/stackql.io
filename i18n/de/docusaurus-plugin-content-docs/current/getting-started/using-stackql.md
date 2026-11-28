@@ -40,6 +40,20 @@ Standardwerte für StackQL-Befehlsoptionen, wie das Ausgabeformat, können in de
 # Specifying an Initialization (.stackqlrc) File
 ./stackql shell --configfile /tmp/.stackqlrc
 ```
+
+Die Datei enthält Flag-Namen und Werte.  Eine Datei, deren Name auf `.toml`, `.yaml`, `.yml` oder `.json` endet, wird als eine flache Zuordnung von Flag-Namen zu skalaren Werten gelesen (ab `v1.1.959`); jeder andere Name, einschließlich des Standardnamens `.stackqlrc`, wird als Java-Properties-Datei mit einem `name=value` pro Zeile gelesen.  Ein auf der Kommandozeile angegebenes Flag überschreibt die Datei, ein `configfile`-Eintrag in der Datei wird ignoriert, und eine Datei, die nicht geparst werden kann, bricht den Start von StackQL ab.  Zum Beispiel `stackql.yaml`:
+
+```yaml
+output: json
+http.response.pageLimit: 50
+```
+
+wird so verwendet:
+
+```shell
+./stackql exec --configfile stackql.yaml "SELECT 1 AS x"
+```
+
 Weitere Informationen zu Befehlsoptionen finden Sie unter [Globale Flags](/command-line-usage/global-flags).
 
 ### Das StackQL-Kommandozeilenwerkzeug verwenden {#using-the-stackql-command-line-utility}

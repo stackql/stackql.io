@@ -25,6 +25,8 @@ FROM <multipartIdentifier>;
 ```
 > A função `iif()` é logicamente equivalente à expressão `CASE` `CASE WHEN expression THEN result_if_true ELSE result_if_false END`
 
+> `IF` é aceito como alias de `IIF`, por exemplo `IF(stargazers_count >= 10, 'popular', 'other')`.
+
 ## Argumentos {#arguments}
 
 __*expression*__  

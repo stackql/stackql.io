@@ -25,6 +25,8 @@ FROM <multipartIdentifier>;
 ```
 > `iif()` 函式在邏輯上等同於 `CASE` 運算式 `CASE WHEN expression THEN result_if_true ELSE result_if_false END`
 
+> `IF` 可作為 `IIF` 的別名，例如 `IF(stargazers_count >= 10, 'popular', 'other')`。
+
 ## 引數 {#arguments}
 
 __*expression*__  

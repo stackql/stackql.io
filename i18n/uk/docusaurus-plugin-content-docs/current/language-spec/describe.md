@@ -64,7 +64,7 @@ DESC [ EXTENDED ] <multipartIdentifier> ;
 | `name` | Ім'я поля |
 | `type` | Тип даних (`string`, `integer`, `boolean`, `number`, `object`, `array`) |
 | `param_type` | `input_required`, `input_optional` або `output` |
-| `shape` | Підмножина JSON Schema для полів з об'єктами й масивами; порожня для скалярних полів. Містить вкладені `properties`, `items`, `required`, `enum`, `default`, `description`, а також, якщо провайдер їх надає, логічні значення (`readOnly`, `writeOnly`, `deprecated`) |
+| `shape` | Об'єкт JSON, що описує поле: `type`, а також, де це застосовно, `format`, `enum`, `wire_name` (власне ім'я поля в API), `child_count`, `properties`, `required` і `items`.  Вкладені об'єкти й масиви розгортаються на один рівень; вузол, схема якого продовжується далі, містить `truncated: true`.  З `EXTENDED` також `description` |
 | `description` | Опис поля (якщо вказано `EXTENDED`) |
 
 </TabItem>
@@ -99,7 +99,7 @@ DESC EXTENDED google.compute.instances;
 ```
 
 ### Базова інструкція `DESCRIBE METHOD` {#basic-describe-method-statement}
-Отримайте опис окремого методу ресурсу. Результат містить вхідні параметри й поля відповіді, а вкладену структуру відображено в стовпці `shape`.
+Отримайте опис окремого методу ресурсу. Результат містить вхідні параметри й поля відповіді, а перший рівень вкладеної структури відображено в стовпці `shape`.  Починаючи з `v1.1.959`, `DESCRIBE METHOD` повертає цей типізований поверхневий опис і зчитує лише перевірені документи провайдера, без викликів API провайдера; `EXTENDED` додає описи.
 
 ```sql
 -- Show the inputs and outputs for the buckets.get method
@@ -115,9 +115,22 @@ DESCRIBE METHOD EXTENDED google.storage.buckets.insert;
 ```
 
 ### Визначення корисного навантаження для `INSERT` {#discovering-an-insert-payload}
-`DESCRIBE METHOD` - канонічний спосіб дізнатися, які поля приймає `INSERT` (або будь-який метод, що змінює дані). Стовпець `shape` містить вкладену структуру, за якою агенти й люди можуть сформувати корисне навантаження за один запит.
+`DESCRIBE METHOD` - канонічний спосіб дізнатися, які поля приймає `INSERT` (або будь-який метод, що змінює дані). Поля тіла запиту відображаються як вхідні параметри `data__` з оголошеними типами, а стовпець `shape` показує перший рівень кожного вкладеного поля.
 
 ```sql
--- See what google.compute.instances.insert requires
+-- See what google.compute.instances.insert accepts
 DESCRIBE METHOD EXTENDED google.compute.instances.insert;
+```
+
+### Деталізація вкладеного поля {#drilling-into-a-nested-field}
+Відношення `stackql_preview.metadata.method_fields` повертає той самий опис із керуванням розгортанням і не потребує прапорця `--preview`.  Воно приймає `SELECT *` і вимагає предикатів `provider`, `service`, `resource` і `method`.  Необов'язкові предикати: `path` (шлях через крапку до поля, яке потрібно розгорнути, з неявним обходом елементів масивів), `depth` (кількість рівнів для розгортання, за замовчуванням `1`, максимум `32`), `descriptions` (`'true'`, щоб включити описи), `param_type` (`input`, `output`, `input_required` або `input_optional`) і `include_global` (`'true'`, щоб включити необов'язкові параметри запиту, які документ провайдера оголошує глобально).  Опис обмежено 4096 вузлами схеми.  Інструмент MCP [`describe_method`](/mcp/describe_method) приймає ті самі параметри.
+
+Наведений нижче запит розгортає конфігурації доступу мережевих інтерфейсів екземпляра на два рівні вглиб, з описами, і показує лише вхідні параметри запиту:
+
+```sql
+SELECT * FROM stackql_preview.metadata.method_fields
+WHERE provider = 'google' AND service = 'compute'
+  AND resource = 'instances' AND method = 'insert'
+  AND path = 'data__networkInterfaces.accessConfigs'
+  AND depth = 2 AND descriptions = 'true' AND param_type = 'input';
 ```

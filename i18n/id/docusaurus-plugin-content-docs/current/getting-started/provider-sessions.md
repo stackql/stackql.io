@@ -16,9 +16,9 @@ image: "/img/stackql-featured-image.png"
 Lihat juga:  
 [[` SET `]](/language-spec/set) [[` UNSET `]](/language-spec/unset) [[ Variabel sesi ]](/getting-started/session-variables) [[ Flag global ]](/command-line-usage/global-flags)
 
-Sebuah sesi dapat mengikat provider dengan sebuah alias yang memiliki kredensial, label tenancy, nilai default parameter, dan batas konkurensi permintaan sendiri, sehingga beberapa akun atau tenant dari provider yang sama dapat dikueri dalam satu sesi, dan juga dalam satu pernyataan.  Field kredensial juga dapat diganti untuk sesi tersebut, dan rahasia dapat disimpan di memori sesi atau, dengan aktivasi eksplisit oleh operator, di penyimpanan rahasia sistem operasi.  Semua ini dikonfigurasi dengan [`SET`](/language-spec/set) dan [`UNSET`](/language-spec/unset) dan tersedia mulai StackQL `v1.0`.
+Sebuah sesi dapat mengikat provider dengan sebuah alias yang memiliki kredensial, label tenancy, nilai default parameter, dan batas konkurensi permintaan sendiri, sehingga beberapa akun atau tenant dari provider yang sama dapat dikueri dalam satu sesi, dan juga dalam satu pernyataan.  Field kredensial juga dapat diganti untuk sesi tersebut, dan rahasia dapat disimpan di memori sesi atau, dengan aktivasi eksplisit oleh operator, di penyimpanan rahasia sistem operasi.  Mulai `v1.1.959`, sesi juga dapat menetapkan nilai default penyetelan dan parameter untuk provider kanonis serta menerapkan patch sebagai overlay pada dokumen provider.  Semua ini dikonfigurasi dengan [`SET`](/language-spec/set) dan [`UNSET`](/language-spec/unset); alias, penggantian kredensial, dan rahasia sesi tersedia mulai StackQL `v1.0`.  Konfigurasi [transaksi](/language-spec/transactions#transaction-configuration) berikutnya dalam sesi, `$.transaction`, ditetapkan dengan cara yang sama.
 
-Semua yang dijelaskan di sini berlaku dalam cakupan sesi saat ini.  Koneksi independen ke server `stackql srv` tidak berbagi pengikatan atau rahasia, dan setiap permintaan MCP adalah sesi tersendiri; karena itu, lakukan konfigurasi dan kueri dalam satu batch pernyataan saat menggunakan server MCP.
+Semua yang dijelaskan di sini berlaku dalam cakupan sesi saat ini.  Koneksi independen ke server `stackql srv` tidak berbagi pengikatan atau rahasia, dan setiap permintaan MCP adalah sesi tersendiri; karena itu, lakukan konfigurasi dan kueri dalam satu batch pernyataan saat menggunakan server MCP.  Server MCP mengklasifikasikan batch seperti itu sebagai `unknown`, sehingga batch tersebut [memerlukan persetujuan](/command-line-usage/mcp#statement-classification) kecuali server berjalan dalam mode `full_access`, dan ditolak dalam mode `read_only`.
 
 ## Alias provider {#provider-aliases}
 
@@ -31,7 +31,7 @@ Pernyataan `SET "$.providers.<alias>"` mengikat sebuah alias ke provider.  Nilai
 | `auth` | Salah satu dari `auth` atau `auth_secret` | Dokumen autentikasi dalam format alias, yang berbeda dari entri provider di objek [`--auth`](/command-line-usage/global-flags): untuk AWS, kuncinya adalah `access_key_id_env_var` dan `secret_access_key_env_var`, bukan `keyIDenvvar` dan `credentialsenvvar`, dan kunci yang tidak dikenal oleh format alias gagal dengan `invalid session configuration field or type`.  Alias tidak meminjam kredensial provider kanonis. |
 | `auth_secret` | Salah satu dari `auth` atau `auth_secret` | Nama [rahasia sesi](#session-secrets) yang menyimpan dokumen autentikasi. |
 | `params` | Tidak | Nilai default untuk parameter provider yang dideklarasikan, termasuk parameter server yang dideklarasikan.  Predikat dalam kueri mengganti nilai default. |
-| `tuning` | Tidak | Batas `max_concurrent` dan `max_per_host` untuk permintaan alias tersebut.  Alias yang berbagi provider dan tenancy juga berbagi kontrol ini dan harus mendeklarasikan penyetelan yang identik. |
+| `tuning` | Tidak | Batas `max_concurrent` dan `max_per_host` untuk permintaan alias tersebut, dan mulai `v1.1.959` juga `page_limit`, `proxy_port`, `retry_tries`, dan `retry_rate` (lihat [Nilai default provider](#provider-defaults)).  Alias yang berbagi provider dan tenancy juga berbagi kontrol ini dan harus mendeklarasikan penyetelan yang identik. |
 <br/>
 Contoh berikut mengikat dua akun AWS dengan alias terpisah, masing-masing membaca kuncinya dari variabel lingkungan dengan nama yang berbeda, lalu mengkueri keduanya dalam satu pernyataan:
 
@@ -81,7 +81,50 @@ SELECT name FROM github.repos.repos WHERE org = 'stackql';
 UNSET "$.auth.github.password_var";
 ```
 
+Pernyataan `SET "$.auth.<provider>"` menggantikan seluruh dokumen autentikasi provider untuk sesi tersebut, dalam format `--auth`, misalnya untuk beralih ke [peran AWS yang diambil](/ai/how-tos/authenticate-stackql-to-aws#assume-a-role):
+
+```sql
+SET "$.auth.aws" = '{"type": "aws_assume_role", "keyIDenvvar": "AWS_ACCESS_KEY_ID", "credentialsenvvar": "AWS_SECRET_ACCESS_KEY", "aws_role_arn": "arn:aws:iam::123456789012:role/StackQLReadOnly"}';
+```
+
 Seperti halnya alias, perubahan berlaku untuk kueri yang dimulai setelah pernyataan `SET`.  Kueri terhadap provider yang autentikasinya telah dihapus, atau yang aliasnya tidak memiliki `auth` yang dapat digunakan, gagal sebelum permintaan apa pun dikirim.
+
+## Nilai default provider {#provider-defaults}
+
+Mulai `v1.1.959`, pernyataan `SET "$.tuning_by_provider.<provider>"` dan `SET "$.params_by_provider.<provider>"` menetapkan penyetelan permintaan dan nilai default parameter untuk provider kanonis selama sisa sesi, tanpa mengikat alias:
+
+```sql
+SET "$.tuning_by_provider.google" = '{"page_limit": 3}';
+SET "$.params_by_provider.google" = '{"maxResults": "200"}';
+```
+
+| Kunci penyetelan | Deskripsi |
+|--|--|
+| `page_limit` | Jumlah maksimum halaman yang dibaca per sumber daya.  `0` mewarisi nilai, dan nilai negatif menghapus batas. |
+| `max_concurrent`, `max_per_host` | Batas konkurensi permintaan. |
+| `retry_tries`, `retry_rate` | Jumlah percobaan ulang HTTP dan lajunya, dengan arti yang sama seperti pengaturan percobaan ulang global mesin. |
+| `proxy_port` | Menggantikan port proxy yang dipilih transport HTTP untuk suatu permintaan.  `0` mewarisi nilai, dan `-1` memulihkan port milik transport itu sendiri.  Transport tetap menentukan permintaan mana yang menggunakan proxy, termasuk pengecualian `NO_PROXY`; `--http.proxy.port` tetap mengonfigurasi transport registri. |
+
+<br/>
+
+Batas halaman di-resolve dari `tuning.page_limit` milik alias, lalu penyetelan provider kanonis, lalu [`--http.response.pageLimit`](/command-line-usage/global-flags).  Untuk operasi baca yang mendeklarasikan parameter kueri `maxResults`, nilainya berasal dari predikat kueri itu sendiri, lalu `params.maxResults` milik alias, lalu parameter provider kanonis, lalu `--http.response.maxResults`.  Setiap `SET` menggantikan objek provider tersebut; `UNSET` pada salah satu jalur memulihkan nilai default yang diwarisi.  Sesi klien baru dari server `stackql srv` mewarisi nilai default ini dari konfigurasi server, dan perubahan selanjutnya tetap berada di dalam sesi.
+
+## Penggabungan dokumen {#document-merge}
+
+Pernyataan `SET "$.document_merge"` menerapkan patch sebagai overlay pada dokumen provider untuk sesi saat ini, sehingga deskripsi dokumen, kueri berbasis dokumen, dan eksekusi [IaC native](/getting-started/native-iac) berikutnya menggunakan tampilan yang telah di-patch, sementara salinan di registri tetap tidak berubah.  Nilainya berupa objek JSON dengan array `patches`, dengan setiap patch di dalamnya menyebutkan layanan berbasis dokumen dan fragmen yang akan digabungkan ke dalamnya, atau `@` yang diikuti jalur absolut file JSON di host StackQL:
+
+```sql
+SET "$.document_merge" = '{"patches":[{"service":"stackql_unstable_google.compute","merge":{"components":{"x-stackQL-resources":{"networks":{"methods":{"list":{"response":{"objectKey":"$.items"}}}}}}}}]}';
+-- or read the same configuration from a file on the StackQL host
+SET "$.document_merge" = '@/absolute/path/merge.json';
+UNSET "$.document_merge";
+```
+
+- Tersedia mulai StackQL `v1.1.959`.
+- Setiap `SET` menggantikan seluruh set patch terhadap dokumen dasar, jadi sertakan setiap fragmen yang Anda perlukan, secara berurutan.  `SET` yang gagal mempertahankan tampilan sebelumnya, array `patches` yang kosong ditolak, dan `UNSET` memulihkan dokumen dasar.
+- Tampilan gabungan dibangun di `<approot>/cache/document-views` kecuali objek `doc_cache` di samping `patches` menyebutkan direktori lain (`{"patches": [...], "doc_cache": {"dir": "/path/to/cache"}}`); `"fresh": true` ditolak, jadi gunakan direktori cache baru sebagai gantinya.  Pastikan cache tetap tersedia selama pembaca menggunakannya.
+- Membangun tampilan akan membuat tautan simbolis ke dokumen dasar.  Di Windows, hal ini memerlukan proses yang diizinkan membuat tautan simbolis (Developer Mode atau sesi dengan hak istimewa yang ditingkatkan); jika tidak, `SET` gagal dengan `A required privilege is not held by the client`.
+- JSON inline mengikuti aturan escape string SQL; gunakan bentuk `@file` untuk patch yang menyematkan program atau banyak tanda kutip.  Jalur file merujuk ke sistem file proses StackQL, bukan sistem file klien SQL jarak jauh.
 
 ## Rahasia sesi {#session-secrets}
 

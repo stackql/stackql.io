@@ -51,7 +51,7 @@ image: "/img/stackql-featured-image.png"
 
 | 轉譯器 | 結構 |
 |--|--|
-| KV | `{messages: [...], timestamp}` |
+| KV | `{messages: [...], timestamp}`；從 `v1.1.975` 起，陳述式傳回結果時另含 `rows` |
 
 * * *
 

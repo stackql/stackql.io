@@ -122,7 +122,7 @@ components:
 
 ### config 區塊 {#the-config-block}
 
-`provider.yaml` 中的 `config` 與服務文件中的 `x-stackQL-config` 共用同一個 schema。允許的鍵為 `auth`、`pagination`、`queryParamPushdown`、`queryParamTranspose`、`requestTranslate`、`requestBodyTranslate`、`variations`、`views`、`sqlExternalTables`、`retry`、`minStackQLVersion` 和 `snake_case_aliases`。config 會從最具體的層級向外解析：方法 -> 資源 -> 服務 -> Provider 服務 -> Provider，因此 Provider 層級的預設值可以針對單一資源或方法覆寫。
+`provider.yaml` 中的 `config` 與服務文件中的 `x-stackQL-config` 共用同一個 schema。允許的鍵為 `auth`、`pagination`、`queryParamPushdown`、`queryParamTranspose`、`requestTranslate`、`requestBodyTranslate`、`variations`、`views`、`sqlExternalTables`、`retry`、`minStackQLVersion`、`snake_case_aliases` 和 `lifecycle`（[原生 IaC](/getting-started/native-iac) 引擎在變更後如何等待資源穩定：`state_derivation`、`interval`、`max_attempts`、`bind`；一般 SQL 陳述式不會使用它）。config 會從最具體的層級向外解析：方法 -> 資源 -> 服務 -> Provider 服務 -> Provider，因此 Provider 層級的預設值可以針對單一資源或方法覆寫。
 
 ## Provider 負責的工作 {#what-providers-handle}
 
@@ -139,10 +139,10 @@ Provider 負責將 API 複雜性抽象化的各項功能，讓使用者無需管
 | `basic` | `username_var`, `password_var` |
 | `custom` | `location`、`name`、`credentialsenvvar`、選用的 `valuePrefix`；以 `successor` 串接第二個憑證 |
 | `oauth2` | `client_id_env_var`, `client_secret_env_var`, `grant_type: client_credentials`, `token_url`, `scopes` |
-| `service_account` | `credentialsenvvar` 或 `credentialsfilepathenvvar`、`scopes` |
-| `aws_signing_v4`, `aws_assume_role` | `keyIDenvvar`, `credentialsenvvar` |
+| `service_account` | `credentialsenvvar`、`scopes`（`credentialsfilepathenvvar` 僅在執行階段的 `--auth` 內容中接受） |
+| `aws_signing_v4`, `aws_assume_role` | `keyIDenvvar`, `credentialsenvvar`；`aws_assume_role` 的角色鍵（`aws_role_arn` 等）在執行階段於 `--auth` 中提供，請參閱[擔任 AWS 角色](/ai/how-tos/authenticate-stackql-to-aws#assume-a-role) |
 | `azure_default` | 無 |
-| `oci_signing_v1` | `tenancy_ocid_envvar`, `user_ocid_envvar`, `oci_fingerprint_envvar`, `oci_private_key_envvar`, `oci_region_envvar` |
+| `oci_signing_v1` | `tenancy_ocid_envvar`, `user_ocid_envvar`, `oci_fingerprint_envvar`, `oci_private_key_path_envvar` |
 | `interactive` | 無 |
 | `null_auth` | 無（明確不驗證） |
 <br/>
@@ -178,12 +178,33 @@ Provider 會宣告供應商的分頁機制，引擎則逐一走訪每一頁，�
 ### 回應與要求轉換 {#response-and-request-transformation}
 
 - `response.objectKey` 是一個 JSONPath（XML API 則為 XPath），用於從外層封套中選取包含資料列的項目，例如 `$.data[*]` 或 `$.value`。
-- `response.transform` 會在本文暫存為資料列之前，對其套用 Go 文字範本；轉換類型涵蓋 JSON、XML 和純文字，AWS XML API 和 CLI 輸出就是藉此成為資料表。
+- `response.transform` 會在本文暫存為資料列之前，對其套用 Go 文字範本；轉換類型涵蓋 JSON、XML 和純文字，AWS XML API 和 CLI 輸出就是藉此成為資料表。轉換也可以是沙箱化的 Starlark 程式（`type: starlark`，上限為 100,000 個步驟和 1 MiB），而且每個轉換程式都會在任何內容執行之前經過檢查。在 `x-stackQL-graphQL` 方法上，轉換會在資料列選取和資料指標處理之前執行。
 - `requestBodyTranslate: {algorithm: naive}` 讓 `INSERT` 能以一般資料行名稱接收要求本文欄位，而不必使用加上 `data__` 前置詞的形式。
 - 在 Provider 層級設定 `snake_case_aliases: true`，會將 camelCase 線路名稱公開為 snake_case 資料行和參數。
-- `retry` 會設定指數退避政策（`max_attempts`、`initial_delay_ms`、`max_delay_ms`、`multiplier`、`jitter_fraction`、`retryable_methods`、`retryable_conditions.status_codes`）。以第一個宣告此設定的層級為準；請參閱 any-sdk 的[重試政策](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md)。
+- `retry` 會設定指數退避政策（`max_attempts`、`initial_delay_ms`、`max_delay_ms`、`multiplier`、`jitter_fraction`、`retryable_methods`、`retryable_conditions.status_codes`）。與每個 config 鍵一樣，它會在引擎的內建預設值之上，從 Provider 到方法逐鍵合併，因此方法可以只覆寫單一欄位；較早的引擎則使用第一個宣告 `retry` 區塊的層級。請參閱 any-sdk 的[重試政策](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md)。
 
-資料行型別遵循 OpenAPI schema：`string` -> text、`integer` -> integer、`number` -> numeric、`boolean` -> boolean。`object` 和 `array` 屬性會儲存為 JSON 文字，這就是為什麼查詢中要使用 `json_extract` 讀取巢狀欄位，也是 Provider 常為常見的巢狀投影提供檢視（`config.views`，具有各方言的 `ddl` 和 `fallback`）的原因。
+資料行型別遵循 OpenAPI schema：`string` -> text、`integer` -> integer、`number` -> numeric、`boolean` -> boolean。`object` 和 `array` 屬性會儲存為 JSON 文字，這就是為什麼查詢中要使用 `json_extract` 讀取巢狀欄位，也是 Provider 常為常見的巢狀投影提供檢視（`config.views`，具有各方言的 `ddl` 和 `fallback`）的原因。檢視變體由其 `predicate` 選取，例如 `sqlDialect == "sqlite3" && requiredParams == [ Identifier ]`；`requiredParams` 中的名稱是檢視宣告的輸入，從 `v1.1.959` 起，呼叫端針對已宣告輸入提供的 `WHERE` 值（不僅限於 `region` 和 `data__` 欄位）會取代檢視 DDL 中寫入的預設值。
+
+### 交易反向作業 {#transaction-inverses}
+
+建立方法可以宣告其 `inverse`，也就是撤銷該建立作業的方法，讓透過它執行的 `INSERT` 可以在[交易](/language-spec/transactions)內獲得補償。此宣告位於 `x-stackQL-resources` 中的方法上，以 `sqlVerb` 指定刪除方法，並在 `tokens` 下說明如何從建立作業的回應填入刪除方法的參數：
+
+```yaml
+methods:
+  create:
+    operation:
+      $ref: '#/paths/~1items/post'
+    inverse:
+      sqlVerb:
+        $ref: '#/components/x-stackQL-resources/items/methods/delete'
+      tokens:
+        id:
+          key: id
+          location: body
+          algorithm: toString
+```
+
+所建立資源的識別資訊是從單一使用 `toString` 演算法的 `body` 權杖推導而來；沒有宣告的方法，或權杖無法解析的方法，會在交易中於送出任何內容之前遭到拒絕。
 
 ### 非 HTTP Provider {#non-http-providers}
 

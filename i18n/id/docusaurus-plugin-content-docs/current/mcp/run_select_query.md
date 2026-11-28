@@ -35,7 +35,11 @@ Lihat juga:
 
 | Perender | Bentuk |
 |--|--|
-| Tabel | `{rows: [...]}` - satu objek per baris, dengan nama kolom sebagai kunci |
+| Tabel | `{rows: [...]}` - satu objek per baris, dengan nama kolom sebagai kunci; ditambah `{messages: [...]}` jika mesin melaporkan pesan untuk pernyataan tersebut |
+
+<br/>
+
+Mulai `v1.1.959`, pesan mesin per pernyataan, seperti error HTTP dari provider, dikembalikan dalam hasil alat: array `messages` di samping `rows` dalam payload terstruktur dan blok `messages` berlabel setelah baris yang dirender.  Pesan yang panjang dipotong dan daftarnya dibatasi, dengan penanda yang melaporkan apa pun yang dipotong; pernyataan tanpa pesan tidak memiliki field `messages`.  Hasil kosong dengan pesan 404 adalah jawaban normal untuk objek yang tidak ada.  Melalui backend `reverse_proxy`, pesan mesin tidak tersedia bagi klien.
 
 * * *
 

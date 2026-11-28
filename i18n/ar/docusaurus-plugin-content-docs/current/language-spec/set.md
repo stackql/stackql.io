@@ -64,9 +64,16 @@ __*SESSION*__
 |--|--|
 | `name` أو `"name"` | يخزن متغير جلسة عدديًا يتم إلغاء مرجعيته باستخدام `$name` في الجمل اللاحقة. النقاط وحدها لا تحدد التكوين: `"providers.saved"` متغير اسمه `providers.saved`. الكتابة الأقدم `"variables.name"` اسم مستعار لـ `name`. |
 | `"$.auth.<provider>.<field>"` | يعين حقلًا واحدًا من سياق المصادقة الخاص بالموفر لهذه الجلسة. الحقول هي مفاتيح الكائن [`--auth`](/command-line-usage/global-flags) لذلك الموفر، على سبيل المثال `credentialsenvvar` أو `password` أو `token_url`. |
+| `"$.auth.<provider>"` | يستبدل مستند المصادقة الكامل الخاص بالموفر لهذه الجلسة، بتنسيق `--auth`. |
 | `"$.providers.<alias>"` | يربط اسمًا مستعارًا لموفر ببيانات اعتماد خاصة به وتسمية tenancy وقيم افتراضية للمعلمات وإعدادات الأداء. القيمة مستند JSON داخل سلسلة نصية، راجع [جلسات الموفر](/getting-started/provider-sessions#provider-aliases). |
+| `"$.tuning_by_provider.<provider>"` | إعدادات أداء الطلبات لموفر معياري، على سبيل المثال `{"page_limit": 3}`. راجع [القيم الافتراضية للموفر](/getting-started/provider-sessions#provider-defaults). متاح من الإصدار `v1.1.959` فصاعدًا. |
+| `"$.params_by_provider.<provider>"` | القيم الافتراضية لمعلمات الطلبات لموفر معياري، على سبيل المثال `{"maxResults": "200"}`. راجع [القيم الافتراضية للموفر](/getting-started/provider-sessions#provider-defaults). متاح من الإصدار `v1.1.959` فصاعدًا. |
+| `"$.document_merge"` | يطبق تصحيحات كتراكب على مستندات الموفر لهذه الجلسة، في صورة كائن JSON يحتوي على مصفوفة `patches` أو `@` متبوعة بمسار ملف. راجع [دمج المستندات](/getting-started/provider-sessions#document-merge). متاح من الإصدار `v1.1.959` فصاعدًا. |
+| `"$.transaction"` | تكوين المعاملة التالية للجلسة، في صورة كائن JSON كامل يحتوي على `collection` على الأقل. لا يمكن تغييره أثناء وجود معاملة مفتوحة. راجع [المعاملات](/language-spec/transactions#transaction-configuration). متاح من الإصدار `v1.1.959` فصاعدًا. |
 | `"$.secrets.<name>"` | يخزن سرًا في مخزن الأسرار الخاص بالجلسة. القيمة قيمة حرفية نصية، وهي في العادة مستند `auth` بتنسيق JSON، ويشار إليها من الاسم المستعار للموفر بـ `auth_secret`. |
 | `"$.secret_store"` | يحدد مخزن الأسرار الدائم الخاص بنظام التشغيل، `{"backend":"os","namespace":"..."}`. يتطلب العلامة `--allow-persistent-secrets` التي يحددها المشغل. |
+
+يفشل أي مسار آخر يبدأ بعلامة الدولار مع الخطأ `unknown intrinsic session configuration`.
 
 يؤثر كل شكل في الجلسة الحالية فقط. لا ترى الاتصالات المستقلة بخادم [`srv`](/command-line-usage/srv) تعيينات الاتصالات الأخرى، وكل طلب MCP هو جلسة مستقلة بذاتها، لذا نفّذ التكوين والاستعلام في دفعة جمل واحدة عند استخدام خادم MCP.
 

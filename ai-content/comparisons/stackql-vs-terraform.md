@@ -7,7 +7,7 @@ faq:
   - question: Can StackQL replace Terraform?
     answer: For some workloads. StackQL can create, update, and delete cloud resources via INSERT, UPDATE, and DELETE, and the stackql-deploy framework adds declarative, multi-resource stack deployment without a state file. Terraform remains stronger for large dependency graphs, its module ecosystem, and established team workflows. Many teams keep Terraform for provisioning and add StackQL for query, audit, and drift detection.
   - question: Does StackQL read Terraform state files?
-    answer: No. StackQL deliberately has no state file and does not parse Terraform's. It queries provider APIs directly, which is precisely what makes it useful for verifying whether Terraform-managed environments match their declared state.
+    answer: No. StackQL does not parse Terraform's state, and its queries and INSERT, UPDATE and DELETE statements keep no state of their own. It queries provider APIs directly, which is precisely what makes it useful for verifying whether Terraform-managed environments match their declared state. The preview native IaC relations (stackql_preview.iac, from v1.1.975) keep a local ledger of the resources they manage, recording identities and dependencies rather than a copy of resource attributes.
   - question: Can Terraform query infrastructure?
     answer: Only in a limited sense. Terraform data sources can read specific attributes during a plan, and terraform show can dump recorded state, but Terraform has no general query capability - no filtering, aggregation, or joins across resources and providers. Querying is StackQL's core function.
 ---
@@ -42,11 +42,11 @@ Use **both** when a platform team provisions with Terraform and audits, reconcil
 | Language | HCL | SQL |
 | Query capability | Minimal (data sources) | Full SELECT with WHERE, GROUP BY, JOIN, including cross-provider |
 | Mutation model | Diff-driven apply | Direct INSERT / UPDATE / DELETE / EXEC |
-| Dependency planning | Graph-based, plan-time | Query-ordered; stack orchestration via stackql-deploy |
+| Dependency planning | Graph-based, plan-time | Query-ordered; stack orchestration via stackql-deploy; dependency-ordered converge, preview and destroy in the preview native IaC relations |
 | Drift handling | Detected at refresh/plan against managed resources | Any live query is current state; compares against any baseline |
 | Provider model | Compiled Go plugins | Declarative OpenAPI-based specs from an open registry |
 | Agent accessibility | CLI and HCL, designed for humans | Self-describing SQL surface plus built-in MCP server |
-| State file | Required | None |
+| State file | Required | None for queries and SQL mutations; the preview native IaC relations keep a ledger of resource identities, not attributes |
 
 Two of these differences do the most work. First, the provider model: Terraform providers are compiled programs, so coverage depends on plugin development; StackQL providers are data (extended OpenAPI specs), so any documented API operation - control plane or data plane - can be mapped. Second, the source of truth: Terraform's state file only describes resources Terraform manages, while StackQL sees everything the credential can see, managed or not. Unmanaged resources are exactly the ones that audits and incident response need to find.
 

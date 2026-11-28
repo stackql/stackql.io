@@ -64,9 +64,16 @@ As atribuições de uma lista de `SET` são aplicadas em ordem e não formam uma
 |--|--|
 | `name` ou `"name"` | Armazena uma variável de sessão escalar, desreferenciada como `$name` nas instruções seguintes.  Pontos, por si só, não selecionam configuração: `"providers.saved"` é uma variável chamada `providers.saved`.  A grafia antiga `"variables.name"` é um alias de `name`. |
 | `"$.auth.<provider>.<field>"` | Define um campo do contexto de autenticação do provider nesta sessão.  Os campos são as chaves do objeto [`--auth`](/command-line-usage/global-flags) desse provider, por exemplo `credentialsenvvar`, `password` ou `token_url`. |
+| `"$.auth.<provider>"` | Substitui todo o documento de autenticação do provider nesta sessão, no formato de `--auth`. |
 | `"$.providers.<alias>"` | Vincula um alias de provider com credenciais, rótulo de tenancy, valores padrão de parâmetros e ajustes de desempenho próprios.  O valor é um documento JSON em uma string; consulte [Sessões de provider](/getting-started/provider-sessions#provider-aliases). |
+| `"$.tuning_by_provider.<provider>"` | Ajustes de desempenho das solicitações para um provider canônico, por exemplo `{"page_limit": 3}`.  Consulte [Valores padrão do provider](/getting-started/provider-sessions#provider-defaults).  A partir da `v1.1.959`. |
+| `"$.params_by_provider.<provider>"` | Valores padrão dos parâmetros de solicitação para um provider canônico, por exemplo `{"maxResults": "200"}`.  Consulte [Valores padrão do provider](/getting-started/provider-sessions#provider-defaults).  A partir da `v1.1.959`. |
+| `"$.document_merge"` | Sobrepõe patches aos documentos de provider nesta sessão, como um objeto JSON com um array `patches` ou `@` seguido do caminho de um arquivo.  Consulte [Mesclagem de documentos](/getting-started/provider-sessions#document-merge).  A partir da `v1.1.959`. |
+| `"$.transaction"` | Configuração da próxima transação da sessão, como um objeto JSON completo com pelo menos `collection`.  Não pode ser alterada enquanto houver uma transação aberta.  Consulte [Transações](/language-spec/transactions#transaction-configuration).  A partir da `v1.1.959`. |
 | `"$.secrets.<name>"` | Armazena um segredo no repositório de segredos da sessão.  O valor é uma string literal, normalmente um documento JSON `auth`, referenciado a partir de um alias de provider como `auth_secret`. |
 | `"$.secret_store"` | Seleciona um repositório de segredos persistente do sistema operacional, `{"backend":"os","namespace":"..."}`.  Requer a opção de operador `--allow-persistent-secrets`. |
+
+Qualquer outro caminho com prefixo de cifrão falha com `unknown intrinsic session configuration`.
 
 Todas as formas afetam somente a sessão atual.  Conexões independentes com um servidor [`srv`](/command-line-usage/srv) não veem as atribuições umas das outras, e cada solicitação MCP é uma sessão própria; por isso, configure e consulte em um único lote de instruções ao usar o servidor MCP.
 

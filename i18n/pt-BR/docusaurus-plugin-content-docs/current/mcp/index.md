@@ -32,7 +32,7 @@ export const MCP_TOOL_CATEGORIES = [
       {
         name: 'reload_credentials',
         href: '/mcp/reload_credentials',
-        description: 'Recarregar as credenciais do arquivo dotenv de --env.file e informar o status de cada provider'
+        description: 'Recarregar as credenciais do arquivo de --env.file e informar o status de cada provider'
       }
     ]
   },
@@ -63,7 +63,7 @@ export const MCP_TOOL_CATEGORIES = [
       {
         name: 'describe_method',
         href: '/mcp/describe_method',
-        description: 'Contrato completo de E/S de um método de acesso: entradas e campos de saída'
+        description: 'Contrato de E/S tipado de um método de acesso: entradas e campos de saída, expandidos por profundidade ou caminho'
       }
     ]
   },
@@ -128,6 +128,17 @@ export const MCP_TOOL_CATEGORIES = [
         name: 'run_lifecycle_operation',
         href: '/mcp/run_lifecycle_operation',
         description: 'Executar uma operação de ciclo de vida EXEC do StackQL'
+      }
+    ]
+  },
+  {
+    id: 'files',
+    name: 'Arquivos (extensão)',
+    tools: [
+      {
+        name: 'attach_policy_document',
+        href: '/mcp/attach_policy_document',
+        description: 'Anexar um documento de política ou de conformidade como recurso MCP (somente com a extensão de arquivos)'
       }
     ]
   }

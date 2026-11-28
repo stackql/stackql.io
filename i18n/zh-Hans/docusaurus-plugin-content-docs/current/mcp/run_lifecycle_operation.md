@@ -51,7 +51,7 @@ image: "/img/stackql-featured-image.png"
 
 | 渲染器 | 结构 |
 |--|--|
-| KV | `{messages: [...], timestamp}` |
+| KV | `{messages: [...], timestamp}`；自 `v1.1.975` 起，当语句返回结果时，还包含 `rows` |
 
 * * *
 

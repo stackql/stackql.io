@@ -35,7 +35,11 @@ Voir aussi :
 
 | Rendu | Forme |
 |--|--|
-| Tableau | `{rows: [...]}` - un objet par ligne, indexé par nom de colonne |
+| Tableau | `{rows: [...]}` - un objet par ligne, indexé par nom de colonne ; plus `{messages: [...]}` lorsque le moteur a signalé des messages pour l'instruction |
+
+<br/>
+
+À partir de `v1.1.959`, les messages du moteur propres à chaque instruction, comme une erreur HTTP du provider, sont renvoyés dans le résultat de l'outil : un tableau `messages` à côté de `rows` dans la charge utile structurée et un bloc `messages` étiqueté après les lignes rendues.  Les messages longs sont tronqués et la liste est plafonnée, avec un marqueur qui signale tout ce qui a été coupé ; une instruction sans messages n'a pas de champ `messages`.  Un résultat vide accompagné d'un message 404 est la réponse normale pour un objet qui n'existe pas.  Avec le backend `reverse_proxy`, les messages du moteur ne sont pas disponibles pour le client.
 
 * * *
 

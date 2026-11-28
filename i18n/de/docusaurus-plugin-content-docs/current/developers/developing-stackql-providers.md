@@ -122,7 +122,7 @@ Der vollständige Vertrag, einschließlich jedes Schlüssels und seiner Bedeutun
 
 ### Der Config-Block {#the-config-block}
 
-`config` in `provider.yaml` und `x-stackQL-config` in Service-Dokumenten teilen sich ein Schema. Die zulässigen Schlüssel sind `auth`, `pagination`, `queryParamPushdown`, `queryParamTranspose`, `requestTranslate`, `requestBodyTranslate`, `variations`, `views`, `sqlExternalTables`, `retry`, `minStackQLVersion` und `snake_case_aliases`. Die Config wird von der spezifischsten Ebene nach außen aufgelöst, Methode -> Ressource -> Service -> Provider-Service -> Provider, sodass ein providerweiter Standardwert für eine einzelne Ressource oder Methode überschrieben werden kann.
+`config` in `provider.yaml` und `x-stackQL-config` in Service-Dokumenten teilen sich ein Schema. Die zulässigen Schlüssel sind `auth`, `pagination`, `queryParamPushdown`, `queryParamTranspose`, `requestTranslate`, `requestBodyTranslate`, `variations`, `views`, `sqlExternalTables`, `retry`, `minStackQLVersion`, `snake_case_aliases` und `lifecycle` (wie die Engine von [nativem IaC](/getting-started/native-iac) nach einer Änderung wartet, bis eine Ressource einen stabilen Zustand erreicht hat: `state_derivation`, `interval`, `max_attempts`, `bind`; gewöhnliche SQL-Anweisungen verwenden ihn nicht). Die Config wird von der spezifischsten Ebene nach außen aufgelöst, Methode -> Ressource -> Service -> Provider-Service -> Provider, sodass ein providerweiter Standardwert für eine einzelne Ressource oder Methode überschrieben werden kann.
 
 ## Was Provider übernehmen {#what-providers-handle}
 
@@ -139,10 +139,10 @@ Jeder Provider liefert einen Standard-`auth`-Block mit, der die Umgebungsvariabl
 | `basic` | `username_var`, `password_var` |
 | `custom` | `location`, `name`, `credentialsenvvar`, optional `valuePrefix`; weitere Anmeldedaten werden mit `successor` verkettet |
 | `oauth2` | `client_id_env_var`, `client_secret_env_var`, `grant_type: client_credentials`, `token_url`, `scopes` |
-| `service_account` | `credentialsenvvar` oder `credentialsfilepathenvvar`, `scopes` |
-| `aws_signing_v4`, `aws_assume_role` | `keyIDenvvar`, `credentialsenvvar` |
+| `service_account` | `credentialsenvvar`, `scopes` (`credentialsfilepathenvvar` wird nur im `--auth`-Kontext zur Laufzeit akzeptiert) |
+| `aws_signing_v4`, `aws_assume_role` | `keyIDenvvar`, `credentialsenvvar`; die Rollenschlüssel von `aws_assume_role` (`aws_role_arn` und die übrigen) werden zur Laufzeit in `--auth` übergeben, siehe [Übernehmen einer AWS-Rolle](/ai/how-tos/authenticate-stackql-to-aws#assume-a-role) |
 | `azure_default` | keine |
-| `oci_signing_v1` | `tenancy_ocid_envvar`, `user_ocid_envvar`, `oci_fingerprint_envvar`, `oci_private_key_envvar`, `oci_region_envvar` |
+| `oci_signing_v1` | `tenancy_ocid_envvar`, `user_ocid_envvar`, `oci_fingerprint_envvar`, `oci_private_key_path_envvar` |
 | `interactive` | keine |
 | `null_auth` | keine (explizit nicht authentifiziert) |
 <br/>
@@ -178,12 +178,33 @@ Offset-und-Limit-APIs ohne Next-Marker sind kein Paginierungsschema; stellen Sie
 ### Antwort- und Anfragetransformation {#response-and-request-transformation}
 
 - `response.objectKey` ist ein JSONPath (oder XPath bei XML-APIs), der die zeilentragenden Elemente aus einem Envelope auswählt, zum Beispiel `$.data[*]` oder `$.value`.
-- `response.transform` wendet eine Go-Textvorlage auf einen Body an, bevor er als Zeilen bereitgestellt wird; die Transformationstypen decken JSON, XML und reinen Text ab, wodurch AWS-XML-APIs und CLI-Ausgaben zu Tabellen werden.
+- `response.transform` wendet eine Go-Textvorlage auf einen Body an, bevor er als Zeilen bereitgestellt wird; die Transformationstypen decken JSON, XML und reinen Text ab, wodurch AWS-XML-APIs und CLI-Ausgaben zu Tabellen werden.  Eine Transformation kann auch ein Starlark-Programm in einer Sandbox sein (`type: starlark`, begrenzt auf 100,000 Schritte und 1 MiB), und jedes Transformationsprogramm wird geprüft, bevor etwas ausgeführt wird.  Bei `x-stackQL-graphQL`-Methoden wird die Transformation vor der Zeilenauswahl und der Cursor-Verarbeitung ausgeführt.
 - `requestBodyTranslate: {algorithm: naive}` erlaubt es `INSERT`, Felder des Request-Bodys als einfache Spaltennamen statt in der Form mit `data__`-Präfix entgegenzunehmen.
 - `snake_case_aliases: true` auf Provider-Ebene stellt camelCase-Wire-Namen als snake_case-Spalten und -Parameter bereit.
-- `retry` legt eine Richtlinie für exponentielles Backoff fest (`max_attempts`, `initial_delay_ms`, `max_delay_ms`, `multiplier`, `jitter_fraction`, `retryable_methods`, `retryable_conditions.status_codes`). Die erste Ebene, die eine deklariert, gewinnt; siehe die any-sdk-[Retry-Richtlinie](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md).
+- `retry` legt eine Richtlinie für exponentielles Backoff fest (`max_attempts`, `initial_delay_ms`, `max_delay_ms`, `multiplier`, `jitter_fraction`, `retryable_methods`, `retryable_conditions.status_codes`).  Wie jeder Config-Schlüssel wird er Schlüssel für Schlüssel vom Provider bis zur Methode zusammengeführt, auf Basis der eingebauten Standardwerte der Engine, sodass eine Methode ein einzelnes Feld überschreiben kann; frühere Engines verwendeten die erste Ebene, die einen `retry`-Block deklarierte.  Siehe die any-sdk-[Retry-Richtlinie](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md).
 
-Spaltentypen folgen dem OpenAPI-Schema: `string` -> text, `integer` -> integer, `number` -> numeric, `boolean` -> boolean. `object`- und `array`-Eigenschaften werden als JSON-Text gespeichert, weshalb verschachtelte Felder in Abfragen mit `json_extract` gelesen werden und Provider häufig Views (`config.views`, mit `ddl` je Dialekt und einem `fallback`) für gängige verschachtelte Projektionen mitliefern.
+Spaltentypen folgen dem OpenAPI-Schema: `string` -> text, `integer` -> integer, `number` -> numeric, `boolean` -> boolean. `object`- und `array`-Eigenschaften werden als JSON-Text gespeichert, weshalb verschachtelte Felder in Abfragen mit `json_extract` gelesen werden und Provider häufig Views (`config.views`, mit `ddl` je Dialekt und einem `fallback`) für gängige verschachtelte Projektionen mitliefern.  Eine View-Variante wird über ihr `predicate` ausgewählt, zum Beispiel `sqlDialect == "sqlite3" && requiredParams == [ Identifier ]`; die Namen in `requiredParams` sind die deklarierten Eingaben der View, und ab `v1.1.959` ersetzt der `WHERE`-Wert eines Aufrufers für eine deklarierte Eingabe (nicht nur für `region` und `data__`-Felder) den Standardwert, der in der DDL der View steht.
+
+### Umkehroperationen für Transaktionen {#transaction-inverses}
+
+Eine Create-Methode kann ihre Umkehroperation (`inverse`) deklarieren, also die Methode, die sie rückgängig macht, sodass ein `INSERT` über sie innerhalb einer [Transaktion](/language-spec/transactions) kompensiert werden kann.  Die Deklaration steht an der Methode in `x-stackQL-resources` und benennt die Delete-Methode mit `sqlVerb` sowie unter `tokens`, wie der Parameter der Delete-Methode aus der Antwort der Create-Methode befüllt wird:
+
+```yaml
+methods:
+  create:
+    operation:
+      $ref: '#/paths/~1items/post'
+    inverse:
+      sqlVerb:
+        $ref: '#/components/x-stackQL-resources/items/methods/delete'
+      tokens:
+        id:
+          key: id
+          location: body
+          algorithm: toString
+```
+
+Die Identität der erstellten Ressource wird aus einem einzelnen `body`-Token mit dem Algorithmus `toString` abgeleitet; eine Methode ohne Deklaration oder mit einem Token, das sich nicht auflösen lässt, wird in einer Transaktion abgelehnt, bevor etwas gesendet wird.
 
 ### Nicht-HTTP-Provider {#non-http-providers}
 

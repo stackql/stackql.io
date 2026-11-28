@@ -10,7 +10,7 @@ keywords:
 description: "StackQL 中的 CEIL 函数：将数值参数向上取整到最接近的整数。"
 image: "/img/stackql-featured-image.png"
 ---
-将数值参数向上取整到最接近的整数。  
+将数值参数向上取整到最接近的整数。`CEILING` 可作为别名使用。
 
 另请参阅：  
 [[`SELECT`]](/language-spec/select) 

@@ -40,7 +40,7 @@ String JSON lain untuk dibandingkan dengan argumen pertama.
 > Kedua argumen harus berupa string JSON yang valid.
 
 ## Nilai yang dikembalikan {#return-values}
-Nilai bilangan bulat: 1 jika string JSON setara, 0 jika tidak.
+Nilai bilangan bulat: 1 jika string JSON setara, 0 jika tidak.  `NULL` jika salah satu argumen bernilai `NULL` SQL, sehingga baris yang properti pembandingnya tidak ada akan dibuang oleh filter `WHERE JSON_EQUAL(...) = 1`; rilis hingga `v1.0.888` menghasilkan error sebagai gantinya.  Literal JSON `'null'` tetap merupakan dokumen yang dapat dibandingkan.
 
 * * *
 

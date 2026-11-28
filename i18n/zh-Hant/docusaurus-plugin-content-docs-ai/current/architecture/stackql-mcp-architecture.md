@@ -25,11 +25,11 @@ StackQL 的 MCP 伺服器內建於引擎二進位檔中，將 StackQL 的功能�
 | 雙伺服器、記憶體內 | `stackql srv --mcp.server.type=http --pgsrv.port <port>` | 由單一處理程序提供 MCP 與 PostgreSQL 線路協定 |
 | 反向代理 | `stackql srv --mcp.server.type=reverse_proxy` | MCP 要求透過 DSN 分派到後端的 StackQL Postgres 伺服器；支援工作負載分離與 TLS |
 
-設定是透過 `--mcp.config` 傳入的 JSON（或 YAML）物件，涵蓋傳輸方式、位址、TLS 憑證路徑、用戶端驗證、模式、稽核設定，以及選用的 `enabled_tools` / `enabled_prompts` 允許清單，用來公開範圍縮小的介面（例如只公開 `server_info` 與 `list_providers` 的唯讀資源清單伺服器）。從 `v0.12.742` 起，HTTP 傳輸方式需要預先共用的 bearer 權杖（`server.auth_token_env_var`），或明確選擇加入 `server.allow_unauthenticated`；跨來源的瀏覽器要求會遭到拒絕。
+設定是透過 `--mcp.config` 傳入的 JSON（或 YAML）物件，涵蓋傳輸方式、位址、TLS 憑證路徑、用戶端驗證、模式、稽核設定，以及選用的 `enabled_tools` / `enabled_prompts` 允許清單，用來公開範圍縮小的介面（例如只公開 `server_info` 與 `list_providers` 的唯讀資源清單伺服器）。從 `v0.12.742` 起，HTTP 傳輸方式需要預先共用的 bearer 權杖（`server.auth_token_env_var`），或明確選擇加入 `server.allow_unauthenticated`；從 `v1.1.959` 起，也可以改為驗證來自外部 OAuth 授權伺服器的已簽署 JWT（`server.oauth`）。跨來源的瀏覽器要求會遭到拒絕。`server.max_concurrent_requests`（預設 100）和 `server.request_timeout`（預設 30 秒）會限制所有用戶端共用的後端工作量。
 
 ## 工具介面 {#the-tool-surface}
 
-共有十五個工具，每個工具都會傳回供 LLM 使用的轉譯文字檢視，以及具型別的結構化承載：
+共有十五個工具，每個工具都會傳回供 LLM 使用的轉譯文字檢視，以及具型別的結構化承載；啟用檔案擴充功能時，還有第十六個工具 `attach_policy_document`：
 
 - **探索**：`list_providers`、`list_services`、`list_resources`、`list_methods`、`describe_method`，逐層走訪階層，在撰寫任何查詢之前就揭示必要的 `WHERE` 參數。
 - **登錄庫**：`list_registry`（可用的 Provider 與版本）、`pull_provider`（安裝到本機快取）。
@@ -37,9 +37,12 @@ StackQL 的 MCP 伺服器內建於引擎二進位檔中，將 StackQL 的功能�
 - **Query Library**：`query_library_search`（依意圖、Provider、服務與標籤尋找精選的查詢範本）、`query_library_get`（驗證參數並傳回轉譯後的 SQL，但不執行）。
 - **執行**：`run_select_query`（讀取）、`run_mutation_query`（`INSERT`/`UPDATE`/`REPLACE`/`DELETE`，會產生實際的副作用）、`run_lifecycle_operation`（`EXEC`）。
 - **身分**：`server_info`，提供版本、後端、登錄庫、模式；在需要時呼叫（用於診斷遭拒絕或受管控的作業，或檢查特定版本的行為），而不是在工作階段開始時呼叫。
-- **憑證**：`reload_credentials`，在工作階段進行中將 `--env.file` dotenv 檔案重新載入處理程序環境，並回報各 Provider 的憑證解析狀態；只包含名稱與狀態，絕不包含祕密值（於 v0.10.542 之後的發行版本提供）。
+- **憑證**：`reload_credentials`，在工作階段進行中將 `--env.file` 憑證檔案重新載入處理程序環境，並回報各 Provider 的憑證解析狀態；只包含名稱與狀態，絕不包含祕密值（於 v0.10.542 之後的發行版本提供）。
+- **檔案（擴充功能）**：`attach_policy_document`，以內嵌方式接受一份政策或合規性文件，並將其公開為唯讀資源 `stackql://policies/<id>`。
 
 另發布 7 個提示詞：`getting_started`（為新使用者提供的引導式導覽）、`cloud_audit`、`cost_cleanup`、`drift_report`、`iam_access_review`、`public_exposure_scan` 與 `create_deploy_stack`，每個都是代理程式使用上述工具執行的引導式工作流程，不會變更雲端資源。
+
+從 `v1.1.975` 起，可在 `server.extensions` 下啟用三個 MCP 擴充功能，預設皆為關閉：技能（提供內嵌的 `stackql-deploy` 和 `stackql-iac` 技能）、工作（將長時間執行的原生 IaC 收斂、銷毀和套用呼叫，以可輪詢的工作執行）和檔案上傳（僅限內嵌，並新增 `attach_policy_document`）。
 
 ## 安全契約 {#the-safety-contract}
 
@@ -52,7 +55,7 @@ StackQL 的 MCP 伺服器內建於引擎二進位檔中，將 StackQL 的功能�
 | `delete_safe` | 允許 | 需要核准 | 需要核准 |
 | `full_access` | 允許 | 允許 | 允許 |
 
-「需要核准」是以 MCP 徵詢（elicitation）實作：伺服器將待處理的動作（工具、查詢類別、SQL）傳送給用戶端，由人員接受或拒絕。未宣告徵詢功能的用戶端會收到拒絕，並指引維運人員改用 `full_access`，這讓無人值守的變更成為明確的選擇加入，而不是預設行為。模式是每部伺服器的全域設定；沒有個別工具的覆寫。包含多個陳述式的承載會由其中權限最高的陳述式管控（自 `v0.12.742` 起），而 `validate_select_query` 只接受一個陳述式。
+「需要核准」是以 MCP 徵詢（elicitation）實作：伺服器將待處理的動作（工具、查詢類別、SQL）傳送給用戶端，由人員接受或拒絕。未宣告徵詢功能的用戶端會收到拒絕，並指引維運人員改用 `full_access`，這讓無人值守的變更成為明確的選擇加入，而不是預設行為。模式是每部伺服器的全域設定；沒有個別工具的覆寫。包含多個陳述式的承載會由其中權限最高的陳述式管控（自 `v0.12.742` 起），而 `validate_select_query` 只接受一個陳述式。從 `v1.1.959` 起，無法確定其效果的陳述式，例如對未指定 Provider 名稱之關聯執行的 `SELECT`，或包含 `SET` 的批次，會被分類為 `unknown`：在 `read_only` 中遭到拒絕，在 `safe` 和 `delete_safe` 中需要核准，在 `full_access` 中則允許。
 
 ## 稽核子系統 {#the-audit-subsystem}
 

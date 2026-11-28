@@ -48,6 +48,9 @@ Opcional, e o único escopo que existe: `UNSET SESSION name` e `UNSET name` são
 | `name` | Remove a variável de sessão. |
 | `"$.auth.<provider>.<field>"` | Exclui esse campo do contexto de autenticação da sessão do provider.  O valor em vigor antes da substituição não é restaurado. |
 | `"$.providers.<alias>"` | Remove a vinculação do alias do provider. |
+| `"$.tuning_by_provider.<provider>"`, `"$.params_by_provider.<provider>"` | Restaura os valores padrão herdados de ajustes de desempenho ou de parâmetros desse provider. |
+| `"$.document_merge"` | Restaura os documentos de provider base da sessão. |
+| `"$.transaction"` | Restaura a configuração padrão de transação.  Recusado enquanto houver uma transação aberta. |
 | `"$.secrets.<name>"` | Exclui o segredo do repositório da sessão.  Para um repositório persistente do sistema operacional, isso exclui o valor armazenado. |
 | `"$.secret_store"` | Descarta a vinculação atual do repositório e começa com uma memória de sessão vazia.  Os valores já persistidos em um repositório do sistema operacional não são excluídos. |
 

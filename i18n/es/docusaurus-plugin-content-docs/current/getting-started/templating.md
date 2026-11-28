@@ -31,34 +31,71 @@ Esto se puede ejecutar desde el `shell` o con un comando `exec`, como se muestra
 *__Devuelve:__*  
 
 ```sql
+<<<jsonnet
+{
+   project: << project >>,
+   region: << region >>,
+   data__address:    << data__address >>,
+   data__addressType:    << data__addressType >>,
+   data__description:    << data__description >>,
+   data__ipCollection:    << data__ipCollection >>,
+   data__ipVersion:    << data__ipVersion >>,
+   data__ipv6EndpointType:    << data__ipv6EndpointType >>,
+   data__labelFingerprint:    << data__labelFingerprint >>,
+   data__labels:    << data__labels >>,
+   data__name:    << data__name >>,
+   data__network:    << data__network >>,
+   data__networkTier:    << data__networkTier >>,
+   data__prefixLength:    << data__prefixLength >>,
+   data__purpose:    << data__purpose >>,
+   data__selfLink:    << data__selfLink >>,
+   data__subnetwork:    << data__subnetwork >>,
+   data__users:    [ << data__users[0] >> ]
+}
+>>>
 INSERT INTO google.compute.addresses(
   project,
   region,
   data__address,
   data__addressType,
   data__description,
+  data__ipCollection,
   data__ipVersion,
+  data__ipv6EndpointType,
+  data__labelFingerprint,
+  data__labels,
   data__name,
   data__network,
   data__networkTier,
   data__prefixLength,
   data__purpose,
-  data__subnetwork
+  data__selfLink,
+  data__subnetwork,
+  data__users
 )
 SELECT
-  '{{ .values.project }}',
-  '{{ .values.region }}',
-  '{{ .values.data__address }}',
-  '{{ .values.data__addressType }}',
-  '{{ .values.data__description }}',
-  '{{ .values.data__ipVersion }}',
-  '{{ .values.data__name }}',
-  '{{ .values.data__network }}',
-  '{{ .values.data__networkTier }}',
-   {{ .values.data__prefixLength }},
-  '{{ .values.data__purpose }}',
-  '{{ .values.data__subnetwork }}'
+  '{{ .project }}',
+  '{{ .region }}',
+  '{{ .data__address }}',
+  '{{ .data__addressType }}',
+  '{{ .data__description }}',
+  '{{ .data__ipCollection }}',
+  '{{ .data__ipVersion }}',
+  '{{ .data__ipv6EndpointType }}',
+  '{{ .data__labelFingerprint }}',
+   {{ .data__labels }},
+  '{{ .data__name }}',
+  '{{ .data__network }}',
+  '{{ .data__networkTier }}',
+   {{ .data__prefixLength }},
+  '{{ .data__purpose }}',
+  '{{ .data__selfLink }}',
+  '{{ .data__subnetwork }}',
+  '[ "{{ .data__users[0] }}" ]'
+;
 ```
+
+La salida empieza con un bloque de datos `jsonnet` en línea cuyos marcadores de posición `<< name >>` señalan los valores que se deben suministrar, seguido de la instrucción `INSERT`, cuyas referencias `{{ .name }}` leen esos valores de la raíz de los datos de la plantilla.  Las versiones hasta `v1.0.888` escribían las referencias como `{{ .values.name }}`.
 
 > Esta plantilla se puede usar después junto con un archivo de datos `json` o `jsonnet` para suministrar valores en tiempo de ejecución; para obtener más información, consulte [Usar variables](/getting-started/variables).
 
@@ -78,16 +115,18 @@ Esto se puede ejecutar desde el `shell` o con un comando `exec`, como se muestra
 *__Devuelve:__*  
 
 ```sql
+<<<jsonnet
+{
+   project: << project >>,
+   zone: << zone >>
+}
+>>>
 INSERT INTO google.compute.instances(
   project,
-  zone,
-  data__machineType,
-  data__name
+  zone
 )
 SELECT
-  '{{ .values.project }}',
-  '{{ .values.zone }}',
-  '{{ .values.data__machineType }}',
-  '{{ .values.data__name }}'
+  '{{ .project }}',
+  '{{ .zone }}'
 ;
 ```

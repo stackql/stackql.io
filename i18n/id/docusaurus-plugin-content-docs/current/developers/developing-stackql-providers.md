@@ -122,7 +122,7 @@ Kontrak lengkapnya, termasuk setiap kunci dan maknanya, ada di [Spesifikasi prov
 
 ### Blok config {#the-config-block}
 
-`config` di `provider.yaml` dan `x-stackQL-config` di dokumen layanan menggunakan skema yang sama. Kunci yang diizinkan adalah `auth`, `pagination`, `queryParamPushdown`, `queryParamTranspose`, `requestTranslate`, `requestBodyTranslate`, `variations`, `views`, `sqlExternalTables`, `retry`, `minStackQLVersion`, dan `snake_case_aliases`. Nilai config ditentukan mulai dari level paling spesifik ke luar, metode -> sumber daya -> layanan -> layanan provider -> provider, sehingga default untuk seluruh provider dapat diganti untuk satu sumber daya atau metode.
+`config` di `provider.yaml` dan `x-stackQL-config` di dokumen layanan menggunakan skema yang sama. Kunci yang diizinkan adalah `auth`, `pagination`, `queryParamPushdown`, `queryParamTranspose`, `requestTranslate`, `requestBodyTranslate`, `variations`, `views`, `sqlExternalTables`, `retry`, `minStackQLVersion`, `snake_case_aliases`, dan `lifecycle` (cara mesin [IaC native](/getting-started/native-iac) menunggu sumber daya stabil setelah perubahan: `state_derivation`, `interval`, `max_attempts`, `bind`; pernyataan SQL biasa tidak menggunakannya). Nilai config ditentukan mulai dari level paling spesifik ke luar, metode -> sumber daya -> layanan -> layanan provider -> provider, sehingga default untuk seluruh provider dapat diganti untuk satu sumber daya atau metode.
 
 ## Yang ditangani provider {#what-providers-handle}
 
@@ -139,10 +139,10 @@ Setiap provider menyertakan blok `auth` default yang menyebutkan variabel lingku
 | `basic` | `username_var`, `password_var` |
 | `custom` | `location`, `name`, `credentialsenvvar`, `valuePrefix` yang opsional; rangkaikan kredensial kedua dengan `successor` |
 | `oauth2` | `client_id_env_var`, `client_secret_env_var`, `grant_type: client_credentials`, `token_url`, `scopes` |
-| `service_account` | `credentialsenvvar` atau `credentialsfilepathenvvar`, `scopes` |
-| `aws_signing_v4`, `aws_assume_role` | `keyIDenvvar`, `credentialsenvvar` |
+| `service_account` | `credentialsenvvar`, `scopes` (`credentialsfilepathenvvar` hanya diterima dalam konteks `--auth` runtime) |
+| `aws_signing_v4`, `aws_assume_role` | `keyIDenvvar`, `credentialsenvvar`; kunci peran dari `aws_assume_role` (`aws_role_arn` dan lainnya) diberikan saat runtime dalam `--auth`, lihat [mengambil peran AWS](/ai/how-tos/authenticate-stackql-to-aws#assume-a-role) |
 | `azure_default` | tidak ada |
-| `oci_signing_v1` | `tenancy_ocid_envvar`, `user_ocid_envvar`, `oci_fingerprint_envvar`, `oci_private_key_envvar`, `oci_region_envvar` |
+| `oci_signing_v1` | `tenancy_ocid_envvar`, `user_ocid_envvar`, `oci_fingerprint_envvar`, `oci_private_key_path_envvar` |
 | `interactive` | tidak ada |
 | `null_auth` | tidak ada (secara eksplisit tanpa autentikasi) |
 <br/>
@@ -178,12 +178,33 @@ Selain parameter biasa, `queryParamPushdown` menulis ulang kolom `SELECT`, `WHER
 ### Transformasi respons dan permintaan {#response-and-request-transformation}
 
 - `response.objectKey` adalah JSONPath (atau XPath untuk API XML) yang memilih item yang berisi baris dari wrapper respons, misalnya `$.data[*]` atau `$.value`.
-- `response.transform` menerapkan template teks Go pada isi respons sebelum di-staging sebagai baris; tipe transformasi mencakup JSON, XML, dan teks biasa, dan dengan cara inilah API XML AWS dan output CLI menjadi tabel.
+- `response.transform` menerapkan template teks Go pada isi respons sebelum di-staging sebagai baris; tipe transformasi mencakup JSON, XML, dan teks biasa, dan dengan cara inilah API XML AWS dan output CLI menjadi tabel.  Transformasi juga dapat berupa program Starlark yang berjalan dalam sandbox (`type: starlark`, dibatasi hingga 100,000 langkah dan 1 MiB), dan setiap program transformasi diperiksa sebelum apa pun dijalankan.  Pada metode `x-stackQL-graphQL`, transformasi dijalankan sebelum pemilihan baris dan penanganan kursor.
 - `requestBodyTranslate: {algorithm: naive}` memungkinkan pernyataan `INSERT` menerima field isi permintaan sebagai nama kolom biasa, alih-alih dalam bentuk berawalan `data__`.
 - `snake_case_aliases: true` di level provider mengekspos nama camelCase di tingkat protokol sebagai kolom dan parameter snake_case.
-- `retry` menetapkan kebijakan backoff eksponensial (`max_attempts`, `initial_delay_ms`, `max_delay_ms`, `multiplier`, `jitter_fraction`, `retryable_methods`, `retryable_conditions.status_codes`). Level pertama yang mendeklarasikan kebijakan ini yang digunakan; lihat [kebijakan retry](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md) any-sdk.
+- `retry` menetapkan kebijakan backoff eksponensial (`max_attempts`, `initial_delay_ms`, `max_delay_ms`, `multiplier`, `jitter_fraction`, `retryable_methods`, `retryable_conditions.status_codes`).  Seperti setiap kunci config, kunci ini digabungkan per kunci dari provider hingga metode, di atas nilai default bawaan mesin, sehingga suatu metode dapat mengganti satu field saja; mesin versi sebelumnya menggunakan level pertama yang mendeklarasikan blok `retry`.  Lihat [kebijakan retry](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md) any-sdk.
 
-Tipe kolom mengikuti skema OpenAPI: `string` -> text, `integer` -> integer, `number` -> numeric, `boolean` -> boolean. Properti `object` dan `array` disimpan sebagai teks JSON, itulah sebabnya field bersarang dibaca dengan `json_extract` dalam kueri dan provider sering menyertakan tampilan (`config.views`, dengan `ddl` per dialek dan `fallback`) untuk proyeksi bersarang yang umum.
+Tipe kolom mengikuti skema OpenAPI: `string` -> text, `integer` -> integer, `number` -> numeric, `boolean` -> boolean. Properti `object` dan `array` disimpan sebagai teks JSON, itulah sebabnya field bersarang dibaca dengan `json_extract` dalam kueri dan provider sering menyertakan tampilan (`config.views`, dengan `ddl` per dialek dan `fallback`) untuk proyeksi bersarang yang umum.  Varian tampilan dipilih berdasarkan `predicate` miliknya, misalnya `sqlDialect == "sqlite3" && requiredParams == [ Identifier ]`; nama dalam `requiredParams` adalah input yang dideklarasikan oleh tampilan, dan mulai `v1.1.959` nilai `WHERE` dari pemanggil untuk input yang dideklarasikan (tidak hanya `region` dan field `data__`) menggantikan nilai default yang ditulis di DDL tampilan.
+
+### Operasi invers transaksi {#transaction-inverses}
+
+Metode create dapat mendeklarasikan `inverse`, yaitu metode yang membatalkannya, sehingga `INSERT` melalui metode tersebut dapat dikompensasi di dalam [transaksi](/language-spec/transactions).  Deklarasi ini ditempatkan pada metode di `x-stackQL-resources` dan menyebutkan metode delete dengan `sqlVerb` serta, di bawah `tokens`, cara parameter metode delete diisi dari respons create:
+
+```yaml
+methods:
+  create:
+    operation:
+      $ref: '#/paths/~1items/post'
+    inverse:
+      sqlVerb:
+        $ref: '#/components/x-stackQL-resources/items/methods/delete'
+      tokens:
+        id:
+          key: id
+          location: body
+          algorithm: toString
+```
+
+Identitas sumber daya yang dibuat diturunkan dari satu token `body` dengan algoritma `toString`; metode tanpa deklarasi, atau dengan token yang tidak dapat di-resolve, ditolak dalam transaksi sebelum apa pun dikirim.
 
 ### Provider non-HTTP {#non-http-providers}
 

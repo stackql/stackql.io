@@ -40,6 +40,20 @@ StackQL 命令选项的默认值（例如输出格式）可以通过 `.stackqlrc
 # Specifying an Initialization (.stackqlrc) File
 ./stackql shell --configfile /tmp/.stackqlrc
 ```
+
+该文件保存标志名和值。名称以 `.toml`、`.yaml`、`.yml` 或 `.json` 结尾的文件按标志名到标量值的单个扁平映射读取（自 `v1.1.959` 起）；其他任何名称的文件（包括默认的 `.stackqlrc`）按 Java properties 文件读取，每行一个 `name=value`。命令行中给出的标志会覆盖该文件，文件中的 `configfile` 条目会被忽略，无法解析的文件会使 StackQL 在启动时中止。例如，`stackql.yaml`：
+
+```yaml
+output: json
+http.response.pageLimit: 50
+```
+
+使用方式如下：
+
+```shell
+./stackql exec --configfile stackql.yaml "SELECT 1 AS x"
+```
+
 有关命令选项的更多信息，请参阅[全局标志](/command-line-usage/global-flags)。
 
 ### 使用 StackQL 命令行工具 {#using-the-stackql-command-line-utility}

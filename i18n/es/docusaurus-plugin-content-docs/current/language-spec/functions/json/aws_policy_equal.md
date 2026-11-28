@@ -31,7 +31,7 @@ __*policy2*__
 Otra cadena JSON que representa un documento de política de IAM de AWS o un array de tags para comparar con la primera.  
 > Ambos argumentos deben ser JSON válido. Al comparar documentos de política, ambos deben ser JSON válido de política de IAM de AWS.
 ## Valor(es) devuelto(s) {#return-values}
-Un valor entero: __1__ si los documentos son semánticamente equivalentes, __0__ si no lo son.
+Un valor entero: __1__ si los documentos son semánticamente equivalentes, __0__ si no lo son.  `NULL` si alguno de los argumentos es el `NULL` de SQL (las versiones hasta `v1.0.888` generaban un error en su lugar).
 * * *
 ## Ejemplos {#examples}
 ### Comparar políticas de IAM de AWS {#compare-aws-iam-policies}

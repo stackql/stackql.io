@@ -25,11 +25,11 @@ StackQL's MCP server is built into the engine binary and publishes the StackQL c
 | Dual-server, in-memory | `stackql srv --mcp.server.type=http --pgsrv.port <port>` | MCP and PostgreSQL wire protocol from one process |
 | Reverse proxy | `stackql srv --mcp.server.type=reverse_proxy` | MCP requests dispatched to a backing StackQL Postgres server via DSN; supports workload separation and TLS |
 
-Configuration is a JSON (or YAML) object passed via `--mcp.config`, covering transport, address, TLS certificate paths, client authentication, mode, audit settings, and optional `enabled_tools` / `enabled_prompts` allowlists for publishing a narrowed surface (for example, a read-only inventory server exposing only `server_info` and `list_providers`).  From `v0.12.742` the HTTP transport requires either a pre-shared bearer token (`server.auth_token_env_var`) or the explicit `server.allow_unauthenticated` opt-in; cross-origin browser requests are refused.
+Configuration is a JSON (or YAML) object passed via `--mcp.config`, covering transport, address, TLS certificate paths, client authentication, mode, audit settings, and optional `enabled_tools` / `enabled_prompts` allowlists for publishing a narrowed surface (for example, a read-only inventory server exposing only `server_info` and `list_providers`).  From `v0.12.742` the HTTP transport requires either a pre-shared bearer token (`server.auth_token_env_var`) or the explicit `server.allow_unauthenticated` opt-in; from `v1.1.959` it can instead verify signed JWTs from an external OAuth authorization server (`server.oauth`).  Cross-origin browser requests are refused.  `server.max_concurrent_requests` (default 100) and `server.request_timeout` (default 30 seconds) bound the backend work shared by all clients.
 
 ## The tool surface {#the-tool-surface}
 
-Fifteen tools, each returning a rendered text view for the LLM plus a typed structured payload:
+Fifteen tools, each returning a rendered text view for the LLM plus a typed structured payload, and a sixteenth, `attach_policy_document`, when the files extension is enabled:
 
 - **Discovery**: `list_providers`, `list_services`, `list_resources`, `list_methods`, `describe_method` - the hierarchy walk that reveals required `WHERE` parameters before any query is written.
 - **Registry**: `list_registry` (available providers and versions), `pull_provider` (install into the local cache).
@@ -37,9 +37,12 @@ Fifteen tools, each returning a rendered text view for the LLM plus a typed stru
 - **Query library**: `query_library_search` (find curated query templates by intent, provider, service and tags), `query_library_get` (validate parameters and return the rendered SQL without executing it).
 - **Execution**: `run_select_query` (reads), `run_mutation_query` (`INSERT`/`UPDATE`/`REPLACE`/`DELETE` - real side effects), `run_lifecycle_operation` (`EXEC`).
 - **Identity**: `server_info` - version, backend, registry, mode; called on demand (to diagnose a refused or gated operation, or to check version-specific behavior), not at session start.
-- **Credentials**: `reload_credentials` - re-sources the `--env.file` dotenv file into the process environment mid-session and reports per-provider credential resolution status; names and statuses only, never secret values (available in releases after v0.10.542).
+- **Credentials**: `reload_credentials` - re-sources the `--env.file` credentials file into the process environment mid-session and reports per-provider credential resolution status; names and statuses only, never secret values (available in releases after v0.10.542).
+- **Files (extension)**: `attach_policy_document` - accepts one policy or compliance document inline and exposes it as the read-only resource `stackql://policies/<id>`.
 
 Seven prompts are published: `getting_started` (a guided tour for new users), `cloud_audit`, `cost_cleanup`, `drift_report`, `iam_access_review`, `public_exposure_scan` and `create_deploy_stack`, each a guided workflow that an agent runs with the tools above without changing cloud resources.
+
+From `v1.1.975` three MCP extensions can be enabled under `server.extensions`, each off by default: skills (serving the embedded `stackql-deploy` and `stackql-iac` skills), tasks (running long native IaC converge, destroy and apply calls as pollable tasks) and file uploads (inline only, adding `attach_policy_document`).
 
 ## The safety contract {#the-safety-contract}
 
@@ -52,7 +55,7 @@ Seven prompts are published: `getting_started` (a guided tour for new users), `c
 | `delete_safe` | allow | needs approval | needs approval |
 | `full_access` | allow | allow | allow |
 
-"Needs approval" is implemented with MCP elicitation: the server sends the pending action - tool, query class, SQL - to the client, and a human accepts or declines. Clients that do not advertise elicitation get a refusal pointing the operator at `full_access`, which makes unattended mutation an explicit opt-in rather than a default. The mode is global per server; there are no per-tool overrides.  A payload holding several statements is gated by its most privileged statement (from `v0.12.742`), and `validate_select_query` accepts exactly one statement.
+"Needs approval" is implemented with MCP elicitation: the server sends the pending action - tool, query class, SQL - to the client, and a human accepts or declines. Clients that do not advertise elicitation get a refusal pointing the operator at `full_access`, which makes unattended mutation an explicit opt-in rather than a default. The mode is global per server; there are no per-tool overrides.  A payload holding several statements is gated by its most privileged statement (from `v0.12.742`), and `validate_select_query` accepts exactly one statement.  From `v1.1.959` a statement whose effect cannot be established, such as a `SELECT` on a relation named without its provider or a batch containing `SET`, is classified `unknown`: refused in `read_only`, approval in `safe` and `delete_safe`, allowed in `full_access`.
 
 ## The audit subsystem {#the-audit-subsystem}
 

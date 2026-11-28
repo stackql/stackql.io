@@ -51,7 +51,7 @@ Xem thêm:
 
 | Trình hiển thị | Dạng |
 |--|--|
-| KV | `{messages: [...], timestamp}` |
+| KV | `{messages: [...], timestamp}`; từ `v1.1.975`, thêm `rows` khi câu lệnh trả về kết quả |
 
 * * *
 

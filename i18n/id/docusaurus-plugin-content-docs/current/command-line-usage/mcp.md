@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - inventaris cloud
-description: "Perintah stackql mcp menjalankan StackQL sebagai server Model Context Protocol untuk agen AI: mode deployment, mode keamanan, pemuatan ulang kredensial, dan log audit."
+description: "Perintah stackql mcp menjalankan StackQL sebagai server Model Context Protocol untuk agen AI: mode deployment, autentikasi klien, mode keamanan, batas permintaan, ekstensi, pemuatan ulang kredensial, dan log audit."
 image: "/img/stackql-featured-image.png"
 ---
 
@@ -116,13 +116,19 @@ Flag `--mcp.config` menerima objek JSON dengan struktur berikut.
 |`server.address`|Alamat dan port tempat server MCP diikat (misalnya, `127.0.0.1:9912`).  Khusus transport HTTP.|Untuk `http`|
 |`server.tls_cert_file`|Jalur ke file sertifikat TLS untuk HTTPS.|Tidak|
 |`server.tls_key_file`|Jalur ke file kunci privat TLS untuk HTTPS.|Tidak|
-|`server.auth_token_env_var`|Nama variabel lingkungan yang menyimpan token bearer yang dibagikan sebelumnya.  Jika ditetapkan, setiap permintaan HTTP harus menyertakan `Authorization: Bearer <token>`; server menolak untuk dimulai jika variabel tersebut tidak ditetapkan atau kosong.  Lihat [Autentikasi klien HTTP](#http-client-authentication).|Salah satu dari ini atau `allow_unauthenticated`, untuk `http`|
-|`server.allow_unauthenticated`|Aktivasi eksplisit untuk melayani transport HTTP tanpa autentikasi klien.  Nilai default: `false`.|Salah satu dari ini atau `auth_token_env_var`, untuk `http`|
+|`server.auth_token_env_var`|Nama variabel lingkungan yang menyimpan token bearer yang dibagikan sebelumnya.  Jika ditetapkan, setiap permintaan HTTP harus menyertakan `Authorization: Bearer <token>`; server menolak untuk dimulai jika variabel tersebut tidak ditetapkan atau kosong.  Lihat [Autentikasi klien HTTP](#http-client-authentication).|Salah satu dari ini, `oauth`, atau `allow_unauthenticated`, untuk `http`|
+|`server.oauth`|Konfigurasi server sumber daya OAuth: setiap permintaan HTTP harus menyertakan JWT bertanda tangan dari server otorisasi eksternal tepercaya.  Tidak dapat digabungkan dengan `auth_token_env_var` atau `allow_unauthenticated`.  Lihat [Autentikasi JWT OAuth](#oauth-jwt-authentication).|Salah satu dari ini, `auth_token_env_var`, atau `allow_unauthenticated`, untuk `http`|
+|`server.allow_unauthenticated`|Aktivasi eksplisit untuk melayani transport HTTP tanpa autentikasi klien.  Nilai default: `false`.|Salah satu dari ini, `auth_token_env_var`, atau `oauth`, untuk `http`|
+|`server.approval_key_env_var`|Nama variabel lingkungan yang menyimpan kunci HMAC-SHA256 yang menandatangani status permintaan persetujuan yang dikembalikan bersama [permintaan persetujuan](#server-modes).  Nilainya harus berisi minimal 32 byte dan tidak pernah dicatat dalam log atau diaudit.  Jika tidak ditetapkan, setiap proses menggunakan kunci acak, yang cocok untuk `stdio` dan satu instance HTTP; tetapkan nilai yang sama pada setiap instance deployment HTTP tanpa sesi di belakang load balancer.|Tidak|
 |`server.mode`|Kontrak keamanan yang mengendalikan operasi mutasi dan siklus hidup.  Salah satu dari `read_only`, `safe` (default), `delete_safe`, `full_access`.  Lihat [Mode server](#server-modes).|Tidak|
 |`server.read_only`|Alias boolean **lama** untuk `mode: read_only`.  Jika kedua field ditetapkan, `mode` yang berlaku.|Tidak|
+|`server.max_concurrent_requests`|Jumlah maksimum panggilan backend yang sedang berlangsung di semua klien proses; panggilan berikutnya masuk antrean.  Nilai default: `100`; `0` atau nilai negatif menghapus batas.  Lihat [Batas permintaan](#request-limits).|Tidak|
+|`server.request_timeout`|Anggaran waktu untuk satu panggilan backend, termasuk waktu tunggu di antrean, sebagai string durasi seperti `"30s"` atau `"2m"`.  Nilai default: `"30s"`; `"0s"` atau nilai negatif menghapus tenggat waktu.  Lihat [Batas permintaan](#request-limits).|Tidak|
+|`server.render`|Rendering default teks hasil alat: `markdown` (default) atau `json`.  Argumen `format` pada panggilan alat menggantinya.|Tidak|
 |`server.stateless`|Melayani Streamable HTTP tanpa sesi (tanpa `Mcp-Session-Id`), yang merupakan cara revisi protokol `2026-07-28` dilayani melalui HTTP.  Nilai default: `false`.  Diabaikan untuk `stdio`.  Lihat [Dukungan revisi protokol](#protocol-revision-support).|Tidak|
 |`server.protocol_version`|Revisi protokol terbaru yang dinyatakan: `auto` (default), `2026-07-28`, atau revisi yang lebih lama seperti `2025-11-25`.  `2026-07-28` menyiratkan `stateless` untuk Streamable HTTP.  Lihat [Mengunci revisi](#pinning-the-revision).|Tidak|
 |`server.audit`|Konfigurasi subsistem audit, termasuk `audit.format` (`jsonl` atau `otel`).  Lihat [Log audit](#audit-log).|Tidak|
+|`server.extensions`|Ekstensi MCP yang diaktifkan secara eksplisit: `skills`, `tasks`, dan `files`, masing-masing nonaktif secara default.  Lihat [Ekstensi MCP](#mcp-extensions).|Tidak|
 
 ##### Konfigurasi backend (khusus mode reverse proxy) {#backend-configuration-reverse-proxy-mode-only}
 
@@ -144,6 +150,7 @@ DSN backend sebaiknya menyertakan parameter `default_query_exec_mode=simple_prot
 |--|--|
 |`enabled_tools`|Array nama alat yang diizinkan untuk dipublikasikan oleh server.  Jika dihilangkan atau kosong, semua alat bawaan didaftarkan.  Digunakan untuk mengekspos subset yang sempit (misalnya, server inventaris hanya baca).|
 |`enabled_prompts`|Array nama prompt.  Semantiknya sama dengan `enabled_tools`, tetapi untuk prompt.|
+|`enabled_resources`|Array nama sumber daya.  Semantiknya sama dengan `enabled_tools`, tetapi untuk sumber daya.  Jika semua sumber daya difilter, kemampuan sumber daya tidak dinyatakan.|
 
 <br/>
 
@@ -155,6 +162,13 @@ Contoh - server yang hanya memublikasikan `server_info` dan `list_providers`:
   "enabled_tools": ["server_info", "list_providers"]
 }
 ```
+
+##### Field tingkat atas lainnya {#other-top-level-fields}
+
+| Field | Deskripsi |
+|--|--|
+|`disable_instructions`|`true` menonaktifkan instruksi server yang biasanya dikembalikan dalam hasil `initialize` (dan dalam sumber daya `stackql://docs/instructions`).  Nilai default: `false`.|
+|`query_library`|Lokasi tempat alat [`query_library_search`](/mcp/query_library_search) dan [`query_library_get`](/mcp/query_library_get) membaca Query Library yang dipublikasikan.  Kunci: `base_url` (default `https://stackql.io/docs/query-library`, atau variabel lingkungan `STACKQL_QUERY_LIBRARY_BASE_URL`), `fallback_url` (secara default mirror GitHub mentah), `offline` (`true` hanya menyajikan snapshot yang tersemat di biner; juga `STACKQL_QUERY_LIBRARY_OFFLINE`), dan `ttl_seconds` (masa berlaku cache manifes, default `300`; juga `STACKQL_QUERY_LIBRARY_TTL`).  Nilai konfigurasi lebih diutamakan daripada variabel lingkungan.  Jika semua pengambilan gagal, alat menyajikan salinan yang di-cache atau yang tersemat dan menandai respons sebagai `stale`.|
 
 * * *
 
@@ -215,6 +229,36 @@ Nilai lain apa pun gagal dalam validasi konfigurasi saat dimulai, dan error yang
 
 Isi permintaan Streamable HTTP dibatasi hingga 4 MiB (HTTP 413 jika melebihinya), JSON yang bersarang lebih dari 1000 tingkat ditolak sebelum diurai, dan satu frame `stdio` dibatasi hingga 8 MiB.  Tidak satu pun dari batas ini dapat dikonfigurasi; semuanya jauh di atas pernyataan SQL mana pun yang diterima server.
 
+Listener Streamable HTTP juga menerapkan batas koneksi tetap: batas waktu 10 detik untuk membaca header permintaan, batas waktu 30 detik untuk membaca seluruh permintaan, batas waktu idle keep-alive 60 detik, dan ukuran maksimum 1 MiB untuk header permintaan.  Tidak ada batas waktu tulis, karena respons Streamable HTTP dapat tetap terbuka selama mengirimkan peristiwa.  Batas ini berlaku secara independen dari [batas permintaan](#request-limits) di bawah.
+
+#### Metadata cache respons {#response-cache-metadata}
+
+Pada revisi `2026-07-28`, hasil daftar (`tools/list`, `prompts/list`, `resources/list`, dan daftar skill) membawa metadata cache privat dengan masa berlaku 30 detik; konten sumber daya dan hasil `server/discover` ditandai privat dan langsung usang.  Hasil kueri tidak pernah di-cache.
+
+* * *
+
+### Batas permintaan {#request-limits}
+
+:::note
+
+Batas ini diterapkan mulai StackQL `v1.1.959`.
+
+:::
+
+`server.max_concurrent_requests` dan `server.request_timeout` membatasi pekerjaan backend server.  Nilai default adalah 100 panggilan backend bersamaan dan batas waktu 30 detik, dan pengaturan yang dihilangkan tetap menggunakan nilai default meskipun objek `server` menetapkan field lain.  `0` eksplisit (`"0s"` untuk batas waktu) atau nilai negatif menonaktifkan batas tersebut.
+
+```bash
+stackql mcp \
+  --mcp.server.type=http \
+  --mcp.config '{"server": {"transport": "http", "address": "127.0.0.1:9912", "allow_unauthenticated": true, "max_concurrent_requests": 8, "request_timeout": "2m"}}'
+```
+
+- Batas ini berlaku untuk pekerjaan backend (kueri, penemuan, panggilan registri, dan panggilan kredensial) dan digunakan bersama oleh semua klien proses.  `server_info` tidak melakukan pekerjaan backend dan tidak pernah dibatasi.
+- `max_concurrent_requests` membatasi jumlah panggilan yang sedang berlangsung; panggilan berikutnya masuk antrean.  `request_timeout` adalah anggaran waktu untuk satu panggilan, termasuk waktu tunggu di antrean, jadi tetapkan keduanya: tanpa batas waktu, panggilan yang mengantre menunggu hingga kliennya menyerah.
+- Panggilan yang ditolak oleh [mode](#server-modes), atau yang sedang menunggu persetujuan pengguna, tidak menempati slot dan tidak menghabiskan anggaran waktunya.
+- Kedua hasil tersebut adalah error alat yang menyebutkan pengaturan terkait dan ditulis ke log audit.  `server busy` berarti panggilan tidak pernah dijalankan dan aman untuk dicoba lagi.  Panggilan mutasi atau siklus hidup yang melewati batas waktu mungkin sudah berdampak di provider, jadi periksa statusnya sebelum mencoba lagi.
+- Pilih `request_timeout` di atas panggilan paling lambat yang Anda perkirakan; panggilan yang melampauinya dibatalkan.  Eksekusi IaC native yang panjang dapat berjalan sebagai [tugas](#tasks), yang memiliki batas waktunya sendiri.
+
 * * *
 
 ### Pemuatan (ulang) kredensial (`--env.file` + `reload_credentials`) {#credential-resourcing---envfile--reload_credentials}
@@ -230,7 +274,7 @@ Blok lingkungan suatu proses bersifat tetap sejak proses tersebut dibuat.  Hal i
 - Server MCP `stdio` yang dijalankan oleh klien desktop (Claude Desktop, Cursor, dll.) tanpa variabel lingkungan kredensial tidak akan pernah dapat melihatnya - klien meneruskan lingkungannya sendiri ke subproses.
 - Kredensial berumur pendek yang dirotasi tidak pernah sampai ke sesi server yang berjalan lama.
 
-Flag `--env.file` menjembatani kedua celah tersebut dengan menunjuk file bergaya dotenv yang berfungsi sebagai penyimpanan kredensial yang dapat diubah:
+Flag `--env.file` menjembatani kedua celah tersebut dengan menunjuk file kredensial yang berfungsi sebagai penyimpanan kredensial yang dapat diubah:
 
 ```bash
 stackql mcp --mcp.server.type=stdio --env.file /path/to/stackql-credentials.env
@@ -241,18 +285,26 @@ stackql mcp --mcp.server.type=stdio --env.file /path/to/stackql-credentials.env
 File ini dimuat ke lingkungan proses saat dimulai untuk setiap titik masuk (`exec`, `shell`, `srv`, `registry`, `mcp`):
 
 - Jika flag kosong atau tidak ditetapkan, tidak ada yang terjadi - kredensial di-resolve secara tertunda dari lingkungan proses pada saat permintaan, persis seperti perilaku sebelumnya.
-- File yang tidak ada di jalur yang diberikan ditoleransi dan tidak melakukan apa pun (file dapat dibuat kemudian).
-- File yang formatnya salah atau tidak dapat dibaca menyebabkan kegagalan fatal saat dimulai.
+- File yang tidak ada dibuat saat dimulai, dalam keadaan kosong dan dalam format yang dipilih oleh sufiksnya (mode `0600` di Unix, termasuk direktori induk), sehingga instalasi terpaket dapat meneruskan flag ini tanpa syarat.  File yang sudah ada tidak pernah diubah.
+- File yang formatnya salah atau tidak dapat dibaca menyebabkan kegagalan fatal saat dimulai.  Dalam file dotenv, baris yang tidak kosong, bukan komentar, dan tidak memiliki `=` menghentikan proses mulai dengan `expected KEY=VALUE on line N` (rilis hingga `v1.0.888` melewatinya).
 - Hanya kunci dengan nilai yang tidak kosong yang ditetapkan; variabel lingkungan proses yang sudah ada **akan** ditimpa (file adalah sumber kebenaran); tidak ada yang pernah dihapus.
 - Flag ini hanya tersedia di baris perintah - flag ini tidak dibaca dari `.stackqlrc`.
 
-Format file adalah satu `KEY=VALUE` per baris.  Komentar `#`, baris kosong, prefiks `export ` opsional, tanda kutip tunggal atau ganda opsional di sekitar nilai, dan akhir baris CRLF semuanya ditoleransi:
+Format dipilih berdasarkan sufiks file.  File yang berakhiran `.toml`, `.yaml`, `.yml`, atau `.json` harus berisi satu pemetaan datar dari kunci string ke nilai skalar (`null` terstruktur menjadi teks `null`); format terstruktur tersedia mulai StackQL `v1.1.959`.  Sufiks lainnya dibaca sebagai dotenv, satu `KEY=VALUE` per baris, dengan komentar `#`, baris kosong, prefiks `export ` opsional, tanda kutip tunggal atau ganda opsional di sekitar nilai, dan akhir baris CRLF semuanya ditoleransi:
 
 ```bash
 # stackql-credentials.env
 export OKTA_SECRET_KEY="00abc...xyz"
 STACKQL_GITHUB_USERNAME=myuser
 STACKQL_GITHUB_PASSWORD='ghp_mytoken'
+```
+
+Kredensial yang sama dalam YAML, di file bernama `stackql-credentials.yaml`:
+
+```yaml
+OKTA_SECRET_KEY: "00abc...xyz"
+STACKQL_GITHUB_USERNAME: myuser
+STACKQL_GITHUB_PASSWORD: ghp_mytoken
 ```
 
 #### `reload_credentials` {#reload_credentials}
@@ -289,7 +341,7 @@ stackql mcp \
 
 :::info[Autentikasi server wajib]
 
-Melayani tanpa token memerlukan aktivasi eksplisit: tetapkan `"allow_unauthenticated": true` di `server`.  Tanpa salah satu dari kedua kunci tersebut, server keluar saat dimulai dengan pesan yang menyebutkan keduanya; server juga keluar jika variabel token tidak ditetapkan atau kosong.  Mulai rilis `v0.12.742`, Anda harus menambahkan `auth_token_env_var` atau `"allow_unauthenticated": true` ke `server` saat menggunakan transport `http`.
+Melayani tanpa autentikasi klien memerlukan aktivasi eksplisit: tetapkan `"allow_unauthenticated": true` di `server`.  Tanpa `auth_token_env_var`, [`oauth`](#oauth-jwt-authentication), atau `allow_unauthenticated`, server keluar saat dimulai dengan pesan yang menyebutkan `auth_token_env_var` dan `allow_unauthenticated`; server juga keluar jika variabel token tidak ditetapkan atau kosong.  Mulai rilis `v0.12.742`, Anda harus menambahkan salah satunya ke `server` saat menggunakan transport `http`.
 
 :::
 
@@ -297,11 +349,61 @@ TLS (`tls_cert_file` / `tls_key_file`) mengenkripsi transport tetapi tidak menga
 
 Mulai `v1.0`, menjalankan server dengan [`--access.config`](/command-line-usage/access-management) mengganti gerbang token bersama dengan autentikasi per pemanggil: setiap permintaan HTTPS diverifikasi dengan skema JWT, bearer statis, atau mutual TLS yang dikonfigurasi dan diotorisasi berdasarkan aturan kebijakan.  Dalam hal ini, TLS server wajib, autentikasi `local_os` ditolak melalui HTTP, dan permintaan tanpa kredensial tidak pernah beralih ke token lingkungan server.  Manajemen akses tidak tersedia dengan tipe server `reverse_proxy`.
 
+#### Autentikasi JWT OAuth {#oauth-jwt-authentication}
+
+:::note
+
+`server.oauth` tersedia mulai StackQL `v1.1.959`.
+
+:::
+
+`server.oauth` menjadikan transport HTTP sebagai server sumber daya OAuth: setiap permintaan MCP harus menyertakan JWT bertanda tangan, yang diterbitkan oleh server otorisasi eksternal tepercaya, dalam header `Authorization: Bearer`.  StackQL hanya memverifikasi token; StackQL tidak memperoleh token atau bertindak sebagai server otorisasi.  Setiap kunci kecuali `jwks_ca_file`, `cache_ttl`, dan `clock_skew` wajib diisi:
+
+```yaml
+server:
+  transport: http
+  address: 127.0.0.1:9912
+  tls_cert_file: /etc/stackql/server_cert.pem
+  tls_key_file: /etc/stackql/server_key.pem
+  oauth:
+    issuer: https://auth.example.com/
+    audience: https://mcp.example.com/
+    resource: https://mcp.example.com/
+    jwks_url: https://auth.example.com/.well-known/jwks.json
+    # jwks_ca_file: /etc/stackql/oauth-issuer-ca.pem
+    metadata_url: https://mcp.example.com/.well-known/oauth-protected-resource
+    scopes: [stackql:query]
+    algorithms: [RS256]
+    cache_ttl: 5m
+    clock_skew: 30s
+```
+
+| Kunci | Deskripsi |
+|--|--|
+|`issuer`|Klaim `iss` yang diharapkan.|
+|`audience`|Klaim `aud` yang diharapkan.|
+|`resource`|URI sumber daya terlindungi yang dipublikasikan dalam metadata sumber daya.|
+|`jwks_url`|Lokasi tempat server otorisasi memublikasikan kunci penandatanganannya.  Pengalihan tidak diikuti.|
+|`jwks_ca_file`|Bundle CA PEM opsional untuk server otorisasi privat; root kepercayaan sistem digunakan jika dihilangkan.|
+|`metadata_url`|URL dokumen metadata sumber daya terlindungi.  Jalurnya, yang tidak boleh berupa root, disajikan tanpa kredensial.|
+|`scopes`|Cakupan yang harus dibawa oleh setiap token.|
+|`algorithms`|Algoritma penandatanganan yang diterima, misalnya `RS256`.  Kunci RSA harus berukuran 2048 hingga 4096 bit.|
+|`cache_ttl`|Lama kunci penandatanganan yang diambil disimpan dalam cache (dibatasi).|
+|`clock_skew`|Toleransi yang diterapkan pada klaim waktu token (dibatasi).|
+
+<br/>
+
+- Token harus membawa penerbit dan audiens yang dikonfigurasi, waktu kedaluwarsa, dan setiap cakupan yang dikonfigurasi.  URL penerbit, JWKS, sumber daya, dan metadata semuanya harus HTTPS.
+- ID kunci yang tidak dikenal memperbarui cache kunci paling banyak sekali per detik, jadi publikasikan kunci pengganti sebelum menghentikan kunci lama.
+- Respons JWKS yang tidak tersedia atau tidak valid gagal secara tertutup sebagai error server; token yang tidak valid menerima penolakan autentikasi.
+- `oauth` hanya didukung dengan `transport: http` dan tidak dapat digabungkan dengan `auth_token_env_var`, `allow_unauthenticated`, atau autentikasi sertifikat klien.  Layani endpoint melalui HTTPS, termasuk saat TLS diterminasi di reverse proxy tepercaya.
+- Introspeksi token opaque, pencabutan langsung, serta token akses yang terikat DPoP atau mTLS tidak didukung.  Tanpa `oauth`, token bearer yang dibagikan sebelumnya dan `stdio` berperilaku seperti sebelumnya.
+
 * * *
 
 ### Mode server {#server-modes}
 
-`server.mode` memilih salah satu dari empat kontrak keamanan.  Keempatnya mengizinkan `SELECT` dan pembacaan metadata; perbedaannya terletak pada cara menangani mutasi dan operasi siklus hidup.
+`server.mode` memilih salah satu dari empat kontrak keamanan.  Keempatnya mengizinkan pembacaan metadata dan pernyataan `SELECT` yang diklasifikasikan sebagai hanya baca; perbedaannya terletak pada cara menangani mutasi, operasi siklus hidup, dan pernyataan yang efeknya tidak dapat diklasifikasikan.
 
 | Mode | `SELECT` / metadata | `INSERT` / `UPDATE` / `REPLACE` | `DELETE` | `EXEC` (siklus hidup) |
 |--|--|--|--|--|
@@ -330,6 +432,14 @@ Mulai `v1.0`, [`run_select_query`](/mcp/run_select_query) menolak `INSERT`, `UPD
 Mulai rilis `v0.12.742`, payload yang berisi beberapa pernyataan dikendalikan berdasarkan pernyataan dengan hak istimewa tertinggi di dalamnya di semua mode, sehingga `SELECT 1; DELETE ...` diperlakukan sebagai `DELETE` dan catatan audit membawa `query_class` `mutation_delete`.  `validate_select_query` hanya menerima tepat satu pernyataan.
 
 :::
+
+#### Klasifikasi pernyataan {#statement-classification}
+
+Gerbang mengklasifikasikan SQL dari pernyataan yang sudah diurai, dengan mengikuti subkueri, `EXEC` bersarang, dan ekspresi tabel umum yang didefinisikan dalam pernyataan yang sama.  Mulai `v1.1.959`, pernyataan yang efeknya tidak dapat dipastikan diklasifikasikan sebagai `unknown`: `SELECT` yang menyebutkan relasi tanpa provider (`ec2.instances` setelah `USE aws`, atau nama tanpa kualifikasi yang bukan CTE dari pernyataan yang sama), kueri `WITH RECURSIVE`, `SELECT` atau `WITH` yang tidak dapat diurai, dan kata kunci awal pernyataan lain apa pun yang tidak dikenali gerbang, termasuk `SET` dan `UNSET`.  `read_only` menolak pernyataan `unknown`, `safe` dan `delete_safe` meminta persetujuan, dan `full_access` mengizinkannya.  Gunakan nama `provider.service.resource` yang sepenuhnya memenuhi syarat untuk operasi baca biasa, dan perkirakan bahwa batch yang diawali dengan `SET` (misalnya [sesi provider](/getting-started/provider-sessions) yang dikonfigurasi dalam panggilan yang sama) memerlukan persetujuan di luar `full_access`.
+
+Pernyataan [IaC native](/getting-started/native-iac) dikendalikan berdasarkan verba SQL-nya: `INSERT INTO stackql_preview.iac.run`, `INSERT INTO stackql_preview.iac.plan`, dan `UPDATE stackql_preview.iac.recover` adalah `mutation_create`, `DELETE FROM stackql_preview.iac.run` adalah `mutation_delete`, dan `SELECT` pada `stackql_preview.iac.plan` atau `stackql_preview.iac.ledger` adalah operasi baca.
+
+Klasifikasi bukan analisis efek yang lengkap.  Nama yang sepenuhnya memenuhi syarat tetap dapat di-resolve menjadi tampilan, alias provider, atau substitusi variabel sesi yang efeknya tidak dapat dilihat oleh gerbang, jadi jangan hanya mengandalkan `read_only` sebagai batas keamanan untuk efek cloud: batasi juga alat yang dipublikasikan dan kredensial provider.
 
 #### Perubahan perilaku mode default {#default-mode-behaviour-change}
 
@@ -373,9 +483,10 @@ Setiap panggilan alat menulis satu catatan ke tujuan audit yang dikonfigurasi, d
 |`decision`|`allow` / `refuse_immediate` / `needs_approval_accepted` / `needs_approval_declined` / `needs_approval_cancelled` / `needs_approval_unavailable`.|
 |`query_class`|`select` / `mutation_create` / `mutation_delete` / `lifecycle` / `unknown`.  Untuk payload yang berisi beberapa pernyataan, kelas dari pernyataan dengan hak istimewa tertinggi.|
 |`sql`|String SQL untuk alat kueri (`run_select_query`, `run_mutation_query`, `run_lifecycle_operation`, `validate_select_query`).|
-|`args`|Field hierarki untuk alat metadata (`list_*`, `describe_method`); SQL + `row_limit` untuk alat kueri.|
+|`args`|Field hierarki untuk alat metadata (`list_*`, `describe_method`); SQL + `row_limit` untuk alat kueri.  Untuk [`attach_policy_document`](/mcp/attach_policy_document), hanya nama, tipe media, ukuran, dan hash dokumen, tidak pernah kontennya.|
 |`duration_ms`|Durasi waktu jam dinding dari gerbang + handler.|
 |`error`|Pesan error jika alat mengalami error atau ditolak.|
+|`task_id`, `task_status`|Untuk panggilan yang berjalan sebagai [tugas](#tasks): ID tugas, dengan `working` pada catatan keputusan yang ditulis saat tugas dimulai dan status akhir pada catatan yang ditulis saat tugas selesai.|
 
 <br />
 
@@ -504,16 +615,17 @@ Klik nama alat mana pun untuk membuka halaman referensi lengkapnya, termasuk inp
 |[`list_services`](/mcp/list_services)|Tabel|Layanan di bawah sebuah provider.|`provider`|
 |[`list_resources`](/mcp/list_resources)|Tabel|Sumber daya di bawah `provider`.`service`.|`provider`, `service`|
 |[`list_methods`](/mcp/list_methods)|Tabel|Metode akses (operasi HTTP) untuk sebuah sumber daya, beserta kata kerja SQL yang dipetakan ke masing-masing metode dan parameter wajibnya.  Panggil sebelum menulis kueri apa pun - dari sinilah parameter `WHERE` yang wajib disimpulkan.|`provider`, `service`, `resource`|
-|[`describe_method`](/mcp/describe_method)|KV|Kontrak I/O lengkap untuk satu metode (selalu EXTENDED): input wajib dan opsional, serta field output yang dapat dirujuk oleh `SELECT`.|`provider`, `service`, `resource`, `method`|
+|[`describe_method`](/mcp/describe_method)|KV|Kontrak I/O bertipe untuk satu metode: input wajib dan opsional, serta field output yang dapat dirujuk oleh `SELECT`.  Skema bersarang diperluas satu tingkat secara default; `depth` dan `path` menelusuri lebih dalam.|`provider`, `service`, `resource`, `method`, `depth?`, `path?`, `descriptions?`, `param_type?`, `include_global?`|
 |[`query_library_search`](/mcp/query_library_search)|Tabel|Menemukan template kueri terkurasi berdasarkan maksud dalam bahasa alami. Hanya baca; entri mutasi memerlukan aktivasi eksplisit dan dikecualikan dalam mode `read_only`.|`intent`, `provider?`, `service?`, `tags?`, `include_mutations?`, `limit?`|
 |[`query_library_get`](/mcp/query_library_get)|KV|Mengambil template beserta deklarasi parameternya. Dengan `params` yang tidak kosong, memvalidasi nilai dan mengembalikan SQL yang telah dirender beserta `next_tool`, tanpa menjalankannya.|`id`, `params?`|
 |[`validate_select_query`](/mcp/validate_select_query)|KV|Mengurai dan merencanakan satu `SELECT` tanpa menjalankannya.  Mengembalikan `{valid, errors}`.  Hanya `SELECT`; tepat satu pernyataan.|`sql`|
-|[`run_select_query`](/mcp/run_select_query)|Tabel|Menjalankan `SELECT`.  Mengembalikan `{rows}`.  Hanya membaca.|`sql`, `row_limit?`|
-|[`run_mutation_query`](/mcp/run_mutation_query)|KV|Menjalankan `INSERT`/`UPDATE`/`REPLACE`/`DELETE` terhadap provider.  **Efek samping nyata.** Mengembalikan `{messages, timestamp}`.  Dikendalikan oleh [mode](#server-modes) server.|`sql`|
-|[`run_lifecycle_operation`](/mcp/run_lifecycle_operation)|KV|Menjalankan operasi siklus hidup `EXEC` stackql.  Mengembalikan `{messages, timestamp}`.  Dikendalikan oleh [mode](#server-modes) server.|`sql`|
+|[`run_select_query`](/mcp/run_select_query)|Tabel|Menjalankan `SELECT`.  Mengembalikan `{rows}`, ditambah `{messages}` jika mesin melaporkan pesan per pernyataan seperti 404 dari provider.  Hanya membaca.|`sql`, `row_limit?`|
+|[`run_mutation_query`](/mcp/run_mutation_query)|KV|Menjalankan `INSERT`/`UPDATE`/`REPLACE`/`DELETE` terhadap provider.  **Efek samping nyata.** Mengembalikan `{messages, timestamp}`, ditambah `rows` jika pernyataan mengembalikan hasil (misalnya dengan `RETURNING`).  Dikendalikan oleh [mode](#server-modes) server.|`sql`|
+|[`run_lifecycle_operation`](/mcp/run_lifecycle_operation)|KV|Menjalankan operasi siklus hidup `EXEC` stackql.  Mengembalikan `{messages, timestamp}`, ditambah `rows` jika pernyataan mengembalikan hasil.  Dikendalikan oleh [mode](#server-modes) server.|`sql`|
 |[`list_registry`](/mcp/list_registry)|Tabel|Provider (beserta versinya) yang tersedia di registri yang dikonfigurasi.  Berbeda dari `list_providers`, yang hanya mencantumkan provider yang sudah diunduh.|`provider?`|
 |[`pull_provider`](/mcp/pull_provider)|KV|Menginstal satu provider dari registri ke cache lokal.  Hanya memengaruhi status cache lokal - tidak ada efek pada bidang kontrol atau bidang data cloud.|`provider`, `version?`|
-|[`reload_credentials`](/mcp/reload_credentials)|Tabel|Memuat ulang kredensial dari file dotenv `--env.file` ke lingkungan proses dan melaporkan status resolusi per provider (`ok`, `unresolved`, `not_checked`).  Tidak pernah mengembalikan nilai rahasia.  Diizinkan di semua mode.|`provider?`|
+|[`reload_credentials`](/mcp/reload_credentials)|Tabel|Memuat ulang kredensial dari file `--env.file` ke lingkungan proses dan melaporkan status resolusi per provider (`ok`, `unresolved`, `not_checked`).  Tidak pernah mengembalikan nilai rahasia.  Diizinkan di semua mode.|`provider?`|
+|[`attach_policy_document`](/mcp/attach_policy_document)|Teks + tautan sumber daya|Hanya dipublikasikan jika [ekstensi file](#file-uploads) diaktifkan.  Menerima satu dokumen kebijakan atau kepatuhan secara inline dan menyediakannya sebagai sumber daya `stackql://policies/<id>`.  Hanya memori server.  Diizinkan di semua mode.|`document`, `label?`|
 
 Gunakan `query_library_search` sebelum menulis SQL dari awal, lalu gunakan `query_library_get` untuk memeriksa dan merender template yang cocok. Alat kueri juga menerima `source` opsional yang berisi ID entri library hanya untuk atribusi; eksekusi tetap tunduk pada mode server dan kebijakan persetujuan yang biasa.
 
@@ -537,6 +649,100 @@ Tujuh prompt dipublikasikan, tergantung pada daftar izin `enabled_prompts` yang 
 |`public_exposure_scan`|Pemindaian sumber daya yang dapat dijangkau dari internet (penyimpanan publik, grup keamanan terbuka, alamat IP publik, endpoint database publik, layanan Kubernetes yang terekspos); mengembalikan tabel eksposur yang diprioritaskan.|
 |`create_deploy_stack`|Memandu pengguna membuat stack `stackql-deploy` (manifest dan file sumber daya `.iql`) dengan kueri yang diuji secara langsung.  Mutasi dirender untuk `stackql-deploy`, tidak pernah dijalankan.|
 
+### Sumber daya MCP yang tersedia {#available-mcp-resources}
+
+Empat dokumen referensi disajikan melalui `resources/list` dan `resources/read`, tergantung pada daftar izin `enabled_resources`.
+
+| Sumber daya | URI | Deskripsi |
+|--|--|--|
+|`stackql_scope_discovery`|`stackql://docs/scope_discovery`|Cara menemukan cakupan pemindaian audit per cloud (region, proyek, langganan), dengan entri Query Library yang berisi kueri yang telah diuji.|
+|`stackql_server_instructions`|`stackql://docs/instructions`|Instruksi server, identik dengan payload `initialize`, untuk klien yang tidak meneruskan instruksi tersebut ke model.|
+|`stackql_audit_rubric`|`stackql://docs/audit_rubric`|Definisi tingkat keparahan, penyimpangan, dan tingkat keyakinan penghapusan yang digunakan bersama oleh prompt audit, sehingga laporannya tetap dapat dibandingkan.|
+|`stackql_deploy_stack_authoring`|`stackql://docs/deploy_stack_authoring`|Cara menyusun stack `stackql-deploy`, digunakan oleh prompt `create_deploy_stack`.|
+
+<br/>
+
+Dengan [ekstensi file](#file-uploads) yang diaktifkan, dokumen yang dilampirkan dengan `attach_policy_document` juga dapat dibaca sebagai `stackql://policies/<id>`, dan dengan [ekstensi skill](#skills) yang diaktifkan, file skill dapat dibaca melalui template sumber daya `skill://{+path}`.
+
+* * *
+
+### Ekstensi MCP {#mcp-extensions}
+
+:::note
+
+Ekstensi MCP tersedia mulai StackQL `v1.1.975`.
+
+:::
+
+Server mengimplementasikan tiga ekstensi MCP.  Masing-masing nonaktif secara default dan diaktifkan di blok `server.extensions` pada `--mcp.config`.  Jika ketiganya nonaktif, kemampuan yang dinyatakan, daftar alat, prompt, dan sumber daya, serta setiap hasil sama seperti tanpa blok tersebut, sehingga klien tanpa dukungan ekstensi tidak terpengaruh.
+
+```json
+{"server": {"extensions": {
+  "skills": {"enabled": false, "enabled_skills": []},
+  "tasks":  {"enabled": false, "timeout": "30m", "retention": "1h", "poll_interval": "5s"},
+  "files":  {"enabled": false, "max_inline_bytes": 1048576}
+}}}
+```
+
+| Kunci | Default | Deskripsi |
+|--|--|--|
+|`skills.enabled`|`false`|Menyajikan skill yang tersemat melalui ekstensi skill.|
+|`skills.enabled_skills`|semua|Daftar izin nama skill, seperti `enabled_prompts`.|
+|`tasks.enabled`|`false`|Menjalankan panggilan IaC native yang panjang dari `run_mutation_query` sebagai tugas untuk klien yang menyatakan ekstensi tersebut.|
+|`tasks.timeout`|`30m`|Waktu jam dinding untuk pekerjaan backend satu tugas; menggantikan `server.request_timeout` untuk tugas.|
+|`tasks.retention`|`1h`|Berapa lama tugas yang sudah selesai tetap dapat dibaca.|
+|`tasks.poll_interval`|`5s`|Interval polling yang dinyatakan.|
+|`files.enabled`|`false`|Menyatakan transfer file inline dan memublikasikan alat `attach_policy_document`.|
+|`files.max_inline_bytes`|`1048576`|Ukuran file terbesar yang diterima, dalam byte; maksimal 2 MiB, yang menjaga file yang dikodekan tetap di dalam batas permintaan HTTP 4 MiB.|
+
+<br/>
+
+Ekstensi yang diaktifkan dinyatakan di bawah `capabilities.extensions` dalam hasil `server/discover` dan `initialize`.  Klien menyatakan ekstensi yang didukungnya dalam kemampuan kliennya (per permintaan pada `2026-07-28`, dalam `initialize` pada revisi yang lebih lama).  Server mengimplementasikan revisi awal setiap ekstensi, sehingga deklarasi klien yang membawa field `revision` diperlakukan sebagai tidak dinyatakan.  `stdio` melayani setiap revisi protokol; pada Streamable HTTP, layani klien `2026-07-28` dengan `"stateless": true`, karena server dengan status menegosiasikan revisi klien tersebut turun ke `2025-11-25`, dan pada revisi itu hanya klien yang menyatakan ekstensi dalam `initialize` yang menggunakannya.
+
+#### Skill {#skills}
+
+Ekstensi skill (`io.modelcontextprotocol/skills`) menyajikan dua skill yang tersemat di biner: `stackql-deploy`, untuk menyusun stack [stackql-deploy](https://stackql-deploy.io/) dengan kueri yang diuji secara langsung, dan `stackql-iac`, untuk pernyataan SQL [IaC native](/getting-started/native-iac).
+
+```bash
+stackql mcp --mcp.server.type=stdio \
+  --mcp.config '{"server": {"transport": "stdio", "extensions": {"skills": {"enabled": true}}}}'
+```
+
+- `skills/list` mengembalikan setiap skill yang diaktifkan sebagai satu entri lengkap: URI skill (`skill://<name>/SKILL.md`), front matter YAML, dan manifes file skill tersebut, masing-masing dengan hash `sha256:` dan ukuran byte yang disajikan.
+- `skills/get` menerima `{"uri": ...}` dan mengembalikan entri skill tersebut; URI yang tidak dikenal menghasilkan error `-32602`.
+- File skill dibaca dengan `resources/read` melalui template sumber daya `skill://{+path}`, sehingga `resources/list` tidak berubah.
+
+Claude Code memuat skill dari server MCP mulai versi 2.1.331, pada revisi protokol `2026-07-28`.
+
+#### Tugas {#tasks}
+
+Tanpa ekstensi ini, penyelarasan IaC yang panjang akan terpotong oleh `server.request_timeout`.  Dengan ekstensi tugas (`io.modelcontextprotocol/tasks`) yang diaktifkan, `tools/call` menjadi tugas hanya jika permintaan menyatakan ekstensi tersebut, alatnya adalah `run_mutation_query`, dan SQL yang dikirim berupa satu `INSERT` atau `DELETE` pada `stackql_preview.iac.run` atau `INSERT` pada `stackql_preview.iac.plan`.  Semua panggilan lain tetap sinkron.
+
+```bash
+stackql mcp --mcp.server.type=stdio --preview '{"unstable":true}' \
+  --mcp.config '{"server": {"transport": "stdio", "mode": "safe", "extensions": {"tasks": {"enabled": true, "timeout": "45m"}}}}'
+```
+
+- Gerbang mode, termasuk alur bolak-balik persetujuan, diselesaikan terlebih dahulu; hanya panggilan yang diizinkan untuk berjalan yang menjadi tugas.
+- Panggilan mengembalikan tugas (`resultType: "task"`, `taskId`, `status: "working"`, interval polling, dan masa berlaku sebesar batas waktu ditambah periode retensi).  Pekerjaan berjalan di latar belakang melalui slot konkurensi yang sama dengan panggilan sinkron, dengan `tasks.timeout` sebagai pengganti `server.request_timeout`.
+- `tasks/get` mengembalikan tugas; tugas `completed` membawa hasil yang sama dengan yang akan dikembalikan oleh panggilan sinkron, termasuk error alat dari provider atau SQL.  Tugas hanya berstatus `failed` untuk error protokol, kesalahan internal, atau kegagalan penulisan audit dalam [mode kegagalan](#failure-modes) yang ketat.
+- `tasks/cancel` dikonfirmasi dan dicatat tetapi tidak menghentikan eksekusi, karena menghentikan penyelarasan di tengah jalan dapat meninggalkan deployment parsial.  `tasks/update` mengonfirmasi tugas yang dikenal.  `tasks/list`, `tasks/result`, dan notifikasi tugas tidak diimplementasikan.
+- Tugas menjadi milik pemanggil yang membuatnya (subjek OAuth, klien token bearer, atau proses `stdio`); tugas milik pemanggil lain, atau tugas yang tidak dikenal atau kedaluwarsa, menghasilkan error `-32602`.
+- Tugas disimpan di memori: tugas tidak bertahan setelah server dimulai ulang dan tidak dibagikan di antara instance HTTP, sehingga deployment HTTP multi-instance tidak mendukungnya.
+
+Claude Code menjalankan tugas MCP mulai CLI versi 2.1.304, dalam percakapan utama.
+
+#### Unggahan file {#file-uploads}
+
+Ekstensi file (`io.modelcontextprotocol/files`) hanya diimplementasikan untuk transfer inline: ekstensi ini dinyatakan dengan `maxInlineBytes` dan tanpa target unggahan, sehingga klien mengirim file yang dikodekan base64 di dalam panggilan alat.  Mengaktifkannya memublikasikan satu alat tambahan, [`attach_policy_document`](/mcp/attach_policy_document), yang menyimpan dokumen kebijakan atau kepatuhan (kebijakan OPA/Rego, kumpulan kontrol, atau dokumen GRC lain sebagai teks UTF-8) di memori server dan menyediakannya sebagai `stackql://policies/<id>`.
+
+```bash
+stackql mcp --mcp.server.type=stdio \
+  --mcp.config '{"server": {"transport": "stdio", "extensions": {"files": {"enabled": true}}}}'
+```
+
+Claude hanya mentransfer file untuk konektor yang tercantum di Connector Directory dengan host penyimpanan yang disetujui, sehingga server StackQL yang dijalankan secara lokal belum menerima file dari Claude.
+
 * * *
 
 ### Flag {#flags}
@@ -547,7 +753,7 @@ Tujuh prompt dipublikasikan, tergantung pada daftar izin `enabled_prompts` yang 
 |`--mcp.config`|Objek konfigurasi JSON untuk server MCP.  YAML juga diterima.|
 |`--mcp.log.format`|Pengodean log audit: `jsonl` (default) atau `otel` (catatan log OTLP/JSON OpenTelemetry).  Mengganti nilai `server.audit.format`.  Lihat [Format log](#log-format).|
 |`--mcp.protocol.version`|Revisi protokol terbaru yang dinyatakan: `auto` (default), `2026-07-28`, atau revisi yang lebih lama seperti `2025-11-25`.  Lihat [Mengunci revisi](#pinning-the-revision).|
-|`--env.file`|File kredensial bergaya dotenv yang dimuat saat dimulai dan dimuat ulang sesuai permintaan oleh alat `reload_credentials`.  Lihat [Pemuatan (ulang) kredensial](#credential-resourcing---envfile--reload_credentials).|
+|`--env.file`|File kredensial (dotenv, atau TOML, YAML, atau JSON berdasarkan sufiks) yang dimuat saat dimulai dan dimuat ulang sesuai permintaan oleh alat `reload_credentials`.  Lihat [Pemuatan (ulang) kredensial](#credential-resourcing---envfile--reload_credentials).|
 |`--pgsrv.port`|Port TCP untuk server protokol komunikasi PostgreSQL (digunakan dengan `stackql srv`).|
 |`-h`, `--help`|Menampilkan informasi bantuan.|
 |`-v`, `--verbose`|Menjalankan dalam mode verbose dengan output tambahan.|
@@ -558,7 +764,7 @@ Tujuh prompt dipublikasikan, tergantung pada daftar izin `enabled_prompts` yang 
 
 :::info
 
-Anda perlu menetapkan variabel lingkungan yang diperlukan untuk autentikasi provider sebelum memulai server MCP, atau menunjuk file kredensial bergaya dotenv dengan [`--env.file`](#credential-resourcing---envfile--reload_credentials).  Lihat [Menggunakan provider](/getting-started/using-a-provider) untuk informasi selengkapnya.
+Anda perlu menetapkan variabel lingkungan yang diperlukan untuk autentikasi provider sebelum memulai server MCP, atau menunjuk file kredensial dengan [`--env.file`](#credential-resourcing---envfile--reload_credentials).  Lihat [Menggunakan provider](/getting-started/using-a-provider) untuk informasi selengkapnya.
 
 :::
 
@@ -839,7 +1045,8 @@ Secara terpisah, terkait keamanan:
 - Kunci server pada `mode: read_only` untuk agen inventaris atau analitik yang tidak boleh melakukan operasi tulis.
 - Kunci server pada `mode: delete_safe` jika Anda menginginkan kebebasan membuat/memperbarui tetapi ingin ada manusia yang terlibat untuk operasi destruktif.
 - Gunakan `mode: full_access` hanya untuk pipeline otomatisasi tepercaya, dan hanya bersama log audit yang ditinjau oleh seseorang.
-- Tetapkan `server.auth_token_env_var` pada listener HTTP mana pun yang dapat dijangkau oleh proses atau host lain; `allow_unauthenticated` ditujukan untuk pengembangan lokal.  TLS saja tidak mengautentikasi klien.
+- Tetapkan `server.auth_token_env_var` atau `server.oauth` pada listener HTTP mana pun yang dapat dijangkau oleh proses atau host lain; `allow_unauthenticated` ditujukan untuk pengembangan lokal.  TLS saja tidak mengautentikasi klien.
+- Tetapkan `server.request_timeout` di atas panggilan paling lambat yang Anda perkirakan, dan aktifkan [tugas](#tasks) untuk eksekusi IaC native yang panjang.
 
 :::caution
 

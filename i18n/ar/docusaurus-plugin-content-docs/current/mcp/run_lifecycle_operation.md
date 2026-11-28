@@ -51,7 +51,7 @@ image: "/img/stackql-featured-image.png"
 
 | أداة العرض | الشكل |
 |--|--|
-| KV | `{messages: [...], timestamp}` |
+| KV | `{messages: [...], timestamp}`؛ ومن الإصدار `v1.1.975`، بالإضافة إلى `rows` عندما تعيد الجملة نتائج |
 
 * * *
 

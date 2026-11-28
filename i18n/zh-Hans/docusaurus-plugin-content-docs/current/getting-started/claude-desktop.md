@@ -174,7 +174,7 @@ AWS_SECRET_ACCESS_KEY=your-aws-secret-access-key
 这种方式优于 `env` 块的原因：
 
 - 对 `env` 块的更改需要完全重启 Claude Desktop（包括退出托盘图标）后，MCP 子进程才能看到；而在 Windows 上，`setx` 写入的是注册表，永远不会到达正在运行的 Desktop 进程。
-- `--env.file` 指定的文件可以随时创建或轮换，服务器启动时它甚至不必存在；让智能体运行 [`reload_credentials`](/mcp/reload_credentials) 即可获取更改，无需任何重启。
+- `--env.file` 指定的文件可以随时编辑或轮换，如果服务器启动时它不存在，服务器会创建一个空文件；让智能体运行 [`reload_credentials`](/mcp/reload_credentials) 即可获取更改，无需任何重启。
 
 :::note
 

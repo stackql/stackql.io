@@ -8,6 +8,8 @@ faq:
     answer: 只需要您所執行作業的權限。對於唯讀的資源清單和稽核查詢，AWS 受管的 ReadOnlyAccess 政策（或範圍更小的自訂政策）就已足夠。INSERT、UPDATE、DELETE 和 EXEC 作業需要目標服務上對應的寫入權限。
   - question: StackQL 支援臨時 AWS 憑證嗎？
     answer: 支援。由 sts assume-role 核發或在 AWS CloudShell 中自動提供的憑證，只要在啟動 StackQL 之前設定包括工作階段權杖在內的標準環境變數即可使用。
+  - question: StackQL 可以自行擔任 IAM 角色嗎？
+    answer: 可以，從 StackQL v1.1.959 起。在 --auth 設定中使用 aws_assume_role 驗證類型並提供角色 ARN 時，StackQL 會以基礎憑證呼叫 STS AssumeRole，以取得的臨時憑證簽署 Provider 要求，並在這些憑證到期前重新整理。
   - question: 可以在同一個工作階段中同時向 AWS 和其他 Provider 驗證嗎？
     answer: 可以。每個 Provider 都會讀取自己的環境變數，因此同時匯出 AWS、GitHub 和 Azure 憑證，即可在單一 shell 或伺服器工作階段中進行跨 Provider 的查詢和聯結。
 ---
@@ -48,6 +50,29 @@ WHERE region = 'us-east-1';
 ```
 
 傳回成功的結果集即確認驗證成功。請注意，AWS 查詢需要在 `WHERE` 子句中加入 `region` 述詞，這是路由參數，而不是憑證設定。
+
+## 擔任角色 {#assume-a-role}
+
+從 StackQL `v1.1.959` 起，StackQL 可以自行擔任 IAM 角色。在 `--auth` 設定中將 Provider 的驗證類型設為 `aws_assume_role` 並指定角色；StackQL 會以基礎憑證呼叫 STS `AssumeRole`，並以取得的臨時憑證簽署每個 Provider 要求：
+
+```bash
+stackql shell --auth='{"aws": {"type": "aws_assume_role", "keyIDenvvar": "AWS_ACCESS_KEY_ID", "credentialsenvvar": "AWS_SECRET_ACCESS_KEY", "aws_role_arn": "arn:aws:iam::123456789012:role/StackQLReadOnly"}}'
+```
+
+| 鍵 | 描述 |
+|--|--|
+| `aws_role_arn` 或 `aws_role_arn_env_var` | 必要。角色 ARN，或保存角色 ARN 的環境變數名稱；兩者都設定時，以常值 ARN 為準。 |
+| `aws_role_external_id` 或 `aws_role_external_id_env_var` | 隨要求傳送的選用外部 ID。 |
+| `aws_role_session_name` | 角色工作階段名稱，2 到 64 個字元。預設為 `stackql-assume-role-session`。 |
+| `aws_role_duration_seconds` | 選用的工作階段持續時間，900 到 43200 秒。省略時套用 STS 的預設值。 |
+| `aws_sts_region` | STS 端點的區域，與查詢的 `region` 無關。預設為 `us-east-1`。 |
+| `aws_sts_endpoint` | 選用的 STS 端點 URL。預設為 `https://sts.<aws_sts_region>.amazonaws.com`（中國區域為 `.amazonaws.com.cn`）。 |
+
+簽署 STS 呼叫的基礎憑證來自 `keyIDenvvar`（或 `keyID`）和 `credentialsenvvar`；若未設定，則來自 `AWS_ACCESS_KEY_ID`、`AWS_SECRET_ACCESS_KEY` 和 `AWS_SESSION_TOKEN`；再不然則來自 `profile` 或 `AWS_PROFILE` 所指定、位於共用憑證與設定檔案中的設定檔。不支援角色鏈結（從以相同方式設定的已擔任角色再擔任另一個角色）。
+
+- 一次 STS 呼叫即可服務工作階段中的每個陳述式，包括 `UNION` 的所有分支，而且憑證會在到期前不久重新整理。
+- STS 失敗會在送出任何 Provider 要求之前停止陳述式，並顯示類似 `STS AssumeRole rejected: status 403, code AccessDenied` 的訊息。
+- `SET "$.auth.aws" = '...'` 會為工作階段中之後的查詢切換角色；請參閱 [Provider 工作階段與祕密](/getting-started/provider-sessions)。
 
 ## 變數的適用範圍 {#where-the-variables-apply}
 

@@ -10,7 +10,7 @@ keywords:
 description: "Fungsi CEIL di StackQL: membulatkan argumen numerik ke atas ke bilangan bulat terdekat."
 image: "/img/stackql-featured-image.png"
 ---
-Membulatkan argumen numerik ke atas ke bilangan bulat terdekat.  
+Membulatkan argumen numerik ke atas ke bilangan bulat terdekat.  `CEILING` diterima sebagai alias.
 
 Lihat juga:  
 [[`SELECT`]](/language-spec/select) 

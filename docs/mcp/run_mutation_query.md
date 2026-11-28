@@ -51,7 +51,17 @@ See also:
 
 | Renderer | Shape |
 |--|--|
-| KV | `{messages: [...], timestamp}` - dispatch confirmation, not the API response body |
+| KV | `{messages: [...], timestamp}` - dispatch confirmation, not the API response body; plus `rows` when the statement returns results |
+
+<br/>
+
+From `v1.1.975`, a statement that returns rows, such as an `INSERT ... RETURNING` or a [native IaC](/getting-started/native-iac) statement with `RETURNING *`, includes them as `rows`.
+
+* * *
+
+## Native IaC statements {#native-iac-statements}
+
+With the server started with `--preview '{"unstable":true}'`, this tool runs the native IaC statements: `INSERT INTO` and `DELETE FROM stackql_preview.iac.run`, `INSERT INTO stackql_preview.iac.plan` and `UPDATE stackql_preview.iac.recover`.  They are gated by their SQL verb like any other mutation.  When the server has the [tasks extension](/command-line-usage/mcp#tasks) enabled and the client declares it, a single `INSERT` or `DELETE` on `stackql_preview.iac.run` or `INSERT` on `stackql_preview.iac.plan` runs as a task that the client polls, after any approval; other calls are synchronous and subject to `server.request_timeout`.  Each tool call is a fresh session, so a `SET "$.document_merge" = ...;` that a deployment needs must be in the same `sql` batch.
 
 * * *
 

@@ -32,7 +32,7 @@ export const MCP_TOOL_CATEGORIES = [
       {
         name: 'reload_credentials',
         href: '/mcp/reload_credentials',
-        description: '--env.file の dotenv ファイルから認証情報を再読み込みし、プロバイダーごとの状態を報告'
+        description: '--env.file のファイルから認証情報を再読み込みし、プロバイダーごとの状態を報告'
       }
     ]
   },
@@ -63,7 +63,7 @@ export const MCP_TOOL_CATEGORIES = [
       {
         name: 'describe_method',
         href: '/mcp/describe_method',
-        description: '1 つのアクセスメソッドの完全な I/O コントラクト：入力フィールドと出力フィールド'
+        description: '1 つのアクセスメソッドの型付きの I/O コントラクト：入力フィールドと出力フィールド、深さまたはパスで展開'
       }
     ]
   },
@@ -128,6 +128,17 @@ export const MCP_TOOL_CATEGORIES = [
         name: 'run_lifecycle_operation',
         href: '/mcp/run_lifecycle_operation',
         description: 'StackQL の EXEC ライフサイクル操作を実行'
+      }
+    ]
+  },
+  {
+    id: 'files',
+    name: 'ファイル（拡張機能）',
+    tools: [
+      {
+        name: 'attach_policy_document',
+        href: '/mcp/attach_policy_document',
+        description: 'ポリシーまたはコンプライアンスのドキュメントを MCP リソースとして添付（ファイル拡張機能のみ）'
       }
     ]
   }

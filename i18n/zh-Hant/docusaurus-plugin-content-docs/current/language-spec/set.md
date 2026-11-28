@@ -64,9 +64,16 @@ __*SESSION*__
 |--|--|
 | `name` 或 `"name"` | 儲存純量工作階段變數，在之後的陳述式中以 `$name` 解除參考。單靠點號不會選取設定：`"providers.saved"` 是名為 `providers.saved` 的變數。較舊的 `"variables.name"` 寫法是 `name` 的別名。 |
 | `"$.auth.<provider>.<field>"` | 為此工作階段設定該 Provider 驗證內容中的一個欄位。欄位是該 Provider 的 [`--auth`](/command-line-usage/global-flags) 物件的鍵，例如 `credentialsenvvar`、`password` 或 `token_url`。 |
+| `"$.auth.<provider>"` | 以 `--auth` 格式取代此工作階段中該 Provider 的整份驗證文件。 |
 | `"$.providers.<alias>"` | 繫結 Provider 別名，該別名具有自己的憑證、租用標籤、參數預設值與調校設定。值是字串中的 JSON 文件，請參閱 [Provider 工作階段](/getting-started/provider-sessions#provider-aliases)。 |
+| `"$.tuning_by_provider.<provider>"` | 標準 Provider 的要求調校設定，例如 `{"page_limit": 3}`。請參閱 [Provider 預設值](/getting-started/provider-sessions#provider-defaults)。從 `v1.1.959` 起提供。 |
+| `"$.params_by_provider.<provider>"` | 標準 Provider 的預設要求參數值，例如 `{"maxResults": "200"}`。請參閱 [Provider 預設值](/getting-started/provider-sessions#provider-defaults)。從 `v1.1.959` 起提供。 |
+| `"$.document_merge"` | 為此工作階段將修補項目覆疊到 Provider 文件上，值為含有 `patches` 陣列的 JSON 物件，或 `@` 後接檔案路徑。請參閱[文件合併](/getting-started/provider-sessions#document-merge)。從 `v1.1.959` 起提供。 |
+| `"$.transaction"` | 工作階段下一個交易的設定，為至少包含 `collection` 的完整 JSON 物件。交易開啟期間無法變更。請參閱[交易](/language-spec/transactions#transaction-configuration)。從 `v1.1.959` 起提供。 |
 | `"$.secrets.<name>"` | 將祕密儲存至工作階段的祕密存放區。值是常值字串，通常是 JSON `auth` 文件，由 Provider 別名以 `auth_secret` 參考。 |
 | `"$.secret_store"` | 選取持續性的作業系統祕密存放區，`{"backend":"os","namespace":"..."}`。需要維運人員旗標 `--allow-persistent-secrets`。 |
+
+其他任何以 $ 開頭的路徑都會以 `unknown intrinsic session configuration` 失敗。
 
 每種形式都僅影響目前工作階段。連線至 [`srv`](/command-line-usage/srv) 伺服器的各個獨立連線看不到彼此的指派，而每個 MCP 要求都是獨立的工作階段，因此使用 MCP 伺服器時，請在同一個陳述式批次中完成設定與查詢。
 

@@ -31,7 +31,7 @@ __*policy2*__
 Một chuỗi JSON khác biểu diễn tài liệu chính sách AWS IAM hoặc mảng tag để so sánh với đối số thứ nhất.  
 > Cả hai đối số phải là JSON hợp lệ. Khi so sánh tài liệu chính sách, cả hai phải là JSON chính sách AWS IAM hợp lệ.
 ## Giá trị trả về {#return-values}
-Một giá trị số nguyên: __1__ nếu các tài liệu tương đương về ngữ nghĩa, __0__ nếu không tương đương.
+Một giá trị số nguyên: __1__ nếu các tài liệu tương đương về ngữ nghĩa, __0__ nếu không tương đương.  `NULL` nếu một trong hai đối số là `NULL` của SQL (các bản phát hành đến `v1.0.888` thay vào đó báo lỗi).
 * * *
 ## Ví dụ {#examples}
 ### So sánh chính sách AWS IAM {#compare-aws-iam-policies}

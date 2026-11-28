@@ -147,7 +147,8 @@ stackql --access.config '{"path":"/etc/stackql/access.json"}' \
 |--|--|--|
 | `host/sql/read` | `execute` | جمل القراءة خارج مجموعة القراء الضمنية |
 | `host/sql/exec` | `execute` | جملة `EXEC` الأصلية، بما في ذلك `EXEC` المتداخلة |
-| `host/iac/run`، `host/iac/destroy` | `execute` | علاقات IaC في مرحلة المعاينة، رغم استخدامها بناء جملة `SELECT` |
+| `host/iac/run`، `host/iac/destroy`، `host/iac/recover` | `execute` | جمل المواءمة (`INSERT`) والإزالة (`DELETE`) والاستعادة (`UPDATE`) في [IaC الأصلية](/getting-started/native-iac)، وهي مطلوبة بالإضافة إلى `host/sql/insert` أو `host/sql/delete` أو `host/sql/update` (من الإصدار `v1.1.975`؛ كانت الإصدارات السابقة تستخدم بناء جملة `SELECT`) |
+| `host/sql/begin`، `host/sql/commit`، `host/sql/rollback` | `execute` | جمل التحكم في [المعاملات](/language-spec/transactions)؛ وتنطبق بعد ذلك عمليات التحقق من الملكية والأذونات على كل عملية في المعاملة |
 | `host/function/<name>` | `execute` | الدوال خارج قائمة السماح الصغيرة للدوال المعروفة بأنها نقية |
 | `host/backend` | `read` | علاقات واجهة SQL الخلفية المخزنة والخارجية غير الشفافة |
 | `host/credentials` | `reload` | الأداة `reload_credentials` في MCP |

@@ -48,6 +48,9 @@ __*SESSION*__
 | `name` | 移除工作階段變數。 |
 | `"$.auth.<provider>.<field>"` | 從 Provider 的工作階段驗證內容中刪除該欄位。覆寫之前生效的值不會還原。 |
 | `"$.providers.<alias>"` | 移除 Provider 別名繫結。 |
+| `"$.tuning_by_provider.<provider>"`, `"$.params_by_provider.<provider>"` | 還原該 Provider 繼承的調校設定或參數預設值。 |
+| `"$.document_merge"` | 為工作階段還原基礎 Provider 文件。 |
+| `"$.transaction"` | 還原預設的交易設定。交易開啟期間會遭到拒絕。 |
 | `"$.secrets.<name>"` | 從工作階段的存放區刪除祕密。若為持續性的作業系統存放區，則會刪除已儲存的值。 |
 | `"$.secret_store"` | 捨棄目前的存放區繫結，並以空的工作階段記憶體重新開始。已保存在作業系統存放區中的值不會被刪除。 |
 

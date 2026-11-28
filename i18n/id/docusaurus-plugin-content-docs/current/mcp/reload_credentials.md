@@ -7,11 +7,11 @@ keywords:
   - mcp
   - reload_credentials
   - model context protocol
-description: Alat MCP yang memuat ulang kredensial dari file dotenv --env.file dan melaporkan status resolusi per provider
+description: Alat MCP yang memuat ulang kredensial dari file kredensial --env.file dan melaporkan status resolusi per provider
 image: "/img/stackql-featured-image.png"
 ---
 
-Memuat ulang file bergaya dotenv yang ditunjuk oleh flag [`--env.file`](/command-line-usage/global-flags) ke lingkungan proses server, lalu melaporkan status resolusi kredensial untuk setiap provider.  Ini mengatasi masalah lingkungan yang sudah tetap sejak proses dimulai: kredensial yang ditulis atau dirotasi di disk di tengah sesi sampai ke server yang sedang berjalan tanpa perlu memulai ulang server.
+Memuat ulang file kredensial yang ditunjuk oleh flag [`--env.file`](/command-line-usage/global-flags) (dotenv, atau TOML, YAML, atau JSON berdasarkan sufiks) ke lingkungan proses server, lalu melaporkan status resolusi kredensial untuk setiap provider.  Ini mengatasi masalah lingkungan yang sudah tetap sejak proses dimulai: kredensial yang ditulis atau dirotasi di disk di tengah sesi sampai ke server yang sedang berjalan tanpa perlu memulai ulang server.
 
 File env melapisi lingkungan proses alih-alih menggantikannya: resolusi kredensial selalu membaca lingkungan proses yang aktif pada saat permintaan, sehingga variabel yang sudah ada saat proses dimulai (dari shell atau blok `env` milik klien) tetap berfungsi dengan atau tanpa `--env.file`.  Saat pemuatan ulang, hanya kunci yang ada di file dengan nilai yang tidak kosong yang ditulis dan tidak ada variabel yang pernah dihapus, sehingga pemuatan ulang yang gagal atau parsial tetap mempertahankan kredensial yang sebelumnya berfungsi.
 

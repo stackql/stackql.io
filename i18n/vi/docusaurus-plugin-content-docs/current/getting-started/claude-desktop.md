@@ -174,7 +174,7 @@ AWS_SECRET_ACCESS_KEY=your-aws-secret-access-key
 Lý do cách này tốt hơn khối `env`:
 
 - Các thay đổi đối với khối `env` chỉ đến được tiến trình con MCP sau khi khởi động lại hoàn toàn Claude Desktop (bao gồm cả thoát biểu tượng ở khay hệ thống), và trên Windows, `setx` ghi vào registry - giá trị đó không bao giờ đến được tiến trình Desktop đang chạy.
-- Tệp `--env.file` có thể được tạo hoặc xoay vòng bất cứ lúc nào - tệp thậm chí không cần tồn tại khi máy chủ khởi động - và yêu cầu tác nhân chạy [`reload_credentials`](/mcp/reload_credentials) sẽ áp dụng các thay đổi mà không cần khởi động lại.
+- Tệp `--env.file` có thể được chỉnh sửa hoặc xoay vòng bất cứ lúc nào - nếu tệp chưa tồn tại khi máy chủ khởi động, máy chủ sẽ tạo một tệp rỗng - và yêu cầu tác nhân chạy [`reload_credentials`](/mcp/reload_credentials) sẽ áp dụng các thay đổi mà không cần khởi động lại.
 
 :::note
 

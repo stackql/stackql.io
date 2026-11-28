@@ -25,6 +25,8 @@ FROM <multipartIdentifier>;
 ```
 > `iif()` 함수는 논리적으로 `CASE` 식 `CASE WHEN expression THEN result_if_true ELSE result_if_false END`와 같습니다.
 
+> `IF` 함수는 `IIF` 함수의 별칭으로 허용됩니다. 예를 들어 `IF(stargazers_count >= 10, 'popular', 'other')`와 같이 사용할 수 있습니다.
+
 ## 인수 {#arguments}
 
 __*expression*__  

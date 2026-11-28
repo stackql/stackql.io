@@ -40,7 +40,7 @@ Một chuỗi JSON khác để so sánh với chuỗi thứ nhất.
 > Cả hai đối số phải là chuỗi JSON hợp lệ.
 
 ## Giá trị trả về {#return-values}
-Một giá trị số nguyên: 1 nếu các chuỗi JSON tương đương, 0 nếu không tương đương.
+Một giá trị số nguyên: 1 nếu các chuỗi JSON tương đương, 0 nếu không tương đương.  `NULL` nếu một trong hai đối số là `NULL` của SQL, vì vậy một hàng thiếu thuộc tính được so sánh sẽ bị bộ lọc `WHERE JSON_EQUAL(...) = 1` loại bỏ; các bản phát hành đến `v1.0.888` thay vào đó báo lỗi.  Literal JSON `'null'` vẫn là một tài liệu có thể so sánh.
 
 * * *
 

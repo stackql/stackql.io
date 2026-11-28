@@ -147,7 +147,8 @@ stackql --access.config '{"path":"/etc/stackql/access.json"}' \
 |--|--|--|
 | `host/sql/read` | `execute` | 隐式读取者组之外的读取语句 |
 | `host/sql/exec` | `execute` | 原生 `EXEC`，包括嵌套的 `EXEC` |
-| `host/iac/run`, `host/iac/destroy` | `execute` | 预览版 IaC 关系，尽管它们使用 `SELECT` 语法 |
+| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | [原生 IaC](/getting-started/native-iac) 的收敛（`INSERT`）、销毁（`DELETE`）和恢复（`UPDATE`）语句，在 `host/sql/insert`、`host/sql/delete` 或 `host/sql/update` 之外还需要此项（自 `v1.1.975` 起；更早的发布版本使用 `SELECT` 语法） |
+| `host/sql/begin`, `host/sql/commit`, `host/sql/rollback` | `execute` | [事务](/language-spec/transactions)控制语句；之后，所有权和权限检查适用于事务中的每个操作 |
 | `host/function/<name>` | `execute` | 已知纯函数的小型允许列表之外的函数 |
 | `host/backend` | `read` | 不透明的已存储关系和外部后端关系 |
 | `host/credentials` | `reload` | MCP `reload_credentials` 工具 |

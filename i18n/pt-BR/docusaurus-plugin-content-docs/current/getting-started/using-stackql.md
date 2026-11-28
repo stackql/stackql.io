@@ -40,6 +40,20 @@ Os valores padrão das opções de comando do StackQL, como o formato de saída,
 # Specifying an Initialization (.stackqlrc) File
 ./stackql shell --configfile /tmp/.stackqlrc
 ```
+
+O arquivo contém nomes de opções e valores.  Um arquivo cujo nome termina em `.toml`, `.yaml`, `.yml` ou `.json` é lido como um único mapeamento plano de nomes de opções para valores escalares (a partir da `v1.1.959`); qualquer outro nome, incluindo o `.stackqlrc` padrão, é lido como um arquivo de propriedades Java com um `name=value` por linha.  Uma opção informada na linha de comando substitui o valor do arquivo, uma entrada `configfile` no arquivo é ignorada e um arquivo que não pode ser analisado interrompe o StackQL na inicialização.  Por exemplo, `stackql.yaml`:
+
+```yaml
+output: json
+http.response.pageLimit: 50
+```
+
+usado assim:
+
+```shell
+./stackql exec --configfile stackql.yaml "SELECT 1 AS x"
+```
+
 Mais informações sobre as opções de comando estão disponíveis em [Opções globais](/command-line-usage/global-flags).
 
 ### Usar o utilitário de linha de comando do StackQL {#using-the-stackql-command-line-utility}

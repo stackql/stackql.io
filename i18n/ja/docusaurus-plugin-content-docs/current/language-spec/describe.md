@@ -64,7 +64,7 @@ DESC [ EXTENDED ] <multipartIdentifier> ;
 | `name` | フィールド名 |
 | `type` | データ型（`string`、`integer`、`boolean`、`number`、`object`、`array`） |
 | `param_type` | `input_required`、`input_optional`、または `output` |
-| `shape` | オブジェクトと配列のフィールドに対する JSON Schema のサブセット。スカラーの場合は空です。ネストされた `properties`、`items`、`required`、`enum`、`default`、`description` を含み、プロバイダーが提供している場合はブール値（`readOnly`、`writeOnly`、`deprecated`）も含みます |
+| `shape` | フィールドを記述する JSON オブジェクト：`type` と、該当する場合は `format`、`enum`、`wire_name`（API 自体のフィールド名）、`child_count`、`properties`、`required`、`items`。ネストされたオブジェクトと配列は 1 レベル展開されます。スキーマがさらに続くノードには `truncated: true` が付きます。`EXTENDED` を指定した場合は `description` も含まれます |
 | `description` | フィールドの説明（`EXTENDED` を指定した場合） |
 
 </TabItem>
@@ -99,7 +99,7 @@ DESC EXTENDED google.compute.instances;
 ```
 
 ### 基本的な `DESCRIBE METHOD` 文 {#basic-describe-method-statement}
-リソースの 1 つのメソッドをイントロスペクトします。結果には入力パラメーターとレスポンスフィールドが含まれ、ネストされた構造は `shape` 列に表示されます。
+リソースの 1 つのメソッドをイントロスペクトします。結果には入力パラメーターとレスポンスフィールドが含まれ、ネストされた構造の最初のレベルが `shape` 列に表示されます。`v1.1.959` 以降、`DESCRIBE METHOD` はこの型付きの浅いビューを返し、検証済みのプロバイダードキュメントのみを読み取ります。プロバイダーの API 呼び出しは行いません。`EXTENDED` を指定すると説明が追加されます。
 
 ```sql
 -- Show the inputs and outputs for the buckets.get method
@@ -115,9 +115,22 @@ DESCRIBE METHOD EXTENDED google.storage.buckets.insert;
 ```
 
 ### `INSERT` のペイロードを確認する {#discovering-an-insert-payload}
-`DESCRIBE METHOD` は、`INSERT`（またはミューテーションを行う任意のメソッド）が受け付けるフィールドを確認するための標準的な方法です。`shape` 列にはネストされた構造が含まれており、エージェントと人間はこれを使って 1 回のクエリでペイロードを構築できます。
+`DESCRIBE METHOD` は、`INSERT`（またはミューテーションを行う任意のメソッド）が受け付けるフィールドを確認するための標準的な方法です。リクエストボディのフィールドは、宣言された型を持つ `data__` 入力として表示されます。`shape` 列には、ネストされた各フィールドの最初のレベルが表示されます。
 
 ```sql
--- See what google.compute.instances.insert requires
+-- See what google.compute.instances.insert accepts
 DESCRIBE METHOD EXTENDED google.compute.instances.insert;
+```
+
+### ネストされたフィールドの掘り下げ {#drilling-into-a-nested-field}
+`stackql_preview.metadata.method_fields` リレーションは、展開を制御できる同じビューを返します。`--preview` フラグは不要です。このリレーションは `SELECT *` を受け付け、`provider`、`service`、`resource`、`method` の述語が必要です。省略可能な述語は、`path`（展開するフィールドへのドット区切りのパス。配列の項目は暗黙的にたどられます）、`depth`（展開するレベル数。デフォルトは `1`、最大は `32`）、`descriptions`（説明を含めるには `'true'`）、`param_type`（`input`、`output`、`input_required`、`input_optional` のいずれか）、`include_global`（プロバイダードキュメントがグローバルに宣言している省略可能なクエリパラメーターを含めるには `'true'`）です。1 つのビューは 4096 個のスキーマノードに制限されます。MCP の [`describe_method`](/mcp/describe_method) ツールも同じオプションを受け付けます。
+
+次のクエリは、インスタンスのネットワークインターフェイスのアクセス設定を、説明付きで 2 レベルの深さまで展開し、リクエストの入力のみを表示します：
+
+```sql
+SELECT * FROM stackql_preview.metadata.method_fields
+WHERE provider = 'google' AND service = 'compute'
+  AND resource = 'instances' AND method = 'insert'
+  AND path = 'data__networkInterfaces.accessConfigs'
+  AND depth = 2 AND descriptions = 'true' AND param_type = 'input';
 ```

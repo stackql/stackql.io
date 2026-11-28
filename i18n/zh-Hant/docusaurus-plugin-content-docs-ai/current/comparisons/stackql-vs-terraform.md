@@ -7,7 +7,7 @@ faq:
   - question: StackQL 能取代 Terraform 嗎？
     answer: 就部分工作負載而言可以。StackQL 能透過 INSERT、UPDATE 和 DELETE 建立、更新和刪除雲端資源，而 stackql-deploy 架構則提供不需狀態檔的宣告式多資源堆疊部署。在大型相依關係圖、模組生態系和既有團隊工作流程方面，Terraform 仍然較強。許多團隊保留 Terraform 進行佈建，並加入 StackQL 進行查詢、稽核和漂移偵測。
   - question: StackQL 會讀取 Terraform 狀態檔嗎？
-    answer: 不會。StackQL 刻意不使用狀態檔，也不剖析 Terraform 的狀態檔。它直接查詢 Provider API，正因如此，它很適合用來驗證由 Terraform 管理的環境是否符合其宣告的狀態。
+    answer: 不會。StackQL 不剖析 Terraform 的狀態，其查詢以及 INSERT、UPDATE 和 DELETE 陳述式本身也不保留任何狀態。它直接查詢 Provider API，正因如此，它很適合用來驗證由 Terraform 管理的環境是否符合其宣告的狀態。預覽版的原生 IaC 關聯（stackql_preview.iac，從 v1.1.975 起）會為其管理的資源保留本機帳本，記錄的是識別資訊和相依性，而不是資源屬性的副本。
   - question: Terraform 能查詢基礎架構嗎？
     answer: 僅限於有限的意義上。Terraform 資料來源可以在 plan 期間讀取特定屬性，terraform show 可以傾印已記錄的狀態，但 Terraform 沒有一般性的查詢能力：無法跨資源和 Provider 進行篩選、彙總或聯結。查詢是 StackQL 的核心功能。
 ---
@@ -42,11 +42,11 @@ Terraform 是宣告式佈建工具：您以 HCL 描述期望狀態，Terraform �
 | 語言 | HCL | SQL |
 | 查詢能力 | 極少（資料來源） | 完整的 SELECT，支援 WHERE、GROUP BY、JOIN，包括跨 Provider |
 | 變更模型 | 差異驅動的 apply | 直接 INSERT / UPDATE / DELETE / EXEC |
-| 相依性規劃 | 以圖形為基礎，於 plan 階段 | 依查詢排序；透過 stackql-deploy 進行堆疊協調 |
+| 相依性規劃 | 以圖形為基礎，於 plan 階段 | 依查詢排序；透過 stackql-deploy 進行堆疊協調；預覽版原生 IaC 關聯中依相依性排序的收斂、預覽和銷毀 |
 | 漂移處理 | 在 refresh/plan 時針對受管理資源偵測 | 任何即時查詢都是目前狀態；可與任何基準比較 |
 | Provider 模型 | 編譯的 Go 外掛程式 | 來自開放登錄庫、以 OpenAPI 為基礎的宣告式規格 |
 | 代理程式可及性 | CLI 與 HCL，為人類設計 | 自我描述的 SQL 介面加上內建 MCP 伺服器 |
-| 狀態檔 | 必要 | 無 |
+| 狀態檔 | 必要 | 查詢和 SQL 變更沒有；預覽版原生 IaC 關聯會保留記錄資源識別資訊（而非屬性）的帳本 |
 
 其中有兩項差異影響最大。第一是 Provider 模型：Terraform 的 Provider 是編譯好的程式，因此涵蓋範圍取決於外掛程式開發；StackQL 的 Provider 是資料（擴充的 OpenAPI 規格），因此任何已記載的 API 作業，無論屬於控制平面或資料平面，都能加以對應。第二是事實來源：Terraform 的狀態檔只描述 Terraform 所管理的資源，而 StackQL 能看到憑證可見的所有資源，無論是否受管理。未受管理的資源，正是稽核和事件回應需要找出的資源。
 
