@@ -174,7 +174,7 @@ AWS_SECRET_ACCESS_KEY=your-aws-secret-access-key
 Why this beats the `env` block:
 
 - Changes to the `env` block require a full Claude Desktop restart (including quitting the tray icon) before the MCP subprocess sees them, and on Windows `setx` writes the registry - it never reaches the running Desktop process.
-- The `--env.file` file can be created or rotated at any time - it does not even need to exist when the server starts - and asking the agent to run [`reload_credentials`](/mcp/reload_credentials) picks up the changes without any restart.
+- The `--env.file` file can be edited or rotated at any time - if it does not exist when the server starts, the server creates it empty - and asking the agent to run [`reload_credentials`](/mcp/reload_credentials) picks up the changes without any restart.
 
 :::note
 

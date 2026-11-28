@@ -48,6 +48,9 @@ Optional, and the only scope there is: `UNSET SESSION name` and `UNSET name` are
 | `name` | Removes the session variable. |
 | `"$.auth.<provider>.<field>"` | Deletes that field from the provider's session authentication context.  The value in force before the override is not restored. |
 | `"$.providers.<alias>"` | Removes the provider alias binding. |
+| `"$.tuning_by_provider.<provider>"`, `"$.params_by_provider.<provider>"` | Restores the inherited tuning or parameter defaults for that provider. |
+| `"$.document_merge"` | Restores the base provider documents for the session. |
+| `"$.transaction"` | Restores the default transaction configuration.  Refused while a transaction is open. |
 | `"$.secrets.<name>"` | Deletes the secret from the session's store.  For a persistent OS store this deletes the stored value. |
 | `"$.secret_store"` | Discards the current store binding and starts with empty session memory.  Values already persisted in an OS store are not deleted. |
 

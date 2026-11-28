@@ -7,11 +7,11 @@ keywords:
   - mcp
   - reload_credentials
   - model context protocol
-description: MCP tool re-sourcing credentials from the --env.file dotenv file and reporting per-provider resolution status
+description: MCP tool re-sourcing credentials from the --env.file credentials file and reporting per-provider resolution status
 image: "/img/stackql-featured-image.png"
 ---
 
-Re-sources the dotenv-style file nominated by the [`--env.file`](/command-line-usage/global-flags) flag into the server's process environment, then reports credential resolution status for each provider.  This solves the fixed-at-spawn environment problem: credentials written or rotated on disk mid-session reach the running server without a restart.
+Re-sources the credentials file nominated by the [`--env.file`](/command-line-usage/global-flags) flag (dotenv, or TOML, YAML or JSON by suffix) into the server's process environment, then reports credential resolution status for each provider.  This solves the fixed-at-spawn environment problem: credentials written or rotated on disk mid-session reach the running server without a restart.
 
 The env file overlays the process environment rather than replacing it: credential resolution always reads the live process environment at request time, so variables already present at spawn (from the shell or the client's `env` block) keep working with or without `--env.file`.  On reload, only keys present in the file with non-empty values are written and nothing is ever unset, so a failed or partial reload preserves previously working credentials.
 

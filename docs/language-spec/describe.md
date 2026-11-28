@@ -64,7 +64,7 @@ DESC [ EXTENDED ] <multipartIdentifier> ;
 | `name` | Field name |
 | `type` | Datatype (`string`, `integer`, `boolean`, `number`, `object`, `array`) |
 | `param_type` | `input_required`, `input_optional`, or `output` |
-| `shape` | JSON Schema subset for object and array fields; empty for scalars. Includes nested `properties`, `items`, `required`, `enum`, `default`, `description`, and optionally includes booleans if made available by the provider (`readOnly`, `writeOnly`, `deprecated`) |
+| `shape` | A JSON object describing the field: `type`, and where they apply `format`, `enum`, `wire_name` (the API's own name for the field), `child_count`, `properties`, `required` and `items`.  Nested objects and arrays are expanded one level; a node whose schema continues carries `truncated: true`.  With `EXTENDED`, `description` too |
 | `description` | Field description (if `EXTENDED` is supplied) |
 
 </TabItem>
@@ -99,7 +99,7 @@ DESC EXTENDED google.compute.instances;
 ```
 
 ### Basic `DESCRIBE METHOD` Statement {#basic-describe-method-statement}
-Introspect a single method on a resource. The result includes input parameters and response fields, with nested structure rendered in the `shape` column.
+Introspect a single method on a resource. The result includes input parameters and response fields, with the first level of nested structure rendered in the `shape` column.  From `v1.1.959`, `DESCRIBE METHOD` returns this typed, shallow view and reads only the verified provider documents, with no provider API calls; `EXTENDED` adds descriptions.
 
 ```sql
 -- Show the inputs and outputs for the buckets.get method
@@ -115,9 +115,22 @@ DESCRIBE METHOD EXTENDED google.storage.buckets.insert;
 ```
 
 ### Discovering an `INSERT` Payload {#discovering-an-insert-payload}
-`DESCRIBE METHOD` is the canonical way to discover what fields an `INSERT` (or any mutating method) accepts. The `shape` column carries nested structure agents and humans can use to construct a payload in one query.
+`DESCRIBE METHOD` is the canonical way to discover what fields an `INSERT` (or any mutating method) accepts. Request body fields appear as `data__` inputs with their declared types, and the `shape` column shows the first level of each nested field.
 
 ```sql
--- See what google.compute.instances.insert requires
+-- See what google.compute.instances.insert accepts
 DESCRIBE METHOD EXTENDED google.compute.instances.insert;
+```
+
+### Drilling into a Nested Field {#drilling-into-a-nested-field}
+The `stackql_preview.metadata.method_fields` relation returns the same view with control over the expansion, and needs no `--preview` flag.  It takes `SELECT *` and requires `provider`, `service`, `resource` and `method` predicates.  Optional predicates are `path` (a dotted path to the field to expand, with array items traversed implicitly), `depth` (levels to expand, default `1`, maximum `32`), `descriptions` (`'true'` to include descriptions), `param_type` (`input`, `output`, `input_required` or `input_optional`) and `include_global` (`'true'` to include optional query parameters the provider document declares globally).  A view is limited to 4096 schema nodes.  The MCP [`describe_method`](/mcp/describe_method) tool takes the same options.
+
+The following query expands the access configurations of an instance's network interfaces two levels deep, with descriptions, showing request inputs only:
+
+```sql
+SELECT * FROM stackql_preview.metadata.method_fields
+WHERE provider = 'google' AND service = 'compute'
+  AND resource = 'instances' AND method = 'insert'
+  AND path = 'data__networkInterfaces.accessConfigs'
+  AND depth = 2 AND descriptions = 'true' AND param_type = 'input';
 ```

@@ -75,7 +75,7 @@ You need to set environment variables required for provider authentication befor
 
 :::
 
-For long-running servers, the [`--env.file`](/command-line-usage/global-flags) flag lets you lay down or rotate credentials in a dotenv-style file on disk before startup rather than exporting variables into the shell:
+For long-running servers, the [`--env.file`](/command-line-usage/global-flags) flag lets you lay down or rotate credentials in a file on disk (dotenv, or TOML, YAML or JSON chosen by the file suffix) before startup rather than exporting variables into the shell:
 
 ```bash
 stackql srv --pgsrv.port 5444 --env.file /etc/stackql/credentials.env

@@ -8,6 +8,8 @@ faq:
     answer: Only the permissions for the operations you run. For read-only inventory and audit queries, the AWS-managed ReadOnlyAccess policy (or a narrower custom policy) is sufficient. INSERT, UPDATE, DELETE, and EXEC operations require the corresponding write permissions on the target services.
   - question: Does StackQL support temporary AWS credentials?
     answer: Yes. Credentials issued by sts assume-role or provided automatically in AWS CloudShell work by setting the standard environment variables, including the session token, before starting StackQL.
+  - question: Can StackQL assume an IAM role itself?
+    answer: Yes, from StackQL v1.1.959. With an auth type of aws_assume_role and a role ARN in the --auth configuration, StackQL calls STS AssumeRole with the base credentials, signs provider requests with the temporary credentials it receives, and refreshes them before they expire.
   - question: Can I authenticate to AWS and other providers in the same session?
     answer: Yes. Each provider reads its own environment variables, so exporting AWS, GitHub, and Azure credentials together enables cross-provider queries and joins in a single shell or server session.
 ---
@@ -48,6 +50,29 @@ WHERE region = 'us-east-1';
 ```
 
 A successful result set confirms authentication. Note that AWS queries require a `region` predicate in the `WHERE` clause - this is a routing parameter, not a credential setting.
+
+## Assume a role {#assume-a-role}
+
+From StackQL `v1.1.959`, StackQL can assume an IAM role itself.  Set the provider's auth type to `aws_assume_role` in the `--auth` configuration and name the role; StackQL calls STS `AssumeRole` with the base credentials and signs every provider request with the temporary credentials it receives:
+
+```bash
+stackql shell --auth='{"aws": {"type": "aws_assume_role", "keyIDenvvar": "AWS_ACCESS_KEY_ID", "credentialsenvvar": "AWS_SECRET_ACCESS_KEY", "aws_role_arn": "arn:aws:iam::123456789012:role/StackQLReadOnly"}}'
+```
+
+| Key | Description |
+|--|--|
+| `aws_role_arn` or `aws_role_arn_env_var` | Required.  The role ARN, or the name of an environment variable holding it; a literal ARN wins when both are set. |
+| `aws_role_external_id` or `aws_role_external_id_env_var` | Optional external ID sent with the request. |
+| `aws_role_session_name` | Role session name, 2 to 64 characters.  Default `stackql-assume-role-session`. |
+| `aws_role_duration_seconds` | Optional session duration, 900 to 43200 seconds.  STS's default applies when omitted. |
+| `aws_sts_region` | Region of the STS endpoint, independent of the query's `region`.  Default `us-east-1`. |
+| `aws_sts_endpoint` | Optional STS endpoint URL.  Default `https://sts.<aws_sts_region>.amazonaws.com` (`.amazonaws.com.cn` for China regions). |
+
+The base credentials that sign the STS call come from `keyIDenvvar` (or `keyID`) and `credentialsenvvar`, otherwise from `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN`, otherwise from the shared credentials and config profile named by `profile` or `AWS_PROFILE`.  Role chaining (assuming a role from an assumed role configured the same way) is not supported.
+
+- One STS call serves every statement in a session, including all branches of a `UNION`, and the credentials are refreshed shortly before they expire.
+- An STS failure stops the statement before any provider request is sent, with a message such as `STS AssumeRole rejected: status 403, code AccessDenied`.
+- `SET "$.auth.aws" = '...'` switches the role for later queries in the session; see [Provider Sessions and Secrets](/getting-started/provider-sessions).
 
 ## Where the variables apply {#where-the-variables-apply}
 

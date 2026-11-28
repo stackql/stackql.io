@@ -41,7 +41,7 @@ const sidebars = {
       link: {
         type: 'generated-index',
         title: 'Getting Started',
-        description: 'Core concepts and first steps: the resource hierarchy, running StackQL, using a provider, output modes, variables, session variables, provider sessions and templating',
+        description: 'Core concepts and first steps: the resource hierarchy, running StackQL, using a provider, output modes, variables, session variables, provider sessions, templating and native IaC',
         slug: '/getting-started',
       },
       items: [
@@ -55,6 +55,7 @@ const sidebars = {
         'getting-started/session-variables',
         'getting-started/provider-sessions',
         'getting-started/templating',
+        'getting-started/native-iac',
       ]
     },
     {
@@ -99,6 +100,7 @@ const sidebars = {
         'mcp/run_select_query',
         'mcp/run_mutation_query',
         'mcp/run_lifecycle_operation',
+        'mcp/attach_policy_document',
         {
           type: 'category',
           label: 'Embedded',
@@ -136,6 +138,7 @@ const sidebars = {
         'language-spec/registry',
         'language-spec/set',
         'language-spec/unset',
+        'language-spec/transactions',
         'language-spec/windowing_functions',
         {
           type: 'category',

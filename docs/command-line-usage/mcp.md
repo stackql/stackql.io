@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: "The stackql mcp command runs StackQL as a Model Context Protocol server for AI agents: deployment modes, safety modes, credential reloading and the audit log."
+description: "The stackql mcp command runs StackQL as a Model Context Protocol server for AI agents: deployment modes, client authentication, safety modes, request limits, extensions, credential reloading and the audit log."
 image: "/img/stackql-featured-image.png"
 ---
 
@@ -116,13 +116,19 @@ The `--mcp.config` flag accepts a JSON object with the following structure.
 |`server.address`|Address and port to bind the MCP server (e.g., `127.0.0.1:9912`).  HTTP transport only.|For `http`|
 |`server.tls_cert_file`|Path to TLS certificate file for HTTPS.|No|
 |`server.tls_key_file`|Path to TLS private key file for HTTPS.|No|
-|`server.auth_token_env_var`|Name of an environment variable holding a pre-shared bearer token.  When set, every HTTP request must carry `Authorization: Bearer <token>`; the server refuses to start if the variable is unset or empty.  See [HTTP client authentication](#http-client-authentication).|One of this or `allow_unauthenticated`, for `http`|
-|`server.allow_unauthenticated`|Explicit opt-in to serve the HTTP transport with no client authentication.  Default `false`.|One of this or `auth_token_env_var`, for `http`|
+|`server.auth_token_env_var`|Name of an environment variable holding a pre-shared bearer token.  When set, every HTTP request must carry `Authorization: Bearer <token>`; the server refuses to start if the variable is unset or empty.  See [HTTP client authentication](#http-client-authentication).|One of this, `oauth` or `allow_unauthenticated`, for `http`|
+|`server.oauth`|OAuth resource-server configuration: every HTTP request must carry a signed JWT from a trusted external authorization server.  Cannot be combined with `auth_token_env_var` or `allow_unauthenticated`.  See [OAuth JWT authentication](#oauth-jwt-authentication).|One of this, `auth_token_env_var` or `allow_unauthenticated`, for `http`|
+|`server.allow_unauthenticated`|Explicit opt-in to serve the HTTP transport with no client authentication.  Default `false`.|One of this, `auth_token_env_var` or `oauth`, for `http`|
+|`server.approval_key_env_var`|Name of an environment variable holding the HMAC-SHA256 key that signs the approval request state returned with an [approval prompt](#server-modes).  The value must hold at least 32 bytes and is never logged or audited.  When unset, each process uses a random key, which suits `stdio` and a single HTTP instance; set the same value on every instance of a sessionless HTTP deployment behind a load balancer.|No|
 |`server.mode`|Safety contract that gates mutation and lifecycle operations.  One of `read_only`, `safe` (default), `delete_safe`, `full_access`.  See [Server modes](#server-modes).|No|
 |`server.read_only`|**Legacy** boolean alias for `mode: read_only`.  When both fields are set, `mode` wins.|No|
+|`server.max_concurrent_requests`|Maximum number of backend calls in flight across all clients of the process; further calls queue.  Default `100`; `0` or a negative value removes the cap.  See [Request limits](#request-limits).|No|
+|`server.request_timeout`|Budget for one backend call, queue wait included, as a duration string such as `"30s"` or `"2m"`.  Default `"30s"`; `"0s"` or a negative value removes the deadline.  See [Request limits](#request-limits).|No|
+|`server.render`|Default rendering of tool result text: `markdown` (default) or `json`.  A tool call's `format` argument overrides it.|No|
 |`server.stateless`|Serve Streamable HTTP without sessions (no `Mcp-Session-Id`), which is how protocol revision `2026-07-28` is served over HTTP.  Default `false`.  Ignored for `stdio`.  See [Protocol revision support](#protocol-revision-support).|No|
 |`server.protocol_version`|Newest protocol revision advertised: `auto` (default), `2026-07-28` or an older revision such as `2025-11-25`.  `2026-07-28` implies `stateless` for Streamable HTTP.  See [Pinning the revision](#pinning-the-revision).|No|
 |`server.audit`|Audit subsystem configuration, including `audit.format` (`jsonl` or `otel`).  See [Audit log](#audit-log).|No|
+|`server.extensions`|Opt-in MCP extensions: `skills`, `tasks` and `files`, each off by default.  See [MCP extensions](#mcp-extensions).|No|
 
 ##### Backend configuration (reverse-proxy mode only) {#backend-configuration-reverse-proxy-mode-only}
 
@@ -144,6 +150,7 @@ The backend DSN should include the `default_query_exec_mode=simple_protocol` par
 |--|--|
 |`enabled_tools`|Array of tool names that the server is permitted to publish.  When omitted or empty, every built-in tool is registered.  Used to expose a narrow subset (e.g., a read-only inventory server).|
 |`enabled_prompts`|Array of prompt names.  Same semantics as `enabled_tools` but for the prompt surface.|
+|`enabled_resources`|Array of resource names.  Same semantics as `enabled_tools` but for the resource surface.  When every resource is filtered out, the resources capability is not declared.|
 
 <br/>
 
@@ -155,6 +162,13 @@ Example - a server that publishes only `server_info` and `list_providers`:
   "enabled_tools": ["server_info", "list_providers"]
 }
 ```
+
+##### Other top-level fields {#other-top-level-fields}
+
+| Field | Description |
+|--|--|
+|`disable_instructions`|`true` suppresses the server instructions otherwise returned in the `initialize` result (and in the `stackql://docs/instructions` resource).  Default `false`.|
+|`query_library`|Where the [`query_library_search`](/mcp/query_library_search) and [`query_library_get`](/mcp/query_library_get) tools read the published query library.  Keys: `base_url` (default `https://stackql.io/docs/query-library`, or the `STACKQL_QUERY_LIBRARY_BASE_URL` environment variable), `fallback_url` (a raw GitHub mirror by default), `offline` (`true` serves only the snapshot embedded in the binary; also `STACKQL_QUERY_LIBRARY_OFFLINE`) and `ttl_seconds` (manifest cache lifetime, default `300`; also `STACKQL_QUERY_LIBRARY_TTL`).  A configuration value wins over the environment variable.  When every fetch fails, the tools serve the cached or embedded copy and flag the response `stale`.|
 
 * * *
 
@@ -215,6 +229,36 @@ Any other value fails configuration validation at startup, and the error names t
 
 Streamable HTTP request bodies are capped at 4 MiB (HTTP 413 beyond it), JSON nested deeper than 1000 levels is rejected before parsing, and a single `stdio` frame is capped at 8 MiB.  None of these limits is configurable; all sit far above any SQL statement the server accepts.
 
+The Streamable HTTP listener also applies fixed connection limits: a 10-second timeout for reading request headers, a 30-second timeout for reading a whole request, a 60-second keep-alive idle timeout and a 1 MiB maximum for request headers.  There is no write timeout, because a Streamable HTTP response can stay open while it delivers events.  These limits apply independently of the [request limits](#request-limits) below.
+
+#### Response cache metadata {#response-cache-metadata}
+
+On revision `2026-07-28`, list results (`tools/list`, `prompts/list`, `resources/list` and the skills list) carry private cache metadata with a 30-second time to live; resource contents and `server/discover` results are marked private and immediately stale.  Query results are never cached.
+
+* * *
+
+### Request limits {#request-limits}
+
+:::note
+
+The limits are enforced in StackQL releases from `v1.1.959`.
+
+:::
+
+`server.max_concurrent_requests` and `server.request_timeout` bound the backend work of the server.  The defaults are 100 concurrent backend calls and a 30-second timeout, and an omitted setting keeps its default even when the `server` object sets other fields.  An explicit `0` (`"0s"` for the timeout) or a negative value disables that limit.
+
+```bash
+stackql mcp \
+  --mcp.server.type=http \
+  --mcp.config '{"server": {"transport": "http", "address": "127.0.0.1:9912", "allow_unauthenticated": true, "max_concurrent_requests": 8, "request_timeout": "2m"}}'
+```
+
+- The limits apply to backend work (queries, discovery, registry and credential calls) and are shared by every client of the process.  `server_info` does no backend work and is never limited.
+- `max_concurrent_requests` caps the calls in flight; further calls queue.  `request_timeout` is the budget for one call, queue wait included, so set both: without a timeout a queued call waits until its client gives up.
+- A call that the [mode](#server-modes) refuses, or that is waiting for the user's approval, holds no slot and spends none of its budget.
+- Both outcomes are tool errors that name the setting and are written to the audit log.  `server busy` means the call never ran and is safe to retry.  A mutation or lifecycle call that timed out may already have taken effect at the provider, so check its state before retrying.
+- Choose a `request_timeout` above the slowest call you expect; a call that exceeds it is cancelled.  Long native IaC runs can run as [tasks](#tasks), which have their own timeout.
+
 * * *
 
 ### Credential (re)sourcing (`--env.file` + `reload_credentials`) {#credential-resourcing---envfile--reload_credentials}
@@ -230,7 +274,7 @@ A process environment block is fixed at spawn.  This creates two problems for MC
 - An MCP `stdio` server spawned by a desktop client (Claude Desktop, Cursor, etc.) without the credential environment variables can never see them - the client passes its own environment to the subprocess.
 - Rotated short-lived credentials never reach a long-running server session.
 
-The `--env.file` flag bridges both gaps by nominating a dotenv-style file that acts as a mutable credential store:
+The `--env.file` flag bridges both gaps by nominating a credentials file that acts as a mutable credential store:
 
 ```bash
 stackql mcp --mcp.server.type=stdio --env.file /path/to/stackql-credentials.env
@@ -241,18 +285,26 @@ stackql mcp --mcp.server.type=stdio --env.file /path/to/stackql-credentials.env
 The file is sourced into the process environment at startup for every entrypoint (`exec`, `shell`, `srv`, `registry`, `mcp`):
 
 - When the flag is empty or unset, nothing happens - credentials resolve lazily from the process environment at request time, exactly the historical behaviour.
-- A missing file at the given path is a tolerated no-op (the file may be created later).
-- A malformed or unreadable file is fatal at startup.
+- A missing file is created at startup, empty and in the format its suffix selects (mode `0600` on Unix, parent directories included), so packaged installs can pass the flag unconditionally.  An existing file is never modified.
+- A malformed or unreadable file is fatal at startup.  In a dotenv file, a line that is not blank, not a comment and has no `=` stops startup with `expected KEY=VALUE on line N` (releases up to `v1.0.888` skipped it).
 - Only keys with non-empty values are set; existing process environment variables **are** overwritten (the file is the source of truth); nothing is ever unset.
 - The flag is command line only - it is not sourced from `.stackqlrc`.
 
-The file format is one `KEY=VALUE` per line.  `#` comments, blank lines, an optional `export ` prefix, optional single or double quotes around the value, and CRLF line endings are all tolerated:
+The format is chosen by the file suffix.  A file ending in `.toml`, `.yaml`, `.yml` or `.json` must hold one flat mapping of string keys to scalar values (a structured `null` becomes the text `null`); the structured formats are available in StackQL releases from `v1.1.959`.  Any other suffix is read as dotenv, one `KEY=VALUE` per line, where `#` comments, blank lines, an optional `export ` prefix, optional single or double quotes around the value, and CRLF line endings are all tolerated:
 
 ```bash
 # stackql-credentials.env
 export OKTA_SECRET_KEY="00abc...xyz"
 STACKQL_GITHUB_USERNAME=myuser
 STACKQL_GITHUB_PASSWORD='ghp_mytoken'
+```
+
+The same credentials as YAML, in a file named `stackql-credentials.yaml`:
+
+```yaml
+OKTA_SECRET_KEY: "00abc...xyz"
+STACKQL_GITHUB_USERNAME: myuser
+STACKQL_GITHUB_PASSWORD: ghp_mytoken
 ```
 
 #### `reload_credentials` {#reload_credentials}
@@ -289,7 +341,7 @@ stackql mcp \
 
 :::info[Server Authentication Required]
 
-Serving without a token is an explicit opt-in: set `"allow_unauthenticated": true` in `server`.  With neither key the server exits at startup with a message naming both; it also exits if the token variable is unset or empty.  As of the `v0.12.742` release you must add either `auth_token_env_var` or `"allow_unauthenticated": true` to `server` when using the `http` transport.
+Serving without client authentication is an explicit opt-in: set `"allow_unauthenticated": true` in `server`.  Without `auth_token_env_var`, [`oauth`](#oauth-jwt-authentication) or `allow_unauthenticated` the server exits at startup with a message naming `auth_token_env_var` and `allow_unauthenticated`; it also exits if the token variable is unset or empty.  As of the `v0.12.742` release you must add one of them to `server` when using the `http` transport.
 
 :::
 
@@ -297,13 +349,63 @@ TLS (`tls_cert_file` / `tls_key_file`) encrypts the transport but does not authe
 
 From `v1.0`, starting the server with [`--access.config`](/command-line-usage/access-management) replaces the shared token gate with per-caller authentication: each HTTPS request is verified with the configured JWT, static bearer or mutual TLS scheme and authorised against policy rules.  Server TLS is mandatory in that case, `local_os` authentication is refused over HTTP, and a request without credentials never falls back to the server's environment token.  Access management is not available with the `reverse_proxy` server type.
 
+#### OAuth JWT authentication {#oauth-jwt-authentication}
+
+:::note
+
+`server.oauth` is available in StackQL releases from `v1.1.959`.
+
+:::
+
+`server.oauth` makes the HTTP transport an OAuth resource server: every MCP request must carry a signed JWT, issued by a trusted external authorization server, in an `Authorization: Bearer` header.  StackQL verifies tokens only; it does not acquire tokens or act as an authorization server.  Every key except `jwks_ca_file`, `cache_ttl` and `clock_skew` is required:
+
+```yaml
+server:
+  transport: http
+  address: 127.0.0.1:9912
+  tls_cert_file: /etc/stackql/server_cert.pem
+  tls_key_file: /etc/stackql/server_key.pem
+  oauth:
+    issuer: https://auth.example.com/
+    audience: https://mcp.example.com/
+    resource: https://mcp.example.com/
+    jwks_url: https://auth.example.com/.well-known/jwks.json
+    # jwks_ca_file: /etc/stackql/oauth-issuer-ca.pem
+    metadata_url: https://mcp.example.com/.well-known/oauth-protected-resource
+    scopes: [stackql:query]
+    algorithms: [RS256]
+    cache_ttl: 5m
+    clock_skew: 30s
+```
+
+| Key | Description |
+|--|--|
+|`issuer`|Expected `iss` claim.|
+|`audience`|Expected `aud` claim.|
+|`resource`|The protected resource URI published in the resource metadata.|
+|`jwks_url`|Where the authorization server publishes its signing keys.  Redirects are not followed.|
+|`jwks_ca_file`|Optional PEM CA bundle for a private authorization server; the system trust roots are used when omitted.|
+|`metadata_url`|URL of the protected-resource metadata document.  Its path, which must not be the root, is served without credentials.|
+|`scopes`|Scopes every token must carry.|
+|`algorithms`|Accepted signing algorithms, for example `RS256`.  RSA keys must be 2048 to 4096 bits.|
+|`cache_ttl`|How long fetched signing keys are cached (bounded).|
+|`clock_skew`|Tolerance applied to token time claims (bounded).|
+
+<br/>
+
+- Tokens must carry the configured issuer and audience, an expiry and every configured scope.  The issuer, JWKS, resource and metadata URLs must all be HTTPS.
+- An unknown key ID refreshes the key cache at most once per second, so publish a replacement key before retiring the old one.
+- An unavailable or invalid JWKS response fails closed as a server error; an invalid token receives an authentication rejection.
+- `oauth` is supported only with `transport: http` and cannot be combined with `auth_token_env_var`, `allow_unauthenticated` or client-certificate authentication.  Serve the endpoint over HTTPS, including when TLS terminates at a trusted reverse proxy.
+- Opaque-token introspection, immediate revocation and DPoP or mTLS-bound access tokens are not supported.  Without `oauth`, the pre-shared bearer token and `stdio` behave as before.
+
 * * *
 
 ### Server modes {#server-modes}
 
-`server.mode` chooses one of four safety contracts.  All four allow `SELECT` and metadata reads; they differ in how they handle mutations and lifecycle operations.
+`server.mode` chooses one of four safety contracts.  All four allow metadata reads and `SELECT` statements classified as read only; they differ in how they handle mutations, lifecycle operations and statements whose effect cannot be classified.
 
-| Mode | `SELECT` / metadata | `INSERT` / `UPDATE` / `REPLACE` | `DELETE` | `EXEC` (lifecycle) |
+| Mode | `SELECT` / metadata | `INSERT` / `UPDATE` / `REPLACE` / `MERGE` / `UPSERT` | `DELETE` | `EXEC` (lifecycle) |
 |--|--|--|--|--|
 |`read_only`|allow|refuse|refuse|refuse|
 |`safe` (default)|allow|needs approval|needs approval|needs approval|
@@ -330,6 +432,14 @@ From `v1.0`, [`run_select_query`](/mcp/run_select_query) refuses `INSERT`, `UPDA
 From release `v0.12.742`, a payload holding several statements is gated by its most privileged statement in every mode, so `SELECT 1; DELETE ...` is treated as a `DELETE` and the audit record carries `query_class` `mutation_delete`.  `validate_select_query` accepts exactly one statement.
 
 :::
+
+#### Statement classification {#statement-classification}
+
+The gate classifies SQL from the parsed statement, following subqueries, nested `EXEC` and the common table expressions defined in the same statement.  From `v1.1.959`, a statement whose effect cannot be established is classified `unknown`: a `SELECT` that names a relation without its provider (`ec2.instances` after `USE aws`, or a bare name that is not a CTE of the same statement), a `WITH RECURSIVE` query, an unparseable `SELECT` or `WITH`, and any other statement head the gate does not recognise, including `SET` and `UNSET`.  `read_only` refuses `unknown` statements, `safe` and `delete_safe` ask for approval, and `full_access` allows them.  Use fully qualified `provider.service.resource` names for ordinary reads, and expect a batch that starts with `SET` (for example a [provider session](/getting-started/provider-sessions) configured in the same call) to need approval outside `full_access`.
+
+The [native IaC](/getting-started/native-iac) statements are gated by their SQL verb: `INSERT INTO stackql_preview.iac.run` and `stackql_preview.iac.plan` and `UPDATE stackql_preview.iac.recover` are `mutation_create`, `DELETE FROM stackql_preview.iac.run` is `mutation_delete`, and a `SELECT` on `stackql_preview.iac.plan` or `stackql_preview.iac.ledger` is a read.
+
+Classification is not a complete effect analysis.  A fully qualified name can still resolve to a view, a provider alias or session variable substitution whose effect the gate cannot see, so do not rely on `read_only` alone as a security boundary for cloud effects: restrict the published tools and the provider credentials as well.
 
 #### Default-mode behaviour change {#default-mode-behaviour-change}
 
@@ -373,9 +483,10 @@ Every tool call writes one record to the configured audit sink, as JSONL by defa
 |`decision`|`allow` / `refuse_immediate` / `needs_approval_accepted` / `needs_approval_declined` / `needs_approval_cancelled` / `needs_approval_unavailable`.|
 |`query_class`|`select` / `mutation_create` / `mutation_delete` / `lifecycle` / `unknown`.  For a payload holding several statements, the class of the most privileged one.|
 |`sql`|SQL string for query tools (`run_select_query`, `run_mutation_query`, `run_lifecycle_operation`, `validate_select_query`).|
-|`args`|Hierarchy fields for metadata tools (`list_*`, `describe_method`); SQL + `row_limit` for query tools.|
+|`args`|Hierarchy fields for metadata tools (`list_*`, `describe_method`); SQL + `row_limit` for query tools.  For [`attach_policy_document`](/mcp/attach_policy_document), only the document's name, media type, size and digest, never its content.|
 |`duration_ms`|Wall-clock duration of the gate + handler.|
 |`error`|Error message if the tool errored or was refused.|
+|`task_id`, `task_status`|For a call that ran as a [task](#tasks): the task ID, with `working` on the decision record written when the task starts and the terminal status on the record written when it finishes.|
 
 <br />
 
@@ -504,16 +615,17 @@ Click any tool name for a full reference page, including inputs, gating behaviou
 |[`list_services`](/mcp/list_services)|Table|Services under a provider.|`provider`|
 |[`list_resources`](/mcp/list_resources)|Table|Resources under a `provider`.`service`.|`provider`, `service`|
 |[`list_methods`](/mcp/list_methods)|Table|Access methods (HTTP operations) for a resource, with the SQL verb each maps to and its required parameters.  Call before writing any query - this is where required `WHERE` parameters are inferred.|`provider`, `service`, `resource`|
-|[`describe_method`](/mcp/describe_method)|KV|Full I/O contract for one method (always EXTENDED): required and optional inputs, and the output fields a `SELECT` can reference.|`provider`, `service`, `resource`, `method`|
+|[`describe_method`](/mcp/describe_method)|KV|Typed I/O contract for one method: required and optional inputs, and the output fields a `SELECT` can reference.  Nested schemas expand one level by default; `depth` and `path` drill further.|`provider`, `service`, `resource`, `method`, `depth?`, `path?`, `descriptions?`, `param_type?`, `include_global?`|
 |[`query_library_search`](/mcp/query_library_search)|Table|Find curated query templates by natural-language intent. Read-only; mutation entries require opt-in and are excluded in `read_only` mode.|`intent`, `provider?`, `service?`, `tags?`, `include_mutations?`, `limit?`|
 |[`query_library_get`](/mcp/query_library_get)|KV|Retrieve a template and its parameter declarations. With non-empty `params`, validate values and return rendered SQL plus `next_tool`, without executing.|`id`, `params?`|
 |[`validate_select_query`](/mcp/validate_select_query)|KV|Parse and plan a single `SELECT` without executing.  Returns `{valid, errors}`.  `SELECT` only; exactly one statement.|`sql`|
-|[`run_select_query`](/mcp/run_select_query)|Table|Execute a `SELECT`.  Returns `{rows}`.  Reads only.|`sql`, `row_limit?`|
-|[`run_mutation_query`](/mcp/run_mutation_query)|KV|Execute `INSERT`/`UPDATE`/`REPLACE`/`DELETE` against the provider.  **Real side effects.** Returns `{messages, timestamp}`.  Gated by the server [mode](#server-modes).|`sql`|
-|[`run_lifecycle_operation`](/mcp/run_lifecycle_operation)|KV|Execute a stackql `EXEC` lifecycle operation.  Returns `{messages, timestamp}`.  Gated by the server [mode](#server-modes).|`sql`|
+|[`run_select_query`](/mcp/run_select_query)|Table|Execute a `SELECT`.  Returns `{rows}`, plus `{messages}` when the engine reported per-statement messages such as a provider 404.  Reads only.|`sql`, `row_limit?`|
+|[`run_mutation_query`](/mcp/run_mutation_query)|KV|Execute `INSERT`/`UPDATE`/`REPLACE`/`DELETE` against the provider.  **Real side effects.** Returns `{messages, timestamp}`, plus `rows` when the statement returns results (for example with `RETURNING`).  Gated by the server [mode](#server-modes).|`sql`|
+|[`run_lifecycle_operation`](/mcp/run_lifecycle_operation)|KV|Execute a stackql `EXEC` lifecycle operation.  Returns `{messages, timestamp}`, plus `rows` when the statement returns results.  Gated by the server [mode](#server-modes).|`sql`|
 |[`list_registry`](/mcp/list_registry)|Table|Providers (and their versions) available in the configured registry.  Distinct from `list_providers`, which lists only providers already pulled.|`provider?`|
 |[`pull_provider`](/mcp/pull_provider)|KV|Install a single provider from the registry into the local cache.  Local cache state only - no cloud control or data plane effect.|`provider`, `version?`|
-|[`reload_credentials`](/mcp/reload_credentials)|Table|Re-source credentials from the `--env.file` dotenv file into the process environment and report per-provider resolution status (`ok`, `unresolved`, `not_checked`).  Never returns secret values.  Allowed in every mode.|`provider?`|
+|[`reload_credentials`](/mcp/reload_credentials)|Table|Re-source credentials from the `--env.file` file into the process environment and report per-provider resolution status (`ok`, `unresolved`, `not_checked`).  Never returns secret values.  Allowed in every mode.|`provider?`|
+|[`attach_policy_document`](/mcp/attach_policy_document)|Text + resource link|Published only with the [files extension](#file-uploads) enabled.  Accept one policy or compliance document inline and expose it as the resource `stackql://policies/<id>`.  Server memory only.  Allowed in every mode.|`document`, `label?`|
 
 Consult `query_library_search` before authoring SQL from scratch, then use `query_library_get` to inspect and render a matching template. Query tools also accept an optional `source` containing the library entry ID for attribution only; execution remains subject to the normal server mode and approval policy.
 
@@ -537,6 +649,100 @@ Seven prompts are published, subject to the configured `enabled_prompts` allowli
 |`public_exposure_scan`|Scan for internet-reachable resources (public storage, open security groups, public IP addresses, public database endpoints, exposed Kubernetes services); returns a prioritized exposure table.|
 |`create_deploy_stack`|Guides the user through generating a `stackql-deploy` stack (manifest and `.iql` resource files) with queries tested live.  Mutations are rendered for `stackql-deploy`, never executed.|
 
+### Available MCP resources {#available-mcp-resources}
+
+Four reference documents are served through `resources/list` and `resources/read`, subject to the `enabled_resources` allowlist.
+
+| Resource | URI | Description |
+|--|--|--|
+|`stackql_scope_discovery`|`stackql://docs/scope_discovery`|How to discover the scope of an audit sweep per cloud (regions, projects, subscriptions), with the query library entries that hold the tested queries.|
+|`stackql_server_instructions`|`stackql://docs/instructions`|The server instructions, identical to the `initialize` payload, for clients that do not pass those instructions to the model.|
+|`stackql_audit_rubric`|`stackql://docs/audit_rubric`|Severity, drift and deletion-confidence definitions shared by the audit prompts, so their reports stay comparable.|
+|`stackql_deploy_stack_authoring`|`stackql://docs/deploy_stack_authoring`|How to author a `stackql-deploy` stack, used by the `create_deploy_stack` prompt.|
+
+<br/>
+
+With the [files extension](#file-uploads) enabled, documents attached with `attach_policy_document` are also readable as `stackql://policies/<id>`, and with the [skills extension](#skills) enabled, skill files are readable through the `skill://{+path}` resource template.
+
+* * *
+
+### MCP extensions {#mcp-extensions}
+
+:::note
+
+The MCP extensions are available in StackQL releases from `v1.1.975`.
+
+:::
+
+The server implements three MCP extensions.  Each is off by default and enabled in the `server.extensions` block of `--mcp.config`.  With all three off, the advertised capabilities, the tool, prompt and resource lists and every result are the same as without the block, so clients without extension support are unaffected.
+
+```json
+{"server": {"extensions": {
+  "skills": {"enabled": false, "enabled_skills": []},
+  "tasks":  {"enabled": false, "timeout": "30m", "retention": "1h", "poll_interval": "5s"},
+  "files":  {"enabled": false, "max_inline_bytes": 1048576}
+}}}
+```
+
+| Key | Default | Description |
+|--|--|--|
+|`skills.enabled`|`false`|Serve the embedded skills over the skills extension.|
+|`skills.enabled_skills`|all|Allowlist of skill names, like `enabled_prompts`.|
+|`tasks.enabled`|`false`|Run long native IaC calls of `run_mutation_query` as tasks for clients that declare the extension.|
+|`tasks.timeout`|`30m`|Wall clock for one task's backend work; replaces `server.request_timeout` for tasks.|
+|`tasks.retention`|`1h`|How long a finished task stays readable.|
+|`tasks.poll_interval`|`5s`|The advertised poll interval.|
+|`files.enabled`|`false`|Advertise inline file transfer and publish the `attach_policy_document` tool.|
+|`files.max_inline_bytes`|`1048576`|Largest accepted file, in bytes; at most 2 MiB, which keeps an encoded file inside the 4 MiB HTTP request limit.|
+
+<br/>
+
+An enabled extension is advertised under `capabilities.extensions` in the `server/discover` and `initialize` results.  A client declares the extensions it supports in its client capabilities (per request on `2026-07-28`, in `initialize` on older revisions).  The server implements the initial revision of each extension, so a client declaration that carries a `revision` field is treated as not declared.  `stdio` serves every protocol revision; on Streamable HTTP, serve `2026-07-28` clients with `"stateless": true`, since a stateful server negotiates them down to `2025-11-25`, where only a client that declares the extension in `initialize` uses it.
+
+#### Skills {#skills}
+
+The skills extension (`io.modelcontextprotocol/skills`) serves two skills embedded in the binary: `stackql-deploy`, for authoring [stackql-deploy](https://stackql-deploy.io/) stacks with live-tested queries, and `stackql-iac`, for the [native IaC](/getting-started/native-iac) SQL statements.
+
+```bash
+stackql mcp --mcp.server.type=stdio \
+  --mcp.config '{"server": {"transport": "stdio", "extensions": {"skills": {"enabled": true}}}}'
+```
+
+- `skills/list` returns every enabled skill as one complete entry: its URI (`skill://<name>/SKILL.md`), its YAML front matter and a manifest of its files, each with a `sha256:` digest and size of the bytes served.
+- `skills/get` takes `{"uri": ...}` and returns that skill's entry; an unknown URI is error `-32602`.
+- Skill files are read with `resources/read` through the resource template `skill://{+path}`, so `resources/list` is unchanged.
+
+Claude Code loads skills from MCP servers from version 2.1.331, on protocol revision `2026-07-28`.
+
+#### Tasks {#tasks}
+
+A long IaC converge would otherwise be cut off by `server.request_timeout`.  With the tasks extension (`io.modelcontextprotocol/tasks`) enabled, a `tools/call` becomes a task only when the request declares the extension, the tool is `run_mutation_query`, and the SQL is a single `INSERT` or `DELETE` on `stackql_preview.iac.run` or an `INSERT` on `stackql_preview.iac.plan`.  Every other call stays synchronous.
+
+```bash
+stackql mcp --mcp.server.type=stdio --preview '{"unstable":true}' \
+  --mcp.config '{"server": {"transport": "stdio", "mode": "safe", "extensions": {"tasks": {"enabled": true, "timeout": "45m"}}}}'
+```
+
+- The mode gate, including the approval round trip, completes first; only a call cleared to run becomes a task.
+- The call returns a task (`resultType: "task"`, `taskId`, `status: "working"`, a poll interval and a time to live of the timeout plus the retention period).  The work runs in the background through the same concurrency slots as synchronous calls, with `tasks.timeout` in place of `server.request_timeout`.
+- `tasks/get` returns the task; a `completed` task carries the same result a synchronous call would have returned, including a tool error from the provider or the SQL.  A task is `failed` only for a protocol error, an internal fault or an audit-write failure under a strict [failure mode](#failure-modes).
+- `tasks/cancel` is acknowledged and recorded but does not interrupt the run, because stopping a converge midway can leave a partial deployment.  `tasks/update` acknowledges a known task.  `tasks/list`, `tasks/result` and task notifications are not implemented.
+- A task belongs to the caller that created it (the OAuth subject, the bearer-token client or the `stdio` process); another caller's task, or an unknown or expired one, is error `-32602`.
+- Tasks are held in memory: they do not survive a restart and are not shared between HTTP instances, so a multi-instance HTTP deployment does not support them.
+
+Claude Code runs MCP tasks from CLI version 2.1.304, in the main conversation.
+
+#### File uploads {#file-uploads}
+
+The files extension (`io.modelcontextprotocol/files`) is implemented for inline transfer only: it is advertised with `maxInlineBytes` and without upload targets, so a client sends a file base64-encoded inside the tool call.  Enabling it publishes one more tool, [`attach_policy_document`](/mcp/attach_policy_document), which stores a policy or compliance document (an OPA/Rego policy, a control set or another GRC document as UTF-8 text) in server memory and exposes it as `stackql://policies/<id>`.
+
+```bash
+stackql mcp --mcp.server.type=stdio \
+  --mcp.config '{"server": {"transport": "stdio", "extensions": {"files": {"enabled": true}}}}'
+```
+
+Claude transfers files only for connectors listed in the Connectors Directory with approved storage hosts, so a locally run StackQL server does not receive files from Claude yet.
+
 * * *
 
 ### Flags {#flags}
@@ -547,7 +753,7 @@ Seven prompts are published, subject to the configured `enabled_prompts` allowli
 |`--mcp.config`|JSON configuration object for the MCP server.  YAML is also accepted.|
 |`--mcp.log.format`|Audit log encoding: `jsonl` (default) or `otel` (OpenTelemetry OTLP/JSON log records).  Overrides `server.audit.format`.  See [Log format](#log-format).|
 |`--mcp.protocol.version`|Newest protocol revision advertised: `auto` (default), `2026-07-28` or an older revision such as `2025-11-25`.  See [Pinning the revision](#pinning-the-revision).|
-|`--env.file`|Dotenv-style credentials file sourced at startup and re-sourced on demand by the `reload_credentials` tool.  See [Credential (re)sourcing](#credential-resourcing---envfile--reload_credentials).|
+|`--env.file`|Credentials file (dotenv, or TOML, YAML or JSON by suffix) sourced at startup and re-sourced on demand by the `reload_credentials` tool.  See [Credential (re)sourcing](#credential-resourcing---envfile--reload_credentials).|
 |`--pgsrv.port`|TCP port for the PostgreSQL wire-protocol server (used with `stackql srv`).|
 |`-h`, `--help`|Print help information.|
 |`-v`, `--verbose`|Run in verbose mode with additional output.|
@@ -558,7 +764,7 @@ Seven prompts are published, subject to the configured `enabled_prompts` allowli
 
 :::info
 
-You need to set environment variables required for provider authentication before starting the MCP server, or nominate a dotenv-style credentials file with [`--env.file`](#credential-resourcing---envfile--reload_credentials).  See [Using a Provider](/getting-started/using-a-provider) for more information.
+You need to set environment variables required for provider authentication before starting the MCP server, or nominate a credentials file with [`--env.file`](#credential-resourcing---envfile--reload_credentials).  See [Using a Provider](/getting-started/using-a-provider) for more information.
 
 :::
 
@@ -839,7 +1045,8 @@ And separately, on safety:
 - Pin `mode: read_only` for inventory or analytics agents that should never write.
 - Pin `mode: delete_safe` when you want create/update freedom but want a human in the loop for destructive operations.
 - Reserve `mode: full_access` for trusted automation pipelines, and only in conjunction with an audit log that someone reviews.
-- Set `server.auth_token_env_var` on any HTTP listener that other processes or hosts can reach; `allow_unauthenticated` is for local development.  TLS alone does not authenticate clients.
+- Set `server.auth_token_env_var` or `server.oauth` on any HTTP listener that other processes or hosts can reach; `allow_unauthenticated` is for local development.  TLS alone does not authenticate clients.
+- Set `server.request_timeout` above the slowest call you expect, and enable [tasks](#tasks) for long native IaC runs.
 
 :::caution
 

@@ -16,9 +16,9 @@ image: "/img/stackql-featured-image.png"
 See also:  
 [[` SET `]](/language-spec/set) [[` UNSET `]](/language-spec/unset) [[ Session Variables ]](/getting-started/session-variables) [[ Global Flags ]](/command-line-usage/global-flags)
 
-A session can bind a provider under an alias with its own credentials, tenancy label, parameter defaults and request concurrency limits, so several accounts or tenants of the same provider can be queried in one session, and in one statement.  Credential fields can also be overridden for the session, and secrets can be held in session memory or, with an operator opt-in, in the operating system's secret store.  All of this is configured with [`SET`](/language-spec/set) and [`UNSET`](/language-spec/unset) and is available in StackQL `v1.0` and later.
+A session can bind a provider under an alias with its own credentials, tenancy label, parameter defaults and request concurrency limits, so several accounts or tenants of the same provider can be queried in one session, and in one statement.  Credential fields can also be overridden for the session, and secrets can be held in session memory or, with an operator opt-in, in the operating system's secret store.  From `v1.1.959` a session can also set tuning and parameter defaults for a canonical provider and overlay patches on the provider documents.  All of this is configured with [`SET`](/language-spec/set) and [`UNSET`](/language-spec/unset) and is available in StackQL `v1.0` and later.  The configuration of the session's next [transaction](/language-spec/transactions#transaction-configuration), `$.transaction`, is set the same way.
 
-Everything described here is scoped to the current session.  Independent connections to a `stackql srv` server do not share bindings or secrets, and each MCP request is its own session, so configure and query in one statement batch when using the MCP server.
+Everything described here is scoped to the current session.  Independent connections to a `stackql srv` server do not share bindings or secrets, and each MCP request is its own session, so configure and query in one statement batch when using the MCP server.  The MCP server classifies such a batch as `unknown`, so it [needs approval](/command-line-usage/mcp#statement-classification) unless the server runs in `full_access` mode, and is refused in `read_only` mode.
 
 ## Provider aliases {#provider-aliases}
 
@@ -31,7 +31,7 @@ Everything described here is scoped to the current session.  Independent connect
 | `auth` | One of `auth` or `auth_secret` | An authentication document in the alias format, which differs from the provider's entry in the [`--auth`](/command-line-usage/global-flags) object: for AWS the keys are `access_key_id_env_var` and `secret_access_key_env_var`, not `keyIDenvvar` and `credentialsenvvar`, and a key the alias format does not know fails with `invalid session configuration field or type`.  The alias does not borrow the canonical provider's credentials. |
 | `auth_secret` | One of `auth` or `auth_secret` | The name of a [session secret](#session-secrets) holding the authentication document. |
 | `params` | No | Default values for declared provider parameters, including declared server parameters.  A predicate in the query overrides a default. |
-| `tuning` | No | `max_concurrent` and `max_per_host` limits for the alias's requests.  Aliases that share a provider and tenancy share these controls and must declare identical tuning. |
+| `tuning` | No | `max_concurrent` and `max_per_host` limits for the alias's requests, and from `v1.1.959` `page_limit`, `proxy_port`, `retry_tries` and `retry_rate` (see [Provider defaults](#provider-defaults)).  Aliases that share a provider and tenancy share these controls and must declare identical tuning. |
 <br/>
 The following binds two AWS accounts under separate aliases, each reading its keys from differently named environment variables, and queries both in one statement:
 
@@ -81,7 +81,50 @@ SELECT name FROM github.repos.repos WHERE org = 'stackql';
 UNSET "$.auth.github.password_var";
 ```
 
+`SET "$.auth.<provider>"` replaces the provider's whole authentication document for the session, in the `--auth` format, for example to switch to an [assumed AWS role](/ai/how-tos/authenticate-stackql-to-aws#assume-a-role):
+
+```sql
+SET "$.auth.aws" = '{"type": "aws_assume_role", "keyIDenvvar": "AWS_ACCESS_KEY_ID", "credentialsenvvar": "AWS_SECRET_ACCESS_KEY", "aws_role_arn": "arn:aws:iam::123456789012:role/StackQLReadOnly"}';
+```
+
 As with aliases, the change applies to queries started after the `SET`.  Queries against a provider whose authentication has been unset, or whose alias has no usable `auth`, fail before any request is sent.
+
+## Provider defaults {#provider-defaults}
+
+From `v1.1.959`, `SET "$.tuning_by_provider.<provider>"` and `SET "$.params_by_provider.<provider>"` set request tuning and parameter defaults for a canonical provider for the rest of the session, without binding an alias:
+
+```sql
+SET "$.tuning_by_provider.google" = '{"page_limit": 3}';
+SET "$.params_by_provider.google" = '{"maxResults": "200"}';
+```
+
+| Tuning key | Description |
+|--|--|
+| `page_limit` | Maximum pages read per resource.  `0` inherits and a negative value removes the cap. |
+| `max_concurrent`, `max_per_host` | Request concurrency limits. |
+| `retry_tries`, `retry_rate` | HTTP retry attempts and rate, with the same meaning as the engine's global retry settings. |
+| `proxy_port` | Replaces the port of the proxy that the HTTP transport selects for a request.  `0` inherits and `-1` restores the transport's own port.  The transport still decides which requests use a proxy, including `NO_PROXY` exclusions; `--http.proxy.port` continues to configure the registry transport. |
+
+<br/>
+
+A page limit resolves from an alias's `tuning.page_limit`, then the canonical provider's tuning, then [`--http.response.pageLimit`](/command-line-usage/global-flags).  For reads that declare a `maxResults` query parameter, the value comes from the query's own predicate, then an alias's `params.maxResults`, then the canonical provider's parameters, then `--http.response.maxResults`.  Each `SET` replaces that provider's object; `UNSET` on either path restores the inherited defaults.  New client sessions of a `stackql srv` server inherit these defaults from the server's configuration, and later changes stay within the session.
+
+## Document merge {#document-merge}
+
+`SET "$.document_merge"` overlays patches on the provider documents for the current session, so that later document descriptions, document-driven queries and [native IaC](/getting-started/native-iac) runs use the patched view while the registry copy stays unchanged.  The value is a JSON object with a `patches` array, in which each patch names a document-driven service and the fragment to merge into it, or `@` followed by the absolute path of a JSON file on the StackQL host:
+
+```sql
+SET "$.document_merge" = '{"patches":[{"service":"stackql_unstable_google.compute","merge":{"components":{"x-stackQL-resources":{"networks":{"methods":{"list":{"response":{"objectKey":"$.items"}}}}}}}}]}';
+-- or read the same configuration from a file on the StackQL host
+SET "$.document_merge" = '@/absolute/path/merge.json';
+UNSET "$.document_merge";
+```
+
+- Available in StackQL releases from `v1.1.959`.
+- Each `SET` replaces the whole patch set against the base documents, so include every fragment you need, in order.  A failed `SET` keeps the previous view, an empty `patches` array is refused, and `UNSET` restores the base.
+- The merged view is built in `<approot>/cache/document-views` unless a `doc_cache` object beside `patches` names another directory (`{"patches": [...], "doc_cache": {"dir": "/path/to/cache"}}`); `"fresh": true` is refused, so use a new cache directory instead.  Keep the cache available while readers use it.
+- Building the view creates symbolic links to the base documents.  On Windows this needs a process allowed to create symbolic links (Developer Mode or an elevated session); otherwise the `SET` fails with `A required privilege is not held by the client`.
+- Inline JSON follows SQL string escaping; use the `@file` form for patches that embed programs or many quotes.  File paths refer to the StackQL process's file system, not a remote SQL client's.
 
 ## Session secrets {#session-secrets}
 

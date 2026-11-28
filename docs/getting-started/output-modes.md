@@ -49,6 +49,8 @@ and zone = 'australia-southeast1-a'" \
 ,{"id":"2586731219281477960","name":"demo-instance-2"}]
 ```
 
+The whole result is written as one JSON array, however many batches the rows arrive in.  If the result stream fails partway, the rows read so far are written as one valid array and the error goes to stderr.  Releases up to `v1.0.888` could print several concatenated arrays for a provider query returning more than 100 rows.
+
 
 ### `jsonl` Output {#jsonl-output}
 Results can be returned in newline delimited JSON (JSON Lines) format using the `jsonl` value for the `--output` parameter as shown below (`ndjson` is accepted as an alias).  Each row is written as a single JSON object on its own line and rows are flushed as they are written, making this output format useful for streaming results to line-oriented tools or piping large result sets to other programs:
@@ -79,6 +81,8 @@ id,name
 2586731219281477960,demo-instance-2
 5584456226809282885,demo-instance-3
 ```
+
+If the result stream fails partway, or a later chunk of rows cannot be decoded, the header and the rows already completed are still written before the error is reported.
 
 #### Csv Output Example (with alternative delimiter) {#csv-output-example-with-alternative-delimiter}
 An alternate delimiter can be specified for the `csv` output format using the `-d` switch as shown below:

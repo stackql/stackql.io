@@ -10,7 +10,7 @@ keywords:
 description: "CEIL function in StackQL: round a numeric argument up to the nearest integer."
 image: "/img/stackql-featured-image.png"
 ---
-Rounds a numeric argument up to the nearest integer.  
+Rounds a numeric argument up to the nearest integer.  `CEILING` is accepted as an alias.
 
 See also:  
 [[`SELECT`]](/language-spec/select) 

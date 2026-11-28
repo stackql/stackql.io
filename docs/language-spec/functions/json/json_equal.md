@@ -40,7 +40,7 @@ Another JSON string to compare against the first.
 > Both arguments must be valid JSON strings.
 
 ## Return Value(s) {#return-values}
-An integer value: 1 if the JSON strings are equivalent, 0 if they are not.
+An integer value: 1 if the JSON strings are equivalent, 0 if they are not.  `NULL` if either argument is SQL `NULL`, so a row whose compared property is missing is dropped by a `WHERE JSON_EQUAL(...) = 1` filter; releases up to `v1.0.888` raised an error instead.  The JSON literal `'null'` is still a document that can be compared.
 
 * * *
 

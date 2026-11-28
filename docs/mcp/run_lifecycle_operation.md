@@ -51,7 +51,7 @@ See also:
 
 | Renderer | Shape |
 |--|--|
-| KV | `{messages: [...], timestamp}` |
+| KV | `{messages: [...], timestamp}`; from `v1.1.975`, plus `rows` when the statement returns results |
 
 * * *
 
