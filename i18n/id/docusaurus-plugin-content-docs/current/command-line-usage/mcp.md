@@ -405,7 +405,7 @@ server:
 
 `server.mode` memilih salah satu dari empat kontrak keamanan.  Keempatnya mengizinkan pembacaan metadata dan pernyataan `SELECT` yang diklasifikasikan sebagai hanya baca; perbedaannya terletak pada cara menangani mutasi, operasi siklus hidup, dan pernyataan yang efeknya tidak dapat diklasifikasikan.
 
-| Mode | `SELECT` / metadata | `INSERT` / `UPDATE` / `REPLACE` / `MERGE` / `UPSERT` | `DELETE` | `EXEC` (siklus hidup) |
+| Mode | `SELECT` / metadata | `INSERT` / `UPDATE` / `REPLACE` | `DELETE` | `EXEC` (siklus hidup) |
 |--|--|--|--|--|
 |`read_only`|izinkan|tolak|tolak|tolak|
 |`safe` (default)|izinkan|perlu persetujuan|perlu persetujuan|perlu persetujuan|

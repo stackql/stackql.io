@@ -405,7 +405,7 @@ server:
 
 `server.mode` choisit l'un des quatre contrats de sécurité.  Tous les quatre autorisent les lectures de métadonnées et les instructions `SELECT` classées en lecture seule ; ils diffèrent dans leur traitement des mutations, des opérations de cycle de vie et des instructions dont l'effet ne peut pas être classé.
 
-| Mode | `SELECT` / métadonnées | `INSERT` / `UPDATE` / `REPLACE` / `MERGE` / `UPSERT` | `DELETE` | `EXEC` (cycle de vie) |
+| Mode | `SELECT` / métadonnées | `INSERT` / `UPDATE` / `REPLACE` | `DELETE` | `EXEC` (cycle de vie) |
 |--|--|--|--|--|
 |`read_only`|autorisé|refusé|refusé|refusé|
 |`safe` (valeur par défaut)|autorisé|approbation requise|approbation requise|approbation requise|

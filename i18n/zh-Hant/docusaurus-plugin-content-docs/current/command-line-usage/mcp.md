@@ -405,7 +405,7 @@ server:
 
 `server.mode` 會選擇四種安全契約之一。四種都允許中繼資料讀取，以及分類為唯讀的 `SELECT` 陳述式；差別在於如何處理變更、生命週期作業，以及無法分類其效果的陳述式。
 
-| 模式 | `SELECT` / 中繼資料 | `INSERT` / `UPDATE` / `REPLACE` / `MERGE` / `UPSERT` | `DELETE` | `EXEC`（生命週期） |
+| 模式 | `SELECT` / 中繼資料 | `INSERT` / `UPDATE` / `REPLACE` | `DELETE` | `EXEC`（生命週期） |
 |--|--|--|--|--|
 |`read_only`|允許|拒絕|拒絕|拒絕|
 |`safe`（預設）|允許|需要核准|需要核准|需要核准|

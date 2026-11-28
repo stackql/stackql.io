@@ -405,7 +405,7 @@ server:
 
 `server.mode` chọn một trong bốn hợp đồng an toàn. Cả bốn đều cho phép các thao tác đọc siêu dữ liệu và các câu lệnh `SELECT` được phân loại là chỉ đọc; chúng khác nhau ở cách xử lý các thao tác thay đổi dữ liệu, thao tác vòng đời và các câu lệnh mà tác động không thể phân loại được.
 
-| Chế độ | `SELECT` / siêu dữ liệu | `INSERT` / `UPDATE` / `REPLACE` / `MERGE` / `UPSERT` | `DELETE` | `EXEC` (vòng đời) |
+| Chế độ | `SELECT` / siêu dữ liệu | `INSERT` / `UPDATE` / `REPLACE` | `DELETE` | `EXEC` (vòng đời) |
 |--|--|--|--|--|
 |`read_only`|cho phép|từ chối|từ chối|từ chối|
 |`safe` (mặc định)|cho phép|cần phê duyệt|cần phê duyệt|cần phê duyệt|

@@ -405,7 +405,7 @@ server:
 
 `server.mode` chooses one of four safety contracts.  All four allow metadata reads and `SELECT` statements classified as read only; they differ in how they handle mutations, lifecycle operations and statements whose effect cannot be classified.
 
-| Mode | `SELECT` / metadata | `INSERT` / `UPDATE` / `REPLACE` / `MERGE` / `UPSERT` | `DELETE` | `EXEC` (lifecycle) |
+| Mode | `SELECT` / metadata | `INSERT` / `UPDATE` / `REPLACE` | `DELETE` | `EXEC` (lifecycle) |
 |--|--|--|--|--|
 |`read_only`|allow|refuse|refuse|refuse|
 |`safe` (default)|allow|needs approval|needs approval|needs approval|

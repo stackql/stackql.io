@@ -405,7 +405,7 @@ server:
 
 `server.mode` 从 4 种安全契约中选择一种。这 4 种都允许元数据读取和被分类为只读的 `SELECT` 语句；区别在于它们如何处理变更、生命周期操作以及效果无法分类的语句。
 
-| 模式 | `SELECT` / 元数据 | `INSERT` / `UPDATE` / `REPLACE` / `MERGE` / `UPSERT` | `DELETE` | `EXEC`（生命周期） |
+| 模式 | `SELECT` / 元数据 | `INSERT` / `UPDATE` / `REPLACE` | `DELETE` | `EXEC`（生命周期） |
 |--|--|--|--|--|
 |`read_only`|允许|拒绝|拒绝|拒绝|
 |`safe`（默认）|允许|需要审批|需要审批|需要审批|

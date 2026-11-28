@@ -405,7 +405,7 @@ server:
 
 `server.mode` wählt einen von vier Sicherheitsverträgen.  Alle vier erlauben Metadaten-Lesezugriffe und `SELECT`-Anweisungen, die als nur lesend klassifiziert sind; sie unterscheiden sich darin, wie sie Mutationen, Lebenszyklusoperationen und Anweisungen behandeln, deren Wirkung sich nicht klassifizieren lässt.
 
-| Modus | `SELECT` / Metadaten | `INSERT` / `UPDATE` / `REPLACE` / `MERGE` / `UPSERT` | `DELETE` | `EXEC` (Lebenszyklus) |
+| Modus | `SELECT` / Metadaten | `INSERT` / `UPDATE` / `REPLACE` | `DELETE` | `EXEC` (Lebenszyklus) |
 |--|--|--|--|--|
 |`read_only`|erlaubt|abgelehnt|abgelehnt|abgelehnt|
 |`safe` (Standard)|erlaubt|Genehmigung erforderlich|Genehmigung erforderlich|Genehmigung erforderlich|

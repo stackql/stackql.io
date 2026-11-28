@@ -405,7 +405,7 @@ server:
 
 `server.mode` 필드는 4가지 안전 계약 중 하나를 선택합니다. 4가지 모두 메타데이터 읽기와 읽기 전용으로 분류된 `SELECT` 문을 허용하며, 변경 작업, 수명 주기 작업, 효과를 분류할 수 없는 문을 처리하는 방식이 다릅니다.
 
-| 모드 | `SELECT` / 메타데이터 | `INSERT` / `UPDATE` / `REPLACE` / `MERGE` / `UPSERT` | `DELETE` | `EXEC`(수명 주기) |
+| 모드 | `SELECT` / 메타데이터 | `INSERT` / `UPDATE` / `REPLACE` | `DELETE` | `EXEC`(수명 주기) |
 |--|--|--|--|--|
 |`read_only`|허용|거부|거부|거부|
 |`safe`(기본값)|허용|승인 필요|승인 필요|승인 필요|
