@@ -114,6 +114,33 @@ Style:
 - Numbers, dates and units as in the source; decimal comma is not applied inside code or tables of command output.
 - The `description` front matter stays one sentence and under about 160 characters.
 
+Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v1.1.975 pages):
+
+| English | German |
+|---|---|
+| native IaC (the feature) / page title "Native IaC (Preview)" | natives IaC (das) / "Natives IaC (Preview)" |
+| ledger (the native IaC record of managed resources) | Ledger (das) |
+| converge / convergence | angleichen (an die Spezifikation) / Angleichung (die); nicht "konvergieren" |
+| blueprint | Blueprint (das) |
+| plan (noun) / apply (a plan) / change set | Plan (der) / anwenden / Änderungssatz (der) |
+| destroy | abbauen / Abbau (der) |
+| recover / recovery (settle an interrupted operation) | wiederherstellen / Wiederherstellung (die) |
+| overlay (provider overlay) | Overlay (das); Provider-Overlay |
+| transaction (provider transaction) / page title "Transactions" | Transaktion (die), Provider-Transaktion / "Transaktionen" |
+| begin / commit / roll back (a transaction; the statements stay as code) | starten / committen, Commit (der) / zurückrollen, Rollback (der) |
+| lazy mode / eager mode (the values `lazy` and `eager` stay as code) | Lazy-Modus / Eager-Modus |
+| inverse (the operation that undoes a create; the `inverse` declaration) | Umkehroperation (die); `inverse`-Deklaration |
+| lease (on a transaction collection) | Lease (die) |
+| MCP extension / skill / task (MCP extensions) | MCP-Erweiterung / Skill (der) / Task (der) |
+| file upload / attach (a document) | Datei-Upload (der) / anhängen |
+| resource server / bearer token (OAuth) | Ressourcenserver (der) / Bearer-Token (das) (as the existing pages write it) |
+| concurrent requests / request timeout | gleichzeitige Anfragen / Anfrage-Timeout (das) |
+| statement classification | Klassifizierung von Anweisungen |
+| idempotent | idempotent |
+| collection (ledger collection) / journal | Sammlung (die) / Journal (das) |
+| outstanding / pending (IaC status) | offen / ausstehend |
+| tombstone | Tombstone (der) |
+
 ## zh-Hans
 
 Audience: Chinese-speaking engineers reading technical documentation (mainland usage). Simplified characters only, never traditional forms. Plain technical-documentation register: declarative, short sentences, no marketing tone, no honorifics. Address the reader as 你 (not 您) and only where the source says "you"; prefer an impersonal sentence when it reads naturally. Keep the English terms that Chinese developers use as they are; do not invent Chinese names for products or APIs.
@@ -337,6 +364,33 @@ Style:
 - "See X" is 参阅 X (请参阅 in a full sentence), never 参见.
 - Front matter must stay valid YAML: keep the quoting of the source value, and put a value in double quotes if the Chinese text contains a half-width `: ` or ` #`, or starts with a quote, bracket, backtick, `*`, `&`, `!`, `%` or `@`. A full-width ： needs no quoting.
 - Chinese text is shorter than English, so the `length ratio` warning from `yarn i18n:verify` is expected on prose-heavy pages and can be ignored.
+
+Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v1.1.975 pages):
+
+| English | Simplified Chinese | Not |
+|---|---|---|
+| native IaC (the feature) / page title "Native IaC (Preview)" | 原生 IaC / "原生 IaC（预览版）" | 本地 IaC, 本机 IaC |
+| ledger (the native IaC record of managed resources) | 账本 | 分类账, 日志 (that is a log) |
+| converge / convergence | 收敛（"将资源收敛到规范"） | 聚合 |
+| blueprint | 蓝图 | |
+| plan (noun) / apply (a plan) / change set | 计划 / 应用 / 变更集 | |
+| destroy | 销毁 | 破坏 |
+| recover / recovery (settle an interrupted operation) | 恢复 | |
+| overlay (provider overlay) | 覆盖层（"Provider 覆盖层"） | 叠加层 |
+| transaction (provider transaction) / page title "Transactions" | 事务（"Provider 事务"） / "事务" | 交易 (that is a business transaction) |
+| begin / commit / roll back (a transaction; the statements stay as code) | 开始 / 提交 / 回滚 | |
+| lazy mode / eager mode (the values `lazy` and `eager` stay as code) | 延迟模式 / 即时模式 | 懒惰模式, 急切模式 |
+| inverse (the operation that undoes a create; the `inverse` declaration) | 逆操作；`inverse` 声明 | 反向操作 |
+| lease (on a transaction collection) | 租约 | |
+| MCP extension / skill / task (MCP extensions) | MCP 扩展 / 技能 / 任务 | |
+| file upload / attach (a document) | 文件上传 / 附加 | |
+| resource server / bearer token (OAuth) | 资源服务器 / bearer 令牌 (as the existing pages write it) | |
+| concurrent requests / request timeout | 并发请求 / 请求超时 | |
+| statement classification | 语句分类 | |
+| idempotent | 幂等 | |
+| collection (ledger collection) / journal | 集合 / 日志（持久日志） | |
+| outstanding / pending (IaC status) | 未完成 / 待定 | |
+| tombstone | 墓碑记录 | |
 
 ## fr
 
@@ -595,6 +649,33 @@ Style:
 - Accented capitals and the œ ligature are ordinary French spelling and are kept (Étapes, nœud).
 - Example prompts addressed to an AI assistant use the informal imperative ("Montre-moi", "Crée"); the reader is still addressed as vous.
 - French text is longer than English, so a `length ratio` warning from `yarn i18n:verify` is not expected; if one appears, check for an omission or an addition.
+
+Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v1.1.975 pages):
+
+| English | French | Not |
+|---|---|---|
+| native IaC (the feature) / page title "Native IaC (Preview)" | IaC native (la) / "IaC native (préversion)" | IaC natif |
+| ledger (the native IaC record of managed resources) | grand livre (le) | registre (that is the provider registry), journal (that is a log) |
+| converge / convergence | faire converger (vers la spécification), converger / convergence | |
+| blueprint | blueprint (le) | plan directeur |
+| plan (noun) / apply (a plan) / change set | plan (le) / appliquer / jeu de modifications | |
+| destroy | détruire / destruction | |
+| recover / recovery (settle an interrupted operation) | récupérer / récupération | |
+| overlay (provider overlay) | surcouche (la); "surcouche de provider" | overlay |
+| transaction (provider transaction) / page title "Transactions" | transaction (la), transaction de provider / "Transactions" | |
+| begin / commit / roll back (a transaction; the statements stay as code) | démarrer / valider / annuler; nouns "validation", "annulation" | commiter, rollbacker |
+| lazy mode / eager mode (the values `lazy` and `eager` stay as code) | mode différé / mode immédiat | mode paresseux |
+| inverse (the operation that undoes a create; the `inverse` declaration) | opération inverse; déclaration `inverse` | |
+| lease (on a transaction collection) | bail (le) | lease |
+| MCP extension / skill / task (MCP extensions) | extension MCP / skill (le) / tâche (la) | compétence |
+| file upload / attach (a document) | chargement de fichier / joindre | upload |
+| resource server / bearer token (OAuth) | serveur de ressources / jeton bearer (as the existing pages write it) | |
+| concurrent requests / request timeout | requêtes simultanées / délai d'expiration des requêtes | |
+| statement classification | classification des instructions | |
+| idempotent | idempotent | |
+| collection (ledger collection) / journal | collection (la) / journal (le) | |
+| outstanding (IaC status) | en suspens | |
+| tombstone | marqueur de suppression | |
 
 ## es
 
@@ -863,6 +944,33 @@ Style:
 - Link text that is another page's title is that page's translated `title`, including the "See also" badges that wrap the title in inline code (`` [[` Window Functions `]] `` becomes `` [[` Funciones de ventana `]] ``); `yarn i18n:verify` warns about the changed inline code on those pages, which is expected. Link text that is a heading of the target page is that heading's translation.
 - Example prompts addressed to an AI assistant use the informal imperative ("Muéstrame", "Crea", "Enumera"); the reader is still addressed as usted.
 - Spanish text is longer than English, so a `length ratio` warning from `yarn i18n:verify` is not expected; if one appears, check for an omission or an addition.
+
+Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v1.1.975 pages):
+
+| English | Spanish | Not |
+|---|---|---|
+| native IaC (the feature) / page title "Native IaC (Preview)" | IaC nativa (la) / "IaC nativa (versión preliminar)" | IaC nativo |
+| ledger (the native IaC record of managed resources) | libro mayor | registro (that is the provider registry), log |
+| converge / convergence | hacer converger (hacia la especificación), converger / convergencia | |
+| blueprint | blueprint (el) | plano, plan |
+| plan (noun) / apply (a plan) / change set | plan (el) / aplicar / conjunto de cambios | |
+| destroy | destruir / destrucción | |
+| recover / recovery (settle an interrupted operation) | recuperar / recuperación | |
+| overlay (provider overlay) | superposición (la); "superposición del provider" | overlay |
+| transaction (provider transaction) / page title "Transactions" | transacción, transacción del provider / "Transacciones" | |
+| begin / commit / roll back (a transaction; the statements stay as code) | iniciar / confirmar / revertir; nouns "confirmación", "reversión" | commitear, hacer rollback |
+| lazy mode / eager mode (the values `lazy` and `eager` stay as code) | modo diferido / modo inmediato | modo perezoso |
+| inverse (the operation that undoes a create; the `inverse` declaration) | operación inversa; declaración `inverse` | |
+| lease (on a transaction collection) | concesión (la) | arrendamiento, lease |
+| MCP extension / skill / task (MCP extensions) | extensión MCP / skill (la) / tarea | habilidad |
+| file upload / attach (a document) | carga de archivos / adjuntar | subida |
+| resource server / bearer token (OAuth) | servidor de recursos / token bearer (as the existing pages write it) | |
+| concurrent requests / request timeout | solicitudes simultáneas / tiempo de espera de las solicitudes | |
+| statement classification | clasificación de instrucciones | |
+| idempotent | idempotente | |
+| collection (ledger collection) / journal | colección / diario | |
+| outstanding (IaC status) | sin completar | |
+| tombstone | marcador de eliminación | |
 
 ## ja
 
@@ -1160,6 +1268,33 @@ Style:
 - Example prompts addressed to an AI assistant use the casual request form (〜を表示して, 〜を一覧表示して, 〜を作成して); everything else stays です・ます.
 - The homepage tagline "Configuration-as-Data. Infrastructure-as-Context." stays in English.
 - Japanese text is shorter than English, so the `length ratio` warning from `yarn i18n:verify` is expected on prose-heavy pages and can be ignored.
+
+Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v1.1.975 pages):
+
+| English | Japanese | Not |
+|---|---|---|
+| native IaC (the feature) / page title "Native IaC (Preview)" | ネイティブ IaC / 「ネイティブ IaC（プレビュー版）」 | |
+| ledger (the native IaC record of managed resources) | 台帳 | レジャー, ログ |
+| converge / convergence | 収束させる / 収束 | |
+| blueprint | ブループリント | 設計図 |
+| plan (noun) / apply (a plan) / change set | プラン / 適用する / 変更セット | 計画 (for an IaC plan) |
+| destroy | 破棄する / 破棄 | 破壊 |
+| recover / recovery (settle an interrupted operation) | 復旧する / 復旧 | 回復 |
+| overlay (provider overlay) | オーバーレイ（プロバイダーオーバーレイ） | |
+| transaction (provider transaction) / page title "Transactions" | トランザクション（プロバイダートランザクション） / 「トランザクション」 | |
+| begin / commit / roll back (a transaction; the statements stay as code) | 開始する / コミットする / ロールバックする | |
+| lazy mode / eager mode (the values `lazy` and `eager` stay as code) | 遅延モード / 即時モード | レイジーモード |
+| inverse (the operation that undoes a create; the `inverse` declaration) | 逆操作、`inverse` 宣言 | |
+| lease (on a transaction collection) | リース | |
+| MCP extension / skill / task (MCP extensions) | MCP 拡張機能 / スキル / タスク | |
+| file upload / attach (a document) | ファイルのアップロード / 添付する | |
+| resource server / bearer token (OAuth) | リソースサーバー / Bearer トークン (as the existing pages write it) | |
+| concurrent requests / request timeout | 同時リクエスト / リクエストのタイムアウト | |
+| statement classification | 文の分類 | ステートメントの分類 |
+| idempotent | べき等 | 冪等 |
+| collection (ledger collection) / journal | コレクション / ジャーナル | |
+| outstanding (IaC status) | 未完了 | |
+| tombstone | トゥームストーン | |
 
 ## ko
 
@@ -1475,6 +1610,33 @@ Style:
 - The homepage tagline "Configuration-as-Data. Infrastructure-as-Context." stays in English.
 - Korean text is shorter than English in characters, so the `length ratio` warning from `yarn i18n:verify` is expected on prose-heavy pages and can be ignored.
 
+Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v1.1.975 pages):
+
+| English | Korean | Not |
+|---|---|---|
+| native IaC (the feature) / page title "Native IaC (Preview)" | 네이티브 IaC / "네이티브 IaC(미리 보기)" | |
+| ledger (the native IaC record of managed resources) | 원장 | 레저, 로그 |
+| converge / convergence | 수렴시키다 / 수렴 | |
+| blueprint | 블루프린트 | 청사진 |
+| plan (noun) / apply (a plan) / change set | 계획 / 적용하다 / 변경 세트 | 플랜 |
+| destroy | 제거하다 / 제거 | 파괴 |
+| recover / recovery (settle an interrupted operation) | 복구하다 / 복구 | |
+| overlay (provider overlay) | 오버레이 (프로바이더 오버레이) | |
+| transaction (provider transaction) / page title "Transactions" | 트랜잭션 (프로바이더 트랜잭션) / "트랜잭션" | |
+| begin / commit / roll back (a transaction; the statements stay as code) | 시작하다 / 커밋하다 / 롤백하다 | |
+| lazy mode / eager mode (the values `lazy` and `eager` stay as code) | 지연 모드 / 즉시 모드 | 레이지 모드 |
+| inverse (the operation that undoes a create; the `inverse` declaration) | 역작업, `inverse` 선언 | 역연산 (that is arithmetic) |
+| lease (on a transaction collection) | 임대 | 리스 |
+| MCP extension / skill / task (MCP extensions) | MCP 확장 / 스킬 / 태스크 | 작업 (that is an operation) |
+| file upload / attach (a document) | 파일 업로드 / 첨부하다 | |
+| resource server / bearer token (OAuth) | 리소스 서버 / Bearer 토큰 (as the existing pages write it) | |
+| concurrent requests / request timeout | 동시 요청 / 요청 시간 제한 | |
+| statement classification | 문 분류 | 구문 분류 |
+| idempotent | 멱등 | |
+| collection (ledger collection) / journal | 컬렉션 / 저널 | |
+| outstanding (IaC status) | 미완료 | |
+| tombstone | 툼스톤 | |
+
 ## pt-BR
 
 Audience: Brazilian engineers reading technical documentation. Brazilian Portuguese only, in the spelling of the 1990 orthographic agreement as used in Brazil (ideia, frequente, controle, projeto, seção, ação, atual, econômico): never a European Portuguese form (ficheiro, utilizador, ecrã, registo, equipa, gerir, descarregar, controlo, secção, contacto, "está a executar"). Address the reader as você, with the verb in the third person; present tense, short sentences. Instructions use the imperative in the você form ("Execute o comando a seguir", "Consulte", "Use", "Instale") and task headings use the infinitive ("Instalar o StackQL"). Keep the English terms that Brazilian developers use as a matter of course (the "Kept in English" row); do not coin Portuguese names for products or APIs. No inclusive-writing forms (`@`, `x`, `e` endings); no marketing tone.
@@ -1776,6 +1938,33 @@ Style:
 - Example prompts addressed to an AI assistant use the same você imperative as the rest of the page ("Mostre", "Crie", "Liste").
 - The homepage tagline "Configuration-as-Data. Infrastructure-as-Context." stays in English.
 - Portuguese text is longer than English, so a `length ratio` warning from `yarn i18n:verify` is not expected; if one appears, check for an omission or an addition. Short pages whose code fences carry padded result tables are the exception (see the es note in CLAUDE.md).
+
+Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v1.1.975 pages):
+
+| English | Brazilian Portuguese | Not |
+|---|---|---|
+| native IaC (the feature) / page title "Native IaC (Preview)" | IaC nativa (a) / "IaC nativa (versão prévia)" | IaC nativo |
+| ledger (the native IaC record of managed resources) | livro-razão (o) | registro (that is the provider registry), log |
+| converge / convergence | convergir, fazer convergir (para a especificação) / convergência | |
+| blueprint | blueprint (o) | planta, modelo (that is an AI model) |
+| plan (noun) / apply (a plan) / change set | plano (o) / aplicar / conjunto de alterações | |
+| destroy | destruir / destruição | |
+| recover / recovery (settle an interrupted operation) | recuperar / recuperação | |
+| overlay (provider overlay) | sobreposição (a); "sobreposição do provider" | overlay |
+| transaction (provider transaction) / page title "Transactions" | transação, transação do provider / "Transações" | |
+| begin / commit / roll back (a transaction; the statements stay as code) | iniciar / confirmar / reverter; nouns "confirmação", "reversão" | commitar, dar rollback |
+| lazy mode / eager mode (the values `lazy` and `eager` stay as code) | modo diferido / modo imediato | modo preguiçoso |
+| inverse (the operation that undoes a create; the `inverse` declaration) | operação inversa; declaração `inverse` | |
+| lease (on a transaction collection) | concessão (a) | arrendamento, lease |
+| MCP extension / skill / task (MCP extensions) | extensão MCP / skill (a) / tarefa | habilidade |
+| file upload / attach (a document) | upload de arquivo (o) / anexar | |
+| resource server / bearer token (OAuth) | servidor de recursos / token bearer (as the existing pages write it) | |
+| concurrent requests / request timeout | solicitações simultâneas / tempo limite das solicitações | |
+| statement classification | classificação de instruções | |
+| idempotent | idempotente | |
+| collection (ledger collection) / journal | coleção / diário | |
+| outstanding (IaC status) | remanescente | |
+| tombstone | tombstone (kept in English) | |
 
 ## id
 
@@ -2115,6 +2304,33 @@ Style:
 - Example prompts addressed to an AI assistant use the same plain imperative as the rest of the page ("Tampilkan", "Buat", "Cantumkan").
 - The homepage tagline "Configuration-as-Data. Infrastructure-as-Context." stays in English.
 - Indonesian is a little longer than English, so a `length ratio` warning from `yarn i18n:verify` is not expected; if one appears, check for an omission or an addition. Short pages whose code fences carry padded result tables are the exception (see the es note in CLAUDE.md).
+
+Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v1.1.975 pages):
+
+| English | Indonesian | Not |
+|---|---|---|
+| native IaC (the feature) / page title "Native IaC (Preview)" | IaC native / "IaC native (pratinjau)" | |
+| ledger (the native IaC record of managed resources) | buku besar | registri (that is the provider registry), log |
+| converge / convergence | menyelaraskan (ke spesifikasi) / penyelarasan | konvergen |
+| blueprint | blueprint | cetak biru |
+| plan (noun) / apply (a plan) / change set | rencana / menerapkan / set perubahan | |
+| destroy | membongkar / pembongkaran | menghancurkan |
+| recover / recovery (settle an interrupted operation) | memulihkan / pemulihan | |
+| overlay (provider overlay) | overlay ("overlay provider") | lapisan |
+| transaction (provider transaction) / page title "Transactions" | transaksi, transaksi provider / "Transaksi" | |
+| begin / commit / roll back (a transaction; the statements stay as code) | memulai / melakukan commit / melakukan rollback; nouns "commit", "rollback" | |
+| lazy mode / eager mode (the values `lazy` and `eager` stay as code) | mode tunda / mode langsung | mode malas |
+| inverse (the operation that undoes a create; the `inverse` declaration) | operasi invers; deklarasi `inverse` | |
+| lease (on a transaction collection) | sewa ("masa sewa") | |
+| MCP extension / skill / task (MCP extensions) | ekstensi MCP / skill / tugas | keahlian, keterampilan |
+| file upload / attach (a document) | unggahan file / melampirkan | upload |
+| resource server / bearer token (OAuth) | server sumber daya / token bearer (as the existing pages write it) | |
+| concurrent requests / request timeout | permintaan bersamaan / batas waktu permintaan | |
+| statement classification | klasifikasi pernyataan | |
+| idempotent | idempoten | |
+| collection (ledger collection) / journal | koleksi / jurnal | |
+| outstanding (IaC status) | belum tuntas | |
+| tombstone | tombstone (kept in English) | |
 
 ## vi
 
@@ -2502,6 +2718,33 @@ Style:
 - Example prompts addressed to an AI assistant use the same plain imperative as the rest of the page ("Hiển thị", "Tạo", "Liệt kê").
 - The homepage tagline "Configuration-as-Data. Infrastructure-as-Context." stays in English.
 - Vietnamese is longer than English in characters, so a `length ratio` warning from `yarn i18n:verify` points at an omission. Short pages whose code fences carry padded result tables are the exception (see the es note in CLAUDE.md).
+
+Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v1.1.975 pages):
+
+| English | Vietnamese | Not |
+|---|---|---|
+| native IaC (the feature) / page title "Native IaC (Preview)" | IaC gốc / "IaC gốc (bản xem trước)" | IaC native |
+| ledger (the native IaC record of managed resources) | sổ cái | nhật ký (that is a log), sổ đăng ký |
+| converge / convergence | làm hội tụ (về đặc tả) / sự hội tụ | |
+| blueprint | blueprint | bản thiết kế |
+| plan (noun) / apply (a plan) / change set | kế hoạch / áp dụng / bộ thay đổi | |
+| destroy | dỡ bỏ | phá hủy, hủy (that is cancel) |
+| recover / recovery (settle an interrupted operation) | khôi phục | |
+| overlay (provider overlay) | lớp phủ ("lớp phủ provider") | overlay |
+| transaction (provider transaction) / page title "Transactions" | giao dịch, giao dịch provider / "Giao dịch" | |
+| begin / commit / roll back (a transaction; the statements stay as code) | bắt đầu / commit / rollback (kept: "commit giao dịch", "rollback giao dịch") | cam kết, quay lui |
+| lazy mode / eager mode (the values `lazy` and `eager` stay as code) | chế độ trì hoãn / chế độ tức thì | chế độ lười |
+| inverse (the operation that undoes a create; the `inverse` declaration) | thao tác đảo ngược; khai báo `inverse` | nghịch đảo (that is trigonometric) |
+| lease (on a transaction collection) | lease (kept: "thời hạn lease") | hợp đồng thuê |
+| MCP extension / skill / task (MCP extensions) | phần mở rộng MCP / skill / tác vụ | kỹ năng |
+| file upload / attach (a document) | tải tệp lên / đính kèm | |
+| resource server / bearer token (OAuth) | máy chủ tài nguyên / bearer token (as the existing pages write it) | |
+| concurrent requests / request timeout | yêu cầu đồng thời / thời gian chờ yêu cầu | |
+| statement classification | phân loại câu lệnh | |
+| idempotent | lũy đẳng | |
+| collection (ledger collection) / journal | tập hợp / journal (kept; "nhật ký" is a log) | |
+| outstanding (IaC status) | còn tồn đọng | |
+| tombstone | bản ghi tombstone | |
 
 ## ar
 
@@ -2913,6 +3156,33 @@ Style:
 - The homepage tagline "Configuration-as-Data. Infrastructure-as-Context." stays in English.
 - Arabic is about as long as English in characters, so a `length ratio` warning from `yarn i18n:verify` is worth a look for an omission, except on short pages whose code fences carry padded result tables.
 
+Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v1.1.975 pages):
+
+| English | Arabic | Not |
+|---|---|---|
+| native IaC (the feature) / page title "Native IaC (Preview)" | IaC الأصلية / "IaC الأصلية (معاينة)" | |
+| ledger (the native IaC record of managed resources) | دفتر الأستاذ | سجل (that is a log or a registry) |
+| converge / convergence | مواءمة (الموارد مع المواصفة) / المواءمة | التقارب |
+| blueprint | تصميم مرجعي | مخطط (that is a schema) |
+| plan (noun) / apply (a plan) / change set | خطة / تطبيق / مجموعة التغييرات | |
+| destroy | إزالة | حذف (that is a delete), تدمير |
+| recover / recovery (settle an interrupted operation) | استعادة | استرداد |
+| overlay (provider overlay) | تراكب ("تراكب الموفر") | |
+| transaction (provider transaction) / page title "Transactions" | معاملة (plural معاملات)، معاملة الموفر / "المعاملات" | |
+| begin / commit / roll back (a transaction; the statements stay as code) | بدء / تأكيد / تراجع ("تأكيد المعاملة"، "التراجع عن المعاملة") | إيداع (that is a git commit) |
+| lazy mode / eager mode (the values `lazy` and `eager` stay as code) | الوضع المؤجل / الوضع الفوري | |
+| inverse (the operation that undoes a create; the `inverse` declaration) | العملية العكسية؛ تعريف `inverse` | |
+| lease (on a transaction collection) | تأجير ("مدة التأجير") | |
+| MCP extension / skill / task (MCP extensions) | ملحق MCP / مهارة / مهمة | امتداد |
+| file upload / attach (a document) | تحميل الملفات / إرفاق | |
+| resource server / bearer token (OAuth) | خادم الموارد / رمز مميز من نوع bearer (as the existing pages write it) | |
+| concurrent requests / request timeout | الطلبات المتوازية / مهلة الطلب | متزامنة (that is synchronous) |
+| statement classification | تصنيف الجمل | |
+| idempotent | ثابت النتيجة عند التكرار | |
+| collection (ledger collection) / journal | مجموعة / دفتر اليومية | |
+| outstanding / pending (IaC status) | عالق / معلق | |
+| tombstone | علامة حذف (tombstone) | |
+
 ## zh-Hant
 
 Audience: engineers in Taiwan, Hong Kong and Macau reading technical documentation in Traditional Chinese. Traditional characters in the Taiwan standard forms (為, 裡, 著, 線, 啟, 戶, 群, 衛, 峰, 綠), never simplified characters and never the mainland vocabulary that a simplified-to-traditional conversion leaves behind (軟件, 數據, 默認, 信息, 網絡, 用戶, 文檔, 代碼, 字符串, 函數, 對象, 接口, 調用). The vocabulary is that of vendor documentation in Traditional Chinese (Microsoft Learn zh-tw, AWS and Google Cloud zh-TW), which readers in Hong Kong and Macau read as well. Translate from the English source; never convert or adapt the zh-Hans translation, whose vocabulary differs (row and column in particular: mainland 行 is a row, here 資料列 is a row and 資料行 a column). Plain technical-documentation register: declarative, short sentences, no marketing tone. Address the reader as 您, only where the source says "you"; prefer an impersonal sentence when it reads naturally. Keep the English terms that developers in Taiwan and Hong Kong use as they are; do not invent Chinese names for products or APIs.
@@ -3186,6 +3456,33 @@ Style:
 - "See X" is 請參閱 X, never 參見 or 請參見.
 - Front matter must stay valid YAML: keep the quoting of the source value, and put a value in double quotes if the Chinese text contains a half-width `: ` or ` #`, or starts with a quote, bracket, backtick, `*`, `&`, `!`, `%` or `@`, or with 「. A full-width ： needs no quoting.
 - Chinese text is shorter than English, so the `length ratio` warning from `yarn i18n:verify` is expected on prose-heavy pages and can be ignored.
+
+Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v1.1.975 pages):
+
+| English | Traditional Chinese | Not |
+|---|---|---|
+| native IaC (the feature) / page title "Native IaC (Preview)" | 原生 IaC / 「原生 IaC（預覽版）」 | |
+| ledger (the native IaC record of managed resources) | 帳本 | 日誌 (that is a log) |
+| converge / convergence | 收斂 | |
+| blueprint | 藍圖 | |
+| plan (noun) / apply (a plan) / change set | 計畫 / 套用 / 變更集 | 計劃, 應用 (for applying a plan) |
+| destroy | 銷毀 | |
+| recover / recovery (settle an interrupted operation) | 復原 | 恢復 |
+| overlay (provider overlay) | 覆疊（Provider 覆疊） | 覆蓋層 |
+| transaction (provider transaction) / page title "Transactions" | 交易（Provider 交易） / 「交易」 | 事務 |
+| begin / commit / roll back (a transaction; the statements stay as code) | 開始 / 提交 / 回復 | 認可, 回滾 |
+| lazy mode / eager mode (the values `lazy` and `eager` stay as code) | 延遲模式 / 即時模式 | |
+| inverse (the operation that undoes a create; the `inverse` declaration) | 反向作業；`inverse` 宣告 | 逆操作 |
+| lease (on a transaction collection) | 租用 | 租約 |
+| MCP extension / skill / task (MCP extensions) | MCP 擴充功能 / 技能 / 工作 | 任務 |
+| file upload / attach (a document) | 檔案上傳 / 附加 | |
+| resource server / bearer token (OAuth) | 資源伺服器 / bearer 權杖 (as the existing pages write it) | |
+| concurrent requests / request timeout | 並行要求 / 要求逾時 | 並發請求, 請求超時 |
+| statement classification | 陳述式分類 | |
+| idempotent | 等冪 | 冪等 |
+| collection (ledger collection) / journal | 集合 / 日誌（持久日誌） | |
+| pending (IaC status) | 擱置中 | |
+| tombstone | 刪除標記（tombstone） | |
 
 ## uk
 
@@ -3617,6 +3914,33 @@ Style:
 - Link text that is another page's title is that page's translated `title`, including the "See also" badges that wrap the title in inline code (`` [[` Window Functions `]] `` becomes `` [[` Віконні функції `]] ``); `yarn i18n:verify` warns about the changed inline code on those pages, which is expected. Link text that is a heading of the target page is that heading's translation.
 - The homepage tagline "Configuration-as-Data. Infrastructure-as-Context." stays in English.
 - Ukrainian is longer than English in characters, so a `length ratio` warning from `yarn i18n:verify` that says the translation is short points at an omission. Short pages whose code fences carry padded result tables are the exception (see the es note in CLAUDE.md).
+
+Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v1.1.975 pages):
+
+| English | Ukrainian | Not |
+|---|---|---|
+| native IaC (the feature) / page title "Native IaC (Preview)" | нативна IaC / "Нативна IaC (попередня версія)" | |
+| ledger (the native IaC record of managed resources) | книга обліку | реєстр (that is the provider registry), журнал (that is a log), леджер |
+| converge / convergence | привести у відповідність (зі специфікацією) / приведення у відповідність | конвергувати |
+| blueprint | типова конфігурація | блюпринт, схема (that is a schema), шаблон (that is a template) |
+| plan (noun) / apply (a plan) / change set | план / застосувати / набір змін | |
+| destroy | знищити / знищення | |
+| recover / recovery (settle an interrupted operation) | відновити / відновлення | |
+| overlay (provider overlay) | накладання ("накладання провайдера") | оверлей |
+| transaction (provider transaction) / page title "Transactions" | транзакція, транзакція провайдера / "Транзакції" | |
+| begin / commit / roll back (a transaction; the statements stay as code) | почати / зафіксувати / відкотити; nouns фіксація, відкат | закомітити |
+| lazy mode / eager mode (the values `lazy` and `eager` stay as code) | відкладений режим / негайний режим | лінивий режим |
+| inverse (the operation that undoes a create; the `inverse` declaration) | обернена операція; оголошення `inverse` | |
+| lease (on a transaction collection) | оренда | лізинг |
+| MCP extension / skill / task (MCP extensions) | розширення MCP / навичка / завдання | скіл |
+| file upload / attach (a document) | вивантаження файлів / прикріпити | |
+| resource server / bearer token (OAuth) | сервер ресурсів / токен bearer (as the existing pages write it) | |
+| concurrent requests / request timeout | одночасні запити / час очікування запиту | |
+| statement classification | класифікація інструкцій | |
+| idempotent | ідемпотентний | |
+| collection (ledger collection) / journal | колекція / журнал (довговічний журнал) | |
+| outstanding / pending (IaC status) | необроблений / незавершений | |
+| tombstone | надгробний запис | |
 
 ## ru
 
@@ -4081,3 +4405,30 @@ AI Reference (`ai-content/`, translated for `ru` since November 2026). These pag
 
 - `faq:` questions and answers, `howTo:` names and step text are translated; every other front matter key and value (`proficiencyLevel`, `dependencies`, `softwareApplication`) stays as it is. A YAML value that contains `: ` after translation must be double-quoted; keep flow-style `keywords: [...]` lists in flow style, translating generic terms and keeping names.
 - The body H1 that repeats the title is the translated title, word for word.
+
+Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v1.1.975 pages):
+
+| English | Russian | Not |
+|---|---|---|
+| native IaC (the feature) / page title "Native IaC (Preview)" | нативная IaC / "Нативная IaC (предварительная версия)" | |
+| ledger (the native IaC record of managed resources) | книга учета | реестр (that is the provider registry), журнал (that is a log), леджер |
+| converge / convergence | привести в соответствие (со спецификацией) / приведение в соответствие | конвергировать |
+| blueprint | типовая конфигурация | блупринт, схема (that is a schema), шаблон (that is a template) |
+| plan (noun) / apply (a plan) / change set | план / применить / набор изменений | |
+| destroy | уничтожить / уничтожение | |
+| recover / recovery (settle an interrupted operation) | восстановить / восстановление | |
+| overlay (provider overlay) | наложение ("наложение провайдера") | оверлей |
+| transaction (provider transaction) / page title "Transactions" | транзакция, транзакция провайдера / "Транзакции" | |
+| begin / commit / roll back (a transaction; the statements stay as code) | начать / зафиксировать / откатить; nouns фиксация, откат | закоммитить |
+| lazy mode / eager mode (the values `lazy` and `eager` stay as code) | отложенный режим / немедленный режим | ленивый режим |
+| inverse (the operation that undoes a create; the `inverse` declaration) | обратная операция; объявление `inverse` | |
+| lease (on a transaction collection) | аренда | лизинг |
+| MCP extension / skill / task (MCP extensions) | MCP-расширение / навык / задача | скилл |
+| file upload / attach (a document) | отправка файлов / прикрепить | загрузка (ambiguous) |
+| resource server / bearer token (OAuth) | сервер ресурсов / токен bearer (as the existing pages write it) | |
+| concurrent requests / request timeout | одновременные запросы / время ожидания запроса | |
+| statement classification | классификация инструкций | |
+| idempotent | идемпотентный | |
+| collection (ledger collection) / journal | коллекция / журнал | |
+| outstanding (IaC status) | незавершенный | |
+| tombstone | маркер удаления | |

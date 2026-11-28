@@ -40,6 +40,20 @@ stackql shell --auth="${AUTH}"
 # Specifying an Initialization (.stackqlrc) File
 ./stackql shell --configfile /tmp/.stackqlrc
 ```
+
+Файл містить імена прапорців і їхні значення.  Файл, ім'я якого закінчується на `.toml`, `.yaml`, `.yml` або `.json`, зчитується як одне плоске зіставлення імен прапорців зі скалярними значеннями (починаючи з `v1.1.959`); файл з будь-яким іншим ім'ям, зокрема з ім'ям за замовчуванням `.stackqlrc`, зчитується як файл властивостей Java з одним записом `name=value` у кожному рядку.  Прапорець, указаний у командному рядку, перевизначає значення з файлу, запис `configfile` у файлі ігнорується, а файл, синтаксичний аналіз якого не вдається виконати, зупиняє StackQL під час запуску.  Наприклад, `stackql.yaml`:
+
+```yaml
+output: json
+http.response.pageLimit: 50
+```
+
+використовується так:
+
+```shell
+./stackql exec --configfile stackql.yaml "SELECT 1 AS x"
+```
+
 Докладніше про параметри команд див. на сторінці [Глобальні прапорці](/command-line-usage/global-flags).
 
 ### Використання утиліти командного рядка StackQL {#using-the-stackql-command-line-utility}

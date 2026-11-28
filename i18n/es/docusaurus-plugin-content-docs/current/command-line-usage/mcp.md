@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - inventario de nube
-description: "El comando stackql mcp ejecuta StackQL como servidor Model Context Protocol para agentes de IA: modos de despliegue y de seguridad, recarga de credenciales y log de auditoría."
+description: "El comando stackql mcp ejecuta StackQL como servidor Model Context Protocol para agentes de IA: modos de despliegue, autenticación de clientes, modos de seguridad, límites de solicitudes, extensiones, recarga de credenciales y log de auditoría."
 image: "/img/stackql-featured-image.png"
 ---
 
@@ -116,13 +116,19 @@ La opción `--mcp.config` acepta un objeto JSON con la siguiente estructura.
 |`server.address`|Dirección y puerto a los que se vincula el servidor MCP (p. ej., `127.0.0.1:9912`).  Solo para el transporte HTTP.|Para `http`|
 |`server.tls_cert_file`|Ruta del archivo de certificado TLS para HTTPS.|No|
 |`server.tls_key_file`|Ruta del archivo de clave privada TLS para HTTPS.|No|
-|`server.auth_token_env_var`|Nombre de una variable de entorno que contiene un token bearer precompartido.  Cuando se establece, toda solicitud HTTP debe incluir `Authorization: Bearer <token>`; el servidor se niega a iniciar si la variable no está definida o está vacía.  Consulte [Autenticación de clientes HTTP](#http-client-authentication).|Este campo o `allow_unauthenticated`, para `http`|
-|`server.allow_unauthenticated`|Activación explícita para servir el transporte HTTP sin autenticación de clientes.  Valor predeterminado: `false`.|Este campo o `auth_token_env_var`, para `http`|
+|`server.auth_token_env_var`|Nombre de una variable de entorno que contiene un token bearer precompartido.  Cuando se establece, toda solicitud HTTP debe incluir `Authorization: Bearer <token>`; el servidor se niega a iniciar si la variable no está definida o está vacía.  Consulte [Autenticación de clientes HTTP](#http-client-authentication).|Este campo, `oauth` o `allow_unauthenticated`, para `http`|
+|`server.oauth`|Configuración de servidor de recursos OAuth: toda solicitud HTTP debe incluir un JWT firmado por un servidor de autorización externo de confianza.  No se puede combinar con `auth_token_env_var` ni con `allow_unauthenticated`.  Consulte [Autenticación con JWT de OAuth](#oauth-jwt-authentication).|Este campo, `auth_token_env_var` o `allow_unauthenticated`, para `http`|
+|`server.allow_unauthenticated`|Activación explícita para servir el transporte HTTP sin autenticación de clientes.  Valor predeterminado: `false`.|Este campo, `auth_token_env_var` o `oauth`, para `http`|
+|`server.approval_key_env_var`|Nombre de una variable de entorno que contiene la clave HMAC-SHA256 que firma el estado de la solicitud que se devuelve con una [solicitud de aprobación](#server-modes).  El valor debe tener al menos 32 bytes y nunca se escribe en logs ni se audita.  Cuando no se establece, cada proceso usa una clave aleatoria, lo que es adecuado para `stdio` y para una sola instancia HTTP; establezca el mismo valor en todas las instancias de un despliegue HTTP sin sesión detrás de un balanceador de carga.|No|
 |`server.mode`|Contrato de seguridad que controla las mutaciones y las operaciones de ciclo de vida.  Uno de `read_only`, `safe` (valor predeterminado), `delete_safe`, `full_access`.  Consulte [Modos del servidor](#server-modes).|No|
 |`server.read_only`|Alias booleano **heredado** de `mode: read_only`.  Cuando se establecen ambos campos, prevalece `mode`.|No|
+|`server.max_concurrent_requests`|Número máximo de llamadas al backend en curso entre todos los clientes del proceso; las llamadas adicionales se ponen en cola.  Valor predeterminado: `100`; `0` o un valor negativo elimina el límite.  Consulte [Límites de solicitudes](#request-limits).|No|
+|`server.request_timeout`|Presupuesto de una llamada al backend, incluida la espera en cola, como cadena de duración, por ejemplo `"30s"` o `"2m"`.  Valor predeterminado: `"30s"`; `"0s"` o un valor negativo elimina el plazo.  Consulte [Límites de solicitudes](#request-limits).|No|
+|`server.render`|Renderizado predeterminado del texto de los resultados de las herramientas: `markdown` (valor predeterminado) o `json`.  El argumento `format` de una llamada a una herramienta lo anula.|No|
 |`server.stateless`|Sirve Streamable HTTP sin sesiones (sin `Mcp-Session-Id`), que es como se sirve la revisión `2026-07-28` del protocolo por HTTP.  Valor predeterminado: `false`.  Se ignora para `stdio`.  Consulte [Compatibilidad con revisiones del protocolo](#protocol-revision-support).|No|
 |`server.protocol_version`|Revisión del protocolo más reciente que se anuncia: `auto` (valor predeterminado), `2026-07-28` o una revisión anterior como `2025-11-25`.  `2026-07-28` implica `stateless` para Streamable HTTP.  Consulte [Fijar la revisión](#pinning-the-revision).|No|
 |`server.audit`|Configuración del subsistema de auditoría, incluido `audit.format` (`jsonl` u `otel`).  Consulte [Log de auditoría](#audit-log).|No|
+|`server.extensions`|Extensiones MCP de activación explícita: `skills`, `tasks` y `files`, todas deshabilitadas de forma predeterminada.  Consulte [Extensiones MCP](#mcp-extensions).|No|
 
 ##### Configuración del backend (solo en modo de proxy inverso) {#backend-configuration-reverse-proxy-mode-only}
 
@@ -144,6 +150,7 @@ El DSN del backend debe incluir el parámetro `default_query_exec_mode=simple_pr
 |--|--|
 |`enabled_tools`|Array de nombres de herramientas que el servidor tiene permitido publicar.  Cuando se omite o está vacío, se registran todas las herramientas incorporadas.  Se usa para exponer un subconjunto reducido (p. ej., un servidor de inventario de solo lectura).|
 |`enabled_prompts`|Array de nombres de prompts.  La misma semántica que `enabled_tools`, pero para la superficie de prompts.|
+|`enabled_resources`|Array de nombres de recursos.  La misma semántica que `enabled_tools`, pero para la superficie de recursos.  Cuando se filtran todos los recursos, no se declara la capacidad de recursos.|
 
 <br/>
 
@@ -155,6 +162,13 @@ Ejemplo - un servidor que publica solo `server_info` y `list_providers`:
   "enabled_tools": ["server_info", "list_providers"]
 }
 ```
+
+##### Otros campos de nivel superior {#other-top-level-fields}
+
+| Campo | Descripción |
+|--|--|
+|`disable_instructions`|`true` suprime las instrucciones del servidor que, de lo contrario, se devuelven en el resultado de `initialize` (y en el recurso `stackql://docs/instructions`).  Valor predeterminado: `false`.|
+|`query_library`|Dónde leen la Query Library publicada las herramientas [`query_library_search`](/mcp/query_library_search) y [`query_library_get`](/mcp/query_library_get).  Claves: `base_url` (valor predeterminado `https://stackql.io/docs/query-library`, o la variable de entorno `STACKQL_QUERY_LIBRARY_BASE_URL`), `fallback_url` (de forma predeterminada, una réplica sin procesar en GitHub), `offline` (`true` sirve solo la instantánea integrada en el binario; también `STACKQL_QUERY_LIBRARY_OFFLINE`) y `ttl_seconds` (duración de la caché del manifiesto, valor predeterminado `300`; también `STACKQL_QUERY_LIBRARY_TTL`).  Un valor de configuración prevalece sobre la variable de entorno.  Cuando fallan todas las descargas, las herramientas sirven la copia en caché o la integrada y marcan la respuesta como `stale`.|
 
 * * *
 
@@ -215,6 +229,36 @@ Cualquier otro valor no supera la validación de la configuración al iniciar, y
 
 Los cuerpos de las solicitudes de Streamable HTTP están limitados a 4 MiB (HTTP 413 por encima de ese tamaño), el JSON anidado a más de 1000 niveles de profundidad se rechaza antes de analizarlo y una sola trama de `stdio` está limitada a 8 MiB.  Ninguno de estos límites es configurable; todos están muy por encima de cualquier instrucción SQL que acepte el servidor.
 
+El listener de Streamable HTTP también aplica límites de conexión fijos: un tiempo de espera de 10 segundos para leer los encabezados de la solicitud, uno de 30 segundos para leer una solicitud completa, un tiempo de espera de inactividad keep-alive de 60 segundos y un máximo de 1 MiB para los encabezados de la solicitud.  No hay tiempo de espera de escritura, porque una respuesta de Streamable HTTP puede permanecer abierta mientras entrega eventos.  Estos límites se aplican con independencia de los [límites de solicitudes](#request-limits) que se describen más abajo.
+
+#### Metadatos de caché de las respuestas {#response-cache-metadata}
+
+En la revisión `2026-07-28`, los resultados de lista (`tools/list`, `prompts/list`, `resources/list` y la lista de skills) llevan metadatos de caché privados con un tiempo de vida de 30 segundos; el contenido de los recursos y los resultados de `server/discover` se marcan como privados e inmediatamente obsoletos.  Los resultados de las consultas nunca se almacenan en caché.
+
+* * *
+
+### Límites de solicitudes {#request-limits}
+
+:::note
+
+Los límites se aplican a partir de StackQL `v1.1.959`.
+
+:::
+
+`server.max_concurrent_requests` y `server.request_timeout` acotan el trabajo de backend del servidor.  Los valores predeterminados son 100 llamadas simultáneas al backend y un tiempo de espera de 30 segundos, y un ajuste omitido conserva su valor predeterminado aunque el objeto `server` establezca otros campos.  Un `0` explícito (`"0s"` para el tiempo de espera) o un valor negativo deshabilita ese límite.
+
+```bash
+stackql mcp \
+  --mcp.server.type=http \
+  --mcp.config '{"server": {"transport": "http", "address": "127.0.0.1:9912", "allow_unauthenticated": true, "max_concurrent_requests": 8, "request_timeout": "2m"}}'
+```
+
+- Los límites se aplican al trabajo de backend (consultas, descubrimiento, llamadas al registro y de credenciales) y los comparten todos los clientes del proceso.  `server_info` no hace trabajo de backend y nunca se limita.
+- `max_concurrent_requests` limita las llamadas en curso; las llamadas adicionales se ponen en cola.  `request_timeout` es el presupuesto de una llamada, incluida la espera en cola, así que establezca ambos: sin un tiempo de espera, una llamada en cola espera hasta que su cliente desiste.
+- Una llamada que el [modo](#server-modes) rechaza, o que está esperando la aprobación del usuario, no ocupa ningún espacio y no consume nada de su presupuesto.
+- Ambos resultados son errores de herramienta que indican el ajuste y se escriben en el log de auditoría.  `server busy` significa que la llamada nunca se ejecutó y se puede reintentar sin riesgo.  Una llamada de mutación o de ciclo de vida que ha agotado el tiempo de espera puede haber surtido efecto ya en el provider, así que compruebe su estado antes de reintentar.
+- Elija un `request_timeout` superior a la llamada más lenta que espere; una llamada que lo supera se cancela.  Las ejecuciones largas de IaC nativa pueden ejecutarse como [tareas](#tasks), que tienen su propio tiempo de espera.
+
 * * *
 
 ### (Re)carga de credenciales (`--env.file` + `reload_credentials`) {#credential-resourcing---envfile--reload_credentials}
@@ -230,7 +274,7 @@ El bloque de entorno de un proceso queda determinado en el momento de su creaci�
 - Un servidor MCP `stdio` iniciado por un cliente de escritorio (Claude Desktop, Cursor, etc.) sin las variables de entorno de credenciales nunca puede verlas - el cliente pasa su propio entorno al subproceso.
 - Las credenciales de corta duración que se rotan nunca llegan a una sesión de servidor de larga duración.
 
-La opción `--env.file` resuelve ambos problemas al designar un archivo de estilo dotenv que actúa como almacén de credenciales mutable:
+La opción `--env.file` resuelve ambos problemas al designar un archivo de credenciales que actúa como almacén de credenciales mutable:
 
 ```bash
 stackql mcp --mcp.server.type=stdio --env.file /path/to/stackql-credentials.env
@@ -241,18 +285,26 @@ stackql mcp --mcp.server.type=stdio --env.file /path/to/stackql-credentials.env
 El archivo se carga en el entorno del proceso al iniciar, para todos los puntos de entrada (`exec`, `shell`, `srv`, `registry`, `mcp`):
 
 - Cuando la opción está vacía o no se establece, no ocurre nada - las credenciales se resuelven de forma diferida desde el entorno del proceso en el momento de la solicitud, exactamente el comportamiento histórico.
-- Si no existe ningún archivo en la ruta indicada, se tolera y no ocurre nada (el archivo puede crearse más tarde).
-- Un archivo mal formado o ilegible es un error fatal al iniciar.
+- Si el archivo no existe, se crea al iniciar, vacío y en el formato que selecciona su sufijo (modo `0600` en Unix, incluidos los directorios principales), de modo que las instalaciones empaquetadas pueden pasar la opción de forma incondicional.  Un archivo existente nunca se modifica.
+- Un archivo mal formado o ilegible es un error fatal al iniciar.  En un archivo dotenv, una línea que no está en blanco, no es un comentario y no tiene `=` detiene el inicio con `expected KEY=VALUE on line N` (las versiones hasta `v1.0.888` la omitían).
 - Solo se establecen las claves con valores no vacíos; las variables de entorno del proceso existentes **sí** se sobrescriben (el archivo es la fuente de verdad); nunca se elimina ninguna variable.
 - La opción solo se admite en la línea de comandos - no se lee de `.stackqlrc`.
 
-El formato del archivo es un `KEY=VALUE` por línea.  Se toleran los comentarios con `#`, las líneas en blanco, un prefijo `export ` opcional, comillas simples o dobles opcionales alrededor del valor y los finales de línea CRLF:
+El formato lo determina el sufijo del archivo.  Un archivo que termina en `.toml`, `.yaml`, `.yml` o `.json` debe contener una única asignación plana de claves de cadena a valores escalares (un `null` estructurado se convierte en el texto `null`); los formatos estructurados están disponibles a partir de StackQL `v1.1.959`.  Cualquier otro sufijo se lee como dotenv, un `KEY=VALUE` por línea, donde se toleran los comentarios con `#`, las líneas en blanco, un prefijo `export ` opcional, comillas simples o dobles opcionales alrededor del valor y los finales de línea CRLF:
 
 ```bash
 # stackql-credentials.env
 export OKTA_SECRET_KEY="00abc...xyz"
 STACKQL_GITHUB_USERNAME=myuser
 STACKQL_GITHUB_PASSWORD='ghp_mytoken'
+```
+
+Las mismas credenciales en YAML, en un archivo llamado `stackql-credentials.yaml`:
+
+```yaml
+OKTA_SECRET_KEY: "00abc...xyz"
+STACKQL_GITHUB_USERNAME: myuser
+STACKQL_GITHUB_PASSWORD: ghp_mytoken
 ```
 
 #### `reload_credentials` {#reload_credentials}
@@ -289,7 +341,7 @@ stackql mcp \
 
 :::info[Autenticación del servidor obligatoria]
 
-Servir sin token requiere una activación explícita: establezca `"allow_unauthenticated": true` en `server`.  Si no se indica ninguna de las dos claves, el servidor termina al iniciar con un mensaje que nombra ambas; también termina si la variable del token no está definida o está vacía.  A partir de la versión `v0.12.742`, debe agregar `auth_token_env_var` o `"allow_unauthenticated": true` a `server` cuando use el transporte `http`.
+Servir sin autenticación de clientes requiere una activación explícita: establezca `"allow_unauthenticated": true` en `server`.  Sin `auth_token_env_var`, [`oauth`](#oauth-jwt-authentication) ni `allow_unauthenticated`, el servidor termina al iniciar con un mensaje que nombra `auth_token_env_var` y `allow_unauthenticated`; también termina si la variable del token no está definida o está vacía.  A partir de la versión `v0.12.742`, debe agregar una de ellas a `server` cuando use el transporte `http`.
 
 :::
 
@@ -297,13 +349,63 @@ TLS (`tls_cert_file` / `tls_key_file`) cifra el transporte pero no autentica al 
 
 A partir de `v1.0`, iniciar el servidor con [`--access.config`](/command-line-usage/access-management) sustituye el control por token compartido por la autenticación por llamador: cada solicitud HTTPS se verifica con el esquema configurado (JWT, bearer estático o TLS mutuo) y se autoriza según las reglas de la política.  En ese caso el TLS del servidor es obligatorio, la autenticación `local_os` se rechaza por HTTP y una solicitud sin credenciales nunca recurre al token del entorno del servidor.  La gestión de accesos no está disponible con el tipo de servidor `reverse_proxy`.
 
+#### Autenticación con JWT de OAuth {#oauth-jwt-authentication}
+
+:::note
+
+`server.oauth` está disponible a partir de StackQL `v1.1.959`.
+
+:::
+
+`server.oauth` convierte el transporte HTTP en un servidor de recursos OAuth: toda solicitud MCP debe incluir un JWT firmado, emitido por un servidor de autorización externo de confianza, en un encabezado `Authorization: Bearer`.  StackQL solo verifica tokens; no obtiene tokens ni actúa como servidor de autorización.  Todas las claves excepto `jwks_ca_file`, `cache_ttl` y `clock_skew` son obligatorias:
+
+```yaml
+server:
+  transport: http
+  address: 127.0.0.1:9912
+  tls_cert_file: /etc/stackql/server_cert.pem
+  tls_key_file: /etc/stackql/server_key.pem
+  oauth:
+    issuer: https://auth.example.com/
+    audience: https://mcp.example.com/
+    resource: https://mcp.example.com/
+    jwks_url: https://auth.example.com/.well-known/jwks.json
+    # jwks_ca_file: /etc/stackql/oauth-issuer-ca.pem
+    metadata_url: https://mcp.example.com/.well-known/oauth-protected-resource
+    scopes: [stackql:query]
+    algorithms: [RS256]
+    cache_ttl: 5m
+    clock_skew: 30s
+```
+
+| Clave | Descripción |
+|--|--|
+|`issuer`|Claim `iss` esperado.|
+|`audience`|Claim `aud` esperado.|
+|`resource`|El URI del recurso protegido que se publica en los metadatos del recurso.|
+|`jwks_url`|Dónde publica el servidor de autorización sus claves de firma.  No se siguen las redirecciones.|
+|`jwks_ca_file`|Paquete de CA en formato PEM opcional para un servidor de autorización privado; cuando se omite, se usan las raíces de confianza del sistema.|
+|`metadata_url`|URL del documento de metadatos del recurso protegido.  Su ruta, que no debe ser la raíz, se sirve sin credenciales.|
+|`scopes`|Scopes que debe llevar todo token.|
+|`algorithms`|Algoritmos de firma aceptados, por ejemplo `RS256`.  Las claves RSA deben tener de 2048 a 4096 bits.|
+|`cache_ttl`|Durante cuánto tiempo se almacenan en caché las claves de firma obtenidas (con límite).|
+|`clock_skew`|Tolerancia que se aplica a los claims de tiempo del token (con límite).|
+
+<br/>
+
+- Los tokens deben llevar el emisor y la audiencia configurados, una fecha de caducidad y todos los scopes configurados.  Las URL del emisor, del JWKS, del recurso y de los metadatos deben ser HTTPS.
+- Un ID de clave desconocido actualiza la caché de claves como máximo una vez por segundo, así que publique una clave de reemplazo antes de retirar la anterior.
+- Una respuesta de JWKS no disponible o no válida falla de forma cerrada como error del servidor; un token no válido recibe un rechazo de autenticación.
+- `oauth` solo se admite con `transport: http` y no se puede combinar con `auth_token_env_var`, `allow_unauthenticated` ni con la autenticación por certificado de cliente.  Sirva el endpoint por HTTPS, también cuando TLS termine en un proxy inverso de confianza.
+- No se admiten la introspección de tokens opacos, la revocación inmediata ni los tokens de acceso vinculados a DPoP o mTLS.  Sin `oauth`, el token bearer precompartido y `stdio` se comportan como antes.
+
 * * *
 
 ### Modos del servidor {#server-modes}
 
-`server.mode` elige uno de cuatro contratos de seguridad.  Los cuatro permiten `SELECT` y las lecturas de metadatos; se diferencian en cómo tratan las mutaciones y las operaciones de ciclo de vida.
+`server.mode` elige uno de cuatro contratos de seguridad.  Los cuatro permiten las lecturas de metadatos y las instrucciones `SELECT` clasificadas como de solo lectura; se diferencian en cómo tratan las mutaciones, las operaciones de ciclo de vida y las instrucciones cuyo efecto no se puede clasificar.
 
-| Modo | `SELECT` / metadatos | `INSERT` / `UPDATE` / `REPLACE` | `DELETE` | `EXEC` (ciclo de vida) |
+| Modo | `SELECT` / metadatos | `INSERT` / `UPDATE` / `REPLACE` / `MERGE` / `UPSERT` | `DELETE` | `EXEC` (ciclo de vida) |
 |--|--|--|--|--|
 |`read_only`|permitir|rechazar|rechazar|rechazar|
 |`safe` (valor predeterminado)|permitir|requiere aprobación|requiere aprobación|requiere aprobación|
@@ -330,6 +432,14 @@ A partir de `v1.0`, [`run_select_query`](/mcp/run_select_query) rechaza `INSERT`
 A partir de la versión `v0.12.742`, una carga útil que contiene varias instrucciones queda controlada por su instrucción con más privilegios en todos los modos, de modo que `SELECT 1; DELETE ...` se trata como un `DELETE` y el registro de auditoría lleva `query_class` `mutation_delete`.  `validate_select_query` acepta exactamente una instrucción.
 
 :::
+
+#### Clasificación de instrucciones {#statement-classification}
+
+El control clasifica el SQL a partir de la instrucción analizada, siguiendo las subconsultas, los `EXEC` anidados y las expresiones de tabla común definidas en la misma instrucción.  A partir de `v1.1.959`, una instrucción cuyo efecto no se puede establecer se clasifica como `unknown`: un `SELECT` que nombra una relación sin su provider (`ec2.instances` después de `USE aws`, o un nombre simple que no es una CTE de la misma instrucción), una consulta `WITH RECURSIVE`, un `SELECT` o un `WITH` que no se puede analizar y cualquier otro inicio de instrucción que el control no reconoce, incluidos `SET` y `UNSET`.  `read_only` rechaza las instrucciones `unknown`, `safe` y `delete_safe` solicitan aprobación, y `full_access` las permite.  Use nombres completos `provider.service.resource` para las lecturas ordinarias, y cuente con que un lote que empieza con `SET` (por ejemplo, una [sesión de provider](/getting-started/provider-sessions) configurada en la misma llamada) necesite aprobación fuera de `full_access`.
+
+Las instrucciones de [IaC nativa](/getting-started/native-iac) se controlan por su verbo SQL: `INSERT INTO stackql_preview.iac.run`, `INSERT INTO stackql_preview.iac.plan` y `UPDATE stackql_preview.iac.recover` son `mutation_create`, `DELETE FROM stackql_preview.iac.run` es `mutation_delete`, y un `SELECT` sobre `stackql_preview.iac.plan` o `stackql_preview.iac.ledger` es una lectura.
+
+La clasificación no es un análisis completo de efectos.  Un nombre completo puede seguir resolviéndose en una vista, un alias de provider o una sustitución de variables de sesión cuyo efecto el control no puede ver, así que no confíe solo en `read_only` como límite de seguridad para los efectos en la nube: restrinja también las herramientas publicadas y las credenciales de los providers.
 
 #### Cambio de comportamiento del modo predeterminado {#default-mode-behaviour-change}
 
@@ -373,9 +483,10 @@ Cada llamada a una herramienta escribe un registro en el destino de auditoría c
 |`decision`|`allow` / `refuse_immediate` / `needs_approval_accepted` / `needs_approval_declined` / `needs_approval_cancelled` / `needs_approval_unavailable`.|
 |`query_class`|`select` / `mutation_create` / `mutation_delete` / `lifecycle` / `unknown`.  Para una carga útil que contiene varias instrucciones, la clase de la que tiene más privilegios.|
 |`sql`|Cadena SQL para las herramientas de consulta (`run_select_query`, `run_mutation_query`, `run_lifecycle_operation`, `validate_select_query`).|
-|`args`|Campos de jerarquía para las herramientas de metadatos (`list_*`, `describe_method`); SQL + `row_limit` para las herramientas de consulta.|
+|`args`|Campos de jerarquía para las herramientas de metadatos (`list_*`, `describe_method`); SQL + `row_limit` para las herramientas de consulta.  Para [`attach_policy_document`](/mcp/attach_policy_document), solo el nombre, el tipo de medio, el tamaño y el hash del documento, nunca su contenido.|
 |`duration_ms`|Duración en tiempo de reloj del control + el manejador.|
 |`error`|Mensaje de error si la herramienta produjo un error o fue rechazada.|
+|`task_id`, `task_status`|Para una llamada que se ejecutó como [tarea](#tasks): el ID de la tarea, con `working` en el registro de decisión que se escribe cuando se inicia la tarea y el estado final en el registro que se escribe cuando termina.|
 
 <br />
 
@@ -504,16 +615,17 @@ Haga clic en el nombre de cualquier herramienta para ver una página de referenc
 |[`list_services`](/mcp/list_services)|Tabla|Servicios de un provider.|`provider`|
 |[`list_resources`](/mcp/list_resources)|Tabla|Recursos de un `provider`.`service`.|`provider`, `service`|
 |[`list_methods`](/mcp/list_methods)|Tabla|Métodos de acceso (operaciones HTTP) de un recurso, con el verbo SQL al que corresponde cada uno y sus parámetros obligatorios.  Llámela antes de escribir cualquier consulta - aquí es donde se deducen los parámetros `WHERE` obligatorios.|`provider`, `service`, `resource`|
-|[`describe_method`](/mcp/describe_method)|KV|Contrato de E/S completo de un método (siempre EXTENDED): entradas obligatorias y opcionales, y los campos de salida a los que puede hacer referencia un `SELECT`.|`provider`, `service`, `resource`, `method`|
+|[`describe_method`](/mcp/describe_method)|KV|Contrato de E/S tipado de un método: entradas obligatorias y opcionales, y los campos de salida a los que puede hacer referencia un `SELECT`.  Los esquemas anidados se expanden un nivel de forma predeterminada; `depth` y `path` permiten profundizar más.|`provider`, `service`, `resource`, `method`, `depth?`, `path?`, `descriptions?`, `param_type?`, `include_global?`|
 |[`query_library_search`](/mcp/query_library_search)|Tabla|Busca plantillas de consulta seleccionadas a partir de una intención en lenguaje natural. De solo lectura; las entradas de mutación requieren activación explícita y se excluyen en el modo `read_only`.|`intent`, `provider?`, `service?`, `tags?`, `include_mutations?`, `limit?`|
 |[`query_library_get`](/mcp/query_library_get)|KV|Recupera una plantilla y sus declaraciones de parámetros. Con `params` no vacío, valida los valores y devuelve el SQL renderizado más `next_tool`, sin ejecutarlo.|`id`, `params?`|
 |[`validate_select_query`](/mcp/validate_select_query)|KV|Analiza y planifica un único `SELECT` sin ejecutarlo.  Devuelve `{valid, errors}`.  Solo `SELECT`; exactamente una instrucción.|`sql`|
-|[`run_select_query`](/mcp/run_select_query)|Tabla|Ejecuta un `SELECT`.  Devuelve `{rows}`.  Solo lecturas.|`sql`, `row_limit?`|
-|[`run_mutation_query`](/mcp/run_mutation_query)|KV|Ejecuta `INSERT`/`UPDATE`/`REPLACE`/`DELETE` en el provider.  **Efectos secundarios reales.** Devuelve `{messages, timestamp}`.  Controlada por el [modo](#server-modes) del servidor.|`sql`|
-|[`run_lifecycle_operation`](/mcp/run_lifecycle_operation)|KV|Ejecuta una operación de ciclo de vida `EXEC` de stackql.  Devuelve `{messages, timestamp}`.  Controlada por el [modo](#server-modes) del servidor.|`sql`|
+|[`run_select_query`](/mcp/run_select_query)|Tabla|Ejecuta un `SELECT`.  Devuelve `{rows}`, además de `{messages}` cuando el motor ha informado de mensajes por instrucción, como un 404 del provider.  Solo lecturas.|`sql`, `row_limit?`|
+|[`run_mutation_query`](/mcp/run_mutation_query)|KV|Ejecuta `INSERT`/`UPDATE`/`REPLACE`/`DELETE` en el provider.  **Efectos secundarios reales.** Devuelve `{messages, timestamp}`, además de `rows` cuando la instrucción devuelve resultados (por ejemplo, con `RETURNING`).  Controlada por el [modo](#server-modes) del servidor.|`sql`|
+|[`run_lifecycle_operation`](/mcp/run_lifecycle_operation)|KV|Ejecuta una operación de ciclo de vida `EXEC` de stackql.  Devuelve `{messages, timestamp}`, además de `rows` cuando la instrucción devuelve resultados.  Controlada por el [modo](#server-modes) del servidor.|`sql`|
 |[`list_registry`](/mcp/list_registry)|Tabla|Providers (y sus versiones) disponibles en el registro configurado.  Distinta de `list_providers`, que enumera solo los providers ya descargados.|`provider?`|
 |[`pull_provider`](/mcp/pull_provider)|KV|Instala un único provider del registro en la caché local.  Solo afecta al estado de la caché local - sin efecto en el plano de control ni en el plano de datos de la nube.|`provider`, `version?`|
-|[`reload_credentials`](/mcp/reload_credentials)|Tabla|Vuelve a cargar las credenciales del archivo dotenv de `--env.file` en el entorno del proceso e informa del estado de resolución por provider (`ok`, `unresolved`, `not_checked`).  Nunca devuelve valores de secretos.  Permitida en todos los modos.|`provider?`|
+|[`reload_credentials`](/mcp/reload_credentials)|Tabla|Vuelve a cargar las credenciales del archivo de `--env.file` en el entorno del proceso e informa del estado de resolución por provider (`ok`, `unresolved`, `not_checked`).  Nunca devuelve valores de secretos.  Permitida en todos los modos.|`provider?`|
+|[`attach_policy_document`](/mcp/attach_policy_document)|Texto + enlace a recurso|Solo se publica con la [extensión de archivos](#file-uploads) habilitada.  Acepta un documento de política o de cumplimiento en línea y lo expone como el recurso `stackql://policies/<id>`.  Solo en la memoria del servidor.  Permitida en todos los modos.|`document`, `label?`|
 
 Consulte `query_library_search` antes de escribir SQL desde cero y, después, use `query_library_get` para inspeccionar y renderizar una plantilla que coincida. Las herramientas de consulta también aceptan un `source` opcional que contiene el ID de la entrada de la biblioteca solo con fines de atribución; la ejecución sigue sujeta al modo del servidor y a la política de aprobación habituales.
 
@@ -537,6 +649,100 @@ Se publican siete prompts, sujetos a la lista de permitidos `enabled_prompts` co
 |`public_exposure_scan`|Análisis de recursos accesibles desde Internet (almacenamiento público, grupos de seguridad abiertos, direcciones IP públicas, endpoints de bases de datos públicos, servicios de Kubernetes expuestos); devuelve una tabla de exposición priorizada.|
 |`create_deploy_stack`|Guía al usuario en la generación de un stack de `stackql-deploy` (manifiesto y archivos de recursos `.iql`) con consultas probadas en vivo.  Las mutaciones se generan para `stackql-deploy`, nunca se ejecutan.|
 
+### Recursos MCP disponibles {#available-mcp-resources}
+
+Se sirven cuatro documentos de referencia mediante `resources/list` y `resources/read`, sujetos a la lista de permitidos `enabled_resources`.
+
+| Recurso | URI | Descripción |
+|--|--|--|
+|`stackql_scope_discovery`|`stackql://docs/scope_discovery`|Cómo descubrir el ámbito de un barrido de auditoría en cada nube (regiones, proyectos, suscripciones), con las entradas de la Query Library que contienen las consultas probadas.|
+|`stackql_server_instructions`|`stackql://docs/instructions`|Las instrucciones del servidor, idénticas a la carga útil de `initialize`, para los clientes que no pasan esas instrucciones al modelo.|
+|`stackql_audit_rubric`|`stackql://docs/audit_rubric`|Definiciones de gravedad, desviación y confianza de eliminación que comparten los prompts de auditoría, para que sus informes sigan siendo comparables.|
+|`stackql_deploy_stack_authoring`|`stackql://docs/deploy_stack_authoring`|Cómo crear un stack de `stackql-deploy`; lo usa el prompt `create_deploy_stack`.|
+
+<br/>
+
+Con la [extensión de archivos](#file-uploads) habilitada, los documentos adjuntados con `attach_policy_document` también se pueden leer como `stackql://policies/<id>`, y con la [extensión de skills](#skills) habilitada, los archivos de las skills se pueden leer mediante la plantilla de recursos `skill://{+path}`.
+
+* * *
+
+### Extensiones MCP {#mcp-extensions}
+
+:::note
+
+Las extensiones MCP están disponibles a partir de StackQL `v1.1.975`.
+
+:::
+
+El servidor implementa tres extensiones MCP.  Todas están deshabilitadas de forma predeterminada y se habilitan en el bloque `server.extensions` de `--mcp.config`.  Con las tres deshabilitadas, las capacidades anunciadas, las listas de herramientas, prompts y recursos y todos los resultados son los mismos que sin el bloque, por lo que los clientes que no admiten extensiones no se ven afectados.
+
+```json
+{"server": {"extensions": {
+  "skills": {"enabled": false, "enabled_skills": []},
+  "tasks":  {"enabled": false, "timeout": "30m", "retention": "1h", "poll_interval": "5s"},
+  "files":  {"enabled": false, "max_inline_bytes": 1048576}
+}}}
+```
+
+| Clave | Valor predeterminado | Descripción |
+|--|--|--|
+|`skills.enabled`|`false`|Sirve las skills integradas mediante la extensión de skills.|
+|`skills.enabled_skills`|todas|Lista de permitidos de nombres de skills, como `enabled_prompts`.|
+|`tasks.enabled`|`false`|Ejecuta como tareas las llamadas largas de IaC nativa de `run_mutation_query` para los clientes que declaran la extensión.|
+|`tasks.timeout`|`30m`|Tiempo de reloj del trabajo de backend de una tarea; reemplaza a `server.request_timeout` para las tareas.|
+|`tasks.retention`|`1h`|Durante cuánto tiempo sigue siendo legible una tarea terminada.|
+|`tasks.poll_interval`|`5s`|El intervalo de sondeo anunciado.|
+|`files.enabled`|`false`|Anuncia la transferencia de archivos en línea y publica la herramienta `attach_policy_document`.|
+|`files.max_inline_bytes`|`1048576`|Tamaño máximo de archivo aceptado, en bytes; como máximo 2 MiB, lo que mantiene un archivo codificado dentro del límite de 4 MiB de las solicitudes HTTP.|
+
+<br/>
+
+Una extensión habilitada se anuncia en `capabilities.extensions` en los resultados de `server/discover` y de `initialize`.  Un cliente declara las extensiones que admite en sus capacidades de cliente (por solicitud en `2026-07-28`, en `initialize` en las revisiones anteriores).  El servidor implementa la revisión inicial de cada extensión, por lo que una declaración del cliente que lleva un campo `revision` se trata como no declarada.  `stdio` sirve todas las revisiones del protocolo; en Streamable HTTP, sirva a los clientes `2026-07-28` con `"stateless": true`, ya que un servidor con estado los hace negociar a la baja hasta `2025-11-25`, donde solo un cliente que declara la extensión en `initialize` la usa.
+
+#### Skills {#skills}
+
+La extensión de skills (`io.modelcontextprotocol/skills`) sirve dos skills integradas en el binario: `stackql-deploy`, para crear stacks de [stackql-deploy](https://stackql-deploy.io/) con consultas probadas en vivo, y `stackql-iac`, para las instrucciones SQL de la [IaC nativa](/getting-started/native-iac).
+
+```bash
+stackql mcp --mcp.server.type=stdio \
+  --mcp.config '{"server": {"transport": "stdio", "extensions": {"skills": {"enabled": true}}}}'
+```
+
+- `skills/list` devuelve cada skill habilitada como una entrada completa: su URI (`skill://<name>/SKILL.md`), su front matter YAML y un manifiesto de sus archivos, cada uno con un hash `sha256:` y el tamaño de los bytes servidos.
+- `skills/get` recibe `{"uri": ...}` y devuelve la entrada de esa skill; un URI desconocido produce el error `-32602`.
+- Los archivos de las skills se leen con `resources/read` mediante la plantilla de recursos `skill://{+path}`, por lo que `resources/list` no cambia.
+
+Claude Code carga skills desde servidores MCP a partir de la versión 2.1.331, en la revisión `2026-07-28` del protocolo.
+
+#### Tareas {#tasks}
+
+De lo contrario, `server.request_timeout` interrumpiría una convergencia larga de IaC.  Con la extensión de tareas (`io.modelcontextprotocol/tasks`) habilitada, un `tools/call` se convierte en tarea solo cuando la solicitud declara la extensión, la herramienta es `run_mutation_query` y el SQL es un único `INSERT` o `DELETE` sobre `stackql_preview.iac.run` o un `INSERT` sobre `stackql_preview.iac.plan`.  Todas las demás llamadas siguen siendo síncronas.
+
+```bash
+stackql mcp --mcp.server.type=stdio --preview '{"unstable":true}' \
+  --mcp.config '{"server": {"transport": "stdio", "mode": "safe", "extensions": {"tasks": {"enabled": true, "timeout": "45m"}}}}'
+```
+
+- El control del modo, incluido el ciclo de ida y vuelta de la aprobación, se completa primero; solo una llamada autorizada para ejecutarse se convierte en tarea.
+- La llamada devuelve una tarea (`resultType: "task"`, `taskId`, `status: "working"`, un intervalo de sondeo y un tiempo de vida igual al tiempo de espera más el período de retención).  El trabajo se ejecuta en segundo plano mediante los mismos espacios de concurrencia que las llamadas síncronas, con `tasks.timeout` en lugar de `server.request_timeout`.
+- `tasks/get` devuelve la tarea; una tarea `completed` lleva el mismo resultado que habría devuelto una llamada síncrona, incluido un error de herramienta procedente del provider o del SQL.  Una tarea es `failed` solo por un error de protocolo, un fallo interno o un fallo de escritura de auditoría con un [modo de fallo](#failure-modes) estricto.
+- `tasks/cancel` recibe un acuse de recibo y se registra, pero no interrumpe la ejecución, porque detener una convergencia a mitad puede dejar un despliegue parcial.  `tasks/update` acusa recibo de una tarea conocida.  `tasks/list`, `tasks/result` y las notificaciones de tareas no están implementados.
+- Una tarea pertenece al llamador que la creó (el sujeto de OAuth, el cliente del token bearer o el proceso `stdio`); la tarea de otro llamador, o una desconocida o caducada, produce el error `-32602`.
+- Las tareas se mantienen en memoria: no sobreviven a un reinicio y no se comparten entre instancias HTTP, por lo que un despliegue HTTP de varias instancias no las admite.
+
+Claude Code ejecuta tareas MCP a partir de la versión 2.1.304 de la CLI, en la conversación principal.
+
+#### Carga de archivos {#file-uploads}
+
+La extensión de archivos (`io.modelcontextprotocol/files`) solo se implementa para la transferencia en línea: se anuncia con `maxInlineBytes` y sin destinos de carga, por lo que un cliente envía un archivo codificado en base64 dentro de la llamada a la herramienta.  Al habilitarla se publica una herramienta más, [`attach_policy_document`](/mcp/attach_policy_document), que guarda un documento de política o de cumplimiento (una política OPA/Rego, un conjunto de controles u otro documento de GRC como texto UTF-8) en la memoria del servidor y lo expone como `stackql://policies/<id>`.
+
+```bash
+stackql mcp --mcp.server.type=stdio \
+  --mcp.config '{"server": {"transport": "stdio", "extensions": {"files": {"enabled": true}}}}'
+```
+
+Claude solo transfiere archivos a los conectores que figuran en el Connector Directory con hosts de almacenamiento aprobados, por lo que un servidor StackQL que se ejecuta localmente todavía no recibe archivos de Claude.
+
 * * *
 
 ### Opciones {#flags}
@@ -547,7 +753,7 @@ Se publican siete prompts, sujetos a la lista de permitidos `enabled_prompts` co
 |`--mcp.config`|Objeto de configuración JSON para el servidor MCP.  También se acepta YAML.|
 |`--mcp.log.format`|Codificación del log de auditoría: `jsonl` (valor predeterminado) u `otel` (registros de log OTLP/JSON de OpenTelemetry).  Tiene prioridad sobre `server.audit.format`.  Consulte [Formato del log](#log-format).|
 |`--mcp.protocol.version`|Revisión del protocolo más reciente que se anuncia: `auto` (valor predeterminado), `2026-07-28` o una revisión anterior como `2025-11-25`.  Consulte [Fijar la revisión](#pinning-the-revision).|
-|`--env.file`|Archivo de credenciales de estilo dotenv que se carga al iniciar y que la herramienta `reload_credentials` vuelve a cargar bajo demanda.  Consulte [(Re)carga de credenciales](#credential-resourcing---envfile--reload_credentials).|
+|`--env.file`|Archivo de credenciales (dotenv, o TOML, YAML o JSON según el sufijo) que se carga al iniciar y que la herramienta `reload_credentials` vuelve a cargar bajo demanda.  Consulte [(Re)carga de credenciales](#credential-resourcing---envfile--reload_credentials).|
 |`--pgsrv.port`|Puerto TCP del servidor del protocolo de red de PostgreSQL (se usa con `stackql srv`).|
 |`-h`, `--help`|Muestra la información de ayuda.|
 |`-v`, `--verbose`|Ejecuta en modo detallado con salida adicional.|
@@ -558,7 +764,7 @@ Se publican siete prompts, sujetos a la lista de permitidos `enabled_prompts` co
 
 :::info
 
-Debe establecer las variables de entorno necesarias para la autenticación de los providers antes de iniciar el servidor MCP, o designar un archivo de credenciales de estilo dotenv con [`--env.file`](#credential-resourcing---envfile--reload_credentials).  Para obtener más información, consulte [Usar un provider](/getting-started/using-a-provider).
+Debe establecer las variables de entorno necesarias para la autenticación de los providers antes de iniciar el servidor MCP, o designar un archivo de credenciales con [`--env.file`](#credential-resourcing---envfile--reload_credentials).  Para obtener más información, consulte [Usar un provider](/getting-started/using-a-provider).
 
 :::
 
@@ -839,7 +1045,8 @@ Y, por separado, en cuanto a la seguridad:
 - Fije `mode: read_only` para agentes de inventario o de análisis que nunca deben escribir.
 - Fije `mode: delete_safe` cuando quiera libertad para crear y actualizar pero desee la intervención de una persona en las operaciones destructivas.
 - Reserve `mode: full_access` para pipelines de automatización de confianza, y solo junto con un log de auditoría que alguien revise.
-- Establezca `server.auth_token_env_var` en cualquier listener HTTP al que puedan acceder otros procesos o hosts; `allow_unauthenticated` es para el desarrollo local.  TLS por sí solo no autentica a los clientes.
+- Establezca `server.auth_token_env_var` o `server.oauth` en cualquier listener HTTP al que puedan acceder otros procesos o hosts; `allow_unauthenticated` es para el desarrollo local.  TLS por sí solo no autentica a los clientes.
+- Establezca `server.request_timeout` por encima de la llamada más lenta que espere, y habilite las [tareas](#tasks) para las ejecuciones largas de IaC nativa.
 
 :::caution
 

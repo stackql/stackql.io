@@ -31,7 +31,7 @@ __*policy2*__
 Eine weitere JSON-Zeichenkette, die ein AWS IAM-Richtliniendokument oder Tags-Array darstellt und mit der ersten verglichen wird.  
 > Beide Argumente müssen gültiges JSON sein. Beim Vergleich von Richtliniendokumenten müssen beide gültiges AWS IAM-Richtlinien-JSON sein.
 ## Rückgabewert(e) {#return-values}
-Ein ganzzahliger Wert: __1__, wenn die Dokumente semantisch äquivalent sind, __0__, wenn nicht.
+Ein ganzzahliger Wert: __1__, wenn die Dokumente semantisch äquivalent sind, __0__, wenn nicht.  `NULL`, wenn eines der Argumente SQL-`NULL` ist (Releases bis `v1.0.888` lösten stattdessen einen Fehler aus).
 * * *
 ## Beispiele {#examples}
 ### AWS IAM-Richtlinien vergleichen {#compare-aws-iam-policies}

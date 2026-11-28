@@ -31,34 +31,71 @@ SHOW INSERT INTO google.compute.addresses;
 *__返回：__*  
 
 ```sql
+<<<jsonnet
+{
+   project: << project >>,
+   region: << region >>,
+   data__address:    << data__address >>,
+   data__addressType:    << data__addressType >>,
+   data__description:    << data__description >>,
+   data__ipCollection:    << data__ipCollection >>,
+   data__ipVersion:    << data__ipVersion >>,
+   data__ipv6EndpointType:    << data__ipv6EndpointType >>,
+   data__labelFingerprint:    << data__labelFingerprint >>,
+   data__labels:    << data__labels >>,
+   data__name:    << data__name >>,
+   data__network:    << data__network >>,
+   data__networkTier:    << data__networkTier >>,
+   data__prefixLength:    << data__prefixLength >>,
+   data__purpose:    << data__purpose >>,
+   data__selfLink:    << data__selfLink >>,
+   data__subnetwork:    << data__subnetwork >>,
+   data__users:    [ << data__users[0] >> ]
+}
+>>>
 INSERT INTO google.compute.addresses(
   project,
   region,
   data__address,
   data__addressType,
   data__description,
+  data__ipCollection,
   data__ipVersion,
+  data__ipv6EndpointType,
+  data__labelFingerprint,
+  data__labels,
   data__name,
   data__network,
   data__networkTier,
   data__prefixLength,
   data__purpose,
-  data__subnetwork
+  data__selfLink,
+  data__subnetwork,
+  data__users
 )
 SELECT
-  '{{ .values.project }}',
-  '{{ .values.region }}',
-  '{{ .values.data__address }}',
-  '{{ .values.data__addressType }}',
-  '{{ .values.data__description }}',
-  '{{ .values.data__ipVersion }}',
-  '{{ .values.data__name }}',
-  '{{ .values.data__network }}',
-  '{{ .values.data__networkTier }}',
-   {{ .values.data__prefixLength }},
-  '{{ .values.data__purpose }}',
-  '{{ .values.data__subnetwork }}'
+  '{{ .project }}',
+  '{{ .region }}',
+  '{{ .data__address }}',
+  '{{ .data__addressType }}',
+  '{{ .data__description }}',
+  '{{ .data__ipCollection }}',
+  '{{ .data__ipVersion }}',
+  '{{ .data__ipv6EndpointType }}',
+  '{{ .data__labelFingerprint }}',
+   {{ .data__labels }},
+  '{{ .data__name }}',
+  '{{ .data__network }}',
+  '{{ .data__networkTier }}',
+   {{ .data__prefixLength }},
+  '{{ .data__purpose }}',
+  '{{ .data__selfLink }}',
+  '{{ .data__subnetwork }}',
+  '[ "{{ .data__users[0] }}" ]'
+;
 ```
+
+输出以一个内联 `jsonnet` 数据块开头，其中的 `<< name >>` 占位符标出需要提供的值；其后是 `INSERT` 语句，其中的 `{{ .name }}` 引用从模板数据的根读取这些值。`v1.0.888` 及更早的发布版本将这些引用写作 `{{ .values.name }}`。
 
 > 之后可以将此模板与 `json` 或 `jsonnet` 数据文件配合使用，在运行时提供值，有关更多信息，请参阅[使用变量](/getting-started/variables)。
 
@@ -78,16 +115,18 @@ SHOW INSERT /*+ REQUIRED */ INTO google.compute.instances;
 *__返回：__*  
 
 ```sql
+<<<jsonnet
+{
+   project: << project >>,
+   zone: << zone >>
+}
+>>>
 INSERT INTO google.compute.instances(
   project,
-  zone,
-  data__machineType,
-  data__name
+  zone
 )
 SELECT
-  '{{ .values.project }}',
-  '{{ .values.zone }}',
-  '{{ .values.data__machineType }}',
-  '{{ .values.data__name }}'
+  '{{ .project }}',
+  '{{ .zone }}'
 ;
 ```

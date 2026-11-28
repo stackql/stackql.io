@@ -122,7 +122,7 @@ components:
 
 ### config 블록 {#the-config-block}
 
-`provider.yaml` 파일의 `config` 키와 서비스 문서의 `x-stackQL-config` 확장은 하나의 스키마를 공유합니다. 허용되는 키는 `auth`, `pagination`, `queryParamPushdown`, `queryParamTranspose`, `requestTranslate`, `requestBodyTranslate`, `variations`, `views`, `sqlExternalTables`, `retry`, `minStackQLVersion`, `snake_case_aliases`입니다. config 값은 가장 구체적인 수준에서 바깥쪽으로, 즉 메서드 -> 리소스 -> 서비스 -> 프로바이더 서비스 -> 프로바이더 순서로 결정됩니다. 따라서 프로바이더 전체의 기본값을 하나의 리소스나 메서드에 대해 재정의할 수 있습니다.
+`provider.yaml` 파일의 `config` 키와 서비스 문서의 `x-stackQL-config` 확장은 하나의 스키마를 공유합니다. 허용되는 키는 `auth`, `pagination`, `queryParamPushdown`, `queryParamTranspose`, `requestTranslate`, `requestBodyTranslate`, `variations`, `views`, `sqlExternalTables`, `retry`, `minStackQLVersion`, `snake_case_aliases`, `lifecycle`(변경 후 [네이티브 IaC](/getting-started/native-iac) 엔진이 리소스가 안정될 때까지 기다리는 방식을 `state_derivation`, `interval`, `max_attempts`, `bind`로 지정하며, 일반 SQL 문은 이 키를 사용하지 않음)입니다. config 값은 가장 구체적인 수준에서 바깥쪽으로, 즉 메서드 -> 리소스 -> 서비스 -> 프로바이더 서비스 -> 프로바이더 순서로 결정됩니다. 따라서 프로바이더 전체의 기본값을 하나의 리소스나 메서드에 대해 재정의할 수 있습니다.
 
 ## 프로바이더가 처리하는 기능 {#what-providers-handle}
 
@@ -139,10 +139,10 @@ components:
 | `basic` | `username_var`, `password_var` |
 | `custom` | `location`, `name`, `credentialsenvvar`, 선택적 `valuePrefix`; `successor` 필드로 두 번째 자격 증명 연결 |
 | `oauth2` | `client_id_env_var`, `client_secret_env_var`, `grant_type: client_credentials`, `token_url`, `scopes` |
-| `service_account` | `credentialsenvvar` 또는 `credentialsfilepathenvvar`, `scopes` |
-| `aws_signing_v4`, `aws_assume_role` | `keyIDenvvar`, `credentialsenvvar` |
+| `service_account` | `credentialsenvvar`, `scopes`(`credentialsfilepathenvvar` 키는 런타임 `--auth` 컨텍스트에서만 허용됨) |
+| `aws_signing_v4`, `aws_assume_role` | `keyIDenvvar`, `credentialsenvvar`. `aws_assume_role` 형식의 역할 키(`aws_role_arn` 등)는 런타임에 `--auth`에서 제공합니다. [AWS 역할 수임](/ai/how-tos/authenticate-stackql-to-aws#assume-a-role)을 참조하세요 |
 | `azure_default` | 없음 |
-| `oci_signing_v1` | `tenancy_ocid_envvar`, `user_ocid_envvar`, `oci_fingerprint_envvar`, `oci_private_key_envvar`, `oci_region_envvar` |
+| `oci_signing_v1` | `tenancy_ocid_envvar`, `user_ocid_envvar`, `oci_fingerprint_envvar`, `oci_private_key_path_envvar` |
 | `interactive` | 없음 |
 | `null_auth` | 없음(명시적으로 인증하지 않음) |
 <br/>
@@ -178,12 +178,33 @@ config:
 ### 응답 및 요청 변환 {#response-and-request-transformation}
 
 - `response.objectKey` 키는 엔벨로프에서 행을 담은 항목을 선택하는 JSONPath(XML API의 경우 XPath)입니다. 예를 들어 `$.data[*]` 또는 `$.value`입니다.
-- `response.transform` 키는 본문이 행으로 스테이징되기 전에 Go 텍스트 템플릿을 적용합니다. 변환 형식은 JSON, XML, 일반 텍스트를 다루며, 이를 통해 AWS XML API와 CLI 출력이 테이블이 됩니다.
+- `response.transform` 키는 본문이 행으로 스테이징되기 전에 Go 텍스트 템플릿을 적용합니다. 변환 형식은 JSON, XML, 일반 텍스트를 다루며, 이를 통해 AWS XML API와 CLI 출력이 테이블이 됩니다. 변환은 샌드박스 처리된 Starlark 프로그램(`type: starlark`, 100,000단계 및 1 MiB로 제한)일 수도 있으며, 모든 변환 프로그램은 어떤 것도 실행되기 전에 검사됩니다. `x-stackQL-graphQL` 메서드에서는 행 선택 및 커서 처리 전에 변환이 실행됩니다.
 - `requestBodyTranslate: {algorithm: naive}` 설정을 사용하면 `INSERT` 문에서 요청 본문 필드를 `data__` 접두사가 붙은 형식 대신 일반 열 이름으로 받을 수 있습니다.
 - 프로바이더 수준의 `snake_case_aliases: true` 설정은 camelCase 와이어 이름을 snake_case 열 및 매개 변수로 노출합니다.
-- `retry` 키는 지수 백오프 정책(`max_attempts`, `initial_delay_ms`, `max_delay_ms`, `multiplier`, `jitter_fraction`, `retryable_methods`, `retryable_conditions.status_codes`)을 설정합니다. 정책을 선언한 첫 번째 수준이 우선합니다. any-sdk의 [재시도 정책](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md)을 참조하세요.
+- `retry` 키는 지수 백오프 정책(`max_attempts`, `initial_delay_ms`, `max_delay_ms`, `multiplier`, `jitter_fraction`, `retryable_methods`, `retryable_conditions.status_codes`)을 설정합니다. 다른 모든 config 키와 마찬가지로 이 키는 엔진의 기본 제공 기본값 위에 프로바이더에서 메서드까지 키 단위로 병합되므로, 메서드에서 필드 하나만 재정의할 수 있습니다. 이전 엔진은 `retry` 블록을 선언한 첫 번째 수준을 사용했습니다. any-sdk의 [재시도 정책](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md)을 참조하세요.
 
-열 형식은 OpenAPI 스키마를 따릅니다: `string` -> text, `integer` -> integer, `number` -> numeric, `boolean` -> boolean. `object` 및 `array` 속성은 JSON 텍스트로 저장됩니다. 이 때문에 쿼리에서 중첩 필드를 `json_extract` 함수로 읽으며, 프로바이더는 자주 쓰이는 중첩 프로젝션을 위해 뷰(`config.views`, 방언별 `ddl` 및 `fallback` 포함)를 함께 제공하는 경우가 많습니다.
+열 형식은 OpenAPI 스키마를 따릅니다: `string` -> text, `integer` -> integer, `number` -> numeric, `boolean` -> boolean. `object` 및 `array` 속성은 JSON 텍스트로 저장됩니다. 이 때문에 쿼리에서 중첩 필드를 `json_extract` 함수로 읽으며, 프로바이더는 자주 쓰이는 중첩 프로젝션을 위해 뷰(`config.views`, 방언별 `ddl` 및 `fallback` 포함)를 함께 제공하는 경우가 많습니다. 뷰 변형은 `predicate` 키로 선택됩니다(예: `sqlDialect == "sqlite3" && requiredParams == [ Identifier ]`). `requiredParams`의 이름은 뷰의 선언된 입력이며, `v1.1.959`부터는 선언된 입력(`region` 및 `data__` 필드만이 아님)에 대한 호출자의 `WHERE` 값이 뷰의 DDL에 작성된 기본값을 대체합니다.
+
+### 트랜잭션 역작업 {#transaction-inverses}
+
+생성 메서드는 자신을 되돌리는 메서드인 역작업을 `inverse`로 선언할 수 있으며, 이를 통해 해당 메서드를 통한 `INSERT` 문을 [트랜잭션](/language-spec/transactions) 안에서 보상할 수 있습니다. 이 선언은 `x-stackQL-resources`의 메서드에 위치하며, `sqlVerb`로 삭제 메서드를 지정하고 `tokens` 아래에 생성 응답에서 삭제 메서드의 매개 변수를 채우는 방법을 지정합니다:
+
+```yaml
+methods:
+  create:
+    operation:
+      $ref: '#/paths/~1items/post'
+    inverse:
+      sqlVerb:
+        $ref: '#/components/x-stackQL-resources/items/methods/delete'
+      tokens:
+        id:
+          key: id
+          location: body
+          algorithm: toString
+```
+
+생성된 리소스의 ID는 `toString` 알고리즘을 사용하는 단일 `body` 토큰에서 파생됩니다. 선언이 없는 메서드나 확인할 수 없는 토큰을 가진 메서드는 아무것도 전송되기 전에 트랜잭션에서 거부됩니다.
 
 ### HTTP 이외의 프로바이더 {#non-http-providers}
 

@@ -23,14 +23,12 @@ image: "/img/stackql-featured-image.png"
 | <span class="nowrap">`--approotfilemode`</span> | uint32 | 애플리케이션 구성 및 캐시 파일 모드 | `493` |
 | <span class="nowrap">`--auth`</span> | string | json 형식의 `auth` 컨텍스트 키-값 |  |
 | <span class="nowrap">`--cachekeycount`</span> | integer | 캐시 초기 키 개수 | `100` |
-| <span class="nowrap">`--configfile`</span> | string | 구성 파일 전체 경로 | `{cwd}/.stackqlrc` |
+| <span class="nowrap">`--configfile`</span> | string | 구성 파일 경로입니다. `.toml`, `.yaml`, `.yml` 또는 `.json`으로 끝나는 파일은 플래그 이름을 스칼라 값에 매핑하는 평면 매핑으로 읽습니다(`v1.1.959`부터). 그 밖의 이름은 Java 속성 파일로 읽습니다. 파일 안의 `configfile` 항목은 무시되며, 구문 분석할 수 없는 파일은 시작을 중단시킵니다. [`.stackqlrc` 초기화 파일](/getting-started/using-stackql#the-stackqlrc-initialization-file)을 참조하세요. | `{cwd}/.stackqlrc` |
 | <span class="nowrap">`--cpuprofile`</span> | string | `cpuprofile` 파일, 비어 있으면 없음 | `null` |
-| <span class="nowrap">`--dataflow.dependency.max`</span> | integer | 지정된 쿼리의 최대 데이터 흐름 종속성 깊이 | `50` |
-| <span class="nowrap">`--dataflow.components.max`</span> | integer | 지정된 쿼리에서 데이터 흐름의 약하게 연결된 구성 요소 최대 개수 | `50` |
 | <span class="nowrap">`--dbInternal`</span> | string | DBMS 유지 관리 쿼리 처리를 구성하는 JSON / YAML 문자열 | `{}` |
 | <span class="nowrap">`-d`, `--delimiter`</span> | string | csv 출력의 구분 기호입니다. 단일 문자만 허용됩니다. csv 이외의 모든 출력에서는 무시됩니다 | `,` |
 | <span class="nowrap">`--dryrun`</span> | flag | `dryrun` 플래그입니다. 전처리기만 실행하며 템플릿이 적용된 출력이 반환됩니다 | `false` |
-| <span class="nowrap">`--env.file`</span> | string | 시작 시 프로세스 환경으로 로드되는 선택적 dotenv 스타일 파일입니다(모든 명령). MCP [`reload_credentials`](/mcp/reload_credentials) 도구는 요청 시 이 파일을 다시 로드합니다. 파일이 없어도 허용되고, 값이 비어 있는 키는 건너뛰며, 기존 변수는 덮어씁니다. `.stackqlrc` 파일에서는 로드되지 않습니다. StackQL `v0.10.542` 이후 릴리스에서 사용할 수 있습니다. | `null` |
+| <span class="nowrap">`--env.file`</span> | string | 시작 시 프로세스 환경으로 로드되는 선택적 자격 증명 파일입니다(모든 명령). MCP [`reload_credentials`](/mcp/reload_credentials) 도구는 요청 시 이 파일을 다시 로드합니다. dotenv 형식이며, 이름이 `.toml`, `.yaml`, `.yml` 또는 `.json`으로 끝나면 TOML, YAML 또는 JSON(평면 매핑)입니다(`v1.1.959`부터). 파일이 없으면 빈 파일이 생성되고, 값이 비어 있는 키는 건너뛰며, 기존 변수는 덮어씁니다. `.stackqlrc` 파일에서는 로드되지 않습니다. [자격 증명 로드 및 다시 로드](/command-line-usage/mcp#credential-resourcing---envfile--reload_credentials)를 참조하세요. StackQL `v0.10.542` 이후 릴리스에서 사용할 수 있습니다. | `null` |
 | <span class="nowrap">`--execution.concurrency.limit`</span> | integer | 쿼리 실행의 동시성 제한 | `1` |
 | <span class="nowrap">`--export.alias`</span> | string | 내보내기 별칭 접두사(네임스페이스 또는 스키마) | |
 | <span class="nowrap">`--gc`</span> | string | GC 구성을 나타내는 JSON / YAML 문자열 | `{}` |
@@ -43,7 +41,7 @@ image: "/img/stackql-featured-image.png"
 | <span class="nowrap">`--http.proxy.user`</span> | string | 프록시 사용자 | `null` |
 | <span class="nowrap">`--http.response.maxResults`</span> | integer | http 요청당 최대 결과 수입니다. 0 이하의 숫자를 지정하면 제한이 없습니다 | `-1` |
 | <span class="nowrap">`--http.response.pageLimit`</span> | integer | 리소스당 반환되는 결과의 최대 페이지 수입니다. 0 이하의 숫자를 지정하면 제한이 없습니다 | `20` |
-| <span class="nowrap">`--indirect.depth.max`</span> | integer | 간접 쿼리(뷰 및 하위 쿼리)의 최대 깊이 | `5` |
+| <span class="nowrap">`--indirect.depth.max`</span> | integer | 간접 쿼리(뷰 및 하위 쿼리)의 최대 깊이입니다. 도움말 텍스트에는 `v1.1.959`부터 더 이상 사용되지 않는 것으로 표시되지만, 제한은 여전히 적용됩니다. | `5` |
 | <span class="nowrap">`-i`, `--infile`</span> | string | 쿼리를 읽어 오는 입력 파일(IQL 파일) | `{stdin}` |
 | <span class="nowrap">`-q`, `--iqldata`</span> | string | 템플릿 기능에 사용하는 컨텍스트(데이터) 파일(`json` 또는 `jsonnet` 파일)| |
 | <span class="nowrap">`--loglevel`</span> | string | 로그 수준이며, \{`panic`, `fatal`, `error`, `warn`, `info`, `debug`, `trace`\} 중 하나여야 합니다 (`warning`은 `warn`의 별칭으로 허용됩니다) | `fatal` |
@@ -53,15 +51,14 @@ image: "/img/stackql-featured-image.png"
 | <span class="nowrap">`--mcp.server.type`</span> | string | MCP 서버 유형이며, \{`http`, `stdio`, `reverse_proxy`\} 중 하나입니다. [MCP 서버 유형](/command-line-usage/mcp#mcp-server-type)을 참조하세요. | `http` |
 | <span class="nowrap">`--metadatattl`</span> | integer | 캐시된 메타데이터 문서의 TTL(초) | `3600` |
 | <span class="nowrap">`--namespaces`</span> | string | 캐싱, 뷰 등을 위한 네임스페이스를 나타내는 JSON / YAML 문자열 | `{}` |
-| <span class="nowrap">`--offline`</span> | flag | 캐시된 데이터를 사용하여 오프라인으로 작업합니다 | `false` |
 | <span class="nowrap">`-f`, `--outfile`</span> | string | 결과를 기록할 출력 파일 | `{stdout}` |
 | <span class="nowrap">`-o`, `--output`</span> | string | 출력 형식이며, \{`json`, `jsonl`, `table`, `csv`, `text`, `otel`\} 중 하나여야 합니다(`ndjson`은 `jsonl`의 별칭으로 허용됩니다). `otel` 형식은 OpenTelemetry 로그 레코드를 내보냅니다. [출력 모드](/getting-started/output-modes#otel-output)를 참조하세요. 이 형식은 StackQL `v0.11.660` 이상에서 사용할 수 있습니다. `--otel.config` 플래그에 익스포터가 구성되어 있으면 `otel` 레코드가 해당 엔드포인트로도 푸시됩니다 | `table` |
 | <span class="nowrap">`--otel.config`</span> | string | `otel` 출력 형식을 구성하는 JSON / YAML 문자열입니다. `exporter.endpoint`, `exporter.headers`, `exporter.timeout_ms`, `exporter.batch_size` 키는 레코드를 OTLP/HTTP 로그 엔드포인트로 푸시합니다. [OTLP 엔드포인트로 푸시](/getting-started/output-modes#pushing-to-an-otlp-endpoint)를 참조하세요. StackQL `v0.12.732` 이상에서 사용할 수 있습니다 | `{}` |
-| <span class="nowrap">`--preview`</span> | string | 미리 보기 기능을 활성화하는 JSON 문자열입니다. `{"unstable": true}` 값은 문서 기반 `stackql_unstable_<provider>.<service>.<resource>` 관계를 노출합니다. 이 관계는 `omnisdk`가 프로바이더 문서에서 직접 해석하고 실행하며, 행은 생성되는 즉시 스트리밍됩니다. 나머지 키(`batchSize`, `flushInterval`, `endpoint`, `insecureSkipTLSVerify`)는 해당 백엔드를 조정합니다. 미리 보기 기능은 안정적이지 않습니다. 동작, 구문 및 출력이 릴리스 간에 예고 없이 변경되거나 중단될 수 있으므로 프로덕션 환경에서 의존하지 마세요. `v1.0`부터는 동일한 옵트인으로 `stackql_preview.iac.run` 및 `stackql_preview.iac.destroy` 관계가 노출됩니다. 이 관계는 `omnisdk`를 통해 선언된 리소스 집합을 적용하고 해체하며, 상태는 애플리케이션 루트 아래에 보관됩니다. [미리 보기 기능](https://github.com/stackql/stackql/blob/main/docs/preview.md)을 참조하세요 | `{}` |
+| <span class="nowrap">`--preview`</span> | string | 미리 보기 기능을 활성화하는 JSON 문자열입니다. `{"unstable": true}` 값은 문서 기반 `stackql_unstable_<provider>.<service>.<resource>` 관계를 노출합니다. 이 관계는 `omnisdk`가 프로바이더 문서에서 직접 해석하고 실행하며, 행은 생성되는 즉시 스트리밍됩니다. `batchSize`, `flushInterval`, `endpoint`, `insecureSkipTLSVerify` 키는 해당 백엔드를 조정합니다. 미리 보기 기능은 안정적이지 않습니다. 동작, 구문 및 출력이 릴리스 간에 예고 없이 변경되거나 중단될 수 있으므로 프로덕션 환경에서 의존하지 마세요. 동일한 옵트인으로 `stackql_preview.iac` 아래의 [네이티브 IaC](/getting-started/native-iac) 관계가 노출됩니다. 이 관계는 `omnisdk`를 통해 선언된 리소스 집합을 수렴, 미리 보기, 제거, 복구하며(`v1.1.975`부터 `INSERT`, `SELECT`, `DELETE`, `UPDATE` 문 사용, `v1.0`부터 `v1.1.959`까지는 `stackql_preview.iac.run` 및 `stackql_preview.iac.destroy`에 대해 `SELECT` 문 사용), 원장은 `<approot>/iac` 또는 `iacStateRoot` 키로 설정한 디렉터리에 보관됩니다. [미리 보기 기능](https://github.com/stackql/stackql/blob/main/docs/preview.md)을 참조하세요 | `{}` |
 | <span class="nowrap">`--provider`</span> | string | 초기 기본 프로바이더입니다. 예를 들어 `--provider github` 플래그를 지정하면 앞에 `USE` 문이 없어도 `repos.repos` 리소스가 `github.repos.repos`로 확인됩니다. 프로바이더에 인증하지는 않습니다. | 없음 |
 | <span class="nowrap">`--querycachesize`</span> | integer | 쿼리 계획용 LRU 캐시의 크기(항목 수) | `10000` |
 | <span class="nowrap">`--registry`</span> | string | 프로바이더 레지스트리 위치와 프로바이더 문서 서명 검증을 구성하는 JSON / YAML 문자열 | [`--registry`](#--registry) 참조 |
-| <span class="nowrap">`--session`</span> | string | 세션 구성을 나타내는 JSON / YAML 문자열 | `{}` |
+| <span class="nowrap">`--session`</span> | string | 세션 구성을 나타내는 JSON / YAML 문자열입니다. `rollback_type` 값은 `nop`(기본값) 또는 `eager`이며, `SET "$.transaction"` 문이 실행 모드를 설정하지 않을 때 [트랜잭션](/language-spec/transactions#transaction-configuration)의 기본 실행 모드(`lazy` 또는 `eager`)를 선택합니다. `isolation_level` 값은 `read uncommitted`(기본값), `read committed`, `repeatable read`, `serializable` 중 하나인지 검증되지만 격리는 에뮬레이션되지 않습니다. | `{}` |
 | <span class="nowrap">`--sqlBackend`</span> | string | SQL 백엔드 시스템 구성을 나타내는 JSON / YAML 문자열 | [`--sqlBackend`](#--sqlbackend) 참조 |
 | <span class="nowrap">`--store.txn`</span> | string | Txn 저장소 구성을 나타내는 JSON / YAML 문자열 | `{}` |
 | <span class="nowrap">`--tls.CABundle`</span> | string | CA 번들 경로이며, 지정하지 않으면 시스템 기본값이 사용됩니다 |  |
@@ -72,7 +69,7 @@ image: "/img/stackql-featured-image.png"
 | <span class="nowrap">`-h`, `--help`</span> | | stackql의 상황별 도움말 | |
 | <span class="nowrap">`--version`</span> | | StackQL 프로그램의 버전을 표시합니다 | |
 
-`--colorscheme` 플래그는 더 이상 사용되지 않으며, 이제 셸 색상을 변경하지 않습니다. `--usenonpreferredapis` 플래그는 허용되지만 현재 엔진에서는 API 선택을 변경하지 않습니다.
+`--colorscheme` 플래그는 더 이상 사용되지 않으며, 이제 셸 색상을 변경하지 않습니다. `--usenonpreferredapis` 플래그는 허용되지만 현재 엔진에서는 API 선택을 변경하지 않습니다. `v1.1.959`부터 `--offline`, `--dataflow.dependency.max`, `--dataflow.components.max` 플래그는 더 이상 사용되지 않습니다. 이 플래그는 허용되지만 효과가 없습니다. `--acid` 플래그는 트랜잭션이 엔진 자체의 트랜잭션 지원으로 이동한 `v1.1.959`에서 제거되었습니다([트랜잭션](/language-spec/transactions) 참조).
 
 ## `--registry` {#--registry}
 

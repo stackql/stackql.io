@@ -75,7 +75,7 @@ image: "/img/stackql-featured-image.png"
 
 :::
 
-بالنسبة إلى الخوادم التي تعمل لفترات طويلة، تتيح لك العلامة [`--env.file`](/command-line-usage/global-flags) وضع بيانات الاعتماد أو تدويرها في ملف بنمط dotenv على القرص قبل بدء التشغيل بدلًا من تصدير المتغيرات إلى واجهة الأوامر:
+بالنسبة إلى الخوادم التي تعمل لفترات طويلة، تتيح لك العلامة [`--env.file`](/command-line-usage/global-flags) وضع بيانات الاعتماد أو تدويرها في ملف على القرص (بتنسيق dotenv، أو TOML أو YAML أو JSON بحسب لاحقة الملف) قبل بدء التشغيل بدلًا من تصدير المتغيرات إلى واجهة الأوامر:
 
 ```bash
 stackql srv --pgsrv.port 5444 --env.file /etc/stackql/credentials.env

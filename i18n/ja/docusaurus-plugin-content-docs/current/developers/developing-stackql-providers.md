@@ -122,7 +122,7 @@ components:
 
 ### config ブロック {#the-config-block}
 
-`provider.yaml` の `config` と、サービスドキュメントの `x-stackQL-config` は、同じスキーマを共有します。使用できるキーは `auth`、`pagination`、`queryParamPushdown`、`queryParamTranspose`、`requestTranslate`、`requestBodyTranslate`、`variations`、`views`、`sqlExternalTables`、`retry`、`minStackQLVersion`、`snake_case_aliases` です。config は最も具体的なレベルから外側に向かって解決されます（メソッド -> リソース -> サービス -> プロバイダーサービス -> プロバイダー）。そのため、プロバイダー全体のデフォルトを、特定のリソースやメソッドだけで上書きできます。
+`provider.yaml` の `config` と、サービスドキュメントの `x-stackQL-config` は、同じスキーマを共有します。使用できるキーは `auth`、`pagination`、`queryParamPushdown`、`queryParamTranspose`、`requestTranslate`、`requestBodyTranslate`、`variations`、`views`、`sqlExternalTables`、`retry`、`minStackQLVersion`、`snake_case_aliases`、および `lifecycle`（変更後にリソースが安定するまで[ネイティブ IaC](/getting-started/native-iac) エンジンが待機する方法：`state_derivation`、`interval`、`max_attempts`、`bind`。通常の SQL 文では使用されません）です。config は最も具体的なレベルから外側に向かって解決されます（メソッド -> リソース -> サービス -> プロバイダーサービス -> プロバイダー）。そのため、プロバイダー全体のデフォルトを、特定のリソースやメソッドだけで上書きできます。
 
 ## プロバイダーが処理する内容 {#what-providers-handle}
 
@@ -139,10 +139,10 @@ components:
 | `basic` | `username_var`、`password_var` |
 | `custom` | `location`、`name`、`credentialsenvvar`、省略可能な `valuePrefix`。`successor` で 2 つ目の認証情報を連結する |
 | `oauth2` | `client_id_env_var`、`client_secret_env_var`、`grant_type: client_credentials`、`token_url`、`scopes` |
-| `service_account` | `credentialsenvvar` または `credentialsfilepathenvvar`、`scopes` |
-| `aws_signing_v4`、`aws_assume_role` | `keyIDenvvar`、`credentialsenvvar` |
+| `service_account` | `credentialsenvvar`、`scopes`（`credentialsfilepathenvvar` は実行時の `--auth` コンテキストでのみ受け付けられる） |
+| `aws_signing_v4`、`aws_assume_role` | `keyIDenvvar`、`credentialsenvvar`。`aws_assume_role` のロールキー（`aws_role_arn` など）は実行時に `--auth` で指定する。[AWS ロールの引き受け](/ai/how-tos/authenticate-stackql-to-aws#assume-a-role)を参照 |
 | `azure_default` | なし |
-| `oci_signing_v1` | `tenancy_ocid_envvar`、`user_ocid_envvar`、`oci_fingerprint_envvar`、`oci_private_key_envvar`、`oci_region_envvar` |
+| `oci_signing_v1` | `tenancy_ocid_envvar`、`user_ocid_envvar`、`oci_fingerprint_envvar`、`oci_private_key_path_envvar` |
 | `interactive` | なし |
 | `null_auth` | なし（明示的に認証なし） |
 <br/>
@@ -178,12 +178,33 @@ config:
 ### レスポンスとリクエストの変換 {#response-and-request-transformation}
 
 - `response.objectKey` は、エンベロープから行となる項目を選択する JSONPath（XML API の場合は XPath）です。たとえば `$.data[*]` や `$.value` です。
-- `response.transform` は、ボディが行としてステージングされる前に、Go のテキストテンプレートをボディに適用します。変換の種類は JSON、XML、プレーンテキストに対応しています。AWS の XML API や CLI の出力は、これによってテーブルになります。
+- `response.transform` は、ボディが行としてステージングされる前に、Go のテキストテンプレートをボディに適用します。変換の種類は JSON、XML、プレーンテキストに対応しています。AWS の XML API や CLI の出力は、これによってテーブルになります。変換は、サンドボックス化された Starlark プログラム（`type: starlark`、100,000 ステップと 1 MiB に制限）にすることもでき、すべての変換プログラムは、何かが実行される前にチェックされます。`x-stackQL-graphQL` メソッドでは、変換は行の選択とカーソル処理の前に実行されます。
 - `requestBodyTranslate: {algorithm: naive}` を使用すると、`INSERT` はリクエストボディのフィールドを、`data__` プレフィックス付きの形式ではなく通常の列名として受け取れます。
 - プロバイダーレベルの `snake_case_aliases: true` は、camelCase のワイヤ名を snake_case の列とパラメーターとして公開します。
-- `retry` は指数バックオフのポリシー（`max_attempts`、`initial_delay_ms`、`max_delay_ms`、`multiplier`、`jitter_fraction`、`retryable_methods`、`retryable_conditions.status_codes`）を設定します。最初にポリシーを宣言したレベルが優先されます。any-sdk の[リトライポリシー](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md)を参照してください。
+- `retry` は指数バックオフのポリシー（`max_attempts`、`initial_delay_ms`、`max_delay_ms`、`multiplier`、`jitter_fraction`、`retryable_methods`、`retryable_conditions.status_codes`）を設定します。ほかのすべての config キーと同様に、エンジンの組み込みデフォルトの上に、プロバイダーからメソッドまでキーごとにマージされます。そのため、メソッドで 1 つのフィールドだけを上書きできます。以前のエンジンでは、最初に `retry` ブロックを宣言したレベルが使用されていました。any-sdk の[リトライポリシー](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md)を参照してください。
 
-列の型は OpenAPI スキーマに従います（`string` -> text、`integer` -> integer、`number` -> numeric、`boolean` -> boolean）。`object` と `array` のプロパティは JSON テキストとして格納されます。そのため、クエリではネストされたフィールドを `json_extract` で読み取ります。また、よく使われるネストされた射影のために、プロバイダーがビュー（`config.views`、方言ごとの `ddl` と `fallback` を含む）を同梱していることがよくあります。
+列の型は OpenAPI スキーマに従います（`string` -> text、`integer` -> integer、`number` -> numeric、`boolean` -> boolean）。`object` と `array` のプロパティは JSON テキストとして格納されます。そのため、クエリではネストされたフィールドを `json_extract` で読み取ります。また、よく使われるネストされた射影のために、プロバイダーがビュー（`config.views`、方言ごとの `ddl` と `fallback` を含む）を同梱していることがよくあります。ビューのバリアントは、`predicate` によって選択されます（たとえば `sqlDialect == "sqlite3" && requiredParams == [ Identifier ]`）。`requiredParams` に含まれる名前は、ビューの宣言された入力です。`v1.1.959` 以降では、宣言された入力に対する呼び出し元の `WHERE` の値（`region` フィールドと `data__` フィールドに限らない）が、ビューの DDL に書かれたデフォルトを置き換えます。
+
+### トランザクションの逆操作 {#transaction-inverses}
+
+作成メソッドは、それを取り消すメソッドである `inverse` を宣言できます。これにより、そのメソッドを通じた `INSERT` を[トランザクション](/language-spec/transactions)内で補償できます。この宣言は `x-stackQL-resources` 内のメソッドに置き、`sqlVerb` で削除メソッドを指定し、`tokens` の下で、作成のレスポンスから削除メソッドのパラメーターをどのように埋めるかを指定します。
+
+```yaml
+methods:
+  create:
+    operation:
+      $ref: '#/paths/~1items/post'
+    inverse:
+      sqlVerb:
+        $ref: '#/components/x-stackQL-resources/items/methods/delete'
+      tokens:
+        id:
+          key: id
+          location: body
+          algorithm: toString
+```
+
+作成されたリソースの ID は、`toString` アルゴリズムを使用する単一の `body` トークンから導出されます。宣言のないメソッド、または解決できないトークンを持つメソッドは、トランザクション内では何かが送信される前に拒否されます。
 
 ### HTTP 以外のプロバイダー {#non-http-providers}
 

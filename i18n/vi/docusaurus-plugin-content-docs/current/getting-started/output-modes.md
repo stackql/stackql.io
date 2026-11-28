@@ -49,6 +49,8 @@ and zone = 'australia-southeast1-a'" \
 ,{"id":"2586731219281477960","name":"demo-instance-2"}]
 ```
 
+Toàn bộ kết quả được ghi thành một mảng JSON duy nhất, bất kể các hàng đến theo bao nhiêu lô.  Nếu luồng kết quả bị lỗi giữa chừng, các hàng đã đọc được đến lúc đó được ghi thành một mảng hợp lệ và lỗi được ghi ra stderr.  Các bản phát hành đến `v1.0.888` có thể in ra nhiều mảng nối liền nhau đối với một truy vấn provider trả về hơn 100 hàng.
+
 
 ### Đầu ra `jsonl` {#jsonl-output}
 Kết quả có thể được trả về ở định dạng JSON phân cách bằng dòng mới (JSON Lines) bằng giá trị `jsonl` cho tham số `--output` như minh họa dưới đây (`ndjson` được chấp nhận làm bí danh).  Mỗi hàng được ghi thành một đối tượng JSON duy nhất trên một dòng riêng và các hàng được đẩy ra ngay khi được ghi, nên định dạng đầu ra này hữu ích để truyền phát kết quả đến các công cụ xử lý theo dòng hoặc chuyển các tập kết quả lớn qua pipe đến các chương trình khác:
@@ -79,6 +81,8 @@ id,name
 2586731219281477960,demo-instance-2
 5584456226809282885,demo-instance-3
 ```
+
+Nếu luồng kết quả bị lỗi giữa chừng, hoặc không thể giải mã một phần hàng đến sau, hàng tiêu đề và các hàng đã hoàn tất vẫn được ghi ra trước khi lỗi được báo cáo.
 
 #### Ví dụ đầu ra CSV (với dấu phân cách thay thế) {#csv-output-example-with-alternative-delimiter}
 Có thể chỉ định một dấu phân cách thay thế cho định dạng đầu ra `csv` bằng cờ `-d` như minh họa dưới đây:

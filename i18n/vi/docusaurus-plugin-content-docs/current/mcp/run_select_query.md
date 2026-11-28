@@ -35,7 +35,11 @@ Xem thêm:
 
 | Trình hiển thị | Dạng |
 |--|--|
-| Bảng | `{rows: [...]}` - một đối tượng cho mỗi hàng, với khóa là tên cột |
+| Bảng | `{rows: [...]}` - một đối tượng cho mỗi hàng, với khóa là tên cột; thêm `{messages: [...]}` khi công cụ truy vấn báo cáo thông báo cho câu lệnh |
+
+<br/>
+
+Từ `v1.1.959`, các thông báo của công cụ truy vấn cho từng câu lệnh, chẳng hạn một lỗi HTTP của provider, được trả về trong kết quả của công cụ: một mảng `messages` bên cạnh `rows` trong payload có cấu trúc và một khối `messages` có nhãn sau các hàng được hiển thị.  Thông báo dài bị cắt bớt và danh sách bị giới hạn số lượng, kèm một dấu báo cáo những phần đã bị cắt; một câu lệnh không có thông báo thì không có trường `messages`.  Kết quả rỗng kèm thông báo 404 là câu trả lời bình thường cho một đối tượng không tồn tại.  Qua backend `reverse_proxy`, ứng dụng khách không nhận được thông báo của công cụ truy vấn.
 
 * * *
 

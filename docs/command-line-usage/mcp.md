@@ -437,7 +437,7 @@ From release `v0.12.742`, a payload holding several statements is gated by its m
 
 The gate classifies SQL from the parsed statement, following subqueries, nested `EXEC` and the common table expressions defined in the same statement.  From `v1.1.959`, a statement whose effect cannot be established is classified `unknown`: a `SELECT` that names a relation without its provider (`ec2.instances` after `USE aws`, or a bare name that is not a CTE of the same statement), a `WITH RECURSIVE` query, an unparseable `SELECT` or `WITH`, and any other statement head the gate does not recognise, including `SET` and `UNSET`.  `read_only` refuses `unknown` statements, `safe` and `delete_safe` ask for approval, and `full_access` allows them.  Use fully qualified `provider.service.resource` names for ordinary reads, and expect a batch that starts with `SET` (for example a [provider session](/getting-started/provider-sessions) configured in the same call) to need approval outside `full_access`.
 
-The [native IaC](/getting-started/native-iac) statements are gated by their SQL verb: `INSERT INTO stackql_preview.iac.run` and `stackql_preview.iac.plan` and `UPDATE stackql_preview.iac.recover` are `mutation_create`, `DELETE FROM stackql_preview.iac.run` is `mutation_delete`, and a `SELECT` on `stackql_preview.iac.plan` or `stackql_preview.iac.ledger` is a read.
+The [native IaC](/getting-started/native-iac) statements are gated by their SQL verb: `INSERT INTO stackql_preview.iac.run`, `INSERT INTO stackql_preview.iac.plan` and `UPDATE stackql_preview.iac.recover` are `mutation_create`, `DELETE FROM stackql_preview.iac.run` is `mutation_delete`, and a `SELECT` on `stackql_preview.iac.plan` or `stackql_preview.iac.ledger` is a read.
 
 Classification is not a complete effect analysis.  A fully qualified name can still resolve to a view, a provider alias or session variable substitution whose effect the gate cannot see, so do not rely on `read_only` alone as a security boundary for cloud effects: restrict the published tools and the provider credentials as well.
 
@@ -741,7 +741,7 @@ stackql mcp --mcp.server.type=stdio \
   --mcp.config '{"server": {"transport": "stdio", "extensions": {"files": {"enabled": true}}}}'
 ```
 
-Claude transfers files only for connectors listed in the Connectors Directory with approved storage hosts, so a locally run StackQL server does not receive files from Claude yet.
+Claude transfers files only for connectors listed in the Connector Directory with approved storage hosts, so a locally run StackQL server does not receive files from Claude yet.
 
 * * *
 

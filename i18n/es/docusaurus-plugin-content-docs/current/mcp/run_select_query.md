@@ -35,7 +35,11 @@ Consulte también:
 
 | Renderizador | Forma |
 |--|--|
-| Tabla | `{rows: [...]}` - un objeto por fila, con el nombre de la columna como clave |
+| Tabla | `{rows: [...]}` - un objeto por fila, con el nombre de la columna como clave; además `{messages: [...]}` cuando el motor ha informado de mensajes para la instrucción |
+
+<br/>
+
+A partir de `v1.1.959`, los mensajes del motor por instrucción, como un error HTTP del provider, se devuelven en el resultado de la herramienta: un array `messages` junto a `rows` en la carga útil estructurada y un bloque `messages` con etiqueta después de las filas renderizadas.  Los mensajes largos se truncan y la lista tiene un límite, con un marcador que informa de lo que se ha recortado; una instrucción sin mensajes no tiene campo `messages`.  Un resultado vacío con un mensaje 404 es la respuesta normal para un objeto que no existe.  Con el backend `reverse_proxy`, los mensajes del motor no están disponibles para el cliente.
 
 * * *
 

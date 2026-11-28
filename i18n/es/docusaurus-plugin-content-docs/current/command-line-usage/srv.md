@@ -75,7 +75,7 @@ Debe establecer las variables de entorno necesarias para la autenticación de lo
 
 :::
 
-Para los servidores de larga duración, la opción [`--env.file`](/command-line-usage/global-flags) le permite colocar o rotar las credenciales en un archivo de estilo dotenv en disco antes del inicio, en lugar de exportar variables en el shell:
+Para los servidores de larga duración, la opción [`--env.file`](/command-line-usage/global-flags) le permite colocar o rotar las credenciales en un archivo en disco (dotenv, o TOML, YAML o JSON según el sufijo del archivo) antes del inicio, en lugar de exportar variables en el shell:
 
 ```bash
 stackql srv --pgsrv.port 5444 --env.file /etc/stackql/credentials.env

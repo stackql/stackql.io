@@ -75,7 +75,7 @@ Bạn cần đặt các biến môi trường cần thiết cho việc xác th�
 
 :::
 
-Đối với máy chủ chạy lâu dài, cờ [`--env.file`](/command-line-usage/global-flags) cho phép bạn đặt sẵn hoặc xoay vòng thông tin xác thực trong một tệp kiểu dotenv trên đĩa trước khi khởi động, thay vì xuất biến vào shell:
+Đối với máy chủ chạy lâu dài, cờ [`--env.file`](/command-line-usage/global-flags) cho phép bạn đặt sẵn hoặc xoay vòng thông tin xác thực trong một tệp trên đĩa (dotenv, hoặc TOML, YAML hay JSON được chọn theo hậu tố tên tệp) trước khi khởi động, thay vì xuất biến vào shell:
 
 ```bash
 stackql srv --pgsrv.port 5444 --env.file /etc/stackql/credentials.env

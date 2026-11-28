@@ -32,7 +32,7 @@ export const MCP_TOOL_CATEGORIES = [
       {
         name: 'reload_credentials',
         href: '/mcp/reload_credentials',
-        description: 'Memuat ulang kredensial dari file dotenv --env.file dan melaporkan status per provider'
+        description: 'Memuat ulang kredensial dari file --env.file dan melaporkan status per provider'
       }
     ]
   },
@@ -63,7 +63,7 @@ export const MCP_TOOL_CATEGORIES = [
       {
         name: 'describe_method',
         href: '/mcp/describe_method',
-        description: 'Kontrak I/O lengkap dari satu metode akses: input dan field output'
+        description: 'Kontrak I/O bertipe dari satu metode akses: input dan field output, diperluas berdasarkan kedalaman atau jalur'
       }
     ]
   },
@@ -128,6 +128,17 @@ export const MCP_TOOL_CATEGORIES = [
         name: 'run_lifecycle_operation',
         href: '/mcp/run_lifecycle_operation',
         description: 'Menjalankan operasi siklus hidup EXEC StackQL'
+      }
+    ]
+  },
+  {
+    id: 'files',
+    name: 'File (ekstensi)',
+    tools: [
+      {
+        name: 'attach_policy_document',
+        href: '/mcp/attach_policy_document',
+        description: 'Melampirkan dokumen kebijakan atau kepatuhan sebagai sumber daya MCP (hanya dengan ekstensi file)'
       }
     ]
   }

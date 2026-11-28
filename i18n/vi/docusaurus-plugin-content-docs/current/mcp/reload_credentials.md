@@ -7,11 +7,11 @@ keywords:
   - mcp
   - reload_credentials
   - model context protocol
-description: Công cụ MCP nạp lại thông tin xác thực từ tệp dotenv --env.file và báo cáo trạng thái phân giải theo từng provider
+description: Công cụ MCP nạp lại thông tin xác thực từ tệp thông tin xác thực --env.file và báo cáo trạng thái phân giải theo từng provider
 image: "/img/stackql-featured-image.png"
 ---
 
-Nạp lại tệp kiểu dotenv được chỉ định bởi cờ [`--env.file`](/command-line-usage/global-flags) vào môi trường tiến trình của máy chủ, sau đó báo cáo trạng thái phân giải thông tin xác thực cho từng provider.  Điều này khắc phục vấn đề môi trường bị cố định từ lúc khởi chạy tiến trình: thông tin xác thực được ghi hoặc xoay vòng trên đĩa giữa phiên sẽ đến được máy chủ đang chạy mà không cần khởi động lại.
+Nạp lại tệp thông tin xác thực được chỉ định bởi cờ [`--env.file`](/command-line-usage/global-flags) (dotenv, hoặc TOML, YAML hay JSON theo phần đuôi tệp) vào môi trường tiến trình của máy chủ, sau đó báo cáo trạng thái phân giải thông tin xác thực cho từng provider.  Điều này khắc phục vấn đề môi trường bị cố định từ lúc khởi chạy tiến trình: thông tin xác thực được ghi hoặc xoay vòng trên đĩa giữa phiên sẽ đến được máy chủ đang chạy mà không cần khởi động lại.
 
 Tệp env được phủ lên môi trường tiến trình thay vì thay thế nó: quá trình phân giải thông tin xác thực luôn đọc môi trường tiến trình hiện hành tại thời điểm yêu cầu, vì vậy các biến đã có từ lúc khởi chạy (từ shell hoặc khối `env` của ứng dụng khách) vẫn hoạt động dù có hay không có `--env.file`.  Khi nạp lại, chỉ những khóa có trong tệp với giá trị không rỗng mới được ghi và không biến nào bị xóa, vì vậy một lần nạp lại thất bại hoặc chỉ thành công một phần vẫn giữ nguyên thông tin xác thực đang hoạt động trước đó.
 

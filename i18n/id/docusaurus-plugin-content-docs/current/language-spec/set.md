@@ -64,9 +64,16 @@ Penetapan dalam satu daftar `SET` diterapkan secara berurutan dan bukan merupaka
 |--|--|
 | `name` atau `"name"` | Menyimpan variabel sesi skalar, yang didereferensi sebagai `$name` dalam pernyataan berikutnya.  Titik saja tidak memilih konfigurasi: `"providers.saved"` adalah variabel bernama `providers.saved`.  Ejaan lama `"variables.name"` adalah alias untuk `name`. |
 | `"$.auth.<provider>.<field>"` | Menetapkan satu field dari konteks autentikasi provider untuk sesi ini.  Field yang tersedia adalah kunci objek [`--auth`](/command-line-usage/global-flags) untuk provider tersebut, misalnya `credentialsenvvar`, `password`, atau `token_url`. |
+| `"$.auth.<provider>"` | Menggantikan seluruh dokumen autentikasi provider untuk sesi ini, dalam format `--auth`. |
 | `"$.providers.<alias>"` | Mengikat alias provider dengan kredensial, label tenancy, nilai default parameter, dan penyetelan miliknya sendiri.  Nilainya berupa dokumen JSON dalam string; lihat [Sesi provider](/getting-started/provider-sessions#provider-aliases). |
+| `"$.tuning_by_provider.<provider>"` | Penyetelan permintaan untuk provider kanonis, misalnya `{"page_limit": 3}`.  Lihat [Nilai default provider](/getting-started/provider-sessions#provider-defaults).  Mulai `v1.1.959`. |
+| `"$.params_by_provider.<provider>"` | Nilai default parameter permintaan untuk provider kanonis, misalnya `{"maxResults": "200"}`.  Lihat [Nilai default provider](/getting-started/provider-sessions#provider-defaults).  Mulai `v1.1.959`. |
+| `"$.document_merge"` | Menerapkan patch sebagai overlay pada dokumen provider untuk sesi ini, berupa objek JSON dengan array `patches` atau `@` yang diikuti jalur file.  Lihat [Penggabungan dokumen](/getting-started/provider-sessions#document-merge).  Mulai `v1.1.959`. |
+| `"$.transaction"` | Konfigurasi transaksi berikutnya dalam sesi, berupa objek JSON lengkap yang setidaknya berisi `collection`.  Tidak dapat diubah selama transaksi terbuka.  Lihat [Transaksi](/language-spec/transactions#transaction-configuration).  Mulai `v1.1.959`. |
 | `"$.secrets.<name>"` | Menyimpan rahasia di penyimpanan rahasia sesi.  Nilainya berupa string literal, biasanya dokumen JSON `auth`, yang dirujuk dari alias provider sebagai `auth_secret`. |
 | `"$.secret_store"` | Memilih penyimpanan rahasia OS yang persisten, `{"backend":"os","namespace":"..."}`.  Memerlukan flag operator `--allow-persistent-secrets`. |
+
+Jalur lain yang diawali tanda dolar gagal dengan `unknown intrinsic session configuration`.
 
 Setiap bentuk hanya memengaruhi sesi saat ini.  Koneksi independen ke server [`srv`](/command-line-usage/srv) tidak melihat penetapan satu sama lain, dan setiap permintaan MCP merupakan sesi tersendiri, jadi lakukan konfigurasi dan kueri dalam satu batch pernyataan saat menggunakan server MCP.
 

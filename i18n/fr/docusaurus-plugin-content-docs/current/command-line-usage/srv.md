@@ -75,7 +75,7 @@ Vous devez définir les variables d'environnement requises pour l'authentificati
 
 :::
 
-Pour les serveurs de longue durée, l'option [`--env.file`](/command-line-usage/global-flags) vous permet de déposer des identifiants, ou d'en effectuer la rotation, dans un fichier de type dotenv sur disque avant le démarrage, plutôt que d'exporter des variables dans le shell :
+Pour les serveurs de longue durée, l'option [`--env.file`](/command-line-usage/global-flags) vous permet de déposer des identifiants, ou d'en effectuer la rotation, dans un fichier sur disque (dotenv, ou TOML, YAML ou JSON selon le suffixe du fichier) avant le démarrage, plutôt que d'exporter des variables dans le shell :
 
 ```bash
 stackql srv --pgsrv.port 5444 --env.file /etc/stackql/credentials.env

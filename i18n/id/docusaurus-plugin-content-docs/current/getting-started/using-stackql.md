@@ -40,6 +40,20 @@ Nilai default untuk opsi perintah StackQL, seperti format output, dapat diatur m
 # Specifying an Initialization (.stackqlrc) File
 ./stackql shell --configfile /tmp/.stackqlrc
 ```
+
+File ini berisi nama flag dan nilainya.  File yang namanya berakhiran `.toml`, `.yaml`, `.yml`, atau `.json` dibaca sebagai satu pemetaan datar dari nama flag ke nilai skalar (mulai `v1.1.959`); nama lain apa pun, termasuk `.stackqlrc` default, dibaca sebagai file properti Java dengan satu `name=value` per baris.  Flag yang diberikan di baris perintah mengganti nilai di file, entri `configfile` di dalam file diabaikan, dan file yang tidak dapat diurai menghentikan StackQL saat dimulai.  Misalnya, `stackql.yaml`:
+
+```yaml
+output: json
+http.response.pageLimit: 50
+```
+
+digunakan sebagai:
+
+```shell
+./stackql exec --configfile stackql.yaml "SELECT 1 AS x"
+```
+
 Informasi selengkapnya tentang opsi perintah tersedia di [Flag global](/command-line-usage/global-flags).
 
 ### Menggunakan utilitas baris perintah StackQL {#using-the-stackql-command-line-utility}

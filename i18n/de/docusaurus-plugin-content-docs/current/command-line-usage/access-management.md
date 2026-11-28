@@ -147,7 +147,8 @@ Die Gruppe `readers` besitzt implizit die Safe-Read-SQL-Fähigkeit des Hosts.  L
 |--|--|--|
 | `host/sql/read` | `execute` | Leseanweisungen außerhalb der impliziten Reader-Gruppe |
 | `host/sql/exec` | `execute` | Natives `EXEC`, einschließlich verschachteltem `EXEC` |
-| `host/iac/run`, `host/iac/destroy` | `execute` | Die Preview-IaC-Relationen, trotz ihrer `SELECT`-Syntax |
+| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | Die Anweisungen von [nativem IaC](/getting-started/native-iac) für Angleichung (`INSERT`), Abbau (`DELETE`) und Wiederherstellung (`UPDATE`), zusätzlich zu `host/sql/insert`, `host/sql/delete` bzw. `host/sql/update` erforderlich (ab `v1.1.975`; frühere Releases verwendeten `SELECT`-Syntax) |
+| `host/sql/begin`, `host/sql/commit`, `host/sql/rollback` | `execute` | Anweisungen zur Steuerung von [Transaktionen](/language-spec/transactions); Eigentümer- und Berechtigungsprüfungen gelten dann für jede Operation in der Transaktion |
 | `host/function/<name>` | `execute` | Funktionen außerhalb der kleinen Allowlist bekanntermaßen reiner Funktionen |
 | `host/backend` | `read` | Opake gespeicherte und externe Backend-Relationen |
 | `host/credentials` | `reload` | Das MCP-Tool `reload_credentials` |

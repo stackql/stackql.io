@@ -122,7 +122,7 @@ El contrato completo, con cada clave y su significado, está en la [especificaci
 
 ### El bloque de configuración {#the-config-block}
 
-`config` en `provider.yaml` y `x-stackQL-config` en los documentos de servicio comparten un mismo esquema. Las claves permitidas son `auth`, `pagination`, `queryParamPushdown`, `queryParamTranspose`, `requestTranslate`, `requestBodyTranslate`, `variations`, `views`, `sqlExternalTables`, `retry`, `minStackQLVersion` y `snake_case_aliases`. La configuración se resuelve desde el nivel más específico hacia fuera, método -> recurso -> servicio -> servicio de provider -> provider, de modo que un valor predeterminado para todo el provider se puede sobrescribir para un recurso o un método.
+`config` en `provider.yaml` y `x-stackQL-config` en los documentos de servicio comparten un mismo esquema. Las claves permitidas son `auth`, `pagination`, `queryParamPushdown`, `queryParamTranspose`, `requestTranslate`, `requestBodyTranslate`, `variations`, `views`, `sqlExternalTables`, `retry`, `minStackQLVersion`, `snake_case_aliases` y `lifecycle` (cómo espera el motor de [IaC nativa](/getting-started/native-iac) a que un recurso se estabilice después de un cambio: `state_derivation`, `interval`, `max_attempts`, `bind`; las instrucciones SQL ordinarias no la usan). La configuración se resuelve desde el nivel más específico hacia fuera, método -> recurso -> servicio -> servicio de provider -> provider, de modo que un valor predeterminado para todo el provider se puede sobrescribir para un recurso o un método.
 
 ## De qué se encargan los providers {#what-providers-handle}
 
@@ -139,10 +139,10 @@ Cada provider incluye un bloque `auth` predeterminado que nombra las variables d
 | `basic` | `username_var`, `password_var` |
 | `custom` | `location`, `name`, `credentialsenvvar`, `valuePrefix` opcional; encadene una segunda credencial con `successor` |
 | `oauth2` | `client_id_env_var`, `client_secret_env_var`, `grant_type: client_credentials`, `token_url`, `scopes` |
-| `service_account` | `credentialsenvvar` o `credentialsfilepathenvvar`, `scopes` |
-| `aws_signing_v4`, `aws_assume_role` | `keyIDenvvar`, `credentialsenvvar` |
+| `service_account` | `credentialsenvvar`, `scopes` (`credentialsfilepathenvvar` solo se acepta en el contexto `--auth` en tiempo de ejecución) |
+| `aws_signing_v4`, `aws_assume_role` | `keyIDenvvar`, `credentialsenvvar`; las claves del rol de `aws_assume_role` (`aws_role_arn` y las demás) se proporcionan en tiempo de ejecución en `--auth`, consulte [asumir un rol de AWS](/ai/how-tos/authenticate-stackql-to-aws#assume-a-role) |
 | `azure_default` | ninguno |
-| `oci_signing_v1` | `tenancy_ocid_envvar`, `user_ocid_envvar`, `oci_fingerprint_envvar`, `oci_private_key_envvar`, `oci_region_envvar` |
+| `oci_signing_v1` | `tenancy_ocid_envvar`, `user_ocid_envvar`, `oci_fingerprint_envvar`, `oci_private_key_path_envvar` |
 | `interactive` | ninguno |
 | `null_auth` | ninguno (explícitamente sin autenticación) |
 <br/>
@@ -178,12 +178,33 @@ Más allá de los parámetros simples, `queryParamPushdown` reescribe las column
 ### Transformación de respuestas y solicitudes {#response-and-request-transformation}
 
 - `response.objectKey` es una expresión JSONPath (o XPath en las API XML) que selecciona de un envoltorio los elementos que contienen las filas, por ejemplo `$.data[*]` o `$.value`.
-- `response.transform` aplica una plantilla de texto de Go a un cuerpo antes de almacenarlo temporalmente como filas; los tipos de transformación abarcan JSON, XML y texto sin formato, y así es como las API XML de AWS y la salida de las CLI se convierten en tablas.
+- `response.transform` aplica una plantilla de texto de Go a un cuerpo antes de almacenarlo temporalmente como filas; los tipos de transformación abarcan JSON, XML y texto sin formato, y así es como las API XML de AWS y la salida de las CLI se convierten en tablas.  Una transformación también puede ser un programa Starlark aislado (`type: starlark`, limitado a 100,000 pasos y 1 MiB), y todos los programas de transformación se comprueban antes de que se ejecute nada.  En los métodos `x-stackQL-graphQL`, la transformación se ejecuta antes de la selección de filas y del manejo de cursores.
 - `requestBodyTranslate: {algorithm: naive}` permite que `INSERT` acepte los campos del cuerpo de la solicitud como nombres de columna simples en lugar de la forma con el prefijo `data__`.
 - `snake_case_aliases: true` en el nivel del provider expone los nombres de red en camelCase como columnas y parámetros en snake_case.
-- `retry` establece una política de retroceso exponencial (`max_attempts`, `initial_delay_ms`, `max_delay_ms`, `multiplier`, `jitter_fraction`, `retryable_methods`, `retryable_conditions.status_codes`). Gana el primer nivel que declara una; consulte la [política de reintentos](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md) de any-sdk.
+- `retry` establece una política de retroceso exponencial (`max_attempts`, `initial_delay_ms`, `max_delay_ms`, `multiplier`, `jitter_fraction`, `retryable_methods`, `retryable_conditions.status_codes`).  Como todas las claves de configuración, se combina clave por clave desde el provider hasta el método, sobre los valores predeterminados integrados del motor, de modo que un método puede sobrescribir un solo campo; los motores anteriores usaban el primer nivel que declaraba un bloque `retry`.  Consulte la [política de reintentos](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md) de any-sdk.
 
-Los tipos de las columnas siguen el esquema OpenAPI: `string` -> texto, `integer` -> entero, `number` -> numérico, `boolean` -> booleano. Las propiedades `object` y `array` se almacenan como texto JSON, por lo que los campos anidados se leen con `json_extract` en las consultas y los providers suelen incluir vistas (`config.views`, con un `ddl` por dialecto y un `fallback`) para las proyecciones anidadas habituales.
+Los tipos de las columnas siguen el esquema OpenAPI: `string` -> texto, `integer` -> entero, `number` -> numérico, `boolean` -> booleano. Las propiedades `object` y `array` se almacenan como texto JSON, por lo que los campos anidados se leen con `json_extract` en las consultas y los providers suelen incluir vistas (`config.views`, con un `ddl` por dialecto y un `fallback`) para las proyecciones anidadas habituales.  Una variante de vista se elige por su `predicate`, por ejemplo `sqlDialect == "sqlite3" && requiredParams == [ Identifier ]`; los nombres de `requiredParams` son las entradas declaradas de la vista y, a partir de `v1.1.959`, el valor de `WHERE` de un llamador para una entrada declarada (no solo para `region` y los campos `data__`) reemplaza el valor predeterminado escrito en el DDL de la vista.
+
+### Operaciones inversas para transacciones {#transaction-inverses}
+
+Un método de creación puede declarar su `inverse`, el método que lo deshace, para que un `INSERT` realizado a través de él se pueda compensar dentro de una [transacción](/language-spec/transactions).  La declaración se coloca en el método en `x-stackQL-resources` y nombra el método de eliminación con `sqlVerb` y, bajo `tokens`, cómo se rellena el parámetro del método de eliminación a partir de la respuesta de la creación:
+
+```yaml
+methods:
+  create:
+    operation:
+      $ref: '#/paths/~1items/post'
+    inverse:
+      sqlVerb:
+        $ref: '#/components/x-stackQL-resources/items/methods/delete'
+      tokens:
+        id:
+          key: id
+          location: body
+          algorithm: toString
+```
+
+La identidad del recurso creado se deriva de un único token `body` con el algoritmo `toString`; un método sin declaración, o con un token que no se puede resolver, se rechaza en una transacción antes de que se envíe nada.
 
 ### Providers que no usan HTTP {#non-http-providers}
 

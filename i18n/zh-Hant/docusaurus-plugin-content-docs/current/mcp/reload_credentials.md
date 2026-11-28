@@ -7,11 +7,11 @@ keywords:
   - mcp
   - reload_credentials
   - model context protocol
-description: 從 --env.file dotenv 檔案重新載入憑證，並回報各 Provider 解析狀態的 MCP 工具
+description: 從 --env.file 憑證檔案重新載入憑證，並回報各 Provider 解析狀態的 MCP 工具
 image: "/img/stackql-featured-image.png"
 ---
 
-將 [`--env.file`](/command-line-usage/global-flags) 旗標所指定的 dotenv 格式檔案重新載入伺服器的處理程序環境，然後回報每個 Provider 的憑證解析狀態。這解決了環境在啟動時即固定的問題：在工作階段期間於磁碟上寫入或輪替的憑證，不需重新啟動即可送達執行中的伺服器。
+將 [`--env.file`](/command-line-usage/global-flags) 旗標所指定的憑證檔案（dotenv，或依副檔名判斷的 TOML、YAML 或 JSON）重新載入伺服器的處理程序環境，然後回報每個 Provider 的憑證解析狀態。這解決了環境在啟動時即固定的問題：在工作階段期間於磁碟上寫入或輪替的憑證，不需重新啟動即可送達執行中的伺服器。
 
 env 檔案會疊加在處理程序環境之上，而不是取代它：憑證解析一律在要求時讀取即時的處理程序環境，因此啟動時已存在的變數（來自 shell 或用戶端的 `env` 區塊）無論是否使用 `--env.file` 都能繼續運作。重新載入時，只會寫入檔案中存在且值不為空的鍵，且絕不會取消設定任何變數，因此重新載入失敗或只完成一部分時，先前可用的憑證都會保留。
 

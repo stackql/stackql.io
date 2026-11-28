@@ -10,7 +10,7 @@ keywords:
 description: "Die Funktion CEIL in StackQL: ein numerisches Argument auf die nächste Ganzzahl aufrunden."
 image: "/img/stackql-featured-image.png"
 ---
-Rundet ein numerisches Argument auf die nächste Ganzzahl auf.  
+Rundet ein numerisches Argument auf die nächste Ganzzahl auf.  `CEILING` wird als Alias akzeptiert.
 
 Siehe auch:  
 [[`SELECT`]](/language-spec/select) 

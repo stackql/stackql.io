@@ -23,14 +23,12 @@ image: "/img/stackql-featured-image.png"
 | <span class="nowrap">`--approotfilemode`</span> | uint32 | アプリケーションの設定とキャッシュのファイルモード | `493` |
 | <span class="nowrap">`--auth`</span> | string | JSON 形式の `auth` コンテキストのキーと値のペア |  |
 | <span class="nowrap">`--cachekeycount`</span> | integer | キャッシュの初期キー数 | `100` |
-| <span class="nowrap">`--configfile`</span> | string | 設定ファイルのフルパス | `{cwd}/.stackqlrc` |
+| <span class="nowrap">`--configfile`</span> | string | 設定ファイルのパス。名前が `.toml`、`.yaml`、`.yml`、`.json` で終わるファイルは、フラグ名とスカラー値のフラットなマッピングとして読み込まれます（`v1.1.959` 以降）。それ以外の名前のファイルは、Java のプロパティファイルとして読み込まれます。ファイル内の `configfile` エントリは無視され、解析できないファイルは起動を停止させます。[`.stackqlrc` 初期化ファイル](/getting-started/using-stackql#the-stackqlrc-initialization-file)を参照してください。 | `{cwd}/.stackqlrc` |
 | <span class="nowrap">`--cpuprofile`</span> | string | `cpuprofile` ファイル。空の場合はなし | `null` |
-| <span class="nowrap">`--dataflow.dependency.max`</span> | integer | 1 つのクエリにおけるデータフロー依存関係の最大深度 | `50` |
-| <span class="nowrap">`--dataflow.components.max`</span> | integer | 1 つのクエリにおけるデータフローの弱連結成分の最大数 | `50` |
 | <span class="nowrap">`--dbInternal`</span> | string | DBMS のハウスキーピングクエリの処理を設定する JSON / YAML 文字列 | `{}` |
 | <span class="nowrap">`-d`, `--delimiter`</span> | string | CSV 出力の区切り文字。1 文字のみ。CSV 以外の出力ではすべて無視されます | `,` |
 | <span class="nowrap">`--dryrun`</span> | flag | `dryrun` フラグ。プリプロセッサーのみを実行し、テンプレート処理された出力が返されます | `false` |
-| <span class="nowrap">`--env.file`</span> | string | 起動時（すべてのコマンド）にプロセスの環境に読み込まれる、省略可能な dotenv 形式のファイル。MCP の [`reload_credentials`](/mcp/reload_credentials) ツールは、要求に応じてこのファイルを再読み込みします。ファイルがなくてもエラーにはなりません。値が空のキーはスキップされ、既存の変数は上書きされます。`.stackqlrc` からは読み込まれません。StackQL `v0.10.542` より後のリリースで利用できます。 | `null` |
+| <span class="nowrap">`--env.file`</span> | string | 起動時（すべてのコマンド）にプロセスの環境に読み込まれる、省略可能な認証情報ファイル。MCP の [`reload_credentials`](/mcp/reload_credentials) ツールは、要求に応じてこのファイルを再読み込みします。形式は dotenv です。名前が `.toml`、`.yaml`、`.yml`、`.json` で終わる場合は TOML、YAML、JSON（フラットなマッピング）です（`v1.1.959` 以降）。ファイルがない場合は空のファイルが作成されます。値が空のキーはスキップされ、既存の変数は上書きされます。`.stackqlrc` からは読み込まれません。[認証情報の（再）読み込み](/command-line-usage/mcp#credential-resourcing---envfile--reload_credentials)を参照してください。StackQL `v0.10.542` より後のリリースで利用できます。 | `null` |
 | <span class="nowrap">`--execution.concurrency.limit`</span> | integer | クエリ実行の同時実行数の上限 | `1` |
 | <span class="nowrap">`--export.alias`</span> | string | エクスポートのエイリアスのプレフィックス（名前空間またはスキーマ） | |
 | <span class="nowrap">`--gc`</span> | string | GC の設定を表す JSON / YAML 文字列 | `{}` |
@@ -43,7 +41,7 @@ image: "/img/stackql-featured-image.png"
 | <span class="nowrap">`--http.proxy.user`</span> | string | プロキシのユーザー | `null` |
 | <span class="nowrap">`--http.response.maxResults`</span> | integer | HTTP リクエストあたりの最大結果数。0 以下の数値を指定すると無制限になります | `-1` |
 | <span class="nowrap">`--http.response.pageLimit`</span> | integer | リソースごとに返される結果の最大ページ数。0 以下の数値を指定すると無制限になります | `20` |
-| <span class="nowrap">`--indirect.depth.max`</span> | integer | 間接クエリ（ビューとサブクエリ）の最大深度 | `5` |
+| <span class="nowrap">`--indirect.depth.max`</span> | integer | 間接クエリ（ビューとサブクエリ）の最大深度。`v1.1.959` 以降、ヘルプテキストでは非推奨とされていますが、この上限は引き続き適用されます。 | `5` |
 | <span class="nowrap">`-i`, `--infile`</span> | string | クエリの読み込み元となる入力ファイル（IQL ファイル） | `{stdin}` |
 | <span class="nowrap">`-q`, `--iqldata`</span> | string | テンプレート機能用のコンテキスト（データ）ファイル（`json` または `jsonnet` ファイル）| |
 | <span class="nowrap">`--loglevel`</span> | string | ログレベル。\{`panic`, `fatal`, `error`, `warn`, `info`, `debug`, `trace`\} のいずれかである必要があります（`warning` は `warn` のエイリアスとして受け付けます） | `fatal` |
@@ -53,15 +51,14 @@ image: "/img/stackql-featured-image.png"
 | <span class="nowrap">`--mcp.server.type`</span> | string | MCP サーバータイプ。\{`http`, `stdio`, `reverse_proxy`\} のいずれかです。[MCP サーバータイプ](/command-line-usage/mcp#mcp-server-type)を参照してください。 | `http` |
 | <span class="nowrap">`--metadatattl`</span> | integer | キャッシュされたメタデータドキュメントの TTL（秒） | `3600` |
 | <span class="nowrap">`--namespaces`</span> | string | キャッシュ、ビューなどの名前空間を表す JSON / YAML 文字列 | `{}` |
-| <span class="nowrap">`--offline`</span> | flag | キャッシュされたデータを使用してオフラインで動作します | `false` |
 | <span class="nowrap">`-f`, `--outfile`</span> | string | 結果を書き込む出力ファイル | `{stdout}` |
 | <span class="nowrap">`-o`, `--output`</span> | string | 出力形式。\{`json`, `jsonl`, `table`, `csv`, `text`, `otel`\} のいずれかである必要があります（`ndjson` は `jsonl` のエイリアスとして受け付けます）。`otel` は OpenTelemetry のログレコードを出力します。[出力モード](/getting-started/output-modes#otel-output)を参照してください。StackQL `v0.11.660` 以降で利用できます。`--otel.config` でエクスポーターを設定すると、`otel` のレコードはそのエンドポイントにもプッシュされます | `table` |
 | <span class="nowrap">`--otel.config`</span> | string | `otel` 出力形式を設定する JSON / YAML 文字列。`exporter.endpoint`、`exporter.headers`、`exporter.timeout_ms`、`exporter.batch_size` で、レコードを OTLP/HTTP のログエンドポイントにプッシュします。[OTLP エンドポイントへのプッシュ](/getting-started/output-modes#pushing-to-an-otlp-endpoint)を参照してください。StackQL `v0.12.732` 以降で利用できます | `{}` |
-| <span class="nowrap">`--preview`</span> | string | プレビュー版の機能を有効にする JSON 文字列。`{"unstable": true}` は、ドキュメント駆動の `stackql_unstable_<provider>.<service>.<resource>` リレーションを公開します。これらのリレーションは、`omnisdk` によってプロバイダードキュメントから直接解決されて実行され、行は生成されるそばからストリーミングされます。残りのキー（`batchSize`、`flushInterval`、`endpoint`、`insecureSkipTLSVerify`）は、そのバックエンドを調整します。プレビュー版の機能は安定していません。動作、構文、出力はリリース間で予告なく変更されたり動作しなくなったりする可能性があるため、本番環境ではこれに依存しないでください。`v1.0` 以降では、同じオプトインによって `stackql_preview.iac.run` リレーションと `stackql_preview.iac.destroy` リレーションも公開されます。これらは `omnisdk` を通じて宣言されたリソースセットを適用および破棄し、ステートはアプリケーションルートの下に保持されます。[プレビュー版の機能](https://github.com/stackql/stackql/blob/main/docs/preview.md)を参照してください | `{}` |
+| <span class="nowrap">`--preview`</span> | string | プレビュー版の機能を有効にする JSON 文字列。`{"unstable": true}` は、ドキュメント駆動の `stackql_unstable_<provider>.<service>.<resource>` リレーションを公開します。これらのリレーションは、`omnisdk` によってプロバイダードキュメントから直接解決されて実行され、行は生成されるそばからストリーミングされます。`batchSize`、`flushInterval`、`endpoint`、`insecureSkipTLSVerify` の各キーは、そのバックエンドを調整します。プレビュー版の機能は安定していません。動作、構文、出力はリリース間で予告なく変更されたり動作しなくなったりする可能性があるため、本番環境ではこれに依存しないでください。同じオプトインによって、`stackql_preview.iac` の下にある[ネイティブ IaC](/getting-started/native-iac) のリレーションも公開されます。これらは `omnisdk` を通じて、宣言されたリソースセットを収束させ、プレビューし、破棄し、復旧します（`v1.1.975` 以降は `INSERT`、`SELECT`、`DELETE`、`UPDATE` を使用します。`v1.0` から `v1.1.959` までは `stackql_preview.iac.run` と `stackql_preview.iac.destroy` に対する `SELECT` を使用していました）。台帳は `<approot>/iac`、または `iacStateRoot` キーで設定したディレクトリに保持されます。[プレビュー版の機能](https://github.com/stackql/stackql/blob/main/docs/preview.md)を参照してください | `{}` |
 | <span class="nowrap">`--provider`</span> | string | 初期のデフォルトプロバイダー。たとえば `--provider github` を指定すると、事前に `USE` 文を実行しなくても `repos.repos` が `github.repos.repos` に解決されます。プロバイダーへの認証は行いません。 | なし |
 | <span class="nowrap">`--querycachesize`</span> | integer | クエリ計画の LRU キャッシュのサイズ（エントリ数） | `10000` |
 | <span class="nowrap">`--registry`</span> | string | プロバイダーレジストリの場所と、プロバイダードキュメントの署名検証を設定する JSON / YAML 文字列 | [`--registry`](#--registry) を参照 |
-| <span class="nowrap">`--session`</span> | string | セッションの設定を表す JSON / YAML 文字列 | `{}` |
+| <span class="nowrap">`--session`</span> | string | セッションの設定を表す JSON / YAML 文字列。`rollback_type` は `nop`（デフォルト）または `eager` で、`SET "$.transaction"` で実行モードが設定されていない場合の、[トランザクション](/language-spec/transactions#transaction-configuration)のデフォルトの実行モード（`lazy` または `eager`）を選択します。`isolation_level` は検証されます。値は `read uncommitted`（デフォルト）、`read committed`、`repeatable read`、`serializable` のいずれかです。ただし、分離はエミュレートされません。 | `{}` |
 | <span class="nowrap">`--sqlBackend`</span> | string | SQL バックエンドシステムの設定を表す JSON / YAML 文字列 | [`--sqlBackend`](#--sqlbackend) を参照 |
 | <span class="nowrap">`--store.txn`</span> | string | Txn ストアの設定を表す JSON / YAML 文字列 | `{}` |
 | <span class="nowrap">`--tls.CABundle`</span> | string | CA バンドルへのパス。指定しない場合はシステムのデフォルトが使用されます |  |
@@ -72,7 +69,7 @@ image: "/img/stackql-featured-image.png"
 | <span class="nowrap">`-h`, `--help`</span> | | stackql のコンテキストに応じたヘルプ | |
 | <span class="nowrap">`--version`</span> | | StackQL プログラムのバージョンを表示します | |
 
-`--colorscheme` は非推奨で、シェルの色を変更しなくなりました。`--usenonpreferredapis` は受け付けられますが、現在のエンジンでは API の選択を変更しません。
+`--colorscheme` は非推奨で、シェルの色を変更しなくなりました。`--usenonpreferredapis` は受け付けられますが、現在のエンジンでは API の選択を変更しません。`v1.1.959` 以降、`--offline`、`--dataflow.dependency.max`、`--dataflow.components.max` は非推奨です。これらは受け付けられますが、効果はありません。`--acid` フラグは `v1.1.959` で削除されました。このとき、トランザクションはエンジン独自のトランザクションサポートに移行しました（[トランザクション](/language-spec/transactions)を参照）。
 
 ## `--registry` {#--registry}
 

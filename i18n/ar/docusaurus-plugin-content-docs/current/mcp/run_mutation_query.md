@@ -51,7 +51,17 @@ image: "/img/stackql-featured-image.png"
 
 | أداة العرض | الشكل |
 |--|--|
-| KV | `{messages: [...], timestamp}` - تأكيد الإرسال، وليس نص استجابة واجهة API |
+| KV | `{messages: [...], timestamp}` - تأكيد الإرسال، وليس نص استجابة واجهة API؛ بالإضافة إلى `rows` عندما تعيد الجملة نتائج |
+
+<br/>
+
+من الإصدار `v1.1.975`، تتضمن الجملة التي تعيد صفوفًا، مثل `INSERT ... RETURNING` أو جملة [IaC الأصلية](/getting-started/native-iac) مع `RETURNING *`، تلك الصفوف في `rows`.
+
+* * *
+
+## جمل IaC الأصلية {#native-iac-statements}
+
+عند تشغيل الخادم باستخدام `--preview '{"unstable":true}'`، تشغل هذه الأداة جمل IaC الأصلية: `INSERT INTO` و`DELETE FROM stackql_preview.iac.run`، و`INSERT INTO stackql_preview.iac.plan`، و`UPDATE stackql_preview.iac.recover`.  تخضع هذه الجمل للتقييد حسب فعل SQL الخاص بها مثل أي عملية تعديل بيانات أخرى.  عند تمكين [ملحق المهام](/command-line-usage/mcp#tasks) على الخادم وإعلانه من جانب العميل، تعمل جملة `INSERT` أو `DELETE` واحدة على `stackql_preview.iac.run` أو جملة `INSERT` على `stackql_preview.iac.plan` كمهمة يستطلع العميل حالتها، بعد أي موافقة؛ أما الاستدعاءات الأخرى فمتزامنة وتخضع لـ `server.request_timeout`.  كل استدعاء أداة جلسة جديدة، لذا يجب أن تكون جملة `SET "$.document_merge" = ...;` التي تحتاج إليها عملية النشر في دفعة `sql` نفسها.
 
 * * *
 

@@ -75,7 +75,7 @@ Anda perlu mengatur variabel lingkungan yang diperlukan untuk autentikasi provid
 
 :::
 
-Untuk server yang berjalan lama, flag [`--env.file`](/command-line-usage/global-flags) memungkinkan Anda menempatkan atau merotasi kredensial dalam file bergaya dotenv di disk sebelum server dijalankan, alih-alih mengekspor variabel ke shell:
+Untuk server yang berjalan lama, flag [`--env.file`](/command-line-usage/global-flags) memungkinkan Anda menempatkan atau merotasi kredensial dalam file di disk (dotenv, atau TOML, YAML, atau JSON yang dipilih berdasarkan akhiran file) sebelum server dijalankan, alih-alih mengekspor variabel ke shell:
 
 ```bash
 stackql srv --pgsrv.port 5444 --env.file /etc/stackql/credentials.env

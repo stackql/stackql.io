@@ -75,7 +75,7 @@ image: "/img/stackql-featured-image.png"
 
 :::
 
-對於長時間執行的伺服器，[`--env.file`](/command-line-usage/global-flags) 旗標可讓您在啟動前，將憑證寫入或輪替至磁碟上的 dotenv 樣式檔案，而不必將變數匯出到 shell 中：
+對於長時間執行的伺服器，[`--env.file`](/command-line-usage/global-flags) 旗標可讓您在啟動前，將憑證寫入或輪替至磁碟上的檔案（dotenv，或依檔案尾碼選擇 TOML、YAML 或 JSON），而不必將變數匯出到 shell 中：
 
 ```bash
 stackql srv --pgsrv.port 5444 --env.file /etc/stackql/credentials.env

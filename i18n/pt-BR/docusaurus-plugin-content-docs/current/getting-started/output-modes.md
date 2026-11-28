@@ -49,6 +49,8 @@ and zone = 'australia-southeast1-a'" \
 ,{"id":"2586731219281477960","name":"demo-instance-2"}]
 ```
 
+O resultado inteiro é gravado como um único array JSON, não importa em quantos lotes as linhas cheguem.  Se o fluxo de resultados falhar no meio, as linhas lidas até então são gravadas como um único array válido e o erro vai para stderr.  As versões até a `v1.0.888` podiam imprimir vários arrays concatenados para uma consulta de provider que retornasse mais de 100 linhas.
+
 
 ### Saída `jsonl` {#jsonl-output}
 Os resultados podem ser retornados em formato JSON delimitado por quebras de linha (JSON Lines) com o valor `jsonl` do parâmetro `--output`, como mostrado abaixo (`ndjson` é aceito como alias).  Cada linha do resultado é gravada como um único objeto JSON em uma linha própria, e as linhas são liberadas (flush) à medida que são gravadas, o que torna este formato de saída útil para transmitir resultados em fluxo contínuo a ferramentas orientadas a linhas ou para encaminhar grandes conjuntos de resultados a outros programas por pipe:
@@ -79,6 +81,8 @@ id,name
 2586731219281477960,demo-instance-2
 5584456226809282885,demo-instance-3
 ```
+
+Se o fluxo de resultados falhar no meio, ou se um bloco posterior de linhas não puder ser decodificado, o cabeçalho e as linhas já concluídas ainda são gravados antes de o erro ser informado.
 
 #### Exemplo de saída csv (com delimitador alternativo) {#csv-output-example-with-alternative-delimiter}
 Um delimitador alternativo pode ser especificado para o formato de saída `csv` com a opção `-d`, como mostrado abaixo:

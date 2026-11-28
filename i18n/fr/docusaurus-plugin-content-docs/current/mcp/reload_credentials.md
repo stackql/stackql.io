@@ -7,11 +7,11 @@ keywords:
   - mcp
   - reload_credentials
   - model context protocol
-description: Outil MCP qui recharge les identifiants depuis le fichier dotenv --env.file et indique l'état de résolution par provider
+description: Outil MCP qui recharge les identifiants depuis le fichier d'identifiants --env.file et indique l'état de résolution par provider
 image: "/img/stackql-featured-image.png"
 ---
 
-Recharge dans l'environnement du processus du serveur le fichier de type dotenv désigné par l'option [`--env.file`](/command-line-usage/global-flags), puis indique l'état de résolution des identifiants pour chaque provider. Cela résout le problème de l'environnement figé au lancement : les identifiants écrits ou renouvelés sur disque en cours de session parviennent au serveur en cours d'exécution sans redémarrage.
+Recharge dans l'environnement du processus du serveur le fichier d'identifiants désigné par l'option [`--env.file`](/command-line-usage/global-flags) (dotenv, ou TOML, YAML ou JSON selon le suffixe), puis indique l'état de résolution des identifiants pour chaque provider. Cela résout le problème de l'environnement figé au lancement : les identifiants écrits ou renouvelés sur disque en cours de session parviennent au serveur en cours d'exécution sans redémarrage.
 
 Le fichier d'environnement se superpose à l'environnement du processus au lieu de le remplacer : la résolution des identifiants lit toujours l'environnement courant du processus au moment de la requête, de sorte que les variables déjà présentes au lancement (issues du shell ou du bloc `env` du client) continuent de fonctionner avec ou sans `--env.file`. Lors du rechargement, seules les clés présentes dans le fichier avec une valeur non vide sont écrites et rien n'est jamais supprimé, de sorte qu'un rechargement échoué ou partiel préserve les identifiants qui fonctionnaient auparavant.
 

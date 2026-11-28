@@ -8,20 +8,20 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "77fb52a39dee00e252fb9192dbfdb4e29b236b62",
-          "at": "2026-11-21"
+          "blob": "1f56eb95c8ddd15fe5df8c89530d795ff4a0ab67",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/exec.md": {
-          "blob": "4e5c6fd876dd4d9547e29a68e1dcc7ae97e99b54",
-          "at": "2026-11-21"
+          "blob": "1024d29533733b6209e1777d99b796ffb6c7d9de",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "5545d9b5fe7c81516f30cdf59e69cf47f9accd60",
-          "at": "2026-11-22"
+          "blob": "2765bd0d70cb615dec73d2e89f0dcb04b9f38af4",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "4e18299197298d5792dbf8a68d03345521031f62",
-          "at": "2026-11-22"
+          "blob": "f312afed822f1b68730036aa434bd6c39dea68da",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/registry.md": {
           "blob": "96c2337b07c43199e695ba3cf7a1342329afa7ae",
@@ -32,32 +32,36 @@
           "at": "2026-11-20"
         },
         "docs/command-line-usage/srv.md": {
-          "blob": "270649e2278cdd1210c06c9b013b1465ea76ca88",
-          "at": "2026-11-22"
+          "blob": "4caa4fd7a503e66e67fb10a73fb2ddc4bd14cba4",
+          "at": "2026-11-28"
         },
         "docs/developers/architecture.md": {
           "blob": "4a53d423f87020783623aef82f57a191ca284ffb",
           "at": "2026-11-21"
         },
         "docs/developers/developing-stackql-providers.md": {
-          "blob": "416fcb60d0810f51689db00fd4a90c803d32e46e",
-          "at": "2026-11-20"
+          "blob": "7affb15ce3ee290bbe55e9210780e08f2d66a998",
+          "at": "2026-11-28"
         },
         "docs/getting-started/claude-desktop.md": {
-          "blob": "aa7e513fbd3c514f50d98ae84ecf0c560a79a8ac",
-          "at": "2026-11-22"
+          "blob": "e316903de906926d3338dc980baabcc826593c54",
+          "at": "2026-11-28"
+        },
+        "docs/getting-started/native-iac.md": {
+          "blob": "ce359006be3ba99938a6ee50bbf58b28252ca809",
+          "at": "2026-11-28"
         },
         "docs/getting-started/otel-recipes.md": {
           "blob": "6b6a52a2c5964c9f20a9a4a14c4f6e65cf2d8623",
           "at": "2026-11-20"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "4e34a356e46b49dfb5ca64fa9fb87eb70106513f",
-          "at": "2026-11-21"
+          "blob": "e1b09dd703b94f327150bfc280652b7c01c5d71e",
+          "at": "2026-11-28"
         },
         "docs/getting-started/provider-sessions.md": {
-          "blob": "ef55122036570cd5705d2dad6490a365f728fbae",
-          "at": "2026-11-22"
+          "blob": "bff045f45ca34c83b05519cb18b565d7964f9a1f",
+          "at": "2026-11-28"
         },
         "docs/getting-started/resource-hierarchy.md": {
           "blob": "898cbed08cd2278afe4de466c20de106bcddc3a2",
@@ -68,16 +72,16 @@
           "at": "2026-11-20"
         },
         "docs/getting-started/templating.md": {
-          "blob": "495e82f48b506584b0d22b96bf7833879097e180",
-          "at": "2026-11-20"
+          "blob": "fe5fe4e7e6a53a5b8764b6db5485ccf3c6e152b0",
+          "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
           "blob": "02002a96dd67365a733032f1273d49fa5355e348",
           "at": "2026-11-21"
         },
         "docs/getting-started/using-stackql.md": {
-          "blob": "7576fcecd82fc6111173eeaa9e4a7547b52ab6f5",
-          "at": "2026-11-22"
+          "blob": "b84f28ea6b7514f537726bb7fc4de95e422091a3",
+          "at": "2026-11-28"
         },
         "docs/getting-started/variables.md": {
           "blob": "ac944650390c931bfde2c9ff7f45eefc6572c1f2",
@@ -104,8 +108,8 @@
           "at": "2026-11-20"
         },
         "docs/language-spec/describe.md": {
-          "blob": "7a0a8ec5dcbaead8ef6075f0fab7dab4b32828a8",
-          "at": "2026-11-20"
+          "blob": "2a60229ab57642939d1a24b5be28327f4d0e056e",
+          "at": "2026-11-28"
         },
         "docs/language-spec/dropview.md": {
           "blob": "4cd9a90566262026bdc1697bfe8d515ec08393c1",
@@ -167,6 +171,14 @@
           "blob": "a31422de54323daf2315bfc7b5cf47419744dffb",
           "at": "2026-11-20"
         },
+        "docs/language-spec/functions/datetime/timediff.md": {
+          "blob": "81272dd779774485310d847caaeececeb20b6360",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/datetime/unixepoch.md": {
+          "blob": "b11eeb2a85843b3fe07404b8517e43accd62c131",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/general/coalesce.md": {
           "blob": "bc0b65b5e18cb7b20593d76f45a3c3a425deec4c",
           "at": "2026-11-20"
@@ -180,20 +192,36 @@
           "at": "2026-11-20"
         },
         "docs/language-spec/functions/general/iif.md": {
-          "blob": "4a6728d574c9dd474d0c44d6426c05721f04efaf",
-          "at": "2026-11-20"
+          "blob": "c747633bc2584f0af805b0f073485549e6af4b38",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/general/nullif.md": {
           "blob": "a4198da5d20ea857210921e3045167aa7ce85b0a",
           "at": "2026-11-20"
+        },
+        "docs/language-spec/functions/general/typeof.md": {
+          "blob": "6e81da519d24d822f144997fa8af7d2d5fdaab4a",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/hash/md5.md": {
           "blob": "f81d50e18178fd434d56284c2cc3ee225579fbfb",
           "at": "2026-11-20"
         },
         "docs/language-spec/functions/json/aws_policy_equal.md": {
-          "blob": "70374649c4d8a364a5dc509edbed188745394bf2",
-          "at": "2026-11-21"
+          "blob": "62a5610fb2befd6988ccaaf5b6ae0e1c0321687a",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json-fn.md": {
+          "blob": "ac624ce46ba1a892e4d3196dfccb52f91ec2c8ee",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array.md": {
+          "blob": "b6017adfcb2b1d8b10a87c2fcf8bb0e544152bdb",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array_insert.md": {
+          "blob": "164105a48184dda29760aeabffeefdcb4bed3c8d",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_array_length.md": {
           "blob": "4a220bc95fa9992887bed4b5ca035b2b89d5ee40",
@@ -204,8 +232,8 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/json/json_equal.md": {
-          "blob": "ee29d65f27b443e4e68d172918fea3a093ed2ee8",
-          "at": "2026-11-20"
+          "blob": "17cc6016f347d3d53436c8de0f666889de1e7319",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_extract.md": {
           "blob": "ecd7f24bcb8931fbe6bc895b73b38785b1ae0535",
@@ -231,6 +259,14 @@
           "blob": "24b418e574a5ddef11d0ae2a4f148e0aebc41bd0",
           "at": "2026-11-22"
         },
+        "docs/language-spec/functions/json/json_pretty.md": {
+          "blob": "e8d5dabe8caba01ed4933ebf6a7d69843d3ea1e7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_quote.md": {
+          "blob": "e38d43ac12f88b7789377d021a1ee5aba9ac4598",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/json/json_remove.md": {
           "blob": "3db4f54eda053015a385410a5e8ae1386e2907d4",
           "at": "2026-11-20"
@@ -247,13 +283,21 @@
           "blob": "a07e8efa32b9fe892c94f68e06971950a5ea8eaa",
           "at": "2026-11-21"
         },
+        "docs/language-spec/functions/json/json_valid.md": {
+          "blob": "c9025b93d8aea982a9435f07f4369d3e1a362ebb",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/math/abs.md": {
           "blob": "fc4ab7cfbbfc867711ec202175560fcb9c1975de",
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/math/ceil.md": {
-          "blob": "14aecb1ebdebc7d6096a4ee9ebc681f83255f0e9",
-          "at": "2026-11-20"
+          "blob": "d94ddabad9d80fbe7ba5b06b337e1a9228e1ebe7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/math/exp.md": {
+          "blob": "371f34f78ba7d40439d8c1d12db8addab014c5c2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/math/floor.md": {
           "blob": "2a0a52fac0b3de8a5afc8cc538f8e01ea4120e46",
@@ -395,9 +439,25 @@
           "blob": "7c05386af8bea8191486b61d633fbbce1fd45ef4",
           "at": "2026-11-20"
         },
+        "docs/language-spec/functions/string/concat.md": {
+          "blob": "5a89f86200aa12eae7fbd1e0cb5b5760f0ad82c7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/concat_ws.md": {
+          "blob": "c7017539bc61f4011d0867860be7a6adb9ab5469",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/concatenation.md": {
           "blob": "137a2b78d42c9e49f8bccc86517c28791dcdceac",
           "at": "2026-11-22"
+        },
+        "docs/language-spec/functions/string/glob.md": {
+          "blob": "dae14411fbfafcd8c279e03f3810b32ed02357e6",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/hex.md": {
+          "blob": "a4c8a50b1c306c63a6a22b214c69a1e6457c74f4",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/instr.md": {
           "blob": "8889591cd73c1d0516b1cfafc2e8ad974fe594e4",
@@ -415,6 +475,18 @@
           "blob": "f4f72d460dde9445346ee7d38877c8f623f4504a",
           "at": "2026-11-20"
         },
+        "docs/language-spec/functions/string/octet_length.md": {
+          "blob": "cddd6b2f06d6b2dae6b72b3125e848e8062c025f",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/printf.md": {
+          "blob": "71b2ceefda5b4f79ca390a332fd64da3039794de",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/quote.md": {
+          "blob": "c81ebd8f20a6e43b593181c7c1c316c52270b1ea",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/replace.md": {
           "blob": "3368e7f28277a69502da561abb7bf2e562eed699",
           "at": "2026-11-20"
@@ -422,6 +494,10 @@
         "docs/language-spec/functions/string/rtrim.md": {
           "blob": "f2496e6948690e6cc01655c39fb0f1cc1ac41993",
           "at": "2026-11-20"
+        },
+        "docs/language-spec/functions/string/soundex.md": {
+          "blob": "aeb299e022e9c52867ce6f8e0685a9a76f5121dd",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/split_part.md": {
           "blob": "f6a52cd3b7bda879e799931a698413189abb2c3a",
@@ -434,6 +510,10 @@
         "docs/language-spec/functions/string/trim.md": {
           "blob": "192095bdcfee5a7e7e424ad615a4a807f41072c1",
           "at": "2026-11-20"
+        },
+        "docs/language-spec/functions/string/unicode.md": {
+          "blob": "fe39b2e31cd2ec7507090500ac927a02d69b1dd3",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/upper.md": {
           "blob": "bbb9cd8ab63d69890f2f93678ac00ead2d81e7e0",
@@ -512,16 +592,20 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/set.md": {
-          "blob": "04575a8904201950d9ed097ab31fab2dec4d88ba",
-          "at": "2026-11-22"
+          "blob": "d12c6f9f4cb5606362625bdb311e54b8f2e98fe2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/show.md": {
-          "blob": "cf94bca4a46fbd50e71a8aa31b846ca1405a561d",
-          "at": "2026-11-21"
+          "blob": "2074e5e31fce893a5e8f0ac98dd05a81e3fde82c",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/transactions.md": {
+          "blob": "8cbcf675549331b3df98ca32c98b165311e72019",
+          "at": "2026-11-28"
         },
         "docs/language-spec/unset.md": {
-          "blob": "e33f42cd8b46573245a66aaffd7027be49a7c710",
-          "at": "2026-11-21"
+          "blob": "47c04fe0bbdc73f2959c13977420e00a8ec774d2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/update.md": {
           "blob": "a429951139056100e16957e18980c57e7a972c5c",
@@ -539,9 +623,13 @@
           "blob": "7c65013c2512a8562db4c05e80d897103341d05b",
           "at": "2026-11-21"
         },
+        "docs/mcp/attach_policy_document.md": {
+          "blob": "7a9b1892d553e9595e6f5f5a420b246f1fd94b39",
+          "at": "2026-11-28"
+        },
         "docs/mcp/describe_method.md": {
-          "blob": "f208f5f9278e7f42bc2685214e888b4d37905813",
-          "at": "2026-11-22"
+          "blob": "60eb261e31943783ea3bff2c2d759171fe8febd7",
+          "at": "2026-11-28"
         },
         "docs/mcp/embedded/dotnet.md": {
           "blob": "8c25913b0533d69fe5ad2357a8755fc2d634de7b",
@@ -572,8 +660,8 @@
           "at": "2026-11-22"
         },
         "docs/mcp/index.md": {
-          "blob": "4af2a650443232d9040b7106d054a8aa94f5ecbd",
-          "at": "2026-11-20"
+          "blob": "fbbfeefce4cb8882c0ff12bd2557fb28543b4d35",
+          "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
           "blob": "c4010fae6f54c37d21db91e78c6144fe61d44f96",
@@ -608,20 +696,20 @@
           "at": "2026-11-20"
         },
         "docs/mcp/reload_credentials.md": {
-          "blob": "a25fcd9c40a28761e6da94bf2b467c2ceb34c800",
-          "at": "2026-11-22"
+          "blob": "11ae4f0acb6bb48027101d0b6ed8e7eadbcf551c",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_lifecycle_operation.md": {
-          "blob": "292c70f8d15e22403487f49d393503a1604fbefa",
-          "at": "2026-11-22"
+          "blob": "0ea94b9a78b68411da5750ee79881d87962fea83",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_mutation_query.md": {
-          "blob": "0e0e181c0eacd75174b290c161c3ccc957d50632",
-          "at": "2026-11-22"
+          "blob": "1dab7805df43dc1d15befa88d7fc3dff78528cc4",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "0c491bcdaa874feb708b0b00733b4f109220d7b2",
-          "at": "2026-11-22"
+          "blob": "96a66b12db7201544748dbc8bb77d1e7e579de0f",
+          "at": "2026-11-28"
         },
         "docs/mcp/server_info.md": {
           "blob": "dcef0bcae91b96582e4941428865c6ca9977d897",
@@ -668,20 +756,20 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "77fb52a39dee00e252fb9192dbfdb4e29b236b62",
-          "at": "2026-11-21"
+          "blob": "1f56eb95c8ddd15fe5df8c89530d795ff4a0ab67",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/exec.md": {
-          "blob": "4e5c6fd876dd4d9547e29a68e1dcc7ae97e99b54",
-          "at": "2026-11-21"
+          "blob": "1024d29533733b6209e1777d99b796ffb6c7d9de",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "5545d9b5fe7c81516f30cdf59e69cf47f9accd60",
-          "at": "2026-11-22"
+          "blob": "2765bd0d70cb615dec73d2e89f0dcb04b9f38af4",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "4e18299197298d5792dbf8a68d03345521031f62",
-          "at": "2026-11-22"
+          "blob": "f312afed822f1b68730036aa434bd6c39dea68da",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/registry.md": {
           "blob": "96c2337b07c43199e695ba3cf7a1342329afa7ae",
@@ -692,32 +780,36 @@
           "at": "2026-11-16"
         },
         "docs/command-line-usage/srv.md": {
-          "blob": "270649e2278cdd1210c06c9b013b1465ea76ca88",
-          "at": "2026-11-22"
+          "blob": "4caa4fd7a503e66e67fb10a73fb2ddc4bd14cba4",
+          "at": "2026-11-28"
         },
         "docs/developers/architecture.md": {
           "blob": "4a53d423f87020783623aef82f57a191ca284ffb",
           "at": "2026-11-21"
         },
         "docs/developers/developing-stackql-providers.md": {
-          "blob": "416fcb60d0810f51689db00fd4a90c803d32e46e",
-          "at": "2026-11-15"
+          "blob": "7affb15ce3ee290bbe55e9210780e08f2d66a998",
+          "at": "2026-11-28"
         },
         "docs/getting-started/claude-desktop.md": {
-          "blob": "aa7e513fbd3c514f50d98ae84ecf0c560a79a8ac",
-          "at": "2026-11-22"
+          "blob": "e316903de906926d3338dc980baabcc826593c54",
+          "at": "2026-11-28"
+        },
+        "docs/getting-started/native-iac.md": {
+          "blob": "ce359006be3ba99938a6ee50bbf58b28252ca809",
+          "at": "2026-11-28"
         },
         "docs/getting-started/otel-recipes.md": {
           "blob": "6b6a52a2c5964c9f20a9a4a14c4f6e65cf2d8623",
           "at": "2026-11-16"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "4e34a356e46b49dfb5ca64fa9fb87eb70106513f",
-          "at": "2026-11-21"
+          "blob": "e1b09dd703b94f327150bfc280652b7c01c5d71e",
+          "at": "2026-11-28"
         },
         "docs/getting-started/provider-sessions.md": {
-          "blob": "ef55122036570cd5705d2dad6490a365f728fbae",
-          "at": "2026-11-22"
+          "blob": "bff045f45ca34c83b05519cb18b565d7964f9a1f",
+          "at": "2026-11-28"
         },
         "docs/getting-started/resource-hierarchy.md": {
           "blob": "898cbed08cd2278afe4de466c20de106bcddc3a2",
@@ -728,16 +820,16 @@
           "at": "2026-11-15"
         },
         "docs/getting-started/templating.md": {
-          "blob": "495e82f48b506584b0d22b96bf7833879097e180",
-          "at": "2026-11-16"
+          "blob": "fe5fe4e7e6a53a5b8764b6db5485ccf3c6e152b0",
+          "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
           "blob": "02002a96dd67365a733032f1273d49fa5355e348",
           "at": "2026-11-21"
         },
         "docs/getting-started/using-stackql.md": {
-          "blob": "7576fcecd82fc6111173eeaa9e4a7547b52ab6f5",
-          "at": "2026-11-22"
+          "blob": "b84f28ea6b7514f537726bb7fc4de95e422091a3",
+          "at": "2026-11-28"
         },
         "docs/getting-started/variables.md": {
           "blob": "ac944650390c931bfde2c9ff7f45eefc6572c1f2",
@@ -764,8 +856,8 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/describe.md": {
-          "blob": "7a0a8ec5dcbaead8ef6075f0fab7dab4b32828a8",
-          "at": "2026-11-15"
+          "blob": "2a60229ab57642939d1a24b5be28327f4d0e056e",
+          "at": "2026-11-28"
         },
         "docs/language-spec/dropview.md": {
           "blob": "4cd9a90566262026bdc1697bfe8d515ec08393c1",
@@ -827,6 +919,14 @@
           "blob": "a31422de54323daf2315bfc7b5cf47419744dffb",
           "at": "2026-11-15"
         },
+        "docs/language-spec/functions/datetime/timediff.md": {
+          "blob": "81272dd779774485310d847caaeececeb20b6360",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/datetime/unixepoch.md": {
+          "blob": "b11eeb2a85843b3fe07404b8517e43accd62c131",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/general/coalesce.md": {
           "blob": "bc0b65b5e18cb7b20593d76f45a3c3a425deec4c",
           "at": "2026-11-15"
@@ -840,20 +940,36 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/functions/general/iif.md": {
-          "blob": "4a6728d574c9dd474d0c44d6426c05721f04efaf",
-          "at": "2026-11-16"
+          "blob": "c747633bc2584f0af805b0f073485549e6af4b38",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/general/nullif.md": {
           "blob": "a4198da5d20ea857210921e3045167aa7ce85b0a",
           "at": "2026-11-16"
+        },
+        "docs/language-spec/functions/general/typeof.md": {
+          "blob": "6e81da519d24d822f144997fa8af7d2d5fdaab4a",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/hash/md5.md": {
           "blob": "f81d50e18178fd434d56284c2cc3ee225579fbfb",
           "at": "2026-11-15"
         },
         "docs/language-spec/functions/json/aws_policy_equal.md": {
-          "blob": "70374649c4d8a364a5dc509edbed188745394bf2",
-          "at": "2026-11-21"
+          "blob": "62a5610fb2befd6988ccaaf5b6ae0e1c0321687a",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json-fn.md": {
+          "blob": "ac624ce46ba1a892e4d3196dfccb52f91ec2c8ee",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array.md": {
+          "blob": "b6017adfcb2b1d8b10a87c2fcf8bb0e544152bdb",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array_insert.md": {
+          "blob": "164105a48184dda29760aeabffeefdcb4bed3c8d",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_array_length.md": {
           "blob": "4a220bc95fa9992887bed4b5ca035b2b89d5ee40",
@@ -864,8 +980,8 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/json/json_equal.md": {
-          "blob": "ee29d65f27b443e4e68d172918fea3a093ed2ee8",
-          "at": "2026-11-16"
+          "blob": "17cc6016f347d3d53436c8de0f666889de1e7319",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_extract.md": {
           "blob": "ecd7f24bcb8931fbe6bc895b73b38785b1ae0535",
@@ -891,6 +1007,14 @@
           "blob": "24b418e574a5ddef11d0ae2a4f148e0aebc41bd0",
           "at": "2026-11-22"
         },
+        "docs/language-spec/functions/json/json_pretty.md": {
+          "blob": "e8d5dabe8caba01ed4933ebf6a7d69843d3ea1e7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_quote.md": {
+          "blob": "e38d43ac12f88b7789377d021a1ee5aba9ac4598",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/json/json_remove.md": {
           "blob": "3db4f54eda053015a385410a5e8ae1386e2907d4",
           "at": "2026-11-16"
@@ -907,13 +1031,21 @@
           "blob": "a07e8efa32b9fe892c94f68e06971950a5ea8eaa",
           "at": "2026-11-21"
         },
+        "docs/language-spec/functions/json/json_valid.md": {
+          "blob": "c9025b93d8aea982a9435f07f4369d3e1a362ebb",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/math/abs.md": {
           "blob": "fc4ab7cfbbfc867711ec202175560fcb9c1975de",
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/math/ceil.md": {
-          "blob": "14aecb1ebdebc7d6096a4ee9ebc681f83255f0e9",
-          "at": "2026-11-15"
+          "blob": "d94ddabad9d80fbe7ba5b06b337e1a9228e1ebe7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/math/exp.md": {
+          "blob": "371f34f78ba7d40439d8c1d12db8addab014c5c2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/math/floor.md": {
           "blob": "2a0a52fac0b3de8a5afc8cc538f8e01ea4120e46",
@@ -1055,9 +1187,25 @@
           "blob": "7c05386af8bea8191486b61d633fbbce1fd45ef4",
           "at": "2026-11-16"
         },
+        "docs/language-spec/functions/string/concat.md": {
+          "blob": "5a89f86200aa12eae7fbd1e0cb5b5760f0ad82c7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/concat_ws.md": {
+          "blob": "c7017539bc61f4011d0867860be7a6adb9ab5469",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/concatenation.md": {
           "blob": "137a2b78d42c9e49f8bccc86517c28791dcdceac",
           "at": "2026-11-22"
+        },
+        "docs/language-spec/functions/string/glob.md": {
+          "blob": "dae14411fbfafcd8c279e03f3810b32ed02357e6",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/hex.md": {
+          "blob": "a4c8a50b1c306c63a6a22b214c69a1e6457c74f4",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/instr.md": {
           "blob": "8889591cd73c1d0516b1cfafc2e8ad974fe594e4",
@@ -1075,6 +1223,18 @@
           "blob": "f4f72d460dde9445346ee7d38877c8f623f4504a",
           "at": "2026-11-15"
         },
+        "docs/language-spec/functions/string/octet_length.md": {
+          "blob": "cddd6b2f06d6b2dae6b72b3125e848e8062c025f",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/printf.md": {
+          "blob": "71b2ceefda5b4f79ca390a332fd64da3039794de",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/quote.md": {
+          "blob": "c81ebd8f20a6e43b593181c7c1c316c52270b1ea",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/replace.md": {
           "blob": "3368e7f28277a69502da561abb7bf2e562eed699",
           "at": "2026-11-16"
@@ -1082,6 +1242,10 @@
         "docs/language-spec/functions/string/rtrim.md": {
           "blob": "f2496e6948690e6cc01655c39fb0f1cc1ac41993",
           "at": "2026-11-15"
+        },
+        "docs/language-spec/functions/string/soundex.md": {
+          "blob": "aeb299e022e9c52867ce6f8e0685a9a76f5121dd",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/split_part.md": {
           "blob": "f6a52cd3b7bda879e799931a698413189abb2c3a",
@@ -1094,6 +1258,10 @@
         "docs/language-spec/functions/string/trim.md": {
           "blob": "192095bdcfee5a7e7e424ad615a4a807f41072c1",
           "at": "2026-11-15"
+        },
+        "docs/language-spec/functions/string/unicode.md": {
+          "blob": "fe39b2e31cd2ec7507090500ac927a02d69b1dd3",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/upper.md": {
           "blob": "bbb9cd8ab63d69890f2f93678ac00ead2d81e7e0",
@@ -1172,16 +1340,20 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/set.md": {
-          "blob": "04575a8904201950d9ed097ab31fab2dec4d88ba",
-          "at": "2026-11-22"
+          "blob": "d12c6f9f4cb5606362625bdb311e54b8f2e98fe2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/show.md": {
-          "blob": "cf94bca4a46fbd50e71a8aa31b846ca1405a561d",
-          "at": "2026-11-21"
+          "blob": "2074e5e31fce893a5e8f0ac98dd05a81e3fde82c",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/transactions.md": {
+          "blob": "8cbcf675549331b3df98ca32c98b165311e72019",
+          "at": "2026-11-28"
         },
         "docs/language-spec/unset.md": {
-          "blob": "e33f42cd8b46573245a66aaffd7027be49a7c710",
-          "at": "2026-11-21"
+          "blob": "47c04fe0bbdc73f2959c13977420e00a8ec774d2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/update.md": {
           "blob": "a429951139056100e16957e18980c57e7a972c5c",
@@ -1199,9 +1371,13 @@
           "blob": "7c65013c2512a8562db4c05e80d897103341d05b",
           "at": "2026-11-21"
         },
+        "docs/mcp/attach_policy_document.md": {
+          "blob": "7a9b1892d553e9595e6f5f5a420b246f1fd94b39",
+          "at": "2026-11-28"
+        },
         "docs/mcp/describe_method.md": {
-          "blob": "f208f5f9278e7f42bc2685214e888b4d37905813",
-          "at": "2026-11-22"
+          "blob": "60eb261e31943783ea3bff2c2d759171fe8febd7",
+          "at": "2026-11-28"
         },
         "docs/mcp/embedded/dotnet.md": {
           "blob": "8c25913b0533d69fe5ad2357a8755fc2d634de7b",
@@ -1232,8 +1408,8 @@
           "at": "2026-11-22"
         },
         "docs/mcp/index.md": {
-          "blob": "4af2a650443232d9040b7106d054a8aa94f5ecbd",
-          "at": "2026-11-15"
+          "blob": "fbbfeefce4cb8882c0ff12bd2557fb28543b4d35",
+          "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
           "blob": "c4010fae6f54c37d21db91e78c6144fe61d44f96",
@@ -1268,20 +1444,20 @@
           "at": "2026-11-15"
         },
         "docs/mcp/reload_credentials.md": {
-          "blob": "a25fcd9c40a28761e6da94bf2b467c2ceb34c800",
-          "at": "2026-11-22"
+          "blob": "11ae4f0acb6bb48027101d0b6ed8e7eadbcf551c",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_lifecycle_operation.md": {
-          "blob": "292c70f8d15e22403487f49d393503a1604fbefa",
-          "at": "2026-11-22"
+          "blob": "0ea94b9a78b68411da5750ee79881d87962fea83",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_mutation_query.md": {
-          "blob": "0e0e181c0eacd75174b290c161c3ccc957d50632",
-          "at": "2026-11-22"
+          "blob": "1dab7805df43dc1d15befa88d7fc3dff78528cc4",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "0c491bcdaa874feb708b0b00733b4f109220d7b2",
-          "at": "2026-11-22"
+          "blob": "96a66b12db7201544748dbc8bb77d1e7e579de0f",
+          "at": "2026-11-28"
         },
         "docs/mcp/server_info.md": {
           "blob": "dcef0bcae91b96582e4941428865c6ca9977d897",
@@ -1328,20 +1504,20 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "77fb52a39dee00e252fb9192dbfdb4e29b236b62",
-          "at": "2026-11-21"
+          "blob": "1f56eb95c8ddd15fe5df8c89530d795ff4a0ab67",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/exec.md": {
-          "blob": "4e5c6fd876dd4d9547e29a68e1dcc7ae97e99b54",
-          "at": "2026-11-21"
+          "blob": "1024d29533733b6209e1777d99b796ffb6c7d9de",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "5545d9b5fe7c81516f30cdf59e69cf47f9accd60",
-          "at": "2026-11-22"
+          "blob": "2765bd0d70cb615dec73d2e89f0dcb04b9f38af4",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "4e18299197298d5792dbf8a68d03345521031f62",
-          "at": "2026-11-22"
+          "blob": "f312afed822f1b68730036aa434bd6c39dea68da",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/registry.md": {
           "blob": "96c2337b07c43199e695ba3cf7a1342329afa7ae",
@@ -1352,32 +1528,36 @@
           "at": "2026-11-16"
         },
         "docs/command-line-usage/srv.md": {
-          "blob": "270649e2278cdd1210c06c9b013b1465ea76ca88",
-          "at": "2026-11-22"
+          "blob": "4caa4fd7a503e66e67fb10a73fb2ddc4bd14cba4",
+          "at": "2026-11-28"
         },
         "docs/developers/architecture.md": {
           "blob": "4a53d423f87020783623aef82f57a191ca284ffb",
           "at": "2026-11-21"
         },
         "docs/developers/developing-stackql-providers.md": {
-          "blob": "416fcb60d0810f51689db00fd4a90c803d32e46e",
-          "at": "2026-11-15"
+          "blob": "7affb15ce3ee290bbe55e9210780e08f2d66a998",
+          "at": "2026-11-28"
         },
         "docs/getting-started/claude-desktop.md": {
-          "blob": "aa7e513fbd3c514f50d98ae84ecf0c560a79a8ac",
-          "at": "2026-11-22"
+          "blob": "e316903de906926d3338dc980baabcc826593c54",
+          "at": "2026-11-28"
+        },
+        "docs/getting-started/native-iac.md": {
+          "blob": "ce359006be3ba99938a6ee50bbf58b28252ca809",
+          "at": "2026-11-28"
         },
         "docs/getting-started/otel-recipes.md": {
           "blob": "6b6a52a2c5964c9f20a9a4a14c4f6e65cf2d8623",
           "at": "2026-11-16"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "4e34a356e46b49dfb5ca64fa9fb87eb70106513f",
-          "at": "2026-11-21"
+          "blob": "e1b09dd703b94f327150bfc280652b7c01c5d71e",
+          "at": "2026-11-28"
         },
         "docs/getting-started/provider-sessions.md": {
-          "blob": "ef55122036570cd5705d2dad6490a365f728fbae",
-          "at": "2026-11-22"
+          "blob": "bff045f45ca34c83b05519cb18b565d7964f9a1f",
+          "at": "2026-11-28"
         },
         "docs/getting-started/resource-hierarchy.md": {
           "blob": "898cbed08cd2278afe4de466c20de106bcddc3a2",
@@ -1388,16 +1568,16 @@
           "at": "2026-11-15"
         },
         "docs/getting-started/templating.md": {
-          "blob": "495e82f48b506584b0d22b96bf7833879097e180",
-          "at": "2026-11-16"
+          "blob": "fe5fe4e7e6a53a5b8764b6db5485ccf3c6e152b0",
+          "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
           "blob": "02002a96dd67365a733032f1273d49fa5355e348",
           "at": "2026-11-21"
         },
         "docs/getting-started/using-stackql.md": {
-          "blob": "7576fcecd82fc6111173eeaa9e4a7547b52ab6f5",
-          "at": "2026-11-22"
+          "blob": "b84f28ea6b7514f537726bb7fc4de95e422091a3",
+          "at": "2026-11-28"
         },
         "docs/getting-started/variables.md": {
           "blob": "ac944650390c931bfde2c9ff7f45eefc6572c1f2",
@@ -1424,8 +1604,8 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/describe.md": {
-          "blob": "7a0a8ec5dcbaead8ef6075f0fab7dab4b32828a8",
-          "at": "2026-11-15"
+          "blob": "2a60229ab57642939d1a24b5be28327f4d0e056e",
+          "at": "2026-11-28"
         },
         "docs/language-spec/dropview.md": {
           "blob": "4cd9a90566262026bdc1697bfe8d515ec08393c1",
@@ -1487,6 +1667,14 @@
           "blob": "a31422de54323daf2315bfc7b5cf47419744dffb",
           "at": "2026-11-15"
         },
+        "docs/language-spec/functions/datetime/timediff.md": {
+          "blob": "81272dd779774485310d847caaeececeb20b6360",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/datetime/unixepoch.md": {
+          "blob": "b11eeb2a85843b3fe07404b8517e43accd62c131",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/general/coalesce.md": {
           "blob": "bc0b65b5e18cb7b20593d76f45a3c3a425deec4c",
           "at": "2026-11-15"
@@ -1500,20 +1688,36 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/functions/general/iif.md": {
-          "blob": "4a6728d574c9dd474d0c44d6426c05721f04efaf",
-          "at": "2026-11-16"
+          "blob": "c747633bc2584f0af805b0f073485549e6af4b38",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/general/nullif.md": {
           "blob": "a4198da5d20ea857210921e3045167aa7ce85b0a",
           "at": "2026-11-16"
+        },
+        "docs/language-spec/functions/general/typeof.md": {
+          "blob": "6e81da519d24d822f144997fa8af7d2d5fdaab4a",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/hash/md5.md": {
           "blob": "f81d50e18178fd434d56284c2cc3ee225579fbfb",
           "at": "2026-11-15"
         },
         "docs/language-spec/functions/json/aws_policy_equal.md": {
-          "blob": "70374649c4d8a364a5dc509edbed188745394bf2",
-          "at": "2026-11-21"
+          "blob": "62a5610fb2befd6988ccaaf5b6ae0e1c0321687a",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json-fn.md": {
+          "blob": "ac624ce46ba1a892e4d3196dfccb52f91ec2c8ee",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array.md": {
+          "blob": "b6017adfcb2b1d8b10a87c2fcf8bb0e544152bdb",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array_insert.md": {
+          "blob": "164105a48184dda29760aeabffeefdcb4bed3c8d",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_array_length.md": {
           "blob": "4a220bc95fa9992887bed4b5ca035b2b89d5ee40",
@@ -1524,8 +1728,8 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/json/json_equal.md": {
-          "blob": "ee29d65f27b443e4e68d172918fea3a093ed2ee8",
-          "at": "2026-11-16"
+          "blob": "17cc6016f347d3d53436c8de0f666889de1e7319",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_extract.md": {
           "blob": "ecd7f24bcb8931fbe6bc895b73b38785b1ae0535",
@@ -1551,6 +1755,14 @@
           "blob": "24b418e574a5ddef11d0ae2a4f148e0aebc41bd0",
           "at": "2026-11-22"
         },
+        "docs/language-spec/functions/json/json_pretty.md": {
+          "blob": "e8d5dabe8caba01ed4933ebf6a7d69843d3ea1e7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_quote.md": {
+          "blob": "e38d43ac12f88b7789377d021a1ee5aba9ac4598",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/json/json_remove.md": {
           "blob": "3db4f54eda053015a385410a5e8ae1386e2907d4",
           "at": "2026-11-16"
@@ -1567,13 +1779,21 @@
           "blob": "a07e8efa32b9fe892c94f68e06971950a5ea8eaa",
           "at": "2026-11-21"
         },
+        "docs/language-spec/functions/json/json_valid.md": {
+          "blob": "c9025b93d8aea982a9435f07f4369d3e1a362ebb",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/math/abs.md": {
           "blob": "fc4ab7cfbbfc867711ec202175560fcb9c1975de",
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/math/ceil.md": {
-          "blob": "14aecb1ebdebc7d6096a4ee9ebc681f83255f0e9",
-          "at": "2026-11-15"
+          "blob": "d94ddabad9d80fbe7ba5b06b337e1a9228e1ebe7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/math/exp.md": {
+          "blob": "371f34f78ba7d40439d8c1d12db8addab014c5c2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/math/floor.md": {
           "blob": "2a0a52fac0b3de8a5afc8cc538f8e01ea4120e46",
@@ -1715,9 +1935,25 @@
           "blob": "7c05386af8bea8191486b61d633fbbce1fd45ef4",
           "at": "2026-11-16"
         },
+        "docs/language-spec/functions/string/concat.md": {
+          "blob": "5a89f86200aa12eae7fbd1e0cb5b5760f0ad82c7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/concat_ws.md": {
+          "blob": "c7017539bc61f4011d0867860be7a6adb9ab5469",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/concatenation.md": {
           "blob": "137a2b78d42c9e49f8bccc86517c28791dcdceac",
           "at": "2026-11-22"
+        },
+        "docs/language-spec/functions/string/glob.md": {
+          "blob": "dae14411fbfafcd8c279e03f3810b32ed02357e6",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/hex.md": {
+          "blob": "a4c8a50b1c306c63a6a22b214c69a1e6457c74f4",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/instr.md": {
           "blob": "8889591cd73c1d0516b1cfafc2e8ad974fe594e4",
@@ -1735,6 +1971,18 @@
           "blob": "f4f72d460dde9445346ee7d38877c8f623f4504a",
           "at": "2026-11-15"
         },
+        "docs/language-spec/functions/string/octet_length.md": {
+          "blob": "cddd6b2f06d6b2dae6b72b3125e848e8062c025f",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/printf.md": {
+          "blob": "71b2ceefda5b4f79ca390a332fd64da3039794de",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/quote.md": {
+          "blob": "c81ebd8f20a6e43b593181c7c1c316c52270b1ea",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/replace.md": {
           "blob": "3368e7f28277a69502da561abb7bf2e562eed699",
           "at": "2026-11-16"
@@ -1742,6 +1990,10 @@
         "docs/language-spec/functions/string/rtrim.md": {
           "blob": "f2496e6948690e6cc01655c39fb0f1cc1ac41993",
           "at": "2026-11-15"
+        },
+        "docs/language-spec/functions/string/soundex.md": {
+          "blob": "aeb299e022e9c52867ce6f8e0685a9a76f5121dd",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/split_part.md": {
           "blob": "f6a52cd3b7bda879e799931a698413189abb2c3a",
@@ -1754,6 +2006,10 @@
         "docs/language-spec/functions/string/trim.md": {
           "blob": "192095bdcfee5a7e7e424ad615a4a807f41072c1",
           "at": "2026-11-15"
+        },
+        "docs/language-spec/functions/string/unicode.md": {
+          "blob": "fe39b2e31cd2ec7507090500ac927a02d69b1dd3",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/upper.md": {
           "blob": "bbb9cd8ab63d69890f2f93678ac00ead2d81e7e0",
@@ -1832,16 +2088,20 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/set.md": {
-          "blob": "04575a8904201950d9ed097ab31fab2dec4d88ba",
-          "at": "2026-11-22"
+          "blob": "d12c6f9f4cb5606362625bdb311e54b8f2e98fe2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/show.md": {
-          "blob": "cf94bca4a46fbd50e71a8aa31b846ca1405a561d",
-          "at": "2026-11-21"
+          "blob": "2074e5e31fce893a5e8f0ac98dd05a81e3fde82c",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/transactions.md": {
+          "blob": "8cbcf675549331b3df98ca32c98b165311e72019",
+          "at": "2026-11-28"
         },
         "docs/language-spec/unset.md": {
-          "blob": "e33f42cd8b46573245a66aaffd7027be49a7c710",
-          "at": "2026-11-21"
+          "blob": "47c04fe0bbdc73f2959c13977420e00a8ec774d2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/update.md": {
           "blob": "a429951139056100e16957e18980c57e7a972c5c",
@@ -1859,9 +2119,13 @@
           "blob": "7c65013c2512a8562db4c05e80d897103341d05b",
           "at": "2026-11-21"
         },
+        "docs/mcp/attach_policy_document.md": {
+          "blob": "7a9b1892d553e9595e6f5f5a420b246f1fd94b39",
+          "at": "2026-11-28"
+        },
         "docs/mcp/describe_method.md": {
-          "blob": "f208f5f9278e7f42bc2685214e888b4d37905813",
-          "at": "2026-11-22"
+          "blob": "60eb261e31943783ea3bff2c2d759171fe8febd7",
+          "at": "2026-11-28"
         },
         "docs/mcp/embedded/dotnet.md": {
           "blob": "8c25913b0533d69fe5ad2357a8755fc2d634de7b",
@@ -1892,8 +2156,8 @@
           "at": "2026-11-22"
         },
         "docs/mcp/index.md": {
-          "blob": "4af2a650443232d9040b7106d054a8aa94f5ecbd",
-          "at": "2026-11-15"
+          "blob": "fbbfeefce4cb8882c0ff12bd2557fb28543b4d35",
+          "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
           "blob": "c4010fae6f54c37d21db91e78c6144fe61d44f96",
@@ -1928,20 +2192,20 @@
           "at": "2026-11-15"
         },
         "docs/mcp/reload_credentials.md": {
-          "blob": "a25fcd9c40a28761e6da94bf2b467c2ceb34c800",
-          "at": "2026-11-22"
+          "blob": "11ae4f0acb6bb48027101d0b6ed8e7eadbcf551c",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_lifecycle_operation.md": {
-          "blob": "292c70f8d15e22403487f49d393503a1604fbefa",
-          "at": "2026-11-22"
+          "blob": "0ea94b9a78b68411da5750ee79881d87962fea83",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_mutation_query.md": {
-          "blob": "0e0e181c0eacd75174b290c161c3ccc957d50632",
-          "at": "2026-11-22"
+          "blob": "1dab7805df43dc1d15befa88d7fc3dff78528cc4",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "0c491bcdaa874feb708b0b00733b4f109220d7b2",
-          "at": "2026-11-22"
+          "blob": "96a66b12db7201544748dbc8bb77d1e7e579de0f",
+          "at": "2026-11-28"
         },
         "docs/mcp/server_info.md": {
           "blob": "dcef0bcae91b96582e4941428865c6ca9977d897",
@@ -1988,20 +2252,20 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "77fb52a39dee00e252fb9192dbfdb4e29b236b62",
-          "at": "2026-11-21"
+          "blob": "1f56eb95c8ddd15fe5df8c89530d795ff4a0ab67",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/exec.md": {
-          "blob": "4e5c6fd876dd4d9547e29a68e1dcc7ae97e99b54",
-          "at": "2026-11-21"
+          "blob": "1024d29533733b6209e1777d99b796ffb6c7d9de",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "5545d9b5fe7c81516f30cdf59e69cf47f9accd60",
-          "at": "2026-11-22"
+          "blob": "2765bd0d70cb615dec73d2e89f0dcb04b9f38af4",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "4e18299197298d5792dbf8a68d03345521031f62",
-          "at": "2026-11-22"
+          "blob": "f312afed822f1b68730036aa434bd6c39dea68da",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/registry.md": {
           "blob": "96c2337b07c43199e695ba3cf7a1342329afa7ae",
@@ -2012,32 +2276,36 @@
           "at": "2026-11-16"
         },
         "docs/command-line-usage/srv.md": {
-          "blob": "270649e2278cdd1210c06c9b013b1465ea76ca88",
-          "at": "2026-11-22"
+          "blob": "4caa4fd7a503e66e67fb10a73fb2ddc4bd14cba4",
+          "at": "2026-11-28"
         },
         "docs/developers/architecture.md": {
           "blob": "4a53d423f87020783623aef82f57a191ca284ffb",
           "at": "2026-11-21"
         },
         "docs/developers/developing-stackql-providers.md": {
-          "blob": "416fcb60d0810f51689db00fd4a90c803d32e46e",
-          "at": "2026-11-15"
+          "blob": "7affb15ce3ee290bbe55e9210780e08f2d66a998",
+          "at": "2026-11-28"
         },
         "docs/getting-started/claude-desktop.md": {
-          "blob": "aa7e513fbd3c514f50d98ae84ecf0c560a79a8ac",
-          "at": "2026-11-22"
+          "blob": "e316903de906926d3338dc980baabcc826593c54",
+          "at": "2026-11-28"
+        },
+        "docs/getting-started/native-iac.md": {
+          "blob": "ce359006be3ba99938a6ee50bbf58b28252ca809",
+          "at": "2026-11-28"
         },
         "docs/getting-started/otel-recipes.md": {
           "blob": "6b6a52a2c5964c9f20a9a4a14c4f6e65cf2d8623",
           "at": "2026-11-16"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "4e34a356e46b49dfb5ca64fa9fb87eb70106513f",
-          "at": "2026-11-21"
+          "blob": "e1b09dd703b94f327150bfc280652b7c01c5d71e",
+          "at": "2026-11-28"
         },
         "docs/getting-started/provider-sessions.md": {
-          "blob": "ef55122036570cd5705d2dad6490a365f728fbae",
-          "at": "2026-11-22"
+          "blob": "bff045f45ca34c83b05519cb18b565d7964f9a1f",
+          "at": "2026-11-28"
         },
         "docs/getting-started/resource-hierarchy.md": {
           "blob": "898cbed08cd2278afe4de466c20de106bcddc3a2",
@@ -2048,16 +2316,16 @@
           "at": "2026-11-15"
         },
         "docs/getting-started/templating.md": {
-          "blob": "495e82f48b506584b0d22b96bf7833879097e180",
-          "at": "2026-11-16"
+          "blob": "fe5fe4e7e6a53a5b8764b6db5485ccf3c6e152b0",
+          "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
           "blob": "02002a96dd67365a733032f1273d49fa5355e348",
           "at": "2026-11-21"
         },
         "docs/getting-started/using-stackql.md": {
-          "blob": "7576fcecd82fc6111173eeaa9e4a7547b52ab6f5",
-          "at": "2026-11-22"
+          "blob": "b84f28ea6b7514f537726bb7fc4de95e422091a3",
+          "at": "2026-11-28"
         },
         "docs/getting-started/variables.md": {
           "blob": "ac944650390c931bfde2c9ff7f45eefc6572c1f2",
@@ -2084,8 +2352,8 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/describe.md": {
-          "blob": "7a0a8ec5dcbaead8ef6075f0fab7dab4b32828a8",
-          "at": "2026-11-15"
+          "blob": "2a60229ab57642939d1a24b5be28327f4d0e056e",
+          "at": "2026-11-28"
         },
         "docs/language-spec/dropview.md": {
           "blob": "4cd9a90566262026bdc1697bfe8d515ec08393c1",
@@ -2147,6 +2415,14 @@
           "blob": "a31422de54323daf2315bfc7b5cf47419744dffb",
           "at": "2026-11-15"
         },
+        "docs/language-spec/functions/datetime/timediff.md": {
+          "blob": "81272dd779774485310d847caaeececeb20b6360",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/datetime/unixepoch.md": {
+          "blob": "b11eeb2a85843b3fe07404b8517e43accd62c131",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/general/coalesce.md": {
           "blob": "bc0b65b5e18cb7b20593d76f45a3c3a425deec4c",
           "at": "2026-11-15"
@@ -2160,20 +2436,36 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/functions/general/iif.md": {
-          "blob": "4a6728d574c9dd474d0c44d6426c05721f04efaf",
-          "at": "2026-11-16"
+          "blob": "c747633bc2584f0af805b0f073485549e6af4b38",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/general/nullif.md": {
           "blob": "a4198da5d20ea857210921e3045167aa7ce85b0a",
           "at": "2026-11-16"
+        },
+        "docs/language-spec/functions/general/typeof.md": {
+          "blob": "6e81da519d24d822f144997fa8af7d2d5fdaab4a",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/hash/md5.md": {
           "blob": "f81d50e18178fd434d56284c2cc3ee225579fbfb",
           "at": "2026-11-15"
         },
         "docs/language-spec/functions/json/aws_policy_equal.md": {
-          "blob": "70374649c4d8a364a5dc509edbed188745394bf2",
-          "at": "2026-11-21"
+          "blob": "62a5610fb2befd6988ccaaf5b6ae0e1c0321687a",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json-fn.md": {
+          "blob": "ac624ce46ba1a892e4d3196dfccb52f91ec2c8ee",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array.md": {
+          "blob": "b6017adfcb2b1d8b10a87c2fcf8bb0e544152bdb",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array_insert.md": {
+          "blob": "164105a48184dda29760aeabffeefdcb4bed3c8d",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_array_length.md": {
           "blob": "4a220bc95fa9992887bed4b5ca035b2b89d5ee40",
@@ -2184,8 +2476,8 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/json/json_equal.md": {
-          "blob": "ee29d65f27b443e4e68d172918fea3a093ed2ee8",
-          "at": "2026-11-16"
+          "blob": "17cc6016f347d3d53436c8de0f666889de1e7319",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_extract.md": {
           "blob": "ecd7f24bcb8931fbe6bc895b73b38785b1ae0535",
@@ -2211,6 +2503,14 @@
           "blob": "24b418e574a5ddef11d0ae2a4f148e0aebc41bd0",
           "at": "2026-11-22"
         },
+        "docs/language-spec/functions/json/json_pretty.md": {
+          "blob": "e8d5dabe8caba01ed4933ebf6a7d69843d3ea1e7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_quote.md": {
+          "blob": "e38d43ac12f88b7789377d021a1ee5aba9ac4598",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/json/json_remove.md": {
           "blob": "3db4f54eda053015a385410a5e8ae1386e2907d4",
           "at": "2026-11-16"
@@ -2227,13 +2527,21 @@
           "blob": "a07e8efa32b9fe892c94f68e06971950a5ea8eaa",
           "at": "2026-11-21"
         },
+        "docs/language-spec/functions/json/json_valid.md": {
+          "blob": "c9025b93d8aea982a9435f07f4369d3e1a362ebb",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/math/abs.md": {
           "blob": "fc4ab7cfbbfc867711ec202175560fcb9c1975de",
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/math/ceil.md": {
-          "blob": "14aecb1ebdebc7d6096a4ee9ebc681f83255f0e9",
-          "at": "2026-11-15"
+          "blob": "d94ddabad9d80fbe7ba5b06b337e1a9228e1ebe7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/math/exp.md": {
+          "blob": "371f34f78ba7d40439d8c1d12db8addab014c5c2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/math/floor.md": {
           "blob": "2a0a52fac0b3de8a5afc8cc538f8e01ea4120e46",
@@ -2375,9 +2683,25 @@
           "blob": "7c05386af8bea8191486b61d633fbbce1fd45ef4",
           "at": "2026-11-16"
         },
+        "docs/language-spec/functions/string/concat.md": {
+          "blob": "5a89f86200aa12eae7fbd1e0cb5b5760f0ad82c7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/concat_ws.md": {
+          "blob": "c7017539bc61f4011d0867860be7a6adb9ab5469",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/concatenation.md": {
           "blob": "137a2b78d42c9e49f8bccc86517c28791dcdceac",
           "at": "2026-11-22"
+        },
+        "docs/language-spec/functions/string/glob.md": {
+          "blob": "dae14411fbfafcd8c279e03f3810b32ed02357e6",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/hex.md": {
+          "blob": "a4c8a50b1c306c63a6a22b214c69a1e6457c74f4",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/instr.md": {
           "blob": "8889591cd73c1d0516b1cfafc2e8ad974fe594e4",
@@ -2395,6 +2719,18 @@
           "blob": "f4f72d460dde9445346ee7d38877c8f623f4504a",
           "at": "2026-11-15"
         },
+        "docs/language-spec/functions/string/octet_length.md": {
+          "blob": "cddd6b2f06d6b2dae6b72b3125e848e8062c025f",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/printf.md": {
+          "blob": "71b2ceefda5b4f79ca390a332fd64da3039794de",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/quote.md": {
+          "blob": "c81ebd8f20a6e43b593181c7c1c316c52270b1ea",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/replace.md": {
           "blob": "3368e7f28277a69502da561abb7bf2e562eed699",
           "at": "2026-11-16"
@@ -2402,6 +2738,10 @@
         "docs/language-spec/functions/string/rtrim.md": {
           "blob": "f2496e6948690e6cc01655c39fb0f1cc1ac41993",
           "at": "2026-11-15"
+        },
+        "docs/language-spec/functions/string/soundex.md": {
+          "blob": "aeb299e022e9c52867ce6f8e0685a9a76f5121dd",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/split_part.md": {
           "blob": "f6a52cd3b7bda879e799931a698413189abb2c3a",
@@ -2414,6 +2754,10 @@
         "docs/language-spec/functions/string/trim.md": {
           "blob": "192095bdcfee5a7e7e424ad615a4a807f41072c1",
           "at": "2026-11-15"
+        },
+        "docs/language-spec/functions/string/unicode.md": {
+          "blob": "fe39b2e31cd2ec7507090500ac927a02d69b1dd3",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/upper.md": {
           "blob": "bbb9cd8ab63d69890f2f93678ac00ead2d81e7e0",
@@ -2492,16 +2836,20 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/set.md": {
-          "blob": "04575a8904201950d9ed097ab31fab2dec4d88ba",
-          "at": "2026-11-22"
+          "blob": "d12c6f9f4cb5606362625bdb311e54b8f2e98fe2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/show.md": {
-          "blob": "cf94bca4a46fbd50e71a8aa31b846ca1405a561d",
-          "at": "2026-11-21"
+          "blob": "2074e5e31fce893a5e8f0ac98dd05a81e3fde82c",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/transactions.md": {
+          "blob": "8cbcf675549331b3df98ca32c98b165311e72019",
+          "at": "2026-11-28"
         },
         "docs/language-spec/unset.md": {
-          "blob": "e33f42cd8b46573245a66aaffd7027be49a7c710",
-          "at": "2026-11-21"
+          "blob": "47c04fe0bbdc73f2959c13977420e00a8ec774d2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/update.md": {
           "blob": "a429951139056100e16957e18980c57e7a972c5c",
@@ -2519,9 +2867,13 @@
           "blob": "7c65013c2512a8562db4c05e80d897103341d05b",
           "at": "2026-11-21"
         },
+        "docs/mcp/attach_policy_document.md": {
+          "blob": "7a9b1892d553e9595e6f5f5a420b246f1fd94b39",
+          "at": "2026-11-28"
+        },
         "docs/mcp/describe_method.md": {
-          "blob": "f208f5f9278e7f42bc2685214e888b4d37905813",
-          "at": "2026-11-22"
+          "blob": "60eb261e31943783ea3bff2c2d759171fe8febd7",
+          "at": "2026-11-28"
         },
         "docs/mcp/embedded/dotnet.md": {
           "blob": "8c25913b0533d69fe5ad2357a8755fc2d634de7b",
@@ -2552,8 +2904,8 @@
           "at": "2026-11-22"
         },
         "docs/mcp/index.md": {
-          "blob": "4af2a650443232d9040b7106d054a8aa94f5ecbd",
-          "at": "2026-11-15"
+          "blob": "fbbfeefce4cb8882c0ff12bd2557fb28543b4d35",
+          "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
           "blob": "c4010fae6f54c37d21db91e78c6144fe61d44f96",
@@ -2588,20 +2940,20 @@
           "at": "2026-11-15"
         },
         "docs/mcp/reload_credentials.md": {
-          "blob": "a25fcd9c40a28761e6da94bf2b467c2ceb34c800",
-          "at": "2026-11-22"
+          "blob": "11ae4f0acb6bb48027101d0b6ed8e7eadbcf551c",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_lifecycle_operation.md": {
-          "blob": "292c70f8d15e22403487f49d393503a1604fbefa",
-          "at": "2026-11-22"
+          "blob": "0ea94b9a78b68411da5750ee79881d87962fea83",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_mutation_query.md": {
-          "blob": "0e0e181c0eacd75174b290c161c3ccc957d50632",
-          "at": "2026-11-22"
+          "blob": "1dab7805df43dc1d15befa88d7fc3dff78528cc4",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "0c491bcdaa874feb708b0b00733b4f109220d7b2",
-          "at": "2026-11-22"
+          "blob": "96a66b12db7201544748dbc8bb77d1e7e579de0f",
+          "at": "2026-11-28"
         },
         "docs/mcp/server_info.md": {
           "blob": "dcef0bcae91b96582e4941428865c6ca9977d897",
@@ -2648,20 +3000,20 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "77fb52a39dee00e252fb9192dbfdb4e29b236b62",
-          "at": "2026-11-21"
+          "blob": "1f56eb95c8ddd15fe5df8c89530d795ff4a0ab67",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/exec.md": {
-          "blob": "4e5c6fd876dd4d9547e29a68e1dcc7ae97e99b54",
-          "at": "2026-11-21"
+          "blob": "1024d29533733b6209e1777d99b796ffb6c7d9de",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "5545d9b5fe7c81516f30cdf59e69cf47f9accd60",
-          "at": "2026-11-22"
+          "blob": "2765bd0d70cb615dec73d2e89f0dcb04b9f38af4",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "4e18299197298d5792dbf8a68d03345521031f62",
-          "at": "2026-11-22"
+          "blob": "f312afed822f1b68730036aa434bd6c39dea68da",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/registry.md": {
           "blob": "96c2337b07c43199e695ba3cf7a1342329afa7ae",
@@ -2672,32 +3024,36 @@
           "at": "2026-11-16"
         },
         "docs/command-line-usage/srv.md": {
-          "blob": "270649e2278cdd1210c06c9b013b1465ea76ca88",
-          "at": "2026-11-22"
+          "blob": "4caa4fd7a503e66e67fb10a73fb2ddc4bd14cba4",
+          "at": "2026-11-28"
         },
         "docs/developers/architecture.md": {
           "blob": "4a53d423f87020783623aef82f57a191ca284ffb",
           "at": "2026-11-21"
         },
         "docs/developers/developing-stackql-providers.md": {
-          "blob": "416fcb60d0810f51689db00fd4a90c803d32e46e",
-          "at": "2026-11-16"
+          "blob": "7affb15ce3ee290bbe55e9210780e08f2d66a998",
+          "at": "2026-11-28"
         },
         "docs/getting-started/claude-desktop.md": {
-          "blob": "aa7e513fbd3c514f50d98ae84ecf0c560a79a8ac",
-          "at": "2026-11-22"
+          "blob": "e316903de906926d3338dc980baabcc826593c54",
+          "at": "2026-11-28"
+        },
+        "docs/getting-started/native-iac.md": {
+          "blob": "ce359006be3ba99938a6ee50bbf58b28252ca809",
+          "at": "2026-11-28"
         },
         "docs/getting-started/otel-recipes.md": {
           "blob": "6b6a52a2c5964c9f20a9a4a14c4f6e65cf2d8623",
           "at": "2026-11-16"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "4e34a356e46b49dfb5ca64fa9fb87eb70106513f",
-          "at": "2026-11-21"
+          "blob": "e1b09dd703b94f327150bfc280652b7c01c5d71e",
+          "at": "2026-11-28"
         },
         "docs/getting-started/provider-sessions.md": {
-          "blob": "ef55122036570cd5705d2dad6490a365f728fbae",
-          "at": "2026-11-22"
+          "blob": "bff045f45ca34c83b05519cb18b565d7964f9a1f",
+          "at": "2026-11-28"
         },
         "docs/getting-started/resource-hierarchy.md": {
           "blob": "898cbed08cd2278afe4de466c20de106bcddc3a2",
@@ -2708,16 +3064,16 @@
           "at": "2026-11-16"
         },
         "docs/getting-started/templating.md": {
-          "blob": "495e82f48b506584b0d22b96bf7833879097e180",
-          "at": "2026-11-16"
+          "blob": "fe5fe4e7e6a53a5b8764b6db5485ccf3c6e152b0",
+          "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
           "blob": "02002a96dd67365a733032f1273d49fa5355e348",
           "at": "2026-11-21"
         },
         "docs/getting-started/using-stackql.md": {
-          "blob": "7576fcecd82fc6111173eeaa9e4a7547b52ab6f5",
-          "at": "2026-11-22"
+          "blob": "b84f28ea6b7514f537726bb7fc4de95e422091a3",
+          "at": "2026-11-28"
         },
         "docs/getting-started/variables.md": {
           "blob": "ac944650390c931bfde2c9ff7f45eefc6572c1f2",
@@ -2744,8 +3100,8 @@
           "at": "2026-11-16"
         },
         "docs/language-spec/describe.md": {
-          "blob": "7a0a8ec5dcbaead8ef6075f0fab7dab4b32828a8",
-          "at": "2026-11-16"
+          "blob": "2a60229ab57642939d1a24b5be28327f4d0e056e",
+          "at": "2026-11-28"
         },
         "docs/language-spec/dropview.md": {
           "blob": "4cd9a90566262026bdc1697bfe8d515ec08393c1",
@@ -2807,6 +3163,14 @@
           "blob": "a31422de54323daf2315bfc7b5cf47419744dffb",
           "at": "2026-11-16"
         },
+        "docs/language-spec/functions/datetime/timediff.md": {
+          "blob": "81272dd779774485310d847caaeececeb20b6360",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/datetime/unixepoch.md": {
+          "blob": "b11eeb2a85843b3fe07404b8517e43accd62c131",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/general/coalesce.md": {
           "blob": "bc0b65b5e18cb7b20593d76f45a3c3a425deec4c",
           "at": "2026-11-16"
@@ -2820,20 +3184,36 @@
           "at": "2026-11-16"
         },
         "docs/language-spec/functions/general/iif.md": {
-          "blob": "4a6728d574c9dd474d0c44d6426c05721f04efaf",
-          "at": "2026-11-16"
+          "blob": "c747633bc2584f0af805b0f073485549e6af4b38",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/general/nullif.md": {
           "blob": "a4198da5d20ea857210921e3045167aa7ce85b0a",
           "at": "2026-11-16"
+        },
+        "docs/language-spec/functions/general/typeof.md": {
+          "blob": "6e81da519d24d822f144997fa8af7d2d5fdaab4a",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/hash/md5.md": {
           "blob": "f81d50e18178fd434d56284c2cc3ee225579fbfb",
           "at": "2026-11-16"
         },
         "docs/language-spec/functions/json/aws_policy_equal.md": {
-          "blob": "70374649c4d8a364a5dc509edbed188745394bf2",
-          "at": "2026-11-21"
+          "blob": "62a5610fb2befd6988ccaaf5b6ae0e1c0321687a",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json-fn.md": {
+          "blob": "ac624ce46ba1a892e4d3196dfccb52f91ec2c8ee",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array.md": {
+          "blob": "b6017adfcb2b1d8b10a87c2fcf8bb0e544152bdb",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array_insert.md": {
+          "blob": "164105a48184dda29760aeabffeefdcb4bed3c8d",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_array_length.md": {
           "blob": "4a220bc95fa9992887bed4b5ca035b2b89d5ee40",
@@ -2844,8 +3224,8 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/json/json_equal.md": {
-          "blob": "ee29d65f27b443e4e68d172918fea3a093ed2ee8",
-          "at": "2026-11-16"
+          "blob": "17cc6016f347d3d53436c8de0f666889de1e7319",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_extract.md": {
           "blob": "ecd7f24bcb8931fbe6bc895b73b38785b1ae0535",
@@ -2871,6 +3251,14 @@
           "blob": "24b418e574a5ddef11d0ae2a4f148e0aebc41bd0",
           "at": "2026-11-22"
         },
+        "docs/language-spec/functions/json/json_pretty.md": {
+          "blob": "e8d5dabe8caba01ed4933ebf6a7d69843d3ea1e7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_quote.md": {
+          "blob": "e38d43ac12f88b7789377d021a1ee5aba9ac4598",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/json/json_remove.md": {
           "blob": "3db4f54eda053015a385410a5e8ae1386e2907d4",
           "at": "2026-11-16"
@@ -2887,13 +3275,21 @@
           "blob": "a07e8efa32b9fe892c94f68e06971950a5ea8eaa",
           "at": "2026-11-21"
         },
+        "docs/language-spec/functions/json/json_valid.md": {
+          "blob": "c9025b93d8aea982a9435f07f4369d3e1a362ebb",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/math/abs.md": {
           "blob": "fc4ab7cfbbfc867711ec202175560fcb9c1975de",
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/math/ceil.md": {
-          "blob": "14aecb1ebdebc7d6096a4ee9ebc681f83255f0e9",
-          "at": "2026-11-16"
+          "blob": "d94ddabad9d80fbe7ba5b06b337e1a9228e1ebe7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/math/exp.md": {
+          "blob": "371f34f78ba7d40439d8c1d12db8addab014c5c2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/math/floor.md": {
           "blob": "2a0a52fac0b3de8a5afc8cc538f8e01ea4120e46",
@@ -3035,9 +3431,25 @@
           "blob": "7c05386af8bea8191486b61d633fbbce1fd45ef4",
           "at": "2026-11-16"
         },
+        "docs/language-spec/functions/string/concat.md": {
+          "blob": "5a89f86200aa12eae7fbd1e0cb5b5760f0ad82c7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/concat_ws.md": {
+          "blob": "c7017539bc61f4011d0867860be7a6adb9ab5469",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/concatenation.md": {
           "blob": "137a2b78d42c9e49f8bccc86517c28791dcdceac",
           "at": "2026-11-22"
+        },
+        "docs/language-spec/functions/string/glob.md": {
+          "blob": "dae14411fbfafcd8c279e03f3810b32ed02357e6",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/hex.md": {
+          "blob": "a4c8a50b1c306c63a6a22b214c69a1e6457c74f4",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/instr.md": {
           "blob": "8889591cd73c1d0516b1cfafc2e8ad974fe594e4",
@@ -3055,6 +3467,18 @@
           "blob": "f4f72d460dde9445346ee7d38877c8f623f4504a",
           "at": "2026-11-16"
         },
+        "docs/language-spec/functions/string/octet_length.md": {
+          "blob": "cddd6b2f06d6b2dae6b72b3125e848e8062c025f",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/printf.md": {
+          "blob": "71b2ceefda5b4f79ca390a332fd64da3039794de",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/quote.md": {
+          "blob": "c81ebd8f20a6e43b593181c7c1c316c52270b1ea",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/replace.md": {
           "blob": "3368e7f28277a69502da561abb7bf2e562eed699",
           "at": "2026-11-16"
@@ -3062,6 +3486,10 @@
         "docs/language-spec/functions/string/rtrim.md": {
           "blob": "f2496e6948690e6cc01655c39fb0f1cc1ac41993",
           "at": "2026-11-16"
+        },
+        "docs/language-spec/functions/string/soundex.md": {
+          "blob": "aeb299e022e9c52867ce6f8e0685a9a76f5121dd",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/split_part.md": {
           "blob": "f6a52cd3b7bda879e799931a698413189abb2c3a",
@@ -3074,6 +3502,10 @@
         "docs/language-spec/functions/string/trim.md": {
           "blob": "192095bdcfee5a7e7e424ad615a4a807f41072c1",
           "at": "2026-11-16"
+        },
+        "docs/language-spec/functions/string/unicode.md": {
+          "blob": "fe39b2e31cd2ec7507090500ac927a02d69b1dd3",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/upper.md": {
           "blob": "bbb9cd8ab63d69890f2f93678ac00ead2d81e7e0",
@@ -3152,16 +3584,20 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/set.md": {
-          "blob": "04575a8904201950d9ed097ab31fab2dec4d88ba",
-          "at": "2026-11-22"
+          "blob": "d12c6f9f4cb5606362625bdb311e54b8f2e98fe2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/show.md": {
-          "blob": "cf94bca4a46fbd50e71a8aa31b846ca1405a561d",
-          "at": "2026-11-21"
+          "blob": "2074e5e31fce893a5e8f0ac98dd05a81e3fde82c",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/transactions.md": {
+          "blob": "8cbcf675549331b3df98ca32c98b165311e72019",
+          "at": "2026-11-28"
         },
         "docs/language-spec/unset.md": {
-          "blob": "e33f42cd8b46573245a66aaffd7027be49a7c710",
-          "at": "2026-11-21"
+          "blob": "47c04fe0bbdc73f2959c13977420e00a8ec774d2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/update.md": {
           "blob": "a429951139056100e16957e18980c57e7a972c5c",
@@ -3179,9 +3615,13 @@
           "blob": "7c65013c2512a8562db4c05e80d897103341d05b",
           "at": "2026-11-21"
         },
+        "docs/mcp/attach_policy_document.md": {
+          "blob": "7a9b1892d553e9595e6f5f5a420b246f1fd94b39",
+          "at": "2026-11-28"
+        },
         "docs/mcp/describe_method.md": {
-          "blob": "f208f5f9278e7f42bc2685214e888b4d37905813",
-          "at": "2026-11-22"
+          "blob": "60eb261e31943783ea3bff2c2d759171fe8febd7",
+          "at": "2026-11-28"
         },
         "docs/mcp/embedded/dotnet.md": {
           "blob": "8c25913b0533d69fe5ad2357a8755fc2d634de7b",
@@ -3212,8 +3652,8 @@
           "at": "2026-11-22"
         },
         "docs/mcp/index.md": {
-          "blob": "4af2a650443232d9040b7106d054a8aa94f5ecbd",
-          "at": "2026-11-16"
+          "blob": "fbbfeefce4cb8882c0ff12bd2557fb28543b4d35",
+          "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
           "blob": "c4010fae6f54c37d21db91e78c6144fe61d44f96",
@@ -3248,20 +3688,20 @@
           "at": "2026-11-16"
         },
         "docs/mcp/reload_credentials.md": {
-          "blob": "a25fcd9c40a28761e6da94bf2b467c2ceb34c800",
-          "at": "2026-11-22"
+          "blob": "11ae4f0acb6bb48027101d0b6ed8e7eadbcf551c",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_lifecycle_operation.md": {
-          "blob": "292c70f8d15e22403487f49d393503a1604fbefa",
-          "at": "2026-11-22"
+          "blob": "0ea94b9a78b68411da5750ee79881d87962fea83",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_mutation_query.md": {
-          "blob": "0e0e181c0eacd75174b290c161c3ccc957d50632",
-          "at": "2026-11-22"
+          "blob": "1dab7805df43dc1d15befa88d7fc3dff78528cc4",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "0c491bcdaa874feb708b0b00733b4f109220d7b2",
-          "at": "2026-11-22"
+          "blob": "96a66b12db7201544748dbc8bb77d1e7e579de0f",
+          "at": "2026-11-28"
         },
         "docs/mcp/server_info.md": {
           "blob": "dcef0bcae91b96582e4941428865c6ca9977d897",
@@ -3308,20 +3748,20 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "77fb52a39dee00e252fb9192dbfdb4e29b236b62",
-          "at": "2026-11-21"
+          "blob": "1f56eb95c8ddd15fe5df8c89530d795ff4a0ab67",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/exec.md": {
-          "blob": "4e5c6fd876dd4d9547e29a68e1dcc7ae97e99b54",
-          "at": "2026-11-21"
+          "blob": "1024d29533733b6209e1777d99b796ffb6c7d9de",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "5545d9b5fe7c81516f30cdf59e69cf47f9accd60",
-          "at": "2026-11-22"
+          "blob": "2765bd0d70cb615dec73d2e89f0dcb04b9f38af4",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "4e18299197298d5792dbf8a68d03345521031f62",
-          "at": "2026-11-22"
+          "blob": "f312afed822f1b68730036aa434bd6c39dea68da",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/registry.md": {
           "blob": "96c2337b07c43199e695ba3cf7a1342329afa7ae",
@@ -3332,32 +3772,36 @@
           "at": "2026-11-16"
         },
         "docs/command-line-usage/srv.md": {
-          "blob": "270649e2278cdd1210c06c9b013b1465ea76ca88",
-          "at": "2026-11-22"
+          "blob": "4caa4fd7a503e66e67fb10a73fb2ddc4bd14cba4",
+          "at": "2026-11-28"
         },
         "docs/developers/architecture.md": {
           "blob": "4a53d423f87020783623aef82f57a191ca284ffb",
           "at": "2026-11-21"
         },
         "docs/developers/developing-stackql-providers.md": {
-          "blob": "416fcb60d0810f51689db00fd4a90c803d32e46e",
-          "at": "2026-11-15"
+          "blob": "7affb15ce3ee290bbe55e9210780e08f2d66a998",
+          "at": "2026-11-28"
         },
         "docs/getting-started/claude-desktop.md": {
-          "blob": "aa7e513fbd3c514f50d98ae84ecf0c560a79a8ac",
-          "at": "2026-11-22"
+          "blob": "e316903de906926d3338dc980baabcc826593c54",
+          "at": "2026-11-28"
+        },
+        "docs/getting-started/native-iac.md": {
+          "blob": "ce359006be3ba99938a6ee50bbf58b28252ca809",
+          "at": "2026-11-28"
         },
         "docs/getting-started/otel-recipes.md": {
           "blob": "6b6a52a2c5964c9f20a9a4a14c4f6e65cf2d8623",
           "at": "2026-11-16"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "4e34a356e46b49dfb5ca64fa9fb87eb70106513f",
-          "at": "2026-11-21"
+          "blob": "e1b09dd703b94f327150bfc280652b7c01c5d71e",
+          "at": "2026-11-28"
         },
         "docs/getting-started/provider-sessions.md": {
-          "blob": "ef55122036570cd5705d2dad6490a365f728fbae",
-          "at": "2026-11-22"
+          "blob": "bff045f45ca34c83b05519cb18b565d7964f9a1f",
+          "at": "2026-11-28"
         },
         "docs/getting-started/resource-hierarchy.md": {
           "blob": "898cbed08cd2278afe4de466c20de106bcddc3a2",
@@ -3368,16 +3812,16 @@
           "at": "2026-11-15"
         },
         "docs/getting-started/templating.md": {
-          "blob": "495e82f48b506584b0d22b96bf7833879097e180",
-          "at": "2026-11-16"
+          "blob": "fe5fe4e7e6a53a5b8764b6db5485ccf3c6e152b0",
+          "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
           "blob": "02002a96dd67365a733032f1273d49fa5355e348",
           "at": "2026-11-21"
         },
         "docs/getting-started/using-stackql.md": {
-          "blob": "7576fcecd82fc6111173eeaa9e4a7547b52ab6f5",
-          "at": "2026-11-22"
+          "blob": "b84f28ea6b7514f537726bb7fc4de95e422091a3",
+          "at": "2026-11-28"
         },
         "docs/getting-started/variables.md": {
           "blob": "ac944650390c931bfde2c9ff7f45eefc6572c1f2",
@@ -3404,8 +3848,8 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/describe.md": {
-          "blob": "7a0a8ec5dcbaead8ef6075f0fab7dab4b32828a8",
-          "at": "2026-11-15"
+          "blob": "2a60229ab57642939d1a24b5be28327f4d0e056e",
+          "at": "2026-11-28"
         },
         "docs/language-spec/dropview.md": {
           "blob": "4cd9a90566262026bdc1697bfe8d515ec08393c1",
@@ -3467,6 +3911,14 @@
           "blob": "a31422de54323daf2315bfc7b5cf47419744dffb",
           "at": "2026-11-15"
         },
+        "docs/language-spec/functions/datetime/timediff.md": {
+          "blob": "81272dd779774485310d847caaeececeb20b6360",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/datetime/unixepoch.md": {
+          "blob": "b11eeb2a85843b3fe07404b8517e43accd62c131",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/general/coalesce.md": {
           "blob": "bc0b65b5e18cb7b20593d76f45a3c3a425deec4c",
           "at": "2026-11-15"
@@ -3480,20 +3932,36 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/functions/general/iif.md": {
-          "blob": "4a6728d574c9dd474d0c44d6426c05721f04efaf",
-          "at": "2026-11-16"
+          "blob": "c747633bc2584f0af805b0f073485549e6af4b38",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/general/nullif.md": {
           "blob": "a4198da5d20ea857210921e3045167aa7ce85b0a",
           "at": "2026-11-16"
+        },
+        "docs/language-spec/functions/general/typeof.md": {
+          "blob": "6e81da519d24d822f144997fa8af7d2d5fdaab4a",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/hash/md5.md": {
           "blob": "f81d50e18178fd434d56284c2cc3ee225579fbfb",
           "at": "2026-11-15"
         },
         "docs/language-spec/functions/json/aws_policy_equal.md": {
-          "blob": "70374649c4d8a364a5dc509edbed188745394bf2",
-          "at": "2026-11-21"
+          "blob": "62a5610fb2befd6988ccaaf5b6ae0e1c0321687a",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json-fn.md": {
+          "blob": "ac624ce46ba1a892e4d3196dfccb52f91ec2c8ee",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array.md": {
+          "blob": "b6017adfcb2b1d8b10a87c2fcf8bb0e544152bdb",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array_insert.md": {
+          "blob": "164105a48184dda29760aeabffeefdcb4bed3c8d",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_array_length.md": {
           "blob": "4a220bc95fa9992887bed4b5ca035b2b89d5ee40",
@@ -3504,8 +3972,8 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/json/json_equal.md": {
-          "blob": "ee29d65f27b443e4e68d172918fea3a093ed2ee8",
-          "at": "2026-11-16"
+          "blob": "17cc6016f347d3d53436c8de0f666889de1e7319",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_extract.md": {
           "blob": "ecd7f24bcb8931fbe6bc895b73b38785b1ae0535",
@@ -3531,6 +3999,14 @@
           "blob": "24b418e574a5ddef11d0ae2a4f148e0aebc41bd0",
           "at": "2026-11-22"
         },
+        "docs/language-spec/functions/json/json_pretty.md": {
+          "blob": "e8d5dabe8caba01ed4933ebf6a7d69843d3ea1e7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_quote.md": {
+          "blob": "e38d43ac12f88b7789377d021a1ee5aba9ac4598",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/json/json_remove.md": {
           "blob": "3db4f54eda053015a385410a5e8ae1386e2907d4",
           "at": "2026-11-16"
@@ -3547,13 +4023,21 @@
           "blob": "a07e8efa32b9fe892c94f68e06971950a5ea8eaa",
           "at": "2026-11-21"
         },
+        "docs/language-spec/functions/json/json_valid.md": {
+          "blob": "c9025b93d8aea982a9435f07f4369d3e1a362ebb",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/math/abs.md": {
           "blob": "fc4ab7cfbbfc867711ec202175560fcb9c1975de",
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/math/ceil.md": {
-          "blob": "14aecb1ebdebc7d6096a4ee9ebc681f83255f0e9",
-          "at": "2026-11-15"
+          "blob": "d94ddabad9d80fbe7ba5b06b337e1a9228e1ebe7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/math/exp.md": {
+          "blob": "371f34f78ba7d40439d8c1d12db8addab014c5c2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/math/floor.md": {
           "blob": "2a0a52fac0b3de8a5afc8cc538f8e01ea4120e46",
@@ -3695,9 +4179,25 @@
           "blob": "7c05386af8bea8191486b61d633fbbce1fd45ef4",
           "at": "2026-11-16"
         },
+        "docs/language-spec/functions/string/concat.md": {
+          "blob": "5a89f86200aa12eae7fbd1e0cb5b5760f0ad82c7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/concat_ws.md": {
+          "blob": "c7017539bc61f4011d0867860be7a6adb9ab5469",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/concatenation.md": {
           "blob": "137a2b78d42c9e49f8bccc86517c28791dcdceac",
           "at": "2026-11-22"
+        },
+        "docs/language-spec/functions/string/glob.md": {
+          "blob": "dae14411fbfafcd8c279e03f3810b32ed02357e6",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/hex.md": {
+          "blob": "a4c8a50b1c306c63a6a22b214c69a1e6457c74f4",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/instr.md": {
           "blob": "8889591cd73c1d0516b1cfafc2e8ad974fe594e4",
@@ -3715,6 +4215,18 @@
           "blob": "f4f72d460dde9445346ee7d38877c8f623f4504a",
           "at": "2026-11-15"
         },
+        "docs/language-spec/functions/string/octet_length.md": {
+          "blob": "cddd6b2f06d6b2dae6b72b3125e848e8062c025f",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/printf.md": {
+          "blob": "71b2ceefda5b4f79ca390a332fd64da3039794de",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/quote.md": {
+          "blob": "c81ebd8f20a6e43b593181c7c1c316c52270b1ea",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/replace.md": {
           "blob": "3368e7f28277a69502da561abb7bf2e562eed699",
           "at": "2026-11-16"
@@ -3722,6 +4234,10 @@
         "docs/language-spec/functions/string/rtrim.md": {
           "blob": "f2496e6948690e6cc01655c39fb0f1cc1ac41993",
           "at": "2026-11-15"
+        },
+        "docs/language-spec/functions/string/soundex.md": {
+          "blob": "aeb299e022e9c52867ce6f8e0685a9a76f5121dd",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/split_part.md": {
           "blob": "f6a52cd3b7bda879e799931a698413189abb2c3a",
@@ -3734,6 +4250,10 @@
         "docs/language-spec/functions/string/trim.md": {
           "blob": "192095bdcfee5a7e7e424ad615a4a807f41072c1",
           "at": "2026-11-15"
+        },
+        "docs/language-spec/functions/string/unicode.md": {
+          "blob": "fe39b2e31cd2ec7507090500ac927a02d69b1dd3",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/upper.md": {
           "blob": "bbb9cd8ab63d69890f2f93678ac00ead2d81e7e0",
@@ -3812,16 +4332,20 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/set.md": {
-          "blob": "04575a8904201950d9ed097ab31fab2dec4d88ba",
-          "at": "2026-11-22"
+          "blob": "d12c6f9f4cb5606362625bdb311e54b8f2e98fe2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/show.md": {
-          "blob": "cf94bca4a46fbd50e71a8aa31b846ca1405a561d",
-          "at": "2026-11-21"
+          "blob": "2074e5e31fce893a5e8f0ac98dd05a81e3fde82c",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/transactions.md": {
+          "blob": "8cbcf675549331b3df98ca32c98b165311e72019",
+          "at": "2026-11-28"
         },
         "docs/language-spec/unset.md": {
-          "blob": "e33f42cd8b46573245a66aaffd7027be49a7c710",
-          "at": "2026-11-21"
+          "blob": "47c04fe0bbdc73f2959c13977420e00a8ec774d2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/update.md": {
           "blob": "a429951139056100e16957e18980c57e7a972c5c",
@@ -3839,9 +4363,13 @@
           "blob": "7c65013c2512a8562db4c05e80d897103341d05b",
           "at": "2026-11-21"
         },
+        "docs/mcp/attach_policy_document.md": {
+          "blob": "7a9b1892d553e9595e6f5f5a420b246f1fd94b39",
+          "at": "2026-11-28"
+        },
         "docs/mcp/describe_method.md": {
-          "blob": "f208f5f9278e7f42bc2685214e888b4d37905813",
-          "at": "2026-11-22"
+          "blob": "60eb261e31943783ea3bff2c2d759171fe8febd7",
+          "at": "2026-11-28"
         },
         "docs/mcp/embedded/dotnet.md": {
           "blob": "8c25913b0533d69fe5ad2357a8755fc2d634de7b",
@@ -3872,8 +4400,8 @@
           "at": "2026-11-22"
         },
         "docs/mcp/index.md": {
-          "blob": "4af2a650443232d9040b7106d054a8aa94f5ecbd",
-          "at": "2026-11-15"
+          "blob": "fbbfeefce4cb8882c0ff12bd2557fb28543b4d35",
+          "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
           "blob": "c4010fae6f54c37d21db91e78c6144fe61d44f96",
@@ -3908,20 +4436,20 @@
           "at": "2026-11-15"
         },
         "docs/mcp/reload_credentials.md": {
-          "blob": "a25fcd9c40a28761e6da94bf2b467c2ceb34c800",
-          "at": "2026-11-22"
+          "blob": "11ae4f0acb6bb48027101d0b6ed8e7eadbcf551c",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_lifecycle_operation.md": {
-          "blob": "292c70f8d15e22403487f49d393503a1604fbefa",
-          "at": "2026-11-22"
+          "blob": "0ea94b9a78b68411da5750ee79881d87962fea83",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_mutation_query.md": {
-          "blob": "0e0e181c0eacd75174b290c161c3ccc957d50632",
-          "at": "2026-11-22"
+          "blob": "1dab7805df43dc1d15befa88d7fc3dff78528cc4",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "0c491bcdaa874feb708b0b00733b4f109220d7b2",
-          "at": "2026-11-22"
+          "blob": "96a66b12db7201544748dbc8bb77d1e7e579de0f",
+          "at": "2026-11-28"
         },
         "docs/mcp/server_info.md": {
           "blob": "dcef0bcae91b96582e4941428865c6ca9977d897",
@@ -3968,20 +4496,20 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "77fb52a39dee00e252fb9192dbfdb4e29b236b62",
-          "at": "2026-11-21"
+          "blob": "1f56eb95c8ddd15fe5df8c89530d795ff4a0ab67",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/exec.md": {
-          "blob": "4e5c6fd876dd4d9547e29a68e1dcc7ae97e99b54",
-          "at": "2026-11-21"
+          "blob": "1024d29533733b6209e1777d99b796ffb6c7d9de",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "5545d9b5fe7c81516f30cdf59e69cf47f9accd60",
-          "at": "2026-11-22"
+          "blob": "2765bd0d70cb615dec73d2e89f0dcb04b9f38af4",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "4e18299197298d5792dbf8a68d03345521031f62",
-          "at": "2026-11-22"
+          "blob": "f312afed822f1b68730036aa434bd6c39dea68da",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/registry.md": {
           "blob": "96c2337b07c43199e695ba3cf7a1342329afa7ae",
@@ -3992,32 +4520,36 @@
           "at": "2026-11-16"
         },
         "docs/command-line-usage/srv.md": {
-          "blob": "270649e2278cdd1210c06c9b013b1465ea76ca88",
-          "at": "2026-11-22"
+          "blob": "4caa4fd7a503e66e67fb10a73fb2ddc4bd14cba4",
+          "at": "2026-11-28"
         },
         "docs/developers/architecture.md": {
           "blob": "4a53d423f87020783623aef82f57a191ca284ffb",
           "at": "2026-11-21"
         },
         "docs/developers/developing-stackql-providers.md": {
-          "blob": "416fcb60d0810f51689db00fd4a90c803d32e46e",
-          "at": "2026-11-15"
+          "blob": "7affb15ce3ee290bbe55e9210780e08f2d66a998",
+          "at": "2026-11-28"
         },
         "docs/getting-started/claude-desktop.md": {
-          "blob": "aa7e513fbd3c514f50d98ae84ecf0c560a79a8ac",
-          "at": "2026-11-22"
+          "blob": "e316903de906926d3338dc980baabcc826593c54",
+          "at": "2026-11-28"
+        },
+        "docs/getting-started/native-iac.md": {
+          "blob": "ce359006be3ba99938a6ee50bbf58b28252ca809",
+          "at": "2026-11-28"
         },
         "docs/getting-started/otel-recipes.md": {
           "blob": "6b6a52a2c5964c9f20a9a4a14c4f6e65cf2d8623",
           "at": "2026-11-16"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "4e34a356e46b49dfb5ca64fa9fb87eb70106513f",
-          "at": "2026-11-21"
+          "blob": "e1b09dd703b94f327150bfc280652b7c01c5d71e",
+          "at": "2026-11-28"
         },
         "docs/getting-started/provider-sessions.md": {
-          "blob": "ef55122036570cd5705d2dad6490a365f728fbae",
-          "at": "2026-11-22"
+          "blob": "bff045f45ca34c83b05519cb18b565d7964f9a1f",
+          "at": "2026-11-28"
         },
         "docs/getting-started/resource-hierarchy.md": {
           "blob": "898cbed08cd2278afe4de466c20de106bcddc3a2",
@@ -4028,16 +4560,16 @@
           "at": "2026-11-15"
         },
         "docs/getting-started/templating.md": {
-          "blob": "495e82f48b506584b0d22b96bf7833879097e180",
-          "at": "2026-11-16"
+          "blob": "fe5fe4e7e6a53a5b8764b6db5485ccf3c6e152b0",
+          "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
           "blob": "02002a96dd67365a733032f1273d49fa5355e348",
           "at": "2026-11-21"
         },
         "docs/getting-started/using-stackql.md": {
-          "blob": "7576fcecd82fc6111173eeaa9e4a7547b52ab6f5",
-          "at": "2026-11-22"
+          "blob": "b84f28ea6b7514f537726bb7fc4de95e422091a3",
+          "at": "2026-11-28"
         },
         "docs/getting-started/variables.md": {
           "blob": "ac944650390c931bfde2c9ff7f45eefc6572c1f2",
@@ -4064,8 +4596,8 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/describe.md": {
-          "blob": "7a0a8ec5dcbaead8ef6075f0fab7dab4b32828a8",
-          "at": "2026-11-15"
+          "blob": "2a60229ab57642939d1a24b5be28327f4d0e056e",
+          "at": "2026-11-28"
         },
         "docs/language-spec/dropview.md": {
           "blob": "4cd9a90566262026bdc1697bfe8d515ec08393c1",
@@ -4127,6 +4659,14 @@
           "blob": "a31422de54323daf2315bfc7b5cf47419744dffb",
           "at": "2026-11-15"
         },
+        "docs/language-spec/functions/datetime/timediff.md": {
+          "blob": "81272dd779774485310d847caaeececeb20b6360",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/datetime/unixepoch.md": {
+          "blob": "b11eeb2a85843b3fe07404b8517e43accd62c131",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/general/coalesce.md": {
           "blob": "bc0b65b5e18cb7b20593d76f45a3c3a425deec4c",
           "at": "2026-11-15"
@@ -4140,20 +4680,36 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/functions/general/iif.md": {
-          "blob": "4a6728d574c9dd474d0c44d6426c05721f04efaf",
-          "at": "2026-11-16"
+          "blob": "c747633bc2584f0af805b0f073485549e6af4b38",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/general/nullif.md": {
           "blob": "a4198da5d20ea857210921e3045167aa7ce85b0a",
           "at": "2026-11-16"
+        },
+        "docs/language-spec/functions/general/typeof.md": {
+          "blob": "6e81da519d24d822f144997fa8af7d2d5fdaab4a",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/hash/md5.md": {
           "blob": "f81d50e18178fd434d56284c2cc3ee225579fbfb",
           "at": "2026-11-15"
         },
         "docs/language-spec/functions/json/aws_policy_equal.md": {
-          "blob": "70374649c4d8a364a5dc509edbed188745394bf2",
-          "at": "2026-11-21"
+          "blob": "62a5610fb2befd6988ccaaf5b6ae0e1c0321687a",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json-fn.md": {
+          "blob": "ac624ce46ba1a892e4d3196dfccb52f91ec2c8ee",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array.md": {
+          "blob": "b6017adfcb2b1d8b10a87c2fcf8bb0e544152bdb",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array_insert.md": {
+          "blob": "164105a48184dda29760aeabffeefdcb4bed3c8d",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_array_length.md": {
           "blob": "4a220bc95fa9992887bed4b5ca035b2b89d5ee40",
@@ -4164,8 +4720,8 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/json/json_equal.md": {
-          "blob": "ee29d65f27b443e4e68d172918fea3a093ed2ee8",
-          "at": "2026-11-16"
+          "blob": "17cc6016f347d3d53436c8de0f666889de1e7319",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_extract.md": {
           "blob": "ecd7f24bcb8931fbe6bc895b73b38785b1ae0535",
@@ -4191,6 +4747,14 @@
           "blob": "24b418e574a5ddef11d0ae2a4f148e0aebc41bd0",
           "at": "2026-11-22"
         },
+        "docs/language-spec/functions/json/json_pretty.md": {
+          "blob": "e8d5dabe8caba01ed4933ebf6a7d69843d3ea1e7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_quote.md": {
+          "blob": "e38d43ac12f88b7789377d021a1ee5aba9ac4598",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/json/json_remove.md": {
           "blob": "3db4f54eda053015a385410a5e8ae1386e2907d4",
           "at": "2026-11-16"
@@ -4207,13 +4771,21 @@
           "blob": "a07e8efa32b9fe892c94f68e06971950a5ea8eaa",
           "at": "2026-11-21"
         },
+        "docs/language-spec/functions/json/json_valid.md": {
+          "blob": "c9025b93d8aea982a9435f07f4369d3e1a362ebb",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/math/abs.md": {
           "blob": "fc4ab7cfbbfc867711ec202175560fcb9c1975de",
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/math/ceil.md": {
-          "blob": "14aecb1ebdebc7d6096a4ee9ebc681f83255f0e9",
-          "at": "2026-11-15"
+          "blob": "d94ddabad9d80fbe7ba5b06b337e1a9228e1ebe7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/math/exp.md": {
+          "blob": "371f34f78ba7d40439d8c1d12db8addab014c5c2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/math/floor.md": {
           "blob": "2a0a52fac0b3de8a5afc8cc538f8e01ea4120e46",
@@ -4355,9 +4927,25 @@
           "blob": "7c05386af8bea8191486b61d633fbbce1fd45ef4",
           "at": "2026-11-16"
         },
+        "docs/language-spec/functions/string/concat.md": {
+          "blob": "5a89f86200aa12eae7fbd1e0cb5b5760f0ad82c7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/concat_ws.md": {
+          "blob": "c7017539bc61f4011d0867860be7a6adb9ab5469",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/concatenation.md": {
           "blob": "137a2b78d42c9e49f8bccc86517c28791dcdceac",
           "at": "2026-11-22"
+        },
+        "docs/language-spec/functions/string/glob.md": {
+          "blob": "dae14411fbfafcd8c279e03f3810b32ed02357e6",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/hex.md": {
+          "blob": "a4c8a50b1c306c63a6a22b214c69a1e6457c74f4",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/instr.md": {
           "blob": "8889591cd73c1d0516b1cfafc2e8ad974fe594e4",
@@ -4375,6 +4963,18 @@
           "blob": "f4f72d460dde9445346ee7d38877c8f623f4504a",
           "at": "2026-11-15"
         },
+        "docs/language-spec/functions/string/octet_length.md": {
+          "blob": "cddd6b2f06d6b2dae6b72b3125e848e8062c025f",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/printf.md": {
+          "blob": "71b2ceefda5b4f79ca390a332fd64da3039794de",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/quote.md": {
+          "blob": "c81ebd8f20a6e43b593181c7c1c316c52270b1ea",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/replace.md": {
           "blob": "3368e7f28277a69502da561abb7bf2e562eed699",
           "at": "2026-11-16"
@@ -4382,6 +4982,10 @@
         "docs/language-spec/functions/string/rtrim.md": {
           "blob": "f2496e6948690e6cc01655c39fb0f1cc1ac41993",
           "at": "2026-11-15"
+        },
+        "docs/language-spec/functions/string/soundex.md": {
+          "blob": "aeb299e022e9c52867ce6f8e0685a9a76f5121dd",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/split_part.md": {
           "blob": "f6a52cd3b7bda879e799931a698413189abb2c3a",
@@ -4394,6 +4998,10 @@
         "docs/language-spec/functions/string/trim.md": {
           "blob": "192095bdcfee5a7e7e424ad615a4a807f41072c1",
           "at": "2026-11-15"
+        },
+        "docs/language-spec/functions/string/unicode.md": {
+          "blob": "fe39b2e31cd2ec7507090500ac927a02d69b1dd3",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/upper.md": {
           "blob": "bbb9cd8ab63d69890f2f93678ac00ead2d81e7e0",
@@ -4472,16 +5080,20 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/set.md": {
-          "blob": "04575a8904201950d9ed097ab31fab2dec4d88ba",
-          "at": "2026-11-22"
+          "blob": "d12c6f9f4cb5606362625bdb311e54b8f2e98fe2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/show.md": {
-          "blob": "cf94bca4a46fbd50e71a8aa31b846ca1405a561d",
-          "at": "2026-11-21"
+          "blob": "2074e5e31fce893a5e8f0ac98dd05a81e3fde82c",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/transactions.md": {
+          "blob": "8cbcf675549331b3df98ca32c98b165311e72019",
+          "at": "2026-11-28"
         },
         "docs/language-spec/unset.md": {
-          "blob": "e33f42cd8b46573245a66aaffd7027be49a7c710",
-          "at": "2026-11-21"
+          "blob": "47c04fe0bbdc73f2959c13977420e00a8ec774d2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/update.md": {
           "blob": "a429951139056100e16957e18980c57e7a972c5c",
@@ -4499,9 +5111,13 @@
           "blob": "7c65013c2512a8562db4c05e80d897103341d05b",
           "at": "2026-11-21"
         },
+        "docs/mcp/attach_policy_document.md": {
+          "blob": "7a9b1892d553e9595e6f5f5a420b246f1fd94b39",
+          "at": "2026-11-28"
+        },
         "docs/mcp/describe_method.md": {
-          "blob": "f208f5f9278e7f42bc2685214e888b4d37905813",
-          "at": "2026-11-22"
+          "blob": "60eb261e31943783ea3bff2c2d759171fe8febd7",
+          "at": "2026-11-28"
         },
         "docs/mcp/embedded/dotnet.md": {
           "blob": "8c25913b0533d69fe5ad2357a8755fc2d634de7b",
@@ -4532,8 +5148,8 @@
           "at": "2026-11-22"
         },
         "docs/mcp/index.md": {
-          "blob": "4af2a650443232d9040b7106d054a8aa94f5ecbd",
-          "at": "2026-11-15"
+          "blob": "fbbfeefce4cb8882c0ff12bd2557fb28543b4d35",
+          "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
           "blob": "c4010fae6f54c37d21db91e78c6144fe61d44f96",
@@ -4568,20 +5184,20 @@
           "at": "2026-11-15"
         },
         "docs/mcp/reload_credentials.md": {
-          "blob": "a25fcd9c40a28761e6da94bf2b467c2ceb34c800",
-          "at": "2026-11-22"
+          "blob": "11ae4f0acb6bb48027101d0b6ed8e7eadbcf551c",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_lifecycle_operation.md": {
-          "blob": "292c70f8d15e22403487f49d393503a1604fbefa",
-          "at": "2026-11-22"
+          "blob": "0ea94b9a78b68411da5750ee79881d87962fea83",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_mutation_query.md": {
-          "blob": "0e0e181c0eacd75174b290c161c3ccc957d50632",
-          "at": "2026-11-22"
+          "blob": "1dab7805df43dc1d15befa88d7fc3dff78528cc4",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "0c491bcdaa874feb708b0b00733b4f109220d7b2",
-          "at": "2026-11-22"
+          "blob": "96a66b12db7201544748dbc8bb77d1e7e579de0f",
+          "at": "2026-11-28"
         },
         "docs/mcp/server_info.md": {
           "blob": "dcef0bcae91b96582e4941428865c6ca9977d897",
@@ -4628,20 +5244,20 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "77fb52a39dee00e252fb9192dbfdb4e29b236b62",
-          "at": "2026-11-21"
+          "blob": "1f56eb95c8ddd15fe5df8c89530d795ff4a0ab67",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/exec.md": {
-          "blob": "4e5c6fd876dd4d9547e29a68e1dcc7ae97e99b54",
-          "at": "2026-11-21"
+          "blob": "1024d29533733b6209e1777d99b796ffb6c7d9de",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "5545d9b5fe7c81516f30cdf59e69cf47f9accd60",
-          "at": "2026-11-22"
+          "blob": "2765bd0d70cb615dec73d2e89f0dcb04b9f38af4",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "4e18299197298d5792dbf8a68d03345521031f62",
-          "at": "2026-11-22"
+          "blob": "f312afed822f1b68730036aa434bd6c39dea68da",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/registry.md": {
           "blob": "96c2337b07c43199e695ba3cf7a1342329afa7ae",
@@ -4652,32 +5268,36 @@
           "at": "2026-11-16"
         },
         "docs/command-line-usage/srv.md": {
-          "blob": "270649e2278cdd1210c06c9b013b1465ea76ca88",
-          "at": "2026-11-22"
+          "blob": "4caa4fd7a503e66e67fb10a73fb2ddc4bd14cba4",
+          "at": "2026-11-28"
         },
         "docs/developers/architecture.md": {
           "blob": "4a53d423f87020783623aef82f57a191ca284ffb",
           "at": "2026-11-21"
         },
         "docs/developers/developing-stackql-providers.md": {
-          "blob": "416fcb60d0810f51689db00fd4a90c803d32e46e",
-          "at": "2026-11-15"
+          "blob": "7affb15ce3ee290bbe55e9210780e08f2d66a998",
+          "at": "2026-11-28"
         },
         "docs/getting-started/claude-desktop.md": {
-          "blob": "aa7e513fbd3c514f50d98ae84ecf0c560a79a8ac",
-          "at": "2026-11-22"
+          "blob": "e316903de906926d3338dc980baabcc826593c54",
+          "at": "2026-11-28"
+        },
+        "docs/getting-started/native-iac.md": {
+          "blob": "ce359006be3ba99938a6ee50bbf58b28252ca809",
+          "at": "2026-11-28"
         },
         "docs/getting-started/otel-recipes.md": {
           "blob": "6b6a52a2c5964c9f20a9a4a14c4f6e65cf2d8623",
           "at": "2026-11-16"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "4e34a356e46b49dfb5ca64fa9fb87eb70106513f",
-          "at": "2026-11-21"
+          "blob": "e1b09dd703b94f327150bfc280652b7c01c5d71e",
+          "at": "2026-11-28"
         },
         "docs/getting-started/provider-sessions.md": {
-          "blob": "ef55122036570cd5705d2dad6490a365f728fbae",
-          "at": "2026-11-22"
+          "blob": "bff045f45ca34c83b05519cb18b565d7964f9a1f",
+          "at": "2026-11-28"
         },
         "docs/getting-started/resource-hierarchy.md": {
           "blob": "898cbed08cd2278afe4de466c20de106bcddc3a2",
@@ -4688,16 +5308,16 @@
           "at": "2026-11-15"
         },
         "docs/getting-started/templating.md": {
-          "blob": "495e82f48b506584b0d22b96bf7833879097e180",
-          "at": "2026-11-16"
+          "blob": "fe5fe4e7e6a53a5b8764b6db5485ccf3c6e152b0",
+          "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
           "blob": "02002a96dd67365a733032f1273d49fa5355e348",
           "at": "2026-11-21"
         },
         "docs/getting-started/using-stackql.md": {
-          "blob": "7576fcecd82fc6111173eeaa9e4a7547b52ab6f5",
-          "at": "2026-11-22"
+          "blob": "b84f28ea6b7514f537726bb7fc4de95e422091a3",
+          "at": "2026-11-28"
         },
         "docs/getting-started/variables.md": {
           "blob": "ac944650390c931bfde2c9ff7f45eefc6572c1f2",
@@ -4724,8 +5344,8 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/describe.md": {
-          "blob": "7a0a8ec5dcbaead8ef6075f0fab7dab4b32828a8",
-          "at": "2026-11-15"
+          "blob": "2a60229ab57642939d1a24b5be28327f4d0e056e",
+          "at": "2026-11-28"
         },
         "docs/language-spec/dropview.md": {
           "blob": "4cd9a90566262026bdc1697bfe8d515ec08393c1",
@@ -4787,6 +5407,14 @@
           "blob": "a31422de54323daf2315bfc7b5cf47419744dffb",
           "at": "2026-11-15"
         },
+        "docs/language-spec/functions/datetime/timediff.md": {
+          "blob": "81272dd779774485310d847caaeececeb20b6360",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/datetime/unixepoch.md": {
+          "blob": "b11eeb2a85843b3fe07404b8517e43accd62c131",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/general/coalesce.md": {
           "blob": "bc0b65b5e18cb7b20593d76f45a3c3a425deec4c",
           "at": "2026-11-15"
@@ -4800,20 +5428,36 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/functions/general/iif.md": {
-          "blob": "4a6728d574c9dd474d0c44d6426c05721f04efaf",
-          "at": "2026-11-16"
+          "blob": "c747633bc2584f0af805b0f073485549e6af4b38",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/general/nullif.md": {
           "blob": "a4198da5d20ea857210921e3045167aa7ce85b0a",
           "at": "2026-11-16"
+        },
+        "docs/language-spec/functions/general/typeof.md": {
+          "blob": "6e81da519d24d822f144997fa8af7d2d5fdaab4a",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/hash/md5.md": {
           "blob": "f81d50e18178fd434d56284c2cc3ee225579fbfb",
           "at": "2026-11-15"
         },
         "docs/language-spec/functions/json/aws_policy_equal.md": {
-          "blob": "70374649c4d8a364a5dc509edbed188745394bf2",
-          "at": "2026-11-21"
+          "blob": "62a5610fb2befd6988ccaaf5b6ae0e1c0321687a",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json-fn.md": {
+          "blob": "ac624ce46ba1a892e4d3196dfccb52f91ec2c8ee",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array.md": {
+          "blob": "b6017adfcb2b1d8b10a87c2fcf8bb0e544152bdb",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array_insert.md": {
+          "blob": "164105a48184dda29760aeabffeefdcb4bed3c8d",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_array_length.md": {
           "blob": "4a220bc95fa9992887bed4b5ca035b2b89d5ee40",
@@ -4824,8 +5468,8 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/json/json_equal.md": {
-          "blob": "ee29d65f27b443e4e68d172918fea3a093ed2ee8",
-          "at": "2026-11-16"
+          "blob": "17cc6016f347d3d53436c8de0f666889de1e7319",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_extract.md": {
           "blob": "ecd7f24bcb8931fbe6bc895b73b38785b1ae0535",
@@ -4851,6 +5495,14 @@
           "blob": "24b418e574a5ddef11d0ae2a4f148e0aebc41bd0",
           "at": "2026-11-22"
         },
+        "docs/language-spec/functions/json/json_pretty.md": {
+          "blob": "e8d5dabe8caba01ed4933ebf6a7d69843d3ea1e7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_quote.md": {
+          "blob": "e38d43ac12f88b7789377d021a1ee5aba9ac4598",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/json/json_remove.md": {
           "blob": "3db4f54eda053015a385410a5e8ae1386e2907d4",
           "at": "2026-11-16"
@@ -4867,13 +5519,21 @@
           "blob": "a07e8efa32b9fe892c94f68e06971950a5ea8eaa",
           "at": "2026-11-21"
         },
+        "docs/language-spec/functions/json/json_valid.md": {
+          "blob": "c9025b93d8aea982a9435f07f4369d3e1a362ebb",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/math/abs.md": {
           "blob": "fc4ab7cfbbfc867711ec202175560fcb9c1975de",
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/math/ceil.md": {
-          "blob": "14aecb1ebdebc7d6096a4ee9ebc681f83255f0e9",
-          "at": "2026-11-15"
+          "blob": "d94ddabad9d80fbe7ba5b06b337e1a9228e1ebe7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/math/exp.md": {
+          "blob": "371f34f78ba7d40439d8c1d12db8addab014c5c2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/math/floor.md": {
           "blob": "2a0a52fac0b3de8a5afc8cc538f8e01ea4120e46",
@@ -5015,9 +5675,25 @@
           "blob": "7c05386af8bea8191486b61d633fbbce1fd45ef4",
           "at": "2026-11-16"
         },
+        "docs/language-spec/functions/string/concat.md": {
+          "blob": "5a89f86200aa12eae7fbd1e0cb5b5760f0ad82c7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/concat_ws.md": {
+          "blob": "c7017539bc61f4011d0867860be7a6adb9ab5469",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/concatenation.md": {
           "blob": "137a2b78d42c9e49f8bccc86517c28791dcdceac",
           "at": "2026-11-22"
+        },
+        "docs/language-spec/functions/string/glob.md": {
+          "blob": "dae14411fbfafcd8c279e03f3810b32ed02357e6",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/hex.md": {
+          "blob": "a4c8a50b1c306c63a6a22b214c69a1e6457c74f4",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/instr.md": {
           "blob": "8889591cd73c1d0516b1cfafc2e8ad974fe594e4",
@@ -5035,6 +5711,18 @@
           "blob": "f4f72d460dde9445346ee7d38877c8f623f4504a",
           "at": "2026-11-15"
         },
+        "docs/language-spec/functions/string/octet_length.md": {
+          "blob": "cddd6b2f06d6b2dae6b72b3125e848e8062c025f",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/printf.md": {
+          "blob": "71b2ceefda5b4f79ca390a332fd64da3039794de",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/quote.md": {
+          "blob": "c81ebd8f20a6e43b593181c7c1c316c52270b1ea",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/replace.md": {
           "blob": "3368e7f28277a69502da561abb7bf2e562eed699",
           "at": "2026-11-16"
@@ -5042,6 +5730,10 @@
         "docs/language-spec/functions/string/rtrim.md": {
           "blob": "f2496e6948690e6cc01655c39fb0f1cc1ac41993",
           "at": "2026-11-15"
+        },
+        "docs/language-spec/functions/string/soundex.md": {
+          "blob": "aeb299e022e9c52867ce6f8e0685a9a76f5121dd",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/split_part.md": {
           "blob": "f6a52cd3b7bda879e799931a698413189abb2c3a",
@@ -5054,6 +5746,10 @@
         "docs/language-spec/functions/string/trim.md": {
           "blob": "192095bdcfee5a7e7e424ad615a4a807f41072c1",
           "at": "2026-11-15"
+        },
+        "docs/language-spec/functions/string/unicode.md": {
+          "blob": "fe39b2e31cd2ec7507090500ac927a02d69b1dd3",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/upper.md": {
           "blob": "bbb9cd8ab63d69890f2f93678ac00ead2d81e7e0",
@@ -5132,16 +5828,20 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/set.md": {
-          "blob": "04575a8904201950d9ed097ab31fab2dec4d88ba",
-          "at": "2026-11-22"
+          "blob": "d12c6f9f4cb5606362625bdb311e54b8f2e98fe2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/show.md": {
-          "blob": "cf94bca4a46fbd50e71a8aa31b846ca1405a561d",
-          "at": "2026-11-21"
+          "blob": "2074e5e31fce893a5e8f0ac98dd05a81e3fde82c",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/transactions.md": {
+          "blob": "8cbcf675549331b3df98ca32c98b165311e72019",
+          "at": "2026-11-28"
         },
         "docs/language-spec/unset.md": {
-          "blob": "e33f42cd8b46573245a66aaffd7027be49a7c710",
-          "at": "2026-11-21"
+          "blob": "47c04fe0bbdc73f2959c13977420e00a8ec774d2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/update.md": {
           "blob": "a429951139056100e16957e18980c57e7a972c5c",
@@ -5159,9 +5859,13 @@
           "blob": "7c65013c2512a8562db4c05e80d897103341d05b",
           "at": "2026-11-21"
         },
+        "docs/mcp/attach_policy_document.md": {
+          "blob": "7a9b1892d553e9595e6f5f5a420b246f1fd94b39",
+          "at": "2026-11-28"
+        },
         "docs/mcp/describe_method.md": {
-          "blob": "f208f5f9278e7f42bc2685214e888b4d37905813",
-          "at": "2026-11-22"
+          "blob": "60eb261e31943783ea3bff2c2d759171fe8febd7",
+          "at": "2026-11-28"
         },
         "docs/mcp/embedded/dotnet.md": {
           "blob": "8c25913b0533d69fe5ad2357a8755fc2d634de7b",
@@ -5192,8 +5896,8 @@
           "at": "2026-11-22"
         },
         "docs/mcp/index.md": {
-          "blob": "4af2a650443232d9040b7106d054a8aa94f5ecbd",
-          "at": "2026-11-15"
+          "blob": "fbbfeefce4cb8882c0ff12bd2557fb28543b4d35",
+          "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
           "blob": "c4010fae6f54c37d21db91e78c6144fe61d44f96",
@@ -5228,20 +5932,20 @@
           "at": "2026-11-15"
         },
         "docs/mcp/reload_credentials.md": {
-          "blob": "a25fcd9c40a28761e6da94bf2b467c2ceb34c800",
-          "at": "2026-11-22"
+          "blob": "11ae4f0acb6bb48027101d0b6ed8e7eadbcf551c",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_lifecycle_operation.md": {
-          "blob": "292c70f8d15e22403487f49d393503a1604fbefa",
-          "at": "2026-11-22"
+          "blob": "0ea94b9a78b68411da5750ee79881d87962fea83",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_mutation_query.md": {
-          "blob": "0e0e181c0eacd75174b290c161c3ccc957d50632",
-          "at": "2026-11-22"
+          "blob": "1dab7805df43dc1d15befa88d7fc3dff78528cc4",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "0c491bcdaa874feb708b0b00733b4f109220d7b2",
-          "at": "2026-11-22"
+          "blob": "96a66b12db7201544748dbc8bb77d1e7e579de0f",
+          "at": "2026-11-28"
         },
         "docs/mcp/server_info.md": {
           "blob": "dcef0bcae91b96582e4941428865c6ca9977d897",
@@ -5292,8 +5996,8 @@
           "at": "2026-11-22"
         },
         "ai-content/architecture/stackql-mcp-architecture.md": {
-          "blob": "53a7ea6f51fbfb3b4a4826c9d275bd4bd7e04644",
-          "at": "2026-11-22"
+          "blob": "644725f9e6ca1c4fa816fb328173cf09ef1f861a",
+          "at": "2026-11-28"
         },
         "ai-content/canonical-definitions/control-plane-vs-data-plane.md": {
           "blob": "34fcfe258d6c04ce9d40d3f3e1859a9b5a9af624",
@@ -5340,8 +6044,8 @@
           "at": "2026-11-22"
         },
         "ai-content/comparisons/stackql-vs-terraform.md": {
-          "blob": "8c09f0a435148e5a971fc25dabff43cb95cc6fd3",
-          "at": "2026-11-22"
+          "blob": "9190754003460423e47b3f4d0487a4d3a14b2a4f",
+          "at": "2026-11-28"
         },
         "ai-content/concepts/index.md": {
           "blob": "6079c25362428a84d137073ce168b5df441ed28d",
@@ -5364,8 +6068,8 @@
           "at": "2026-11-22"
         },
         "ai-content/how-tos/authenticate-stackql-to-aws.md": {
-          "blob": "842828687bbf80809fa2995aba3a110684314ac1",
-          "at": "2026-11-22"
+          "blob": "39b6d8c143104e4e704a84f6ce47662c8b594205",
+          "at": "2026-11-28"
         },
         "ai-content/how-tos/authenticate-stackql-to-azure.md": {
           "blob": "45e1a9f1226ba90af084a45745fec7cfe8ad2909",
@@ -5464,20 +6168,20 @@
           "at": "2026-11-22"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "77fb52a39dee00e252fb9192dbfdb4e29b236b62",
-          "at": "2026-11-22"
+          "blob": "1f56eb95c8ddd15fe5df8c89530d795ff4a0ab67",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/exec.md": {
-          "blob": "4e5c6fd876dd4d9547e29a68e1dcc7ae97e99b54",
-          "at": "2026-11-22"
+          "blob": "1024d29533733b6209e1777d99b796ffb6c7d9de",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "5545d9b5fe7c81516f30cdf59e69cf47f9accd60",
-          "at": "2026-11-22"
+          "blob": "2765bd0d70cb615dec73d2e89f0dcb04b9f38af4",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "4e18299197298d5792dbf8a68d03345521031f62",
-          "at": "2026-11-22"
+          "blob": "f312afed822f1b68730036aa434bd6c39dea68da",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/registry.md": {
           "blob": "96c2337b07c43199e695ba3cf7a1342329afa7ae",
@@ -5488,32 +6192,36 @@
           "at": "2026-11-22"
         },
         "docs/command-line-usage/srv.md": {
-          "blob": "270649e2278cdd1210c06c9b013b1465ea76ca88",
-          "at": "2026-11-22"
+          "blob": "4caa4fd7a503e66e67fb10a73fb2ddc4bd14cba4",
+          "at": "2026-11-28"
         },
         "docs/developers/architecture.md": {
           "blob": "4a53d423f87020783623aef82f57a191ca284ffb",
           "at": "2026-11-22"
         },
         "docs/developers/developing-stackql-providers.md": {
-          "blob": "416fcb60d0810f51689db00fd4a90c803d32e46e",
-          "at": "2026-11-22"
+          "blob": "7affb15ce3ee290bbe55e9210780e08f2d66a998",
+          "at": "2026-11-28"
         },
         "docs/getting-started/claude-desktop.md": {
-          "blob": "aa7e513fbd3c514f50d98ae84ecf0c560a79a8ac",
-          "at": "2026-11-22"
+          "blob": "e316903de906926d3338dc980baabcc826593c54",
+          "at": "2026-11-28"
+        },
+        "docs/getting-started/native-iac.md": {
+          "blob": "ce359006be3ba99938a6ee50bbf58b28252ca809",
+          "at": "2026-11-28"
         },
         "docs/getting-started/otel-recipes.md": {
           "blob": "6b6a52a2c5964c9f20a9a4a14c4f6e65cf2d8623",
           "at": "2026-11-22"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "4e34a356e46b49dfb5ca64fa9fb87eb70106513f",
-          "at": "2026-11-22"
+          "blob": "e1b09dd703b94f327150bfc280652b7c01c5d71e",
+          "at": "2026-11-28"
         },
         "docs/getting-started/provider-sessions.md": {
-          "blob": "ef55122036570cd5705d2dad6490a365f728fbae",
-          "at": "2026-11-22"
+          "blob": "bff045f45ca34c83b05519cb18b565d7964f9a1f",
+          "at": "2026-11-28"
         },
         "docs/getting-started/resource-hierarchy.md": {
           "blob": "898cbed08cd2278afe4de466c20de106bcddc3a2",
@@ -5524,16 +6232,16 @@
           "at": "2026-11-22"
         },
         "docs/getting-started/templating.md": {
-          "blob": "495e82f48b506584b0d22b96bf7833879097e180",
-          "at": "2026-11-22"
+          "blob": "fe5fe4e7e6a53a5b8764b6db5485ccf3c6e152b0",
+          "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
           "blob": "02002a96dd67365a733032f1273d49fa5355e348",
           "at": "2026-11-22"
         },
         "docs/getting-started/using-stackql.md": {
-          "blob": "7576fcecd82fc6111173eeaa9e4a7547b52ab6f5",
-          "at": "2026-11-22"
+          "blob": "b84f28ea6b7514f537726bb7fc4de95e422091a3",
+          "at": "2026-11-28"
         },
         "docs/getting-started/variables.md": {
           "blob": "ac944650390c931bfde2c9ff7f45eefc6572c1f2",
@@ -5560,8 +6268,8 @@
           "at": "2026-11-22"
         },
         "docs/language-spec/describe.md": {
-          "blob": "7a0a8ec5dcbaead8ef6075f0fab7dab4b32828a8",
-          "at": "2026-11-22"
+          "blob": "2a60229ab57642939d1a24b5be28327f4d0e056e",
+          "at": "2026-11-28"
         },
         "docs/language-spec/dropview.md": {
           "blob": "4cd9a90566262026bdc1697bfe8d515ec08393c1",
@@ -5623,6 +6331,14 @@
           "blob": "a31422de54323daf2315bfc7b5cf47419744dffb",
           "at": "2026-11-22"
         },
+        "docs/language-spec/functions/datetime/timediff.md": {
+          "blob": "81272dd779774485310d847caaeececeb20b6360",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/datetime/unixepoch.md": {
+          "blob": "b11eeb2a85843b3fe07404b8517e43accd62c131",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/general/coalesce.md": {
           "blob": "bc0b65b5e18cb7b20593d76f45a3c3a425deec4c",
           "at": "2026-11-22"
@@ -5636,20 +6352,36 @@
           "at": "2026-11-22"
         },
         "docs/language-spec/functions/general/iif.md": {
-          "blob": "4a6728d574c9dd474d0c44d6426c05721f04efaf",
-          "at": "2026-11-22"
+          "blob": "c747633bc2584f0af805b0f073485549e6af4b38",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/general/nullif.md": {
           "blob": "a4198da5d20ea857210921e3045167aa7ce85b0a",
           "at": "2026-11-22"
+        },
+        "docs/language-spec/functions/general/typeof.md": {
+          "blob": "6e81da519d24d822f144997fa8af7d2d5fdaab4a",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/hash/md5.md": {
           "blob": "f81d50e18178fd434d56284c2cc3ee225579fbfb",
           "at": "2026-11-22"
         },
         "docs/language-spec/functions/json/aws_policy_equal.md": {
-          "blob": "70374649c4d8a364a5dc509edbed188745394bf2",
-          "at": "2026-11-22"
+          "blob": "62a5610fb2befd6988ccaaf5b6ae0e1c0321687a",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json-fn.md": {
+          "blob": "ac624ce46ba1a892e4d3196dfccb52f91ec2c8ee",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array.md": {
+          "blob": "b6017adfcb2b1d8b10a87c2fcf8bb0e544152bdb",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array_insert.md": {
+          "blob": "164105a48184dda29760aeabffeefdcb4bed3c8d",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_array_length.md": {
           "blob": "4a220bc95fa9992887bed4b5ca035b2b89d5ee40",
@@ -5660,8 +6392,8 @@
           "at": "2026-11-22"
         },
         "docs/language-spec/functions/json/json_equal.md": {
-          "blob": "ee29d65f27b443e4e68d172918fea3a093ed2ee8",
-          "at": "2026-11-22"
+          "blob": "17cc6016f347d3d53436c8de0f666889de1e7319",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_extract.md": {
           "blob": "ecd7f24bcb8931fbe6bc895b73b38785b1ae0535",
@@ -5687,6 +6419,14 @@
           "blob": "24b418e574a5ddef11d0ae2a4f148e0aebc41bd0",
           "at": "2026-11-22"
         },
+        "docs/language-spec/functions/json/json_pretty.md": {
+          "blob": "e8d5dabe8caba01ed4933ebf6a7d69843d3ea1e7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_quote.md": {
+          "blob": "e38d43ac12f88b7789377d021a1ee5aba9ac4598",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/json/json_remove.md": {
           "blob": "3db4f54eda053015a385410a5e8ae1386e2907d4",
           "at": "2026-11-22"
@@ -5703,13 +6443,21 @@
           "blob": "a07e8efa32b9fe892c94f68e06971950a5ea8eaa",
           "at": "2026-11-22"
         },
+        "docs/language-spec/functions/json/json_valid.md": {
+          "blob": "c9025b93d8aea982a9435f07f4369d3e1a362ebb",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/math/abs.md": {
           "blob": "fc4ab7cfbbfc867711ec202175560fcb9c1975de",
           "at": "2026-11-22"
         },
         "docs/language-spec/functions/math/ceil.md": {
-          "blob": "14aecb1ebdebc7d6096a4ee9ebc681f83255f0e9",
-          "at": "2026-11-22"
+          "blob": "d94ddabad9d80fbe7ba5b06b337e1a9228e1ebe7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/math/exp.md": {
+          "blob": "371f34f78ba7d40439d8c1d12db8addab014c5c2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/math/floor.md": {
           "blob": "2a0a52fac0b3de8a5afc8cc538f8e01ea4120e46",
@@ -5851,9 +6599,25 @@
           "blob": "7c05386af8bea8191486b61d633fbbce1fd45ef4",
           "at": "2026-11-22"
         },
+        "docs/language-spec/functions/string/concat.md": {
+          "blob": "5a89f86200aa12eae7fbd1e0cb5b5760f0ad82c7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/concat_ws.md": {
+          "blob": "c7017539bc61f4011d0867860be7a6adb9ab5469",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/concatenation.md": {
           "blob": "137a2b78d42c9e49f8bccc86517c28791dcdceac",
           "at": "2026-11-22"
+        },
+        "docs/language-spec/functions/string/glob.md": {
+          "blob": "dae14411fbfafcd8c279e03f3810b32ed02357e6",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/hex.md": {
+          "blob": "a4c8a50b1c306c63a6a22b214c69a1e6457c74f4",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/instr.md": {
           "blob": "8889591cd73c1d0516b1cfafc2e8ad974fe594e4",
@@ -5871,6 +6635,18 @@
           "blob": "f4f72d460dde9445346ee7d38877c8f623f4504a",
           "at": "2026-11-22"
         },
+        "docs/language-spec/functions/string/octet_length.md": {
+          "blob": "cddd6b2f06d6b2dae6b72b3125e848e8062c025f",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/printf.md": {
+          "blob": "71b2ceefda5b4f79ca390a332fd64da3039794de",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/quote.md": {
+          "blob": "c81ebd8f20a6e43b593181c7c1c316c52270b1ea",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/replace.md": {
           "blob": "3368e7f28277a69502da561abb7bf2e562eed699",
           "at": "2026-11-22"
@@ -5878,6 +6654,10 @@
         "docs/language-spec/functions/string/rtrim.md": {
           "blob": "f2496e6948690e6cc01655c39fb0f1cc1ac41993",
           "at": "2026-11-22"
+        },
+        "docs/language-spec/functions/string/soundex.md": {
+          "blob": "aeb299e022e9c52867ce6f8e0685a9a76f5121dd",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/split_part.md": {
           "blob": "f6a52cd3b7bda879e799931a698413189abb2c3a",
@@ -5890,6 +6670,10 @@
         "docs/language-spec/functions/string/trim.md": {
           "blob": "192095bdcfee5a7e7e424ad615a4a807f41072c1",
           "at": "2026-11-22"
+        },
+        "docs/language-spec/functions/string/unicode.md": {
+          "blob": "fe39b2e31cd2ec7507090500ac927a02d69b1dd3",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/upper.md": {
           "blob": "bbb9cd8ab63d69890f2f93678ac00ead2d81e7e0",
@@ -5968,16 +6752,20 @@
           "at": "2026-11-22"
         },
         "docs/language-spec/set.md": {
-          "blob": "04575a8904201950d9ed097ab31fab2dec4d88ba",
-          "at": "2026-11-22"
+          "blob": "d12c6f9f4cb5606362625bdb311e54b8f2e98fe2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/show.md": {
-          "blob": "cf94bca4a46fbd50e71a8aa31b846ca1405a561d",
-          "at": "2026-11-22"
+          "blob": "2074e5e31fce893a5e8f0ac98dd05a81e3fde82c",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/transactions.md": {
+          "blob": "8cbcf675549331b3df98ca32c98b165311e72019",
+          "at": "2026-11-28"
         },
         "docs/language-spec/unset.md": {
-          "blob": "e33f42cd8b46573245a66aaffd7027be49a7c710",
-          "at": "2026-11-22"
+          "blob": "47c04fe0bbdc73f2959c13977420e00a8ec774d2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/update.md": {
           "blob": "a429951139056100e16957e18980c57e7a972c5c",
@@ -5995,9 +6783,13 @@
           "blob": "7c65013c2512a8562db4c05e80d897103341d05b",
           "at": "2026-11-22"
         },
+        "docs/mcp/attach_policy_document.md": {
+          "blob": "7a9b1892d553e9595e6f5f5a420b246f1fd94b39",
+          "at": "2026-11-28"
+        },
         "docs/mcp/describe_method.md": {
-          "blob": "f208f5f9278e7f42bc2685214e888b4d37905813",
-          "at": "2026-11-22"
+          "blob": "60eb261e31943783ea3bff2c2d759171fe8febd7",
+          "at": "2026-11-28"
         },
         "docs/mcp/embedded/dotnet.md": {
           "blob": "8c25913b0533d69fe5ad2357a8755fc2d634de7b",
@@ -6028,8 +6820,8 @@
           "at": "2026-11-22"
         },
         "docs/mcp/index.md": {
-          "blob": "4af2a650443232d9040b7106d054a8aa94f5ecbd",
-          "at": "2026-11-22"
+          "blob": "fbbfeefce4cb8882c0ff12bd2557fb28543b4d35",
+          "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
           "blob": "c4010fae6f54c37d21db91e78c6144fe61d44f96",
@@ -6064,20 +6856,20 @@
           "at": "2026-11-22"
         },
         "docs/mcp/reload_credentials.md": {
-          "blob": "a25fcd9c40a28761e6da94bf2b467c2ceb34c800",
-          "at": "2026-11-22"
+          "blob": "11ae4f0acb6bb48027101d0b6ed8e7eadbcf551c",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_lifecycle_operation.md": {
-          "blob": "292c70f8d15e22403487f49d393503a1604fbefa",
-          "at": "2026-11-22"
+          "blob": "0ea94b9a78b68411da5750ee79881d87962fea83",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_mutation_query.md": {
-          "blob": "0e0e181c0eacd75174b290c161c3ccc957d50632",
-          "at": "2026-11-22"
+          "blob": "1dab7805df43dc1d15befa88d7fc3dff78528cc4",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "0c491bcdaa874feb708b0b00733b4f109220d7b2",
-          "at": "2026-11-22"
+          "blob": "96a66b12db7201544748dbc8bb77d1e7e579de0f",
+          "at": "2026-11-28"
         },
         "docs/mcp/server_info.md": {
           "blob": "dcef0bcae91b96582e4941428865c6ca9977d897",
@@ -6124,20 +6916,20 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "77fb52a39dee00e252fb9192dbfdb4e29b236b62",
-          "at": "2026-11-21"
+          "blob": "1f56eb95c8ddd15fe5df8c89530d795ff4a0ab67",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/exec.md": {
-          "blob": "4e5c6fd876dd4d9547e29a68e1dcc7ae97e99b54",
-          "at": "2026-11-21"
+          "blob": "1024d29533733b6209e1777d99b796ffb6c7d9de",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "5545d9b5fe7c81516f30cdf59e69cf47f9accd60",
-          "at": "2026-11-22"
+          "blob": "2765bd0d70cb615dec73d2e89f0dcb04b9f38af4",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "4e18299197298d5792dbf8a68d03345521031f62",
-          "at": "2026-11-22"
+          "blob": "f312afed822f1b68730036aa434bd6c39dea68da",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/registry.md": {
           "blob": "96c2337b07c43199e695ba3cf7a1342329afa7ae",
@@ -6148,32 +6940,36 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/srv.md": {
-          "blob": "270649e2278cdd1210c06c9b013b1465ea76ca88",
-          "at": "2026-11-22"
+          "blob": "4caa4fd7a503e66e67fb10a73fb2ddc4bd14cba4",
+          "at": "2026-11-28"
         },
         "docs/developers/architecture.md": {
           "blob": "4a53d423f87020783623aef82f57a191ca284ffb",
           "at": "2026-11-21"
         },
         "docs/developers/developing-stackql-providers.md": {
-          "blob": "416fcb60d0810f51689db00fd4a90c803d32e46e",
-          "at": "2026-11-21"
+          "blob": "7affb15ce3ee290bbe55e9210780e08f2d66a998",
+          "at": "2026-11-28"
         },
         "docs/getting-started/claude-desktop.md": {
-          "blob": "aa7e513fbd3c514f50d98ae84ecf0c560a79a8ac",
-          "at": "2026-11-22"
+          "blob": "e316903de906926d3338dc980baabcc826593c54",
+          "at": "2026-11-28"
+        },
+        "docs/getting-started/native-iac.md": {
+          "blob": "ce359006be3ba99938a6ee50bbf58b28252ca809",
+          "at": "2026-11-28"
         },
         "docs/getting-started/otel-recipes.md": {
           "blob": "6b6a52a2c5964c9f20a9a4a14c4f6e65cf2d8623",
           "at": "2026-11-21"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "4e34a356e46b49dfb5ca64fa9fb87eb70106513f",
-          "at": "2026-11-21"
+          "blob": "e1b09dd703b94f327150bfc280652b7c01c5d71e",
+          "at": "2026-11-28"
         },
         "docs/getting-started/provider-sessions.md": {
-          "blob": "ef55122036570cd5705d2dad6490a365f728fbae",
-          "at": "2026-11-22"
+          "blob": "bff045f45ca34c83b05519cb18b565d7964f9a1f",
+          "at": "2026-11-28"
         },
         "docs/getting-started/resource-hierarchy.md": {
           "blob": "898cbed08cd2278afe4de466c20de106bcddc3a2",
@@ -6184,16 +6980,16 @@
           "at": "2026-11-21"
         },
         "docs/getting-started/templating.md": {
-          "blob": "495e82f48b506584b0d22b96bf7833879097e180",
-          "at": "2026-11-21"
+          "blob": "fe5fe4e7e6a53a5b8764b6db5485ccf3c6e152b0",
+          "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
           "blob": "02002a96dd67365a733032f1273d49fa5355e348",
           "at": "2026-11-21"
         },
         "docs/getting-started/using-stackql.md": {
-          "blob": "7576fcecd82fc6111173eeaa9e4a7547b52ab6f5",
-          "at": "2026-11-22"
+          "blob": "b84f28ea6b7514f537726bb7fc4de95e422091a3",
+          "at": "2026-11-28"
         },
         "docs/getting-started/variables.md": {
           "blob": "ac944650390c931bfde2c9ff7f45eefc6572c1f2",
@@ -6220,8 +7016,8 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/describe.md": {
-          "blob": "7a0a8ec5dcbaead8ef6075f0fab7dab4b32828a8",
-          "at": "2026-11-21"
+          "blob": "2a60229ab57642939d1a24b5be28327f4d0e056e",
+          "at": "2026-11-28"
         },
         "docs/language-spec/dropview.md": {
           "blob": "4cd9a90566262026bdc1697bfe8d515ec08393c1",
@@ -6283,6 +7079,14 @@
           "blob": "a31422de54323daf2315bfc7b5cf47419744dffb",
           "at": "2026-11-21"
         },
+        "docs/language-spec/functions/datetime/timediff.md": {
+          "blob": "81272dd779774485310d847caaeececeb20b6360",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/datetime/unixepoch.md": {
+          "blob": "b11eeb2a85843b3fe07404b8517e43accd62c131",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/general/coalesce.md": {
           "blob": "bc0b65b5e18cb7b20593d76f45a3c3a425deec4c",
           "at": "2026-11-21"
@@ -6296,20 +7100,36 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/general/iif.md": {
-          "blob": "4a6728d574c9dd474d0c44d6426c05721f04efaf",
-          "at": "2026-11-21"
+          "blob": "c747633bc2584f0af805b0f073485549e6af4b38",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/general/nullif.md": {
           "blob": "a4198da5d20ea857210921e3045167aa7ce85b0a",
           "at": "2026-11-21"
+        },
+        "docs/language-spec/functions/general/typeof.md": {
+          "blob": "6e81da519d24d822f144997fa8af7d2d5fdaab4a",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/hash/md5.md": {
           "blob": "f81d50e18178fd434d56284c2cc3ee225579fbfb",
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/json/aws_policy_equal.md": {
-          "blob": "70374649c4d8a364a5dc509edbed188745394bf2",
-          "at": "2026-11-21"
+          "blob": "62a5610fb2befd6988ccaaf5b6ae0e1c0321687a",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json-fn.md": {
+          "blob": "ac624ce46ba1a892e4d3196dfccb52f91ec2c8ee",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array.md": {
+          "blob": "b6017adfcb2b1d8b10a87c2fcf8bb0e544152bdb",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array_insert.md": {
+          "blob": "164105a48184dda29760aeabffeefdcb4bed3c8d",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_array_length.md": {
           "blob": "4a220bc95fa9992887bed4b5ca035b2b89d5ee40",
@@ -6320,8 +7140,8 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/json/json_equal.md": {
-          "blob": "ee29d65f27b443e4e68d172918fea3a093ed2ee8",
-          "at": "2026-11-21"
+          "blob": "17cc6016f347d3d53436c8de0f666889de1e7319",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_extract.md": {
           "blob": "ecd7f24bcb8931fbe6bc895b73b38785b1ae0535",
@@ -6347,6 +7167,14 @@
           "blob": "24b418e574a5ddef11d0ae2a4f148e0aebc41bd0",
           "at": "2026-11-22"
         },
+        "docs/language-spec/functions/json/json_pretty.md": {
+          "blob": "e8d5dabe8caba01ed4933ebf6a7d69843d3ea1e7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_quote.md": {
+          "blob": "e38d43ac12f88b7789377d021a1ee5aba9ac4598",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/json/json_remove.md": {
           "blob": "3db4f54eda053015a385410a5e8ae1386e2907d4",
           "at": "2026-11-21"
@@ -6363,13 +7191,21 @@
           "blob": "a07e8efa32b9fe892c94f68e06971950a5ea8eaa",
           "at": "2026-11-21"
         },
+        "docs/language-spec/functions/json/json_valid.md": {
+          "blob": "c9025b93d8aea982a9435f07f4369d3e1a362ebb",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/math/abs.md": {
           "blob": "fc4ab7cfbbfc867711ec202175560fcb9c1975de",
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/math/ceil.md": {
-          "blob": "14aecb1ebdebc7d6096a4ee9ebc681f83255f0e9",
-          "at": "2026-11-21"
+          "blob": "d94ddabad9d80fbe7ba5b06b337e1a9228e1ebe7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/math/exp.md": {
+          "blob": "371f34f78ba7d40439d8c1d12db8addab014c5c2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/math/floor.md": {
           "blob": "2a0a52fac0b3de8a5afc8cc538f8e01ea4120e46",
@@ -6511,9 +7347,25 @@
           "blob": "7c05386af8bea8191486b61d633fbbce1fd45ef4",
           "at": "2026-11-21"
         },
+        "docs/language-spec/functions/string/concat.md": {
+          "blob": "5a89f86200aa12eae7fbd1e0cb5b5760f0ad82c7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/concat_ws.md": {
+          "blob": "c7017539bc61f4011d0867860be7a6adb9ab5469",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/concatenation.md": {
           "blob": "137a2b78d42c9e49f8bccc86517c28791dcdceac",
           "at": "2026-11-22"
+        },
+        "docs/language-spec/functions/string/glob.md": {
+          "blob": "dae14411fbfafcd8c279e03f3810b32ed02357e6",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/hex.md": {
+          "blob": "a4c8a50b1c306c63a6a22b214c69a1e6457c74f4",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/instr.md": {
           "blob": "8889591cd73c1d0516b1cfafc2e8ad974fe594e4",
@@ -6531,6 +7383,18 @@
           "blob": "f4f72d460dde9445346ee7d38877c8f623f4504a",
           "at": "2026-11-21"
         },
+        "docs/language-spec/functions/string/octet_length.md": {
+          "blob": "cddd6b2f06d6b2dae6b72b3125e848e8062c025f",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/printf.md": {
+          "blob": "71b2ceefda5b4f79ca390a332fd64da3039794de",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/quote.md": {
+          "blob": "c81ebd8f20a6e43b593181c7c1c316c52270b1ea",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/replace.md": {
           "blob": "3368e7f28277a69502da561abb7bf2e562eed699",
           "at": "2026-11-21"
@@ -6538,6 +7402,10 @@
         "docs/language-spec/functions/string/rtrim.md": {
           "blob": "f2496e6948690e6cc01655c39fb0f1cc1ac41993",
           "at": "2026-11-21"
+        },
+        "docs/language-spec/functions/string/soundex.md": {
+          "blob": "aeb299e022e9c52867ce6f8e0685a9a76f5121dd",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/split_part.md": {
           "blob": "f6a52cd3b7bda879e799931a698413189abb2c3a",
@@ -6550,6 +7418,10 @@
         "docs/language-spec/functions/string/trim.md": {
           "blob": "192095bdcfee5a7e7e424ad615a4a807f41072c1",
           "at": "2026-11-21"
+        },
+        "docs/language-spec/functions/string/unicode.md": {
+          "blob": "fe39b2e31cd2ec7507090500ac927a02d69b1dd3",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/upper.md": {
           "blob": "bbb9cd8ab63d69890f2f93678ac00ead2d81e7e0",
@@ -6628,16 +7500,20 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/set.md": {
-          "blob": "04575a8904201950d9ed097ab31fab2dec4d88ba",
-          "at": "2026-11-22"
+          "blob": "d12c6f9f4cb5606362625bdb311e54b8f2e98fe2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/show.md": {
-          "blob": "cf94bca4a46fbd50e71a8aa31b846ca1405a561d",
-          "at": "2026-11-21"
+          "blob": "2074e5e31fce893a5e8f0ac98dd05a81e3fde82c",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/transactions.md": {
+          "blob": "8cbcf675549331b3df98ca32c98b165311e72019",
+          "at": "2026-11-28"
         },
         "docs/language-spec/unset.md": {
-          "blob": "e33f42cd8b46573245a66aaffd7027be49a7c710",
-          "at": "2026-11-21"
+          "blob": "47c04fe0bbdc73f2959c13977420e00a8ec774d2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/update.md": {
           "blob": "a429951139056100e16957e18980c57e7a972c5c",
@@ -6655,9 +7531,13 @@
           "blob": "7c65013c2512a8562db4c05e80d897103341d05b",
           "at": "2026-11-21"
         },
+        "docs/mcp/attach_policy_document.md": {
+          "blob": "7a9b1892d553e9595e6f5f5a420b246f1fd94b39",
+          "at": "2026-11-28"
+        },
         "docs/mcp/describe_method.md": {
-          "blob": "f208f5f9278e7f42bc2685214e888b4d37905813",
-          "at": "2026-11-22"
+          "blob": "60eb261e31943783ea3bff2c2d759171fe8febd7",
+          "at": "2026-11-28"
         },
         "docs/mcp/embedded/dotnet.md": {
           "blob": "8c25913b0533d69fe5ad2357a8755fc2d634de7b",
@@ -6688,8 +7568,8 @@
           "at": "2026-11-22"
         },
         "docs/mcp/index.md": {
-          "blob": "4af2a650443232d9040b7106d054a8aa94f5ecbd",
-          "at": "2026-11-21"
+          "blob": "fbbfeefce4cb8882c0ff12bd2557fb28543b4d35",
+          "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
           "blob": "c4010fae6f54c37d21db91e78c6144fe61d44f96",
@@ -6724,20 +7604,20 @@
           "at": "2026-11-21"
         },
         "docs/mcp/reload_credentials.md": {
-          "blob": "a25fcd9c40a28761e6da94bf2b467c2ceb34c800",
-          "at": "2026-11-22"
+          "blob": "11ae4f0acb6bb48027101d0b6ed8e7eadbcf551c",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_lifecycle_operation.md": {
-          "blob": "292c70f8d15e22403487f49d393503a1604fbefa",
-          "at": "2026-11-22"
+          "blob": "0ea94b9a78b68411da5750ee79881d87962fea83",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_mutation_query.md": {
-          "blob": "0e0e181c0eacd75174b290c161c3ccc957d50632",
-          "at": "2026-11-22"
+          "blob": "1dab7805df43dc1d15befa88d7fc3dff78528cc4",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "0c491bcdaa874feb708b0b00733b4f109220d7b2",
-          "at": "2026-11-22"
+          "blob": "96a66b12db7201544748dbc8bb77d1e7e579de0f",
+          "at": "2026-11-28"
         },
         "docs/mcp/server_info.md": {
           "blob": "dcef0bcae91b96582e4941428865c6ca9977d897",
@@ -6784,20 +7664,20 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "77fb52a39dee00e252fb9192dbfdb4e29b236b62",
-          "at": "2026-11-21"
+          "blob": "1f56eb95c8ddd15fe5df8c89530d795ff4a0ab67",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/exec.md": {
-          "blob": "4e5c6fd876dd4d9547e29a68e1dcc7ae97e99b54",
-          "at": "2026-11-21"
+          "blob": "1024d29533733b6209e1777d99b796ffb6c7d9de",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "5545d9b5fe7c81516f30cdf59e69cf47f9accd60",
-          "at": "2026-11-22"
+          "blob": "2765bd0d70cb615dec73d2e89f0dcb04b9f38af4",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "4e18299197298d5792dbf8a68d03345521031f62",
-          "at": "2026-11-22"
+          "blob": "f312afed822f1b68730036aa434bd6c39dea68da",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/registry.md": {
           "blob": "96c2337b07c43199e695ba3cf7a1342329afa7ae",
@@ -6808,32 +7688,36 @@
           "at": "2026-11-20"
         },
         "docs/command-line-usage/srv.md": {
-          "blob": "270649e2278cdd1210c06c9b013b1465ea76ca88",
-          "at": "2026-11-22"
+          "blob": "4caa4fd7a503e66e67fb10a73fb2ddc4bd14cba4",
+          "at": "2026-11-28"
         },
         "docs/developers/architecture.md": {
           "blob": "4a53d423f87020783623aef82f57a191ca284ffb",
           "at": "2026-11-21"
         },
         "docs/developers/developing-stackql-providers.md": {
-          "blob": "416fcb60d0810f51689db00fd4a90c803d32e46e",
-          "at": "2026-11-20"
+          "blob": "7affb15ce3ee290bbe55e9210780e08f2d66a998",
+          "at": "2026-11-28"
         },
         "docs/getting-started/claude-desktop.md": {
-          "blob": "aa7e513fbd3c514f50d98ae84ecf0c560a79a8ac",
-          "at": "2026-11-22"
+          "blob": "e316903de906926d3338dc980baabcc826593c54",
+          "at": "2026-11-28"
+        },
+        "docs/getting-started/native-iac.md": {
+          "blob": "ce359006be3ba99938a6ee50bbf58b28252ca809",
+          "at": "2026-11-28"
         },
         "docs/getting-started/otel-recipes.md": {
           "blob": "6b6a52a2c5964c9f20a9a4a14c4f6e65cf2d8623",
           "at": "2026-11-20"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "4e34a356e46b49dfb5ca64fa9fb87eb70106513f",
-          "at": "2026-11-21"
+          "blob": "e1b09dd703b94f327150bfc280652b7c01c5d71e",
+          "at": "2026-11-28"
         },
         "docs/getting-started/provider-sessions.md": {
-          "blob": "ef55122036570cd5705d2dad6490a365f728fbae",
-          "at": "2026-11-22"
+          "blob": "bff045f45ca34c83b05519cb18b565d7964f9a1f",
+          "at": "2026-11-28"
         },
         "docs/getting-started/resource-hierarchy.md": {
           "blob": "898cbed08cd2278afe4de466c20de106bcddc3a2",
@@ -6844,16 +7728,16 @@
           "at": "2026-11-20"
         },
         "docs/getting-started/templating.md": {
-          "blob": "495e82f48b506584b0d22b96bf7833879097e180",
-          "at": "2026-11-20"
+          "blob": "fe5fe4e7e6a53a5b8764b6db5485ccf3c6e152b0",
+          "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
           "blob": "02002a96dd67365a733032f1273d49fa5355e348",
           "at": "2026-11-21"
         },
         "docs/getting-started/using-stackql.md": {
-          "blob": "7576fcecd82fc6111173eeaa9e4a7547b52ab6f5",
-          "at": "2026-11-22"
+          "blob": "b84f28ea6b7514f537726bb7fc4de95e422091a3",
+          "at": "2026-11-28"
         },
         "docs/getting-started/variables.md": {
           "blob": "ac944650390c931bfde2c9ff7f45eefc6572c1f2",
@@ -6880,8 +7764,8 @@
           "at": "2026-11-20"
         },
         "docs/language-spec/describe.md": {
-          "blob": "7a0a8ec5dcbaead8ef6075f0fab7dab4b32828a8",
-          "at": "2026-11-20"
+          "blob": "2a60229ab57642939d1a24b5be28327f4d0e056e",
+          "at": "2026-11-28"
         },
         "docs/language-spec/dropview.md": {
           "blob": "4cd9a90566262026bdc1697bfe8d515ec08393c1",
@@ -6943,6 +7827,14 @@
           "blob": "a31422de54323daf2315bfc7b5cf47419744dffb",
           "at": "2026-11-20"
         },
+        "docs/language-spec/functions/datetime/timediff.md": {
+          "blob": "81272dd779774485310d847caaeececeb20b6360",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/datetime/unixepoch.md": {
+          "blob": "b11eeb2a85843b3fe07404b8517e43accd62c131",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/general/coalesce.md": {
           "blob": "bc0b65b5e18cb7b20593d76f45a3c3a425deec4c",
           "at": "2026-11-20"
@@ -6956,20 +7848,36 @@
           "at": "2026-11-20"
         },
         "docs/language-spec/functions/general/iif.md": {
-          "blob": "4a6728d574c9dd474d0c44d6426c05721f04efaf",
-          "at": "2026-11-20"
+          "blob": "c747633bc2584f0af805b0f073485549e6af4b38",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/general/nullif.md": {
           "blob": "a4198da5d20ea857210921e3045167aa7ce85b0a",
           "at": "2026-11-20"
+        },
+        "docs/language-spec/functions/general/typeof.md": {
+          "blob": "6e81da519d24d822f144997fa8af7d2d5fdaab4a",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/hash/md5.md": {
           "blob": "f81d50e18178fd434d56284c2cc3ee225579fbfb",
           "at": "2026-11-20"
         },
         "docs/language-spec/functions/json/aws_policy_equal.md": {
-          "blob": "70374649c4d8a364a5dc509edbed188745394bf2",
-          "at": "2026-11-21"
+          "blob": "62a5610fb2befd6988ccaaf5b6ae0e1c0321687a",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json-fn.md": {
+          "blob": "ac624ce46ba1a892e4d3196dfccb52f91ec2c8ee",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array.md": {
+          "blob": "b6017adfcb2b1d8b10a87c2fcf8bb0e544152bdb",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array_insert.md": {
+          "blob": "164105a48184dda29760aeabffeefdcb4bed3c8d",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_array_length.md": {
           "blob": "4a220bc95fa9992887bed4b5ca035b2b89d5ee40",
@@ -6980,8 +7888,8 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/json/json_equal.md": {
-          "blob": "ee29d65f27b443e4e68d172918fea3a093ed2ee8",
-          "at": "2026-11-20"
+          "blob": "17cc6016f347d3d53436c8de0f666889de1e7319",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_extract.md": {
           "blob": "ecd7f24bcb8931fbe6bc895b73b38785b1ae0535",
@@ -7007,6 +7915,14 @@
           "blob": "24b418e574a5ddef11d0ae2a4f148e0aebc41bd0",
           "at": "2026-11-22"
         },
+        "docs/language-spec/functions/json/json_pretty.md": {
+          "blob": "e8d5dabe8caba01ed4933ebf6a7d69843d3ea1e7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_quote.md": {
+          "blob": "e38d43ac12f88b7789377d021a1ee5aba9ac4598",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/json/json_remove.md": {
           "blob": "3db4f54eda053015a385410a5e8ae1386e2907d4",
           "at": "2026-11-20"
@@ -7023,13 +7939,21 @@
           "blob": "a07e8efa32b9fe892c94f68e06971950a5ea8eaa",
           "at": "2026-11-21"
         },
+        "docs/language-spec/functions/json/json_valid.md": {
+          "blob": "c9025b93d8aea982a9435f07f4369d3e1a362ebb",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/math/abs.md": {
           "blob": "fc4ab7cfbbfc867711ec202175560fcb9c1975de",
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/math/ceil.md": {
-          "blob": "14aecb1ebdebc7d6096a4ee9ebc681f83255f0e9",
-          "at": "2026-11-20"
+          "blob": "d94ddabad9d80fbe7ba5b06b337e1a9228e1ebe7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/math/exp.md": {
+          "blob": "371f34f78ba7d40439d8c1d12db8addab014c5c2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/math/floor.md": {
           "blob": "2a0a52fac0b3de8a5afc8cc538f8e01ea4120e46",
@@ -7171,9 +8095,25 @@
           "blob": "7c05386af8bea8191486b61d633fbbce1fd45ef4",
           "at": "2026-11-20"
         },
+        "docs/language-spec/functions/string/concat.md": {
+          "blob": "5a89f86200aa12eae7fbd1e0cb5b5760f0ad82c7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/concat_ws.md": {
+          "blob": "c7017539bc61f4011d0867860be7a6adb9ab5469",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/concatenation.md": {
           "blob": "137a2b78d42c9e49f8bccc86517c28791dcdceac",
           "at": "2026-11-22"
+        },
+        "docs/language-spec/functions/string/glob.md": {
+          "blob": "dae14411fbfafcd8c279e03f3810b32ed02357e6",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/hex.md": {
+          "blob": "a4c8a50b1c306c63a6a22b214c69a1e6457c74f4",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/instr.md": {
           "blob": "8889591cd73c1d0516b1cfafc2e8ad974fe594e4",
@@ -7191,6 +8131,18 @@
           "blob": "f4f72d460dde9445346ee7d38877c8f623f4504a",
           "at": "2026-11-20"
         },
+        "docs/language-spec/functions/string/octet_length.md": {
+          "blob": "cddd6b2f06d6b2dae6b72b3125e848e8062c025f",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/printf.md": {
+          "blob": "71b2ceefda5b4f79ca390a332fd64da3039794de",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/quote.md": {
+          "blob": "c81ebd8f20a6e43b593181c7c1c316c52270b1ea",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/replace.md": {
           "blob": "3368e7f28277a69502da561abb7bf2e562eed699",
           "at": "2026-11-20"
@@ -7198,6 +8150,10 @@
         "docs/language-spec/functions/string/rtrim.md": {
           "blob": "f2496e6948690e6cc01655c39fb0f1cc1ac41993",
           "at": "2026-11-20"
+        },
+        "docs/language-spec/functions/string/soundex.md": {
+          "blob": "aeb299e022e9c52867ce6f8e0685a9a76f5121dd",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/split_part.md": {
           "blob": "f6a52cd3b7bda879e799931a698413189abb2c3a",
@@ -7210,6 +8166,10 @@
         "docs/language-spec/functions/string/trim.md": {
           "blob": "192095bdcfee5a7e7e424ad615a4a807f41072c1",
           "at": "2026-11-20"
+        },
+        "docs/language-spec/functions/string/unicode.md": {
+          "blob": "fe39b2e31cd2ec7507090500ac927a02d69b1dd3",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/upper.md": {
           "blob": "bbb9cd8ab63d69890f2f93678ac00ead2d81e7e0",
@@ -7288,16 +8248,20 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/set.md": {
-          "blob": "04575a8904201950d9ed097ab31fab2dec4d88ba",
-          "at": "2026-11-22"
+          "blob": "d12c6f9f4cb5606362625bdb311e54b8f2e98fe2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/show.md": {
-          "blob": "cf94bca4a46fbd50e71a8aa31b846ca1405a561d",
-          "at": "2026-11-21"
+          "blob": "2074e5e31fce893a5e8f0ac98dd05a81e3fde82c",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/transactions.md": {
+          "blob": "8cbcf675549331b3df98ca32c98b165311e72019",
+          "at": "2026-11-28"
         },
         "docs/language-spec/unset.md": {
-          "blob": "e33f42cd8b46573245a66aaffd7027be49a7c710",
-          "at": "2026-11-21"
+          "blob": "47c04fe0bbdc73f2959c13977420e00a8ec774d2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/update.md": {
           "blob": "a429951139056100e16957e18980c57e7a972c5c",
@@ -7315,9 +8279,13 @@
           "blob": "7c65013c2512a8562db4c05e80d897103341d05b",
           "at": "2026-11-21"
         },
+        "docs/mcp/attach_policy_document.md": {
+          "blob": "7a9b1892d553e9595e6f5f5a420b246f1fd94b39",
+          "at": "2026-11-28"
+        },
         "docs/mcp/describe_method.md": {
-          "blob": "f208f5f9278e7f42bc2685214e888b4d37905813",
-          "at": "2026-11-22"
+          "blob": "60eb261e31943783ea3bff2c2d759171fe8febd7",
+          "at": "2026-11-28"
         },
         "docs/mcp/embedded/dotnet.md": {
           "blob": "8c25913b0533d69fe5ad2357a8755fc2d634de7b",
@@ -7348,8 +8316,8 @@
           "at": "2026-11-22"
         },
         "docs/mcp/index.md": {
-          "blob": "4af2a650443232d9040b7106d054a8aa94f5ecbd",
-          "at": "2026-11-20"
+          "blob": "fbbfeefce4cb8882c0ff12bd2557fb28543b4d35",
+          "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
           "blob": "c4010fae6f54c37d21db91e78c6144fe61d44f96",
@@ -7384,20 +8352,20 @@
           "at": "2026-11-20"
         },
         "docs/mcp/reload_credentials.md": {
-          "blob": "a25fcd9c40a28761e6da94bf2b467c2ceb34c800",
-          "at": "2026-11-22"
+          "blob": "11ae4f0acb6bb48027101d0b6ed8e7eadbcf551c",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_lifecycle_operation.md": {
-          "blob": "292c70f8d15e22403487f49d393503a1604fbefa",
-          "at": "2026-11-22"
+          "blob": "0ea94b9a78b68411da5750ee79881d87962fea83",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_mutation_query.md": {
-          "blob": "0e0e181c0eacd75174b290c161c3ccc957d50632",
-          "at": "2026-11-22"
+          "blob": "1dab7805df43dc1d15befa88d7fc3dff78528cc4",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "0c491bcdaa874feb708b0b00733b4f109220d7b2",
-          "at": "2026-11-22"
+          "blob": "96a66b12db7201544748dbc8bb77d1e7e579de0f",
+          "at": "2026-11-28"
         },
         "docs/mcp/server_info.md": {
           "blob": "dcef0bcae91b96582e4941428865c6ca9977d897",
@@ -7448,8 +8416,8 @@
           "at": "2026-11-22"
         },
         "ai-content/architecture/stackql-mcp-architecture.md": {
-          "blob": "53a7ea6f51fbfb3b4a4826c9d275bd4bd7e04644",
-          "at": "2026-11-22"
+          "blob": "644725f9e6ca1c4fa816fb328173cf09ef1f861a",
+          "at": "2026-11-28"
         },
         "ai-content/canonical-definitions/control-plane-vs-data-plane.md": {
           "blob": "34fcfe258d6c04ce9d40d3f3e1859a9b5a9af624",
@@ -7496,8 +8464,8 @@
           "at": "2026-11-21"
         },
         "ai-content/comparisons/stackql-vs-terraform.md": {
-          "blob": "8c09f0a435148e5a971fc25dabff43cb95cc6fd3",
-          "at": "2026-11-15"
+          "blob": "9190754003460423e47b3f4d0487a4d3a14b2a4f",
+          "at": "2026-11-28"
         },
         "ai-content/concepts/index.md": {
           "blob": "6079c25362428a84d137073ce168b5df441ed28d",
@@ -7520,8 +8488,8 @@
           "at": "2026-11-15"
         },
         "ai-content/how-tos/authenticate-stackql-to-aws.md": {
-          "blob": "842828687bbf80809fa2995aba3a110684314ac1",
-          "at": "2026-11-15"
+          "blob": "39b6d8c143104e4e704a84f6ce47662c8b594205",
+          "at": "2026-11-28"
         },
         "ai-content/how-tos/authenticate-stackql-to-azure.md": {
           "blob": "45e1a9f1226ba90af084a45745fec7cfe8ad2909",
@@ -7620,20 +8588,20 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "77fb52a39dee00e252fb9192dbfdb4e29b236b62",
-          "at": "2026-11-21"
+          "blob": "1f56eb95c8ddd15fe5df8c89530d795ff4a0ab67",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/exec.md": {
-          "blob": "4e5c6fd876dd4d9547e29a68e1dcc7ae97e99b54",
-          "at": "2026-11-21"
+          "blob": "1024d29533733b6209e1777d99b796ffb6c7d9de",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "5545d9b5fe7c81516f30cdf59e69cf47f9accd60",
-          "at": "2026-11-22"
+          "blob": "2765bd0d70cb615dec73d2e89f0dcb04b9f38af4",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "4e18299197298d5792dbf8a68d03345521031f62",
-          "at": "2026-11-22"
+          "blob": "f312afed822f1b68730036aa434bd6c39dea68da",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/registry.md": {
           "blob": "96c2337b07c43199e695ba3cf7a1342329afa7ae",
@@ -7644,32 +8612,36 @@
           "at": "2026-11-16"
         },
         "docs/command-line-usage/srv.md": {
-          "blob": "270649e2278cdd1210c06c9b013b1465ea76ca88",
-          "at": "2026-11-22"
+          "blob": "4caa4fd7a503e66e67fb10a73fb2ddc4bd14cba4",
+          "at": "2026-11-28"
         },
         "docs/developers/architecture.md": {
           "blob": "4a53d423f87020783623aef82f57a191ca284ffb",
           "at": "2026-11-21"
         },
         "docs/developers/developing-stackql-providers.md": {
-          "blob": "416fcb60d0810f51689db00fd4a90c803d32e46e",
-          "at": "2026-11-15"
+          "blob": "7affb15ce3ee290bbe55e9210780e08f2d66a998",
+          "at": "2026-11-28"
         },
         "docs/getting-started/claude-desktop.md": {
-          "blob": "aa7e513fbd3c514f50d98ae84ecf0c560a79a8ac",
-          "at": "2026-11-22"
+          "blob": "e316903de906926d3338dc980baabcc826593c54",
+          "at": "2026-11-28"
+        },
+        "docs/getting-started/native-iac.md": {
+          "blob": "ce359006be3ba99938a6ee50bbf58b28252ca809",
+          "at": "2026-11-28"
         },
         "docs/getting-started/otel-recipes.md": {
           "blob": "6b6a52a2c5964c9f20a9a4a14c4f6e65cf2d8623",
           "at": "2026-11-16"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "4e34a356e46b49dfb5ca64fa9fb87eb70106513f",
-          "at": "2026-11-21"
+          "blob": "e1b09dd703b94f327150bfc280652b7c01c5d71e",
+          "at": "2026-11-28"
         },
         "docs/getting-started/provider-sessions.md": {
-          "blob": "ef55122036570cd5705d2dad6490a365f728fbae",
-          "at": "2026-11-22"
+          "blob": "bff045f45ca34c83b05519cb18b565d7964f9a1f",
+          "at": "2026-11-28"
         },
         "docs/getting-started/resource-hierarchy.md": {
           "blob": "898cbed08cd2278afe4de466c20de106bcddc3a2",
@@ -7680,16 +8652,16 @@
           "at": "2026-11-15"
         },
         "docs/getting-started/templating.md": {
-          "blob": "495e82f48b506584b0d22b96bf7833879097e180",
-          "at": "2026-11-16"
+          "blob": "fe5fe4e7e6a53a5b8764b6db5485ccf3c6e152b0",
+          "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
           "blob": "02002a96dd67365a733032f1273d49fa5355e348",
           "at": "2026-11-21"
         },
         "docs/getting-started/using-stackql.md": {
-          "blob": "7576fcecd82fc6111173eeaa9e4a7547b52ab6f5",
-          "at": "2026-11-22"
+          "blob": "b84f28ea6b7514f537726bb7fc4de95e422091a3",
+          "at": "2026-11-28"
         },
         "docs/getting-started/variables.md": {
           "blob": "ac944650390c931bfde2c9ff7f45eefc6572c1f2",
@@ -7716,8 +8688,8 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/describe.md": {
-          "blob": "7a0a8ec5dcbaead8ef6075f0fab7dab4b32828a8",
-          "at": "2026-11-15"
+          "blob": "2a60229ab57642939d1a24b5be28327f4d0e056e",
+          "at": "2026-11-28"
         },
         "docs/language-spec/dropview.md": {
           "blob": "4cd9a90566262026bdc1697bfe8d515ec08393c1",
@@ -7779,6 +8751,14 @@
           "blob": "a31422de54323daf2315bfc7b5cf47419744dffb",
           "at": "2026-11-15"
         },
+        "docs/language-spec/functions/datetime/timediff.md": {
+          "blob": "81272dd779774485310d847caaeececeb20b6360",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/datetime/unixepoch.md": {
+          "blob": "b11eeb2a85843b3fe07404b8517e43accd62c131",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/general/coalesce.md": {
           "blob": "bc0b65b5e18cb7b20593d76f45a3c3a425deec4c",
           "at": "2026-11-15"
@@ -7792,20 +8772,36 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/functions/general/iif.md": {
-          "blob": "4a6728d574c9dd474d0c44d6426c05721f04efaf",
-          "at": "2026-11-16"
+          "blob": "c747633bc2584f0af805b0f073485549e6af4b38",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/general/nullif.md": {
           "blob": "a4198da5d20ea857210921e3045167aa7ce85b0a",
           "at": "2026-11-16"
+        },
+        "docs/language-spec/functions/general/typeof.md": {
+          "blob": "6e81da519d24d822f144997fa8af7d2d5fdaab4a",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/hash/md5.md": {
           "blob": "f81d50e18178fd434d56284c2cc3ee225579fbfb",
           "at": "2026-11-15"
         },
         "docs/language-spec/functions/json/aws_policy_equal.md": {
-          "blob": "70374649c4d8a364a5dc509edbed188745394bf2",
-          "at": "2026-11-21"
+          "blob": "62a5610fb2befd6988ccaaf5b6ae0e1c0321687a",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json-fn.md": {
+          "blob": "ac624ce46ba1a892e4d3196dfccb52f91ec2c8ee",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array.md": {
+          "blob": "b6017adfcb2b1d8b10a87c2fcf8bb0e544152bdb",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array_insert.md": {
+          "blob": "164105a48184dda29760aeabffeefdcb4bed3c8d",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_array_length.md": {
           "blob": "4a220bc95fa9992887bed4b5ca035b2b89d5ee40",
@@ -7816,8 +8812,8 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/json/json_equal.md": {
-          "blob": "ee29d65f27b443e4e68d172918fea3a093ed2ee8",
-          "at": "2026-11-16"
+          "blob": "17cc6016f347d3d53436c8de0f666889de1e7319",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_extract.md": {
           "blob": "ecd7f24bcb8931fbe6bc895b73b38785b1ae0535",
@@ -7843,6 +8839,14 @@
           "blob": "24b418e574a5ddef11d0ae2a4f148e0aebc41bd0",
           "at": "2026-11-22"
         },
+        "docs/language-spec/functions/json/json_pretty.md": {
+          "blob": "e8d5dabe8caba01ed4933ebf6a7d69843d3ea1e7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_quote.md": {
+          "blob": "e38d43ac12f88b7789377d021a1ee5aba9ac4598",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/json/json_remove.md": {
           "blob": "3db4f54eda053015a385410a5e8ae1386e2907d4",
           "at": "2026-11-16"
@@ -7859,13 +8863,21 @@
           "blob": "a07e8efa32b9fe892c94f68e06971950a5ea8eaa",
           "at": "2026-11-21"
         },
+        "docs/language-spec/functions/json/json_valid.md": {
+          "blob": "c9025b93d8aea982a9435f07f4369d3e1a362ebb",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/math/abs.md": {
           "blob": "fc4ab7cfbbfc867711ec202175560fcb9c1975de",
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/math/ceil.md": {
-          "blob": "14aecb1ebdebc7d6096a4ee9ebc681f83255f0e9",
-          "at": "2026-11-15"
+          "blob": "d94ddabad9d80fbe7ba5b06b337e1a9228e1ebe7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/math/exp.md": {
+          "blob": "371f34f78ba7d40439d8c1d12db8addab014c5c2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/math/floor.md": {
           "blob": "2a0a52fac0b3de8a5afc8cc538f8e01ea4120e46",
@@ -8007,9 +9019,25 @@
           "blob": "7c05386af8bea8191486b61d633fbbce1fd45ef4",
           "at": "2026-11-16"
         },
+        "docs/language-spec/functions/string/concat.md": {
+          "blob": "5a89f86200aa12eae7fbd1e0cb5b5760f0ad82c7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/concat_ws.md": {
+          "blob": "c7017539bc61f4011d0867860be7a6adb9ab5469",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/concatenation.md": {
           "blob": "137a2b78d42c9e49f8bccc86517c28791dcdceac",
           "at": "2026-11-22"
+        },
+        "docs/language-spec/functions/string/glob.md": {
+          "blob": "dae14411fbfafcd8c279e03f3810b32ed02357e6",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/hex.md": {
+          "blob": "a4c8a50b1c306c63a6a22b214c69a1e6457c74f4",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/instr.md": {
           "blob": "8889591cd73c1d0516b1cfafc2e8ad974fe594e4",
@@ -8027,6 +9055,18 @@
           "blob": "f4f72d460dde9445346ee7d38877c8f623f4504a",
           "at": "2026-11-15"
         },
+        "docs/language-spec/functions/string/octet_length.md": {
+          "blob": "cddd6b2f06d6b2dae6b72b3125e848e8062c025f",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/printf.md": {
+          "blob": "71b2ceefda5b4f79ca390a332fd64da3039794de",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/quote.md": {
+          "blob": "c81ebd8f20a6e43b593181c7c1c316c52270b1ea",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/replace.md": {
           "blob": "3368e7f28277a69502da561abb7bf2e562eed699",
           "at": "2026-11-16"
@@ -8034,6 +9074,10 @@
         "docs/language-spec/functions/string/rtrim.md": {
           "blob": "f2496e6948690e6cc01655c39fb0f1cc1ac41993",
           "at": "2026-11-15"
+        },
+        "docs/language-spec/functions/string/soundex.md": {
+          "blob": "aeb299e022e9c52867ce6f8e0685a9a76f5121dd",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/split_part.md": {
           "blob": "f6a52cd3b7bda879e799931a698413189abb2c3a",
@@ -8046,6 +9090,10 @@
         "docs/language-spec/functions/string/trim.md": {
           "blob": "192095bdcfee5a7e7e424ad615a4a807f41072c1",
           "at": "2026-11-15"
+        },
+        "docs/language-spec/functions/string/unicode.md": {
+          "blob": "fe39b2e31cd2ec7507090500ac927a02d69b1dd3",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/upper.md": {
           "blob": "bbb9cd8ab63d69890f2f93678ac00ead2d81e7e0",
@@ -8124,16 +9172,20 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/set.md": {
-          "blob": "04575a8904201950d9ed097ab31fab2dec4d88ba",
-          "at": "2026-11-22"
+          "blob": "d12c6f9f4cb5606362625bdb311e54b8f2e98fe2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/show.md": {
-          "blob": "cf94bca4a46fbd50e71a8aa31b846ca1405a561d",
-          "at": "2026-11-21"
+          "blob": "2074e5e31fce893a5e8f0ac98dd05a81e3fde82c",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/transactions.md": {
+          "blob": "8cbcf675549331b3df98ca32c98b165311e72019",
+          "at": "2026-11-28"
         },
         "docs/language-spec/unset.md": {
-          "blob": "e33f42cd8b46573245a66aaffd7027be49a7c710",
-          "at": "2026-11-21"
+          "blob": "47c04fe0bbdc73f2959c13977420e00a8ec774d2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/update.md": {
           "blob": "a429951139056100e16957e18980c57e7a972c5c",
@@ -8151,9 +9203,13 @@
           "blob": "7c65013c2512a8562db4c05e80d897103341d05b",
           "at": "2026-11-21"
         },
+        "docs/mcp/attach_policy_document.md": {
+          "blob": "7a9b1892d553e9595e6f5f5a420b246f1fd94b39",
+          "at": "2026-11-28"
+        },
         "docs/mcp/describe_method.md": {
-          "blob": "f208f5f9278e7f42bc2685214e888b4d37905813",
-          "at": "2026-11-22"
+          "blob": "60eb261e31943783ea3bff2c2d759171fe8febd7",
+          "at": "2026-11-28"
         },
         "docs/mcp/embedded/dotnet.md": {
           "blob": "8c25913b0533d69fe5ad2357a8755fc2d634de7b",
@@ -8184,8 +9240,8 @@
           "at": "2026-11-22"
         },
         "docs/mcp/index.md": {
-          "blob": "4af2a650443232d9040b7106d054a8aa94f5ecbd",
-          "at": "2026-11-15"
+          "blob": "fbbfeefce4cb8882c0ff12bd2557fb28543b4d35",
+          "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
           "blob": "c4010fae6f54c37d21db91e78c6144fe61d44f96",
@@ -8220,20 +9276,20 @@
           "at": "2026-11-15"
         },
         "docs/mcp/reload_credentials.md": {
-          "blob": "a25fcd9c40a28761e6da94bf2b467c2ceb34c800",
-          "at": "2026-11-22"
+          "blob": "11ae4f0acb6bb48027101d0b6ed8e7eadbcf551c",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_lifecycle_operation.md": {
-          "blob": "292c70f8d15e22403487f49d393503a1604fbefa",
-          "at": "2026-11-22"
+          "blob": "0ea94b9a78b68411da5750ee79881d87962fea83",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_mutation_query.md": {
-          "blob": "0e0e181c0eacd75174b290c161c3ccc957d50632",
-          "at": "2026-11-22"
+          "blob": "1dab7805df43dc1d15befa88d7fc3dff78528cc4",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "0c491bcdaa874feb708b0b00733b4f109220d7b2",
-          "at": "2026-11-22"
+          "blob": "96a66b12db7201544748dbc8bb77d1e7e579de0f",
+          "at": "2026-11-28"
         },
         "docs/mcp/server_info.md": {
           "blob": "dcef0bcae91b96582e4941428865c6ca9977d897",
@@ -8284,8 +9340,8 @@
           "at": "2026-11-22"
         },
         "ai-content/architecture/stackql-mcp-architecture.md": {
-          "blob": "53a7ea6f51fbfb3b4a4826c9d275bd4bd7e04644",
-          "at": "2026-11-22"
+          "blob": "644725f9e6ca1c4fa816fb328173cf09ef1f861a",
+          "at": "2026-11-28"
         },
         "ai-content/canonical-definitions/control-plane-vs-data-plane.md": {
           "blob": "34fcfe258d6c04ce9d40d3f3e1859a9b5a9af624",
@@ -8332,8 +9388,8 @@
           "at": "2026-11-21"
         },
         "ai-content/comparisons/stackql-vs-terraform.md": {
-          "blob": "8c09f0a435148e5a971fc25dabff43cb95cc6fd3",
-          "at": "2026-11-20"
+          "blob": "9190754003460423e47b3f4d0487a4d3a14b2a4f",
+          "at": "2026-11-28"
         },
         "ai-content/concepts/index.md": {
           "blob": "6079c25362428a84d137073ce168b5df441ed28d",
@@ -8356,8 +9412,8 @@
           "at": "2026-11-20"
         },
         "ai-content/how-tos/authenticate-stackql-to-aws.md": {
-          "blob": "842828687bbf80809fa2995aba3a110684314ac1",
-          "at": "2026-11-20"
+          "blob": "39b6d8c143104e4e704a84f6ce47662c8b594205",
+          "at": "2026-11-28"
         },
         "ai-content/how-tos/authenticate-stackql-to-azure.md": {
           "blob": "45e1a9f1226ba90af084a45745fec7cfe8ad2909",
@@ -8456,20 +9512,20 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "77fb52a39dee00e252fb9192dbfdb4e29b236b62",
-          "at": "2026-11-21"
+          "blob": "1f56eb95c8ddd15fe5df8c89530d795ff4a0ab67",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/exec.md": {
-          "blob": "4e5c6fd876dd4d9547e29a68e1dcc7ae97e99b54",
-          "at": "2026-11-21"
+          "blob": "1024d29533733b6209e1777d99b796ffb6c7d9de",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "5545d9b5fe7c81516f30cdf59e69cf47f9accd60",
-          "at": "2026-11-22"
+          "blob": "2765bd0d70cb615dec73d2e89f0dcb04b9f38af4",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "4e18299197298d5792dbf8a68d03345521031f62",
-          "at": "2026-11-22"
+          "blob": "f312afed822f1b68730036aa434bd6c39dea68da",
+          "at": "2026-11-28"
         },
         "docs/command-line-usage/registry.md": {
           "blob": "96c2337b07c43199e695ba3cf7a1342329afa7ae",
@@ -8480,32 +9536,36 @@
           "at": "2026-11-20"
         },
         "docs/command-line-usage/srv.md": {
-          "blob": "270649e2278cdd1210c06c9b013b1465ea76ca88",
-          "at": "2026-11-22"
+          "blob": "4caa4fd7a503e66e67fb10a73fb2ddc4bd14cba4",
+          "at": "2026-11-28"
         },
         "docs/developers/architecture.md": {
           "blob": "4a53d423f87020783623aef82f57a191ca284ffb",
           "at": "2026-11-21"
         },
         "docs/developers/developing-stackql-providers.md": {
-          "blob": "416fcb60d0810f51689db00fd4a90c803d32e46e",
-          "at": "2026-11-20"
+          "blob": "7affb15ce3ee290bbe55e9210780e08f2d66a998",
+          "at": "2026-11-28"
         },
         "docs/getting-started/claude-desktop.md": {
-          "blob": "aa7e513fbd3c514f50d98ae84ecf0c560a79a8ac",
-          "at": "2026-11-22"
+          "blob": "e316903de906926d3338dc980baabcc826593c54",
+          "at": "2026-11-28"
+        },
+        "docs/getting-started/native-iac.md": {
+          "blob": "ce359006be3ba99938a6ee50bbf58b28252ca809",
+          "at": "2026-11-28"
         },
         "docs/getting-started/otel-recipes.md": {
           "blob": "6b6a52a2c5964c9f20a9a4a14c4f6e65cf2d8623",
           "at": "2026-11-20"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "4e34a356e46b49dfb5ca64fa9fb87eb70106513f",
-          "at": "2026-11-21"
+          "blob": "e1b09dd703b94f327150bfc280652b7c01c5d71e",
+          "at": "2026-11-28"
         },
         "docs/getting-started/provider-sessions.md": {
-          "blob": "ef55122036570cd5705d2dad6490a365f728fbae",
-          "at": "2026-11-22"
+          "blob": "bff045f45ca34c83b05519cb18b565d7964f9a1f",
+          "at": "2026-11-28"
         },
         "docs/getting-started/resource-hierarchy.md": {
           "blob": "898cbed08cd2278afe4de466c20de106bcddc3a2",
@@ -8516,16 +9576,16 @@
           "at": "2026-11-20"
         },
         "docs/getting-started/templating.md": {
-          "blob": "495e82f48b506584b0d22b96bf7833879097e180",
-          "at": "2026-11-20"
+          "blob": "fe5fe4e7e6a53a5b8764b6db5485ccf3c6e152b0",
+          "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
           "blob": "02002a96dd67365a733032f1273d49fa5355e348",
           "at": "2026-11-21"
         },
         "docs/getting-started/using-stackql.md": {
-          "blob": "7576fcecd82fc6111173eeaa9e4a7547b52ab6f5",
-          "at": "2026-11-22"
+          "blob": "b84f28ea6b7514f537726bb7fc4de95e422091a3",
+          "at": "2026-11-28"
         },
         "docs/getting-started/variables.md": {
           "blob": "ac944650390c931bfde2c9ff7f45eefc6572c1f2",
@@ -8552,8 +9612,8 @@
           "at": "2026-11-20"
         },
         "docs/language-spec/describe.md": {
-          "blob": "7a0a8ec5dcbaead8ef6075f0fab7dab4b32828a8",
-          "at": "2026-11-20"
+          "blob": "2a60229ab57642939d1a24b5be28327f4d0e056e",
+          "at": "2026-11-28"
         },
         "docs/language-spec/dropview.md": {
           "blob": "4cd9a90566262026bdc1697bfe8d515ec08393c1",
@@ -8615,6 +9675,14 @@
           "blob": "a31422de54323daf2315bfc7b5cf47419744dffb",
           "at": "2026-11-20"
         },
+        "docs/language-spec/functions/datetime/timediff.md": {
+          "blob": "81272dd779774485310d847caaeececeb20b6360",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/datetime/unixepoch.md": {
+          "blob": "b11eeb2a85843b3fe07404b8517e43accd62c131",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/general/coalesce.md": {
           "blob": "bc0b65b5e18cb7b20593d76f45a3c3a425deec4c",
           "at": "2026-11-20"
@@ -8628,20 +9696,36 @@
           "at": "2026-11-20"
         },
         "docs/language-spec/functions/general/iif.md": {
-          "blob": "4a6728d574c9dd474d0c44d6426c05721f04efaf",
-          "at": "2026-11-20"
+          "blob": "c747633bc2584f0af805b0f073485549e6af4b38",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/general/nullif.md": {
           "blob": "a4198da5d20ea857210921e3045167aa7ce85b0a",
           "at": "2026-11-20"
+        },
+        "docs/language-spec/functions/general/typeof.md": {
+          "blob": "6e81da519d24d822f144997fa8af7d2d5fdaab4a",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/hash/md5.md": {
           "blob": "f81d50e18178fd434d56284c2cc3ee225579fbfb",
           "at": "2026-11-20"
         },
         "docs/language-spec/functions/json/aws_policy_equal.md": {
-          "blob": "70374649c4d8a364a5dc509edbed188745394bf2",
-          "at": "2026-11-21"
+          "blob": "62a5610fb2befd6988ccaaf5b6ae0e1c0321687a",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json-fn.md": {
+          "blob": "ac624ce46ba1a892e4d3196dfccb52f91ec2c8ee",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array.md": {
+          "blob": "b6017adfcb2b1d8b10a87c2fcf8bb0e544152bdb",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_array_insert.md": {
+          "blob": "164105a48184dda29760aeabffeefdcb4bed3c8d",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_array_length.md": {
           "blob": "4a220bc95fa9992887bed4b5ca035b2b89d5ee40",
@@ -8652,8 +9736,8 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/json/json_equal.md": {
-          "blob": "ee29d65f27b443e4e68d172918fea3a093ed2ee8",
-          "at": "2026-11-20"
+          "blob": "17cc6016f347d3d53436c8de0f666889de1e7319",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/json/json_extract.md": {
           "blob": "ecd7f24bcb8931fbe6bc895b73b38785b1ae0535",
@@ -8679,6 +9763,14 @@
           "blob": "24b418e574a5ddef11d0ae2a4f148e0aebc41bd0",
           "at": "2026-11-22"
         },
+        "docs/language-spec/functions/json/json_pretty.md": {
+          "blob": "e8d5dabe8caba01ed4933ebf6a7d69843d3ea1e7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/json/json_quote.md": {
+          "blob": "e38d43ac12f88b7789377d021a1ee5aba9ac4598",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/json/json_remove.md": {
           "blob": "3db4f54eda053015a385410a5e8ae1386e2907d4",
           "at": "2026-11-20"
@@ -8695,13 +9787,21 @@
           "blob": "a07e8efa32b9fe892c94f68e06971950a5ea8eaa",
           "at": "2026-11-21"
         },
+        "docs/language-spec/functions/json/json_valid.md": {
+          "blob": "c9025b93d8aea982a9435f07f4369d3e1a362ebb",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/math/abs.md": {
           "blob": "fc4ab7cfbbfc867711ec202175560fcb9c1975de",
           "at": "2026-11-21"
         },
         "docs/language-spec/functions/math/ceil.md": {
-          "blob": "14aecb1ebdebc7d6096a4ee9ebc681f83255f0e9",
-          "at": "2026-11-20"
+          "blob": "d94ddabad9d80fbe7ba5b06b337e1a9228e1ebe7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/math/exp.md": {
+          "blob": "371f34f78ba7d40439d8c1d12db8addab014c5c2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/math/floor.md": {
           "blob": "2a0a52fac0b3de8a5afc8cc538f8e01ea4120e46",
@@ -8843,9 +9943,25 @@
           "blob": "7c05386af8bea8191486b61d633fbbce1fd45ef4",
           "at": "2026-11-20"
         },
+        "docs/language-spec/functions/string/concat.md": {
+          "blob": "5a89f86200aa12eae7fbd1e0cb5b5760f0ad82c7",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/concat_ws.md": {
+          "blob": "c7017539bc61f4011d0867860be7a6adb9ab5469",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/concatenation.md": {
           "blob": "137a2b78d42c9e49f8bccc86517c28791dcdceac",
           "at": "2026-11-22"
+        },
+        "docs/language-spec/functions/string/glob.md": {
+          "blob": "dae14411fbfafcd8c279e03f3810b32ed02357e6",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/hex.md": {
+          "blob": "a4c8a50b1c306c63a6a22b214c69a1e6457c74f4",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/instr.md": {
           "blob": "8889591cd73c1d0516b1cfafc2e8ad974fe594e4",
@@ -8863,6 +9979,18 @@
           "blob": "f4f72d460dde9445346ee7d38877c8f623f4504a",
           "at": "2026-11-20"
         },
+        "docs/language-spec/functions/string/octet_length.md": {
+          "blob": "cddd6b2f06d6b2dae6b72b3125e848e8062c025f",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/printf.md": {
+          "blob": "71b2ceefda5b4f79ca390a332fd64da3039794de",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/functions/string/quote.md": {
+          "blob": "c81ebd8f20a6e43b593181c7c1c316c52270b1ea",
+          "at": "2026-11-28"
+        },
         "docs/language-spec/functions/string/replace.md": {
           "blob": "3368e7f28277a69502da561abb7bf2e562eed699",
           "at": "2026-11-20"
@@ -8870,6 +9998,10 @@
         "docs/language-spec/functions/string/rtrim.md": {
           "blob": "f2496e6948690e6cc01655c39fb0f1cc1ac41993",
           "at": "2026-11-20"
+        },
+        "docs/language-spec/functions/string/soundex.md": {
+          "blob": "aeb299e022e9c52867ce6f8e0685a9a76f5121dd",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/split_part.md": {
           "blob": "f6a52cd3b7bda879e799931a698413189abb2c3a",
@@ -8882,6 +10014,10 @@
         "docs/language-spec/functions/string/trim.md": {
           "blob": "192095bdcfee5a7e7e424ad615a4a807f41072c1",
           "at": "2026-11-20"
+        },
+        "docs/language-spec/functions/string/unicode.md": {
+          "blob": "fe39b2e31cd2ec7507090500ac927a02d69b1dd3",
+          "at": "2026-11-28"
         },
         "docs/language-spec/functions/string/upper.md": {
           "blob": "bbb9cd8ab63d69890f2f93678ac00ead2d81e7e0",
@@ -8960,16 +10096,20 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/set.md": {
-          "blob": "04575a8904201950d9ed097ab31fab2dec4d88ba",
-          "at": "2026-11-22"
+          "blob": "d12c6f9f4cb5606362625bdb311e54b8f2e98fe2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/show.md": {
-          "blob": "cf94bca4a46fbd50e71a8aa31b846ca1405a561d",
-          "at": "2026-11-21"
+          "blob": "2074e5e31fce893a5e8f0ac98dd05a81e3fde82c",
+          "at": "2026-11-28"
+        },
+        "docs/language-spec/transactions.md": {
+          "blob": "8cbcf675549331b3df98ca32c98b165311e72019",
+          "at": "2026-11-28"
         },
         "docs/language-spec/unset.md": {
-          "blob": "e33f42cd8b46573245a66aaffd7027be49a7c710",
-          "at": "2026-11-21"
+          "blob": "47c04fe0bbdc73f2959c13977420e00a8ec774d2",
+          "at": "2026-11-28"
         },
         "docs/language-spec/update.md": {
           "blob": "a429951139056100e16957e18980c57e7a972c5c",
@@ -8987,9 +10127,13 @@
           "blob": "7c65013c2512a8562db4c05e80d897103341d05b",
           "at": "2026-11-21"
         },
+        "docs/mcp/attach_policy_document.md": {
+          "blob": "7a9b1892d553e9595e6f5f5a420b246f1fd94b39",
+          "at": "2026-11-28"
+        },
         "docs/mcp/describe_method.md": {
-          "blob": "f208f5f9278e7f42bc2685214e888b4d37905813",
-          "at": "2026-11-22"
+          "blob": "60eb261e31943783ea3bff2c2d759171fe8febd7",
+          "at": "2026-11-28"
         },
         "docs/mcp/embedded/dotnet.md": {
           "blob": "8c25913b0533d69fe5ad2357a8755fc2d634de7b",
@@ -9020,8 +10164,8 @@
           "at": "2026-11-22"
         },
         "docs/mcp/index.md": {
-          "blob": "4af2a650443232d9040b7106d054a8aa94f5ecbd",
-          "at": "2026-11-20"
+          "blob": "fbbfeefce4cb8882c0ff12bd2557fb28543b4d35",
+          "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
           "blob": "c4010fae6f54c37d21db91e78c6144fe61d44f96",
@@ -9056,20 +10200,20 @@
           "at": "2026-11-20"
         },
         "docs/mcp/reload_credentials.md": {
-          "blob": "a25fcd9c40a28761e6da94bf2b467c2ceb34c800",
-          "at": "2026-11-22"
+          "blob": "11ae4f0acb6bb48027101d0b6ed8e7eadbcf551c",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_lifecycle_operation.md": {
-          "blob": "292c70f8d15e22403487f49d393503a1604fbefa",
-          "at": "2026-11-22"
+          "blob": "0ea94b9a78b68411da5750ee79881d87962fea83",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_mutation_query.md": {
-          "blob": "0e0e181c0eacd75174b290c161c3ccc957d50632",
-          "at": "2026-11-22"
+          "blob": "1dab7805df43dc1d15befa88d7fc3dff78528cc4",
+          "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "0c491bcdaa874feb708b0b00733b4f109220d7b2",
-          "at": "2026-11-22"
+          "blob": "96a66b12db7201544748dbc8bb77d1e7e579de0f",
+          "at": "2026-11-28"
         },
         "docs/mcp/server_info.md": {
           "blob": "dcef0bcae91b96582e4941428865c6ca9977d897",

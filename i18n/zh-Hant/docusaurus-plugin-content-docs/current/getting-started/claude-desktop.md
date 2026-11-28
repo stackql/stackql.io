@@ -174,7 +174,7 @@ AWS_SECRET_ACCESS_KEY=your-aws-secret-access-key
 這種做法優於 `env` 區塊的原因：
 
 - 變更 `env` 區塊後，必須完全重新啟動 Claude Desktop（包括結束系統匣圖示），MCP 子處理程序才會看到變更；而在 Windows 上，`setx` 寫入的是登錄庫，永遠不會傳達到正在執行的 Desktop 處理程序。
-- `--env.file` 檔案可以隨時建立或輪替，伺服器啟動時甚至不需要存在；只要要求代理程式執行 [`reload_credentials`](/mcp/reload_credentials)，即可在不重新啟動的情況下套用變更。
+- `--env.file` 檔案可以隨時編輯或輪替，如果伺服器啟動時檔案不存在，伺服器會建立一個空檔案；只要要求代理程式執行 [`reload_credentials`](/mcp/reload_credentials)，即可在不重新啟動的情況下套用變更。
 
 :::note
 

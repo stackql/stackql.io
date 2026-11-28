@@ -51,7 +51,7 @@ Siehe auch:
 
 | Renderer | Struktur |
 |--|--|
-| KV | `{messages: [...], timestamp}` |
+| KV | `{messages: [...], timestamp}`; ab `v1.1.975` plus `rows`, wenn die Anweisung Ergebnisse liefert |
 
 * * *
 

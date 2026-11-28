@@ -25,6 +25,8 @@ FROM <multipartIdentifier>;
 ```
 > تكافئ الدالة `iif()` منطقيًا تعبير `CASE` بالشكل `CASE WHEN expression THEN result_if_true ELSE result_if_false END`
 
+> يتم قبول `IF` كاسم مستعار للدالة `IIF`، على سبيل المثال `IF(stargazers_count >= 10, 'popular', 'other')`.
+
 ## الوسيطات {#arguments}
 
 __*expression*__  

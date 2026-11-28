@@ -174,7 +174,7 @@ AWS_SECRET_ACCESS_KEY=your-aws-secret-access-key
 Warum das dem `env`-Block überlegen ist:
 
 - Änderungen am `env`-Block erfordern einen vollständigen Neustart von Claude Desktop (einschließlich Beenden über das Tray-Symbol), bevor der MCP-Unterprozess sie sieht, und unter Windows schreibt `setx` in die Registry - den laufenden Desktop-Prozess erreicht es nie.
-- Die `--env.file`-Datei kann jederzeit erstellt oder rotiert werden - sie muss beim Start des Servers nicht einmal existieren - und wenn Sie den Agenten bitten, [`reload_credentials`](/mcp/reload_credentials) auszuführen, werden die Änderungen ohne Neustart übernommen.
+- Die `--env.file`-Datei kann jederzeit bearbeitet oder rotiert werden - existiert sie beim Start des Servers nicht, legt der Server sie leer an - und wenn Sie den Agenten bitten, [`reload_credentials`](/mcp/reload_credentials) auszuführen, werden die Änderungen ohne Neustart übernommen.
 
 :::note
 

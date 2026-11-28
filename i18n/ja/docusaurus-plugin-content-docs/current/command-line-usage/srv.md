@@ -75,7 +75,7 @@ StackQL サーバーは Postgres ワイヤプロトコルを使用しますが�
 
 :::
 
-長時間稼働するサーバーでは、[`--env.file`](/command-line-usage/global-flags) フラグを使用すると、変数をシェルにエクスポートする代わりに、起動前にディスク上の dotenv 形式のファイルに認証情報を配置したりローテーションしたりできます。
+長時間稼働するサーバーでは、[`--env.file`](/command-line-usage/global-flags) フラグを使用すると、変数をシェルにエクスポートする代わりに、起動前にディスク上のファイル（dotenv、またはファイルの拡張子で選択される TOML、YAML、JSON）に認証情報を配置したりローテーションしたりできます。
 
 ```bash
 stackql srv --pgsrv.port 5444 --env.file /etc/stackql/credentials.env

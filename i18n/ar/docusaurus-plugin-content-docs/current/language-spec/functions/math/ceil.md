@@ -10,7 +10,7 @@ keywords:
 description: "الدالة CEIL في StackQL: تقريب وسيطة رقمية لأعلى إلى أقرب عدد صحيح."
 image: "/img/stackql-featured-image.png"
 ---
-تقرّب وسيطة رقمية لأعلى إلى أقرب عدد صحيح.
+تقرّب وسيطة رقمية لأعلى إلى أقرب عدد صحيح.  يتم قبول `CEILING` كاسم مستعار.
 
 راجع أيضًا:  
 [[`SELECT`]](/language-spec/select) 

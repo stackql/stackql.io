@@ -64,7 +64,7 @@ DESC [ EXTENDED ] <multipartIdentifier> ;
 | `name` | Feldname |
 | `type` | Datentyp (`string`, `integer`, `boolean`, `number`, `object`, `array`) |
 | `param_type` | `input_required`, `input_optional` oder `output` |
-| `shape` | JSON-Schema-Teilmenge für Objekt- und Array-Felder; leer bei Skalaren. Enthält verschachtelte `properties`, `items`, `required`, `enum`, `default`, `description` und optional boolesche Angaben, sofern der Provider sie bereitstellt (`readOnly`, `writeOnly`, `deprecated`) |
+| `shape` | Ein JSON-Objekt, das das Feld beschreibt: `type` und, sofern zutreffend, `format`, `enum`, `wire_name` (der eigene Name der API für das Feld), `child_count`, `properties`, `required` und `items`.  Verschachtelte Objekte und Arrays werden eine Ebene tief aufgeklappt; ein Knoten, dessen Schema weitergeht, trägt `truncated: true`.  Mit `EXTENDED` auch `description` |
 | `description` | Feldbeschreibung (wenn `EXTENDED` angegeben ist) |
 
 </TabItem>
@@ -99,7 +99,7 @@ DESC EXTENDED google.compute.instances;
 ```
 
 ### Einfache `DESCRIBE METHOD`-Anweisung {#basic-describe-method-statement}
-Inspizieren Sie eine einzelne Methode einer Ressource. Das Ergebnis enthält Eingabeparameter und Antwortfelder; die verschachtelte Struktur wird in der Spalte `shape` dargestellt.
+Inspizieren Sie eine einzelne Methode einer Ressource. Das Ergebnis enthält Eingabeparameter und Antwortfelder; die erste Ebene der verschachtelten Struktur wird in der Spalte `shape` dargestellt.  Ab `v1.1.959` gibt `DESCRIBE METHOD` diese typisierte, flache Sicht zurück und liest nur die verifizierten Provider-Dokumente, ohne Aufrufe der Provider-API; `EXTENDED` fügt Beschreibungen hinzu.
 
 ```sql
 -- Show the inputs and outputs for the buckets.get method
@@ -115,9 +115,22 @@ DESCRIBE METHOD EXTENDED google.storage.buckets.insert;
 ```
 
 ### Eine `INSERT`-Payload ermitteln {#discovering-an-insert-payload}
-`DESCRIBE METHOD` ist der kanonische Weg, um zu ermitteln, welche Felder ein `INSERT` (oder jede andere verändernde Methode) akzeptiert. Die Spalte `shape` enthält die verschachtelte Struktur, mit der Agenten und Menschen eine Payload in einer einzigen Abfrage erstellen können.
+`DESCRIBE METHOD` ist der kanonische Weg, um zu ermitteln, welche Felder ein `INSERT` (oder jede andere verändernde Methode) akzeptiert. Felder des Request-Bodys erscheinen als `data__`-Eingaben mit ihren deklarierten Typen, und die Spalte `shape` zeigt die erste Ebene jedes verschachtelten Felds.
 
 ```sql
--- See what google.compute.instances.insert requires
+-- See what google.compute.instances.insert accepts
 DESCRIBE METHOD EXTENDED google.compute.instances.insert;
+```
+
+### Ein verschachteltes Feld aufklappen {#drilling-into-a-nested-field}
+Die Relation `stackql_preview.metadata.method_fields` gibt dieselbe Sicht zurück, wobei sich das Aufklappen steuern lässt, und benötigt kein Flag `--preview`.  Sie unterstützt `SELECT *` und erfordert Prädikate für `provider`, `service`, `resource` und `method`.  Optionale Prädikate sind `path` (ein Pfad in Punktnotation zum aufzuklappenden Feld, wobei Array-Elemente implizit durchlaufen werden), `depth` (Anzahl der aufzuklappenden Ebenen, Standard `1`, Maximum `32`), `descriptions` (`'true'`, um Beschreibungen einzuschließen), `param_type` (`input`, `output`, `input_required` oder `input_optional`) und `include_global` (`'true'`, um optionale Query-Parameter einzuschließen, die das Provider-Dokument global deklariert).  Eine Sicht ist auf 4096 Schemaknoten begrenzt.  Das MCP-Tool [`describe_method`](/mcp/describe_method) akzeptiert dieselben Optionen.
+
+Die folgende Abfrage klappt die Zugriffskonfigurationen der Netzwerkschnittstellen einer Instanz zwei Ebenen tief auf, mit Beschreibungen, und zeigt nur Anfrageeingaben:
+
+```sql
+SELECT * FROM stackql_preview.metadata.method_fields
+WHERE provider = 'google' AND service = 'compute'
+  AND resource = 'instances' AND method = 'insert'
+  AND path = 'data__networkInterfaces.accessConfigs'
+  AND depth = 2 AND descriptions = 'true' AND param_type = 'input';
 ```

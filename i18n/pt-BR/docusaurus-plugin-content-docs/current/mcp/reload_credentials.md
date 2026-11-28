@@ -7,11 +7,11 @@ keywords:
   - mcp
   - reload_credentials
   - model context protocol
-description: Ferramenta MCP que recarrega as credenciais do arquivo dotenv de --env.file e informa o status de resolução por provider
+description: Ferramenta MCP que recarrega as credenciais do arquivo de credenciais de --env.file e informa o status de resolução por provider
 image: "/img/stackql-featured-image.png"
 ---
 
-Recarrega no ambiente do processo do servidor o arquivo no estilo dotenv indicado pela opção [`--env.file`](/command-line-usage/global-flags) e, em seguida, informa o status de resolução das credenciais de cada provider.  Isso resolve o problema do ambiente fixado na criação do processo: credenciais gravadas ou rotacionadas em disco no meio da sessão chegam ao servidor em execução sem que ele precise ser reiniciado.
+Recarrega no ambiente do processo do servidor o arquivo de credenciais indicado pela opção [`--env.file`](/command-line-usage/global-flags) (dotenv, ou TOML, YAML ou JSON conforme o sufixo) e, em seguida, informa o status de resolução das credenciais de cada provider.  Isso resolve o problema do ambiente fixado na criação do processo: credenciais gravadas ou rotacionadas em disco no meio da sessão chegam ao servidor em execução sem que ele precise ser reiniciado.
 
 O arquivo de ambiente se sobrepõe ao ambiente do processo em vez de substituí-lo: a resolução de credenciais sempre lê o ambiente atual do processo no momento da solicitação, então as variáveis já presentes na criação do processo (do shell ou do bloco `env` do cliente) continuam funcionando com ou sem `--env.file`.  Na recarga, somente as chaves presentes no arquivo com valores não vazios são gravadas e nenhuma variável é removida, então uma recarga com falha ou parcial preserva as credenciais que já funcionavam.
 

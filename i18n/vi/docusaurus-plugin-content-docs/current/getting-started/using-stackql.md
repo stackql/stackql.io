@@ -40,6 +40,20 @@ Giá trị mặc định cho các tùy chọn lệnh StackQL, chẳng hạn như
 # Specifying an Initialization (.stackqlrc) File
 ./stackql shell --configfile /tmp/.stackqlrc
 ```
+
+Tệp này chứa tên cờ và giá trị.  Tệp có tên kết thúc bằng `.toml`, `.yaml`, `.yml` hoặc `.json` được đọc như một ánh xạ phẳng từ tên cờ đến giá trị vô hướng (từ `v1.1.959`); mọi tên khác, kể cả tên mặc định `.stackqlrc`, được đọc như một tệp Java properties với một cặp `name=value` trên mỗi dòng.  Cờ được truyền trên dòng lệnh sẽ ghi đè giá trị trong tệp, mục `configfile` trong tệp bị bỏ qua, và một tệp không thể phân tích cú pháp sẽ làm StackQL dừng khi khởi động.  Ví dụ, `stackql.yaml`:
+
+```yaml
+output: json
+http.response.pageLimit: 50
+```
+
+được dùng như sau:
+
+```shell
+./stackql exec --configfile stackql.yaml "SELECT 1 AS x"
+```
+
 Thông tin thêm về các tùy chọn lệnh có trong [Cờ toàn cục](/command-line-usage/global-flags).
 
 ### Sử dụng tiện ích dòng lệnh StackQL {#using-the-stackql-command-line-utility}

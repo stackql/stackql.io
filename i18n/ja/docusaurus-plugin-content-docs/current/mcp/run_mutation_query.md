@@ -51,7 +51,17 @@ image: "/img/stackql-featured-image.png"
 
 | レンダラー | 形状 |
 |--|--|
-| KV | `{messages: [...], timestamp}`：API のレスポンスボディではなく、送信の確認 |
+| KV | `{messages: [...], timestamp}`：API のレスポンスボディではなく、送信の確認。文が結果を返す場合は `rows` も含む |
+
+<br/>
+
+`v1.1.975` 以降、`INSERT ... RETURNING` や、`RETURNING *` を指定した[ネイティブ IaC](/getting-started/native-iac) の文など、行を返す文では、その行が `rows` として含まれます。
+
+* * *
+
+## ネイティブ IaC の文 {#native-iac-statements}
+
+サーバーを `--preview '{"unstable":true}'` を指定して起動している場合、このツールはネイティブ IaC の文を実行します。対象は、`INSERT INTO` および `DELETE FROM stackql_preview.iac.run`、`INSERT INTO stackql_preview.iac.plan`、`UPDATE stackql_preview.iac.recover` です。これらの文は、ほかのミューテーションと同様に SQL 動詞によってゲート制御されます。サーバーで[タスク拡張機能](/command-line-usage/mcp#tasks)が有効になっていて、クライアントがそれを宣言している場合、`stackql_preview.iac.run` に対する単一の `INSERT` または `DELETE`、あるいは `stackql_preview.iac.plan` に対する `INSERT` は、承認が必要な場合はその承認の後に、クライアントがポーリングするタスクとして実行されます。それ以外の呼び出しは同期的に実行され、`server.request_timeout` の対象になります。ツールの呼び出しはそれぞれ新しいセッションになるため、デプロイに必要な `SET "$.document_merge" = ...;` は同じ `sql` バッチに含める必要があります。
 
 * * *
 

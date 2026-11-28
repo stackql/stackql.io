@@ -40,6 +40,20 @@ stackql shell --auth="${AUTH}"
 # Specifying an Initialization (.stackqlrc) File
 ./stackql shell --configfile /tmp/.stackqlrc
 ```
+
+Файл содержит имена и значения флагов.  Файл, имя которого заканчивается на `.toml`, `.yaml`, `.yml` или `.json`, читается как одно плоское сопоставление имен флагов скалярным значениям (начиная с `v1.1.959`); файл с любым другим именем, включая `.stackqlrc` по умолчанию, читается как файл свойств Java с одной парой `name=value` в каждой строке.  Флаг, указанный в командной строке, переопределяет значение из файла, запись `configfile` в файле игнорируется, а если синтаксический анализ файла не удается, StackQL останавливается при запуске.  Например, `stackql.yaml`:
+
+```yaml
+output: json
+http.response.pageLimit: 50
+```
+
+используется так:
+
+```shell
+./stackql exec --configfile stackql.yaml "SELECT 1 AS x"
+```
+
 Подробнее о параметрах команд см. на странице [Глобальные флаги](/command-line-usage/global-flags).
 
 ### Использование утилиты командной строки StackQL {#using-the-stackql-command-line-utility}

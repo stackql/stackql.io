@@ -48,6 +48,9 @@ Facultatif, et la seule portée qui existe : `UNSET SESSION name` et `UNSET name
 | `name` | Supprime la variable de session. |
 | `"$.auth.<provider>.<field>"` | Supprime ce champ du contexte d'authentification de session du provider. La valeur en vigueur avant le remplacement n'est pas restaurée. |
 | `"$.providers.<alias>"` | Supprime la liaison de l'alias de provider. |
+| `"$.tuning_by_provider.<provider>"`, `"$.params_by_provider.<provider>"` | Rétablit les réglages ou les valeurs par défaut de paramètres hérités pour ce provider. |
+| `"$.document_merge"` | Rétablit les documents de provider de base pour la session. |
+| `"$.transaction"` | Rétablit la configuration de transaction par défaut. Refusé tant qu'une transaction est ouverte. |
 | `"$.secrets.<name>"` | Supprime le secret du magasin de la session. Pour un magasin persistant du système d'exploitation, cela supprime la valeur stockée. |
 | `"$.secret_store"` | Abandonne la liaison du magasin actuel et repart d'une mémoire de session vide. Les valeurs déjà persistées dans un magasin du système d'exploitation ne sont pas supprimées. |
 

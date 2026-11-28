@@ -48,6 +48,9 @@ __*SESSION*__
 | `name` | 移除该会话变量。 |
 | `"$.auth.<provider>.<field>"` | 从该 Provider 的会话身份验证上下文中删除该字段。覆盖之前生效的值不会恢复。 |
 | `"$.providers.<alias>"` | 移除该 Provider 别名绑定。 |
+| `"$.tuning_by_provider.<provider>"`, `"$.params_by_provider.<provider>"` | 恢复该 Provider 继承的调优或参数默认值。 |
+| `"$.document_merge"` | 恢复会话的基础 Provider 文档。 |
+| `"$.transaction"` | 恢复默认的事务配置。事务处于打开状态时会被拒绝。 |
 | `"$.secrets.<name>"` | 从会话的存储中删除该机密。对于持久化的 OS 存储，这会删除已存储的值。 |
 | `"$.secret_store"` | 丢弃当前的存储绑定，并从空的会话内存开始。已持久化到 OS 存储中的值不会被删除。 |
 

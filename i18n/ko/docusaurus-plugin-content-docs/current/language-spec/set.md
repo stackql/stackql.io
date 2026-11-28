@@ -64,9 +64,16 @@ __*SESSION*__
 |--|--|
 | `name` 또는 `"name"` | 스칼라 세션 변수를 저장하며, 이후 문에서 `$name`으로 역참조합니다.  점만으로는 구성이 선택되지 않습니다. `"providers.saved"` 대상은 `providers.saved`라는 이름의 변수입니다.  이전 `"variables.name"` 표기는 `name` 변수의 별칭입니다. |
 | `"$.auth.<provider>.<field>"` | 이 세션에 대해 프로바이더 인증 컨텍스트의 필드 하나를 설정합니다.  필드는 해당 프로바이더에 대한 [`--auth`](/command-line-usage/global-flags) 객체의 키입니다(예: `credentialsenvvar`, `password`, `token_url`). |
+| `"$.auth.<provider>"` | 이 세션에 대해 프로바이더의 전체 인증 문서를 `--auth` 형식으로 대체합니다. |
 | `"$.providers.<alias>"` | 고유한 자격 증명, 테넌시 레이블, 매개 변수 기본값, 튜닝 설정을 갖는 프로바이더 별칭을 바인딩합니다.  값은 문자열에 담긴 JSON 문서입니다. [프로바이더 세션](/getting-started/provider-sessions#provider-aliases)을 참조하세요. |
+| `"$.tuning_by_provider.<provider>"` | 정식 프로바이더에 대한 요청 튜닝입니다(예: `{"page_limit": 3}`).  [프로바이더 기본값](/getting-started/provider-sessions#provider-defaults)을 참조하세요.  `v1.1.959` 이상에서 사용할 수 있습니다. |
+| `"$.params_by_provider.<provider>"` | 정식 프로바이더에 대한 기본 요청 매개 변수 값입니다(예: `{"maxResults": "200"}`).  [프로바이더 기본값](/getting-started/provider-sessions#provider-defaults)을 참조하세요.  `v1.1.959` 이상에서 사용할 수 있습니다. |
+| `"$.document_merge"` | 이 세션에 대해 프로바이더 문서에 패치를 오버레이하며, 값은 `patches` 배열을 갖는 JSON 객체이거나 `@` 뒤에 파일 경로를 붙인 값입니다.  [문서 병합](/getting-started/provider-sessions#document-merge)을 참조하세요.  `v1.1.959` 이상에서 사용할 수 있습니다. |
+| `"$.transaction"` | 세션의 다음 트랜잭션 구성이며, 최소한 `collection` 키를 포함하는 완전한 JSON 객체입니다.  트랜잭션이 열려 있는 동안에는 변경할 수 없습니다.  [트랜잭션](/language-spec/transactions#transaction-configuration)을 참조하세요.  `v1.1.959` 이상에서 사용할 수 있습니다. |
 | `"$.secrets.<name>"` | 세션의 시크릿 저장소에 시크릿을 저장합니다.  값은 리터럴 문자열(일반적으로 JSON `auth` 문서)이며, 프로바이더 별칭에서 `auth_secret` 키로 참조합니다. |
 | `"$.secret_store"` | 영구 OS 시크릿 저장소를 선택합니다(`{"backend":"os","namespace":"..."}`).  `--allow-persistent-secrets` 운영자 플래그가 필요합니다. |
+
+그 밖의 달러 기호 접두사 경로는 `unknown intrinsic session configuration` 오류로 실패합니다.
 
 모든 형태의 대상은 현재 세션에만 영향을 줍니다.  [`srv`](/command-line-usage/srv) 서버에 대한 독립된 연결은 서로의 할당을 볼 수 없으며, 각 MCP 요청은 별도의 세션입니다. 따라서 MCP 서버를 사용할 때는 하나의 문 배치에서 구성과 쿼리를 함께 수행하세요.
 

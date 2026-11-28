@@ -40,7 +40,7 @@ Une autre chaîne JSON à comparer à la première.
 > Les deux arguments doivent être des chaînes JSON valides.
 
 ## Valeur(s) renvoyée(s) {#return-values}
-Une valeur entière : 1 si les chaînes JSON sont équivalentes, 0 sinon.
+Une valeur entière : 1 si les chaînes JSON sont équivalentes, 0 sinon.  `NULL` si l'un des arguments est un `NULL` SQL, si bien qu'une ligne dont la propriété comparée est absente est écartée par un filtre `WHERE JSON_EQUAL(...) = 1` ; les versions jusqu'à `v1.0.888` incluse levaient une erreur à la place.  Le littéral JSON `'null'` reste un document qui peut être comparé.
 
 * * *
 

@@ -23,14 +23,12 @@ StackQL 命令都接受全局标志，但其中一些仅适用于特定模式。
 | <span class="nowrap">`--approotfilemode`</span> | uint32 | 应用程序配置和缓存的文件模式 | `493` |
 | <span class="nowrap">`--auth`</span> | string | json 形式的 `auth` 上下文键值对 |  |
 | <span class="nowrap">`--cachekeycount`</span> | integer | 缓存的初始键数量 | `100` |
-| <span class="nowrap">`--configfile`</span> | string | 配置文件的完整路径 | `{cwd}/.stackqlrc` |
+| <span class="nowrap">`--configfile`</span> | string | 配置文件路径。以 `.toml`、`.yaml`、`.yml` 或 `.json` 结尾的文件按标志名到标量值的扁平映射读取（自 `v1.1.959` 起）；其他任何名称的文件按 Java properties 文件读取。文件中的 `configfile` 条目会被忽略，无法解析的文件会使启动中止。参阅 [`.stackqlrc` 初始化文件](/getting-started/using-stackql#the-stackqlrc-initialization-file)。 | `{cwd}/.stackqlrc` |
 | <span class="nowrap">`--cpuprofile`</span> | string | `cpuprofile` 文件，为空表示无 | `null` |
-| <span class="nowrap">`--dataflow.dependency.max`</span> | integer | 单个查询的最大数据流依赖深度 | `50` |
-| <span class="nowrap">`--dataflow.components.max`</span> | integer | 单个查询的最大数据流弱连通分量数 | `50` |
 | <span class="nowrap">`--dbInternal`</span> | string | 用于配置 DBMS 内务查询处理方式的 JSON / YAML 字符串 | `{}` |
 | <span class="nowrap">`-d`, `--delimiter`</span> | string | csv 输出的分隔符。仅限单个字符。对所有非 csv 输出均忽略 | `,` |
 | <span class="nowrap">`--dryrun`</span> | flag | `dryrun` 标志；只运行预处理器，返回模板化后的输出 | `false` |
-| <span class="nowrap">`--env.file`</span> | string | 可选的 dotenv 风格文件，启动时加载到进程环境中（所有命令）；MCP [`reload_credentials`](/mcp/reload_credentials) 工具按需重新加载它。文件不存在时不报错；值为空的键会被跳过；已有的变量会被覆盖。不从 `.stackqlrc` 读取。在 `v0.10.542` 之后的 StackQL 发布版本中可用。 | `null` |
+| <span class="nowrap">`--env.file`</span> | string | 可选的凭据文件，启动时加载到进程环境中（所有命令）；MCP [`reload_credentials`](/mcp/reload_credentials) 工具按需重新加载它。采用 dotenv 格式；名称以 `.toml`、`.yaml`、`.yml` 或 `.json` 结尾时为 TOML、YAML 或 JSON 格式的扁平映射（自 `v1.1.959` 起）。文件不存在时会创建一个空文件；值为空的键会被跳过；已有的变量会被覆盖。不从 `.stackqlrc` 读取。参阅[凭据（重新）加载](/command-line-usage/mcp#credential-resourcing---envfile--reload_credentials)。在 `v0.10.542` 之后的 StackQL 发布版本中可用。 | `null` |
 | <span class="nowrap">`--execution.concurrency.limit`</span> | integer | 查询执行的并发上限 | `1` |
 | <span class="nowrap">`--export.alias`</span> | string | 导出别名前缀（命名空间或 schema） | |
 | <span class="nowrap">`--gc`</span> | string | 表示 GC 配置的 JSON / YAML 字符串 | `{}` |
@@ -43,7 +41,7 @@ StackQL 命令都接受全局标志，但其中一些仅适用于特定模式。
 | <span class="nowrap">`--http.proxy.user`</span> | string | 代理用户 | `null` |
 | <span class="nowrap">`--http.response.maxResults`</span> | integer | 每个 http 请求的最大结果数，任何小于或等于 0 的数字表示不限制 | `-1` |
 | <span class="nowrap">`--http.response.pageLimit`</span> | integer | 每个资源返回的最大结果页数，任何小于或等于 0 的数字表示不限制 | `20` |
-| <span class="nowrap">`--indirect.depth.max`</span> | integer | 间接查询的最大深度：视图和子查询 | `5` |
+| <span class="nowrap">`--indirect.depth.max`</span> | integer | 间接查询的最大深度：视图和子查询。自 `v1.1.959` 起，帮助文本将其标记为已弃用，但该限制仍然生效。 | `5` |
 | <span class="nowrap">`-i`, `--infile`</span> | string | 从中读取查询的输入文件（IQL 文件） | `{stdin}` |
 | <span class="nowrap">`-q`, `--iqldata`</span> | string | 用于模板化的上下文（数据）文件（`json` 或 `jsonnet` 文件）| |
 | <span class="nowrap">`--loglevel`</span> | string | 日志级别，必须是 \{`panic`, `fatal`, `error`, `warn`, `info`, `debug`, `trace`\} 之一（`warning` 可作为 `warn` 的别名） | `fatal` |
@@ -53,15 +51,14 @@ StackQL 命令都接受全局标志，但其中一些仅适用于特定模式。
 | <span class="nowrap">`--mcp.server.type`</span> | string | MCP 服务器类型，\{`http`, `stdio`, `reverse_proxy`\} 之一。参阅 [MCP 服务器类型](/command-line-usage/mcp#mcp-server-type)。 | `http` |
 | <span class="nowrap">`--metadatattl`</span> | integer | 已缓存元数据文档的 TTL，以秒为单位 | `3600` |
 | <span class="nowrap">`--namespaces`</span> | string | 表示缓存、视图等所用命名空间的 JSON / YAML 字符串 | `{}` |
-| <span class="nowrap">`--offline`</span> | flag | 离线工作，使用缓存数据 | `false` |
 | <span class="nowrap">`-f`, `--outfile`</span> | string | 写入结果的输出文件 | `{stdout}` |
 | <span class="nowrap">`-o`, `--output`</span> | string | 输出格式，必须是 \{`json`, `jsonl`, `table`, `csv`, `text`, `otel`\} 之一（`ndjson` 可作为 `jsonl` 的别名）。`otel` 输出 OpenTelemetry 日志记录，参阅[输出模式](/getting-started/output-modes#otel-output)；在 `v0.11.660` 及之后的 StackQL 发布版本中可用。在 `--otel.config` 中配置了导出器时，`otel` 记录还会推送到该端点 | `table` |
 | <span class="nowrap">`--otel.config`</span> | string | 用于配置 `otel` 输出格式的 JSON / YAML 字符串；`exporter.endpoint`、`exporter.headers`、`exporter.timeout_ms` 和 `exporter.batch_size` 将记录推送到 OTLP/HTTP 日志端点，参阅[推送到 OTLP 端点](/getting-started/output-modes#pushing-to-an-otlp-endpoint)。在 `v0.12.732` 及之后的 StackQL 发布版本中可用 | `{}` |
-| <span class="nowrap">`--preview`</span> | string | 启用预览功能的 JSON 字符串。`{"unstable": true}` 会开放文档驱动的 `stackql_unstable_<provider>.<service>.<resource>` 关系，这些关系由 `omnisdk` 直接根据 Provider 文档解析并运行，行在生成时即以流式返回；其余的键（`batchSize`、`flushInterval`、`endpoint`、`insecureSkipTLSVerify`）用于调整该后端。预览功能并不稳定：行为、语法和输出可能在不同发布版本之间发生变化或失效，且不另行通知，因此不要在生产环境中依赖它。自 `v1.0` 起，同一启用选项还会开放 `stackql_preview.iac.run` 和 `stackql_preview.iac.destroy` 关系，它们通过 `omnisdk` 应用和拆除一组声明的资源，状态保存在应用程序根路径下。参阅[预览功能](https://github.com/stackql/stackql/blob/main/docs/preview.md) | `{}` |
+| <span class="nowrap">`--preview`</span> | string | 启用预览功能的 JSON 字符串。`{"unstable": true}` 会开放文档驱动的 `stackql_unstable_<provider>.<service>.<resource>` 关系，这些关系由 `omnisdk` 直接根据 Provider 文档解析并运行，行在生成时即以流式返回；键 `batchSize`、`flushInterval`、`endpoint` 和 `insecureSkipTLSVerify` 用于调整该后端。预览功能并不稳定：行为、语法和输出可能在不同发布版本之间发生变化或失效，且不另行通知，因此不要在生产环境中依赖它。同一启用选项还会开放 `stackql_preview.iac` 下的[原生 IaC](/getting-started/native-iac) 关系，它们通过 `omnisdk` 收敛、预览、销毁和恢复一组声明的资源（自 `v1.1.975` 起使用 `INSERT`、`SELECT`、`DELETE` 和 `UPDATE`；`v1.0` 至 `v1.1.959` 在 `stackql_preview.iac.run` 和 `stackql_preview.iac.destroy` 上使用 `SELECT`），其账本保存在 `<approot>/iac` 或由 `iacStateRoot` 键设置的目录下。参阅[预览功能](https://github.com/stackql/stackql/blob/main/docs/preview.md) | `{}` |
 | <span class="nowrap">`--provider`</span> | string | 初始默认 Provider。例如，使用 `--provider github` 时，`repos.repos` 解析为 `github.repos.repos`，无需事先执行 `USE` 语句。不会对该 Provider 进行身份验证。 | 无 |
 | <span class="nowrap">`--querycachesize`</span> | integer | 查询计划 LRU 缓存的大小，以条目数计 | `10000` |
 | <span class="nowrap">`--registry`</span> | string | 用于配置 Provider 注册表位置和 Provider 文档签名验证的 JSON / YAML 字符串 | 参阅 [`--registry`](#--registry) |
-| <span class="nowrap">`--session`</span> | string | 表示会话配置的 JSON / YAML 字符串 | `{}` |
+| <span class="nowrap">`--session`</span> | string | 表示会话配置的 JSON / YAML 字符串。`rollback_type` 为 `nop`（默认）或 `eager`，在 `SET "$.transaction"` 未设置执行模式时，它选择[事务](/language-spec/transactions#transaction-configuration)的默认执行模式（`lazy` 或 `eager`）。`isolation_level` 会被校验，可取 `read uncommitted`（默认）、`read committed`、`repeatable read` 或 `serializable`，但不会模拟任何隔离。 | `{}` |
 | <span class="nowrap">`--sqlBackend`</span> | string | 表示 SQL 后端系统配置的 JSON / YAML 字符串 | 参阅 [`--sqlBackend`](#--sqlbackend) |
 | <span class="nowrap">`--store.txn`</span> | string | 表示 Txn 存储配置的 JSON / YAML 字符串 | `{}` |
 | <span class="nowrap">`--tls.CABundle`</span> | string | CA 证书包的路径，未指定时使用系统默认值 |  |
@@ -72,7 +69,7 @@ StackQL 命令都接受全局标志，但其中一些仅适用于特定模式。
 | <span class="nowrap">`-h`, `--help`</span> | | stackql 的上下文相关帮助 | |
 | <span class="nowrap">`--version`</span> | | 显示 StackQL 程序的版本 | |
 
-`--colorscheme` 已弃用，不再更改 shell 颜色。`--usenonpreferredapis` 仍被接受，但在当前引擎中不会改变 API 的选择。
+`--colorscheme` 已弃用，不再更改 shell 颜色。`--usenonpreferredapis` 仍被接受，但在当前引擎中不会改变 API 的选择。自 `v1.1.959` 起，`--offline`、`--dataflow.dependency.max` 和 `--dataflow.components.max` 已弃用：它们仍被接受，但不起作用。`--acid` 标志已在 `v1.1.959` 中移除，当时事务改为使用引擎自身的事务支持（参阅[事务](/language-spec/transactions)）。
 
 ## `--registry` {#--registry}
 

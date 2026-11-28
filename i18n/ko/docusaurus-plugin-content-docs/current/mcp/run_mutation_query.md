@@ -51,7 +51,17 @@ image: "/img/stackql-featured-image.png"
 
 | 렌더러 | 형태 |
 |--|--|
-| KV | `{messages: [...], timestamp}` (API 응답 본문이 아닌 전송 확인) |
+| KV | `{messages: [...], timestamp}` (API 응답 본문이 아닌 전송 확인, 문이 결과를 반환하면 `rows` 추가) |
+
+<br/>
+
+`v1.1.975`부터 `INSERT ... RETURNING` 문이나 `RETURNING *` 절이 있는 [네이티브 IaC](/getting-started/native-iac) 문처럼 행을 반환하는 문은 해당 행을 `rows` 필드에 포함합니다.
+
+* * *
+
+## 네이티브 IaC 문 {#native-iac-statements}
+
+서버를 `--preview '{"unstable":true}'` 플래그로 시작한 경우 이 도구는 네이티브 IaC 문, 즉 `INSERT INTO` 및 `DELETE FROM stackql_preview.iac.run` 문, `INSERT INTO stackql_preview.iac.plan` 문, `UPDATE stackql_preview.iac.recover` 문을 실행합니다. 이 문은 다른 변경 작업과 마찬가지로 SQL 동사에 의해 게이트 제어됩니다. 서버에서 [태스크 확장](/command-line-usage/mcp#tasks)이 활성화되어 있고 클라이언트가 이를 선언하면, `stackql_preview.iac.run`에 대한 단일 `INSERT` 또는 `DELETE` 문이나 `stackql_preview.iac.plan`에 대한 `INSERT` 문은 필요한 승인을 거친 후 클라이언트가 폴링하는 태스크로 실행됩니다. 그 밖의 호출은 동기적으로 실행되며 `server.request_timeout`의 적용을 받습니다. 각 도구 호출은 새 세션이므로, 배포에 필요한 `SET "$.document_merge" = ...;` 문은 같은 `sql` 배치에 포함되어야 합니다.
 
 * * *
 

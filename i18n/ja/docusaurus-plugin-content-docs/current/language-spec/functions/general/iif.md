@@ -25,6 +25,8 @@ FROM <multipartIdentifier>;
 ```
 > `iif()` 関数は、`CASE` 式 `CASE WHEN expression THEN result_if_true ELSE result_if_false END` と論理的に同等です。
 
+> `IF` は `IIF` のエイリアスとして受け付けられます。たとえば `IF(stargazers_count >= 10, 'popular', 'other')` のように使用します。
+
 ## 引数 {#arguments}
 
 __*expression*__  

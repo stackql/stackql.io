@@ -73,4 +73,4 @@ stackql exec -i getservices.iql -o json -f services.json
 
 ### 退出状态 {#exit-status}
 
-输入处理完成后，`exec` 以状态 `0` 退出；单条语句的错误会写入控制台，因此脚本应检查输出。从 `v1.0` 起，当 [`SET`](/language-spec/set) 或 [`UNSET`](/language-spec/unset) 配置语句失败时，当预览版 IaC 运行报告某个资源失败时，或者在启用了[访问管理](/command-line-usage/access-management)的情况下，当任何语句失败或被拒绝时，它以状态 `1` 退出。
+输入处理完成后，`exec` 以状态 `0` 退出；单条语句的错误会写入控制台，因此脚本应检查输出。从 `v1.0` 起，当 [`SET`](/language-spec/set) 或 [`UNSET`](/language-spec/unset) 配置语句失败时，当某条[原生 IaC](/getting-started/native-iac) 语句报告某个资源失败或未完成时，或者在启用了[访问管理](/command-line-usage/access-management)的情况下，当任何语句失败或被拒绝时，它以状态 `1` 退出。从 `v1.1.959` 起，当[事务](/language-spec/transactions)中的某条语句失败时，以及当 [`--configfile`](/command-line-usage/global-flags) 文件无法解析时，它也以状态 `1` 退出。

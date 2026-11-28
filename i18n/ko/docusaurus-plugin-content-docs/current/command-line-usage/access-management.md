@@ -147,7 +147,8 @@ stackql --access.config '{"path":"/etc/stackql/access.json"}' \
 |--|--|--|
 | `host/sql/read` | `execute` | 암시적 읽기 그룹 외부의 읽기 문 |
 | `host/sql/exec` | `execute` | 중첩된 `EXEC` 문을 포함한 네이티브 `EXEC` 문 |
-| `host/iac/run`, `host/iac/destroy` | `execute` | 미리 보기 IaC 관계(`SELECT` 구문을 사용하더라도 포함) |
+| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | [네이티브 IaC](/getting-started/native-iac)의 수렴(`INSERT`), 제거(`DELETE`), 복구(`UPDATE`) 문으로, `host/sql/insert`, `host/sql/delete` 또는 `host/sql/update`와 함께 필요(`v1.1.975`부터, 이전 릴리스는 `SELECT` 구문 사용) |
+| `host/sql/begin`, `host/sql/commit`, `host/sql/rollback` | `execute` | [트랜잭션](/language-spec/transactions) 제어 문으로, 이후 트랜잭션의 모든 작업에 소유권 및 권한 검사가 적용됨 |
 | `host/function/<name>` | `execute` | 알려진 순수 함수로 구성된 작은 허용 목록에 없는 함수 |
 | `host/backend` | `read` | 불투명한 저장 및 외부 백엔드 관계 |
 | `host/credentials` | `reload` | MCP `reload_credentials` 도구 |

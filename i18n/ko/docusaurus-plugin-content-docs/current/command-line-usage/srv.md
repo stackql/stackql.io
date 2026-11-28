@@ -75,7 +75,7 @@ MCP 지원과 함께 `srv` 명령을 실행하는 경우 다음 추가 옵션을
 
 :::
 
-장기 실행 서버의 경우 [`--env.file`](/command-line-usage/global-flags) 플래그를 사용하면 셸로 변수를 내보내는 대신 시작 전에 디스크의 dotenv 스타일 파일에 자격 증명을 작성하거나 교체할 수 있습니다:
+장기 실행 서버의 경우 [`--env.file`](/command-line-usage/global-flags) 플래그를 사용하면 셸로 변수를 내보내는 대신 시작 전에 디스크의 파일(dotenv, 또는 파일 접미사로 선택하는 TOML, YAML, JSON)에 자격 증명을 작성하거나 교체할 수 있습니다:
 
 ```bash
 stackql srv --pgsrv.port 5444 --env.file /etc/stackql/credentials.env

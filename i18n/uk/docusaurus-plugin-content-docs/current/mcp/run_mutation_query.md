@@ -51,7 +51,17 @@ image: "/img/stackql-featured-image.png"
 
 | Засіб відображення | Форма |
 |--|--|
-| KV | `{messages: [...], timestamp}` - підтвердження надсилання, а не тіло відповіді API |
+| KV | `{messages: [...], timestamp}` - підтвердження надсилання, а не тіло відповіді API; також `rows`, якщо інструкція повертає результати |
+
+<br/>
+
+Починаючи з `v1.1.975`, інструкція, що повертає рядки, наприклад `INSERT ... RETURNING` або інструкція [нативної IaC](/getting-started/native-iac) з `RETURNING *`, включає їх як `rows`.
+
+* * *
+
+## Інструкції нативної IaC {#native-iac-statements}
+
+Якщо сервер запущено з `--preview '{"unstable":true}'`, цей інструмент виконує інструкції нативної IaC: `INSERT INTO` і `DELETE FROM stackql_preview.iac.run`, `INSERT INTO stackql_preview.iac.plan` та `UPDATE stackql_preview.iac.recover`.  Як і будь-яке інше змінення даних, вони контролюються за своїм дієсловом SQL.  Якщо на сервері ввімкнено [розширення завдань](/command-line-usage/mcp#tasks), а клієнт оголошує його, одна інструкція `INSERT` або `DELETE` для `stackql_preview.iac.run` чи `INSERT` для `stackql_preview.iac.plan` виконується як завдання, стан якого опитує клієнт, після будь-якого потрібного схвалення; інші виклики синхронні й підлягають обмеженню `server.request_timeout`.  Кожен виклик інструмента - це новий сеанс, тому інструкція `SET "$.document_merge" = ...;`, потрібна для розгортання, має бути в тому самому пакеті `sql`.
 
 * * *
 

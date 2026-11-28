@@ -32,7 +32,7 @@ export const MCP_TOOL_CATEGORIES = [
       {
         name: 'reload_credentials',
         href: '/mcp/reload_credentials',
-        description: '從 --env.file 指定的 dotenv 檔案重新載入憑證，並回報各 Provider 的狀態'
+        description: '從 --env.file 指定的檔案重新載入憑證，並回報各 Provider 的狀態'
       }
     ]
   },
@@ -63,7 +63,7 @@ export const MCP_TOOL_CATEGORIES = [
       {
         name: 'describe_method',
         href: '/mcp/describe_method',
-        description: '單一存取方法的完整 I/O 契約：輸入與輸出欄位'
+        description: '單一存取方法的具型別 I/O 契約：輸入與輸出欄位，可依深度或路徑展開'
       }
     ]
   },
@@ -128,6 +128,17 @@ export const MCP_TOOL_CATEGORIES = [
         name: 'run_lifecycle_operation',
         href: '/mcp/run_lifecycle_operation',
         description: '執行 StackQL EXEC 生命週期作業'
+      }
+    ]
+  },
+  {
+    id: 'files',
+    name: '檔案（擴充功能）',
+    tools: [
+      {
+        name: 'attach_policy_document',
+        href: '/mcp/attach_policy_document',
+        description: '將政策或合規性文件附加為 MCP 資源（僅限檔案擴充功能）'
       }
     ]
   }

@@ -40,6 +40,20 @@ StackQL シェルはデフォルトで表形式の結果を返しますが、`--
 # Specifying an Initialization (.stackqlrc) File
 ./stackql shell --configfile /tmp/.stackqlrc
 ```
+
+このファイルには、フラグ名と値を記述します。名前が `.toml`、`.yaml`、`.yml`、`.json` で終わるファイルは、フラグ名とスカラー値の 1 つのフラットなマッピングとして読み込まれます（`v1.1.959` 以降）。デフォルトの `.stackqlrc` を含むそれ以外の名前のファイルは、1 行に 1 つの `name=value` を記述した Java のプロパティファイルとして読み込まれます。コマンドラインで指定したフラグはファイルの値より優先され、ファイル内の `configfile` エントリは無視されます。また、解析できないファイルがあると、StackQL は起動時に停止します。たとえば、次の `stackql.yaml` を：
+
+```yaml
+output: json
+http.response.pageLimit: 50
+```
+
+次のように使用します：
+
+```shell
+./stackql exec --configfile stackql.yaml "SELECT 1 AS x"
+```
+
 コマンドオプションの詳細については、[グローバルフラグ](/command-line-usage/global-flags)を参照してください。
 
 ### StackQL コマンドラインユーティリティの使用 {#using-the-stackql-command-line-utility}

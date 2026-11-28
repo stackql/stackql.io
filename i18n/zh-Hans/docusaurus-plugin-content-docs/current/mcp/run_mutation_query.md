@@ -51,7 +51,17 @@ image: "/img/stackql-featured-image.png"
 
 | 渲染器 | 结构 |
 |--|--|
-| KV | `{messages: [...], timestamp}`：请求已发出的确认，而非 API 响应体 |
+| KV | `{messages: [...], timestamp}`：请求已发出的确认，而非 API 响应体；当语句返回结果时，还包含 `rows` |
+
+<br/>
+
+自 `v1.1.975` 起，返回行的语句（例如 `INSERT ... RETURNING`，或带有 `RETURNING *` 的[原生 IaC](/getting-started/native-iac) 语句）会将这些行作为 `rows` 包含在结果中。
+
+* * *
+
+## 原生 IaC 语句 {#native-iac-statements}
+
+当服务器以 `--preview '{"unstable":true}'` 启动时，该工具运行原生 IaC 语句：`INSERT INTO` 和 `DELETE FROM stackql_preview.iac.run`、`INSERT INTO stackql_preview.iac.plan` 以及 `UPDATE stackql_preview.iac.recover`。与其他任何变更一样，它们按其 SQL 动词进行门控。当服务器启用了[任务扩展](/command-line-usage/mcp#tasks)且客户端声明了该扩展时，对 `stackql_preview.iac.run` 的单条 `INSERT` 或 `DELETE`，或对 `stackql_preview.iac.plan` 的单条 `INSERT`，会在完成任何审批之后作为一个由客户端轮询的任务运行；其他调用是同步的，并受 `server.request_timeout` 约束。每次工具调用都是一个新的会话，因此部署所需的 `SET "$.document_merge" = ...;` 必须放在同一个 `sql` 批次中。
 
 * * *
 

@@ -75,7 +75,7 @@ Sie müssen die für die Provider-Authentifizierung erforderlichen Umgebungsvari
 
 :::
 
-Bei lang laufenden Servern können Sie mit dem Flag [`--env.file`](/command-line-usage/global-flags) Anmeldedaten vor dem Start in einer Datei im dotenv-Stil auf der Festplatte ablegen oder rotieren, statt Variablen in die Shell zu exportieren:
+Bei lang laufenden Servern können Sie mit dem Flag [`--env.file`](/command-line-usage/global-flags) Anmeldedaten vor dem Start in einer Datei auf der Festplatte (dotenv oder, je nach Dateiendung, TOML, YAML oder JSON) ablegen oder rotieren, statt Variablen in die Shell zu exportieren:
 
 ```bash
 stackql srv --pgsrv.port 5444 --env.file /etc/stackql/credentials.env

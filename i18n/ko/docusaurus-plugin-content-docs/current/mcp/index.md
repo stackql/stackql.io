@@ -32,7 +32,7 @@ export const MCP_TOOL_CATEGORIES = [
       {
         name: 'reload_credentials',
         href: '/mcp/reload_credentials',
-        description: '--env.file dotenv 파일에서 자격 증명을 다시 로드하고 프로바이더별 상태를 보고'
+        description: '--env.file 파일에서 자격 증명을 다시 로드하고 프로바이더별 상태를 보고'
       }
     ]
   },
@@ -63,7 +63,7 @@ export const MCP_TOOL_CATEGORIES = [
       {
         name: 'describe_method',
         href: '/mcp/describe_method',
-        description: '단일 액세스 메서드의 전체 I/O 계약: 입력 및 출력 필드'
+        description: '단일 액세스 메서드의 형식이 지정된 I/O 계약: 깊이 또는 경로별로 확장되는 입력 및 출력 필드'
       }
     ]
   },
@@ -128,6 +128,17 @@ export const MCP_TOOL_CATEGORIES = [
         name: 'run_lifecycle_operation',
         href: '/mcp/run_lifecycle_operation',
         description: 'StackQL EXEC 수명 주기 작업 실행'
+      }
+    ]
+  },
+  {
+    id: 'files',
+    name: '파일(확장)',
+    tools: [
+      {
+        name: 'attach_policy_document',
+        href: '/mcp/attach_policy_document',
+        description: '정책 또는 규정 준수 문서를 MCP 리소스로 첨부(파일 확장 전용)'
       }
     ]
   }

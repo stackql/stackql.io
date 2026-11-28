@@ -51,7 +51,7 @@ Lihat juga:
 
 | Perender | Bentuk |
 |--|--|
-| KV | `{messages: [...], timestamp}` |
+| KV | `{messages: [...], timestamp}`; mulai `v1.1.975`, ditambah `rows` jika pernyataan mengembalikan hasil |
 
 * * *
 

@@ -122,7 +122,7 @@ components:
 
 ### Блок конфігурації {#the-config-block}
 
-Ключ `config` у файлі `provider.yaml` і розширення `x-stackQL-config` у документах сервісів мають спільну схему. Допустимі ключі: `auth`, `pagination`, `queryParamPushdown`, `queryParamTranspose`, `requestTranslate`, `requestBodyTranslate`, `variations`, `views`, `sqlExternalTables`, `retry`, `minStackQLVersion` і `snake_case_aliases`. Конфігурація визначається від найконкретнішого рівня назовні, метод -> ресурс -> сервіс -> сервіс провайдера -> провайдер, тож значення за замовчуванням для всього провайдера можна перевизначити для окремого ресурсу або методу.
+Ключ `config` у файлі `provider.yaml` і розширення `x-stackQL-config` у документах сервісів мають спільну схему. Допустимі ключі: `auth`, `pagination`, `queryParamPushdown`, `queryParamTranspose`, `requestTranslate`, `requestBodyTranslate`, `variations`, `views`, `sqlExternalTables`, `retry`, `minStackQLVersion`, `snake_case_aliases` і `lifecycle` (як рушій [нативної IaC](/getting-started/native-iac) очікує, доки стан ресурсу стабілізується після змінення: `state_derivation`, `interval`, `max_attempts`, `bind`; звичайні інструкції SQL його не використовують). Конфігурація визначається від найконкретнішого рівня назовні, метод -> ресурс -> сервіс -> сервіс провайдера -> провайдер, тож значення за замовчуванням для всього провайдера можна перевизначити для окремого ресурсу або методу.
 
 ## Що забезпечують провайдери {#what-providers-handle}
 
@@ -139,10 +139,10 @@ components:
 | `basic` | `username_var`, `password_var` |
 | `custom` | `location`, `name`, `credentialsenvvar`, необов'язковий `valuePrefix`; другі облікові дані додаються ланцюжком через `successor` |
 | `oauth2` | `client_id_env_var`, `client_secret_env_var`, `grant_type: client_credentials`, `token_url`, `scopes` |
-| `service_account` | `credentialsenvvar` або `credentialsfilepathenvvar`, `scopes` |
-| `aws_signing_v4`, `aws_assume_role` | `keyIDenvvar`, `credentialsenvvar` |
+| `service_account` | `credentialsenvvar`, `scopes` (`credentialsfilepathenvvar` приймається лише в контексті `--auth` під час виконання) |
+| `aws_signing_v4`, `aws_assume_role` | `keyIDenvvar`, `credentialsenvvar`; ключі ролі для `aws_assume_role` (`aws_role_arn` та інші) передаються під час виконання в `--auth`, див. [прийняття ролі AWS](/ai/how-tos/authenticate-stackql-to-aws#assume-a-role) |
 | `azure_default` | немає |
-| `oci_signing_v1` | `tenancy_ocid_envvar`, `user_ocid_envvar`, `oci_fingerprint_envvar`, `oci_private_key_envvar`, `oci_region_envvar` |
+| `oci_signing_v1` | `tenancy_ocid_envvar`, `user_ocid_envvar`, `oci_fingerprint_envvar`, `oci_private_key_path_envvar` |
 | `interactive` | немає |
 | `null_auth` | немає (явно без автентифікації) |
 <br/>
@@ -178,12 +178,33 @@ API зі зсувом і лімітом без маркера наступної
 ### Перетворення відповідей і запитів {#response-and-request-transformation}
 
 - `response.objectKey` - це вираз JSONPath (або XPath для API на XML), що вибирає з конверта відповіді елементи, які містять рядки, наприклад `$.data[*]` або `$.value`.
-- `response.transform` застосовує текстовий шаблон Go до тіла відповіді, перш ніж його буде збережено як рядки; типи перетворень охоплюють JSON, XML і звичайний текст, і саме так API AWS на XML і вивід CLI стають таблицями.
+- `response.transform` застосовує текстовий шаблон Go до тіла відповіді, перш ніж його буде збережено як рядки; типи перетворень охоплюють JSON, XML і звичайний текст, і саме так API AWS на XML і вивід CLI стають таблицями. Перетворення також може бути програмою Starlark, що виконується в ізольованому середовищі (`type: starlark`, обмеження 100 000 кроків і 1 MiB), і кожну програму перетворення перевіряють, перш ніж щось буде запущено. Для методів `x-stackQL-graphQL` перетворення виконується до вибору рядків і обробки курсора.
 - `requestBodyTranslate: {algorithm: naive}` дає змогу інструкції `INSERT` приймати поля тіла запиту як звичайні імена стовпців, а не у формі з префіксом `data__`.
 - `snake_case_aliases: true` на рівні провайдера надає імена протоколу в camelCase як стовпці й параметри в snake_case.
-- `retry` встановлює політику повторних спроб з експоненційною затримкою (`max_attempts`, `initial_delay_ms`, `max_delay_ms`, `multiplier`, `jitter_fraction`, `retryable_methods`, `retryable_conditions.status_codes`). Діє перший рівень, на якому її оголошено; див. [політику повторних спроб](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md) в any-sdk.
+- `retry` встановлює політику повторних спроб з експоненційною затримкою (`max_attempts`, `initial_delay_ms`, `max_delay_ms`, `multiplier`, `jitter_fraction`, `retryable_methods`, `retryable_conditions.status_codes`). Як і кожен ключ конфігурації, вона об'єднується поключово від провайдера до методу поверх вбудованих значень за замовчуванням рушія, тож метод може перевизначити окреме поле; попередні версії рушія використовували перший рівень, на якому оголошено блок `retry`. Див. [політику повторних спроб](https://github.com/stackql/any-sdk/blob/main/docs/retry_policy.md) в any-sdk.
 
-Типи стовпців відповідають схемі OpenAPI: `string` -> text, `integer` -> integer, `number` -> numeric, `boolean` -> boolean. Властивості `object` і `array` зберігаються як текст JSON, тому вкладені поля в запитах читають за допомогою `json_extract`, і тому провайдери часто постачають подання (`config.views` з `ddl` для кожного діалекту та `fallback`) для поширених вкладених проєкцій.
+Типи стовпців відповідають схемі OpenAPI: `string` -> text, `integer` -> integer, `number` -> numeric, `boolean` -> boolean. Властивості `object` і `array` зберігаються як текст JSON, тому вкладені поля в запитах читають за допомогою `json_extract`, і тому провайдери часто постачають подання (`config.views` з `ddl` для кожного діалекту та `fallback`) для поширених вкладених проєкцій. Варіант подання вибирається за його `predicate`, наприклад `sqlDialect == "sqlite3" && requiredParams == [ Identifier ]`; імена в `requiredParams` - це оголошені вхідні параметри подання, і починаючи з `v1.1.959` значення з речення `WHERE` сторони, що викликає, для оголошеного вхідного параметра (не лише для `region` і полів `data__`) замінює значення за замовчуванням, записане в DDL подання.
+
+### Обернені операції транзакцій {#transaction-inverses}
+
+Метод створення може оголосити свою обернену операцію (`inverse`), тобто метод, що скасовує його дію, щоб інструкцію `INSERT`, виконану через нього, можна було компенсувати всередині [транзакції](/language-spec/transactions). Оголошення розміщується в методі в `x-stackQL-resources` і задає метод видалення через `sqlVerb`, а в `tokens` - як параметр методу видалення заповнюється з відповіді методу створення:
+
+```yaml
+methods:
+  create:
+    operation:
+      $ref: '#/paths/~1items/post'
+    inverse:
+      sqlVerb:
+        $ref: '#/components/x-stackQL-resources/items/methods/delete'
+      tokens:
+        id:
+          key: id
+          location: body
+          algorithm: toString
+```
+
+Ідентичність створеного ресурсу визначається з єдиної лексеми `body` з алгоритмом `toString`; метод без оголошення або з лексемою, яку неможливо визначити, відхиляється в транзакції ще до надсилання будь-чого.
 
 ### Провайдери без HTTP {#non-http-providers}
 

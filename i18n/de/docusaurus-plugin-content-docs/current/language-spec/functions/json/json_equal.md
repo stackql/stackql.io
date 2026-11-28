@@ -40,7 +40,7 @@ Eine weitere JSON-Zeichenkette, die mit der ersten verglichen wird.
 > Beide Argumente müssen gültige JSON-Zeichenketten sein.
 
 ## Rückgabewert(e) {#return-values}
-Ein ganzzahliger Wert: 1, wenn die JSON-Zeichenketten äquivalent sind, 0, wenn nicht.
+Ein ganzzahliger Wert: 1, wenn die JSON-Zeichenketten äquivalent sind, 0, wenn nicht.  `NULL`, wenn eines der Argumente SQL-`NULL` ist, sodass eine Zeile, deren verglichene Eigenschaft fehlt, von einem Filter `WHERE JSON_EQUAL(...) = 1` verworfen wird; Releases bis `v1.0.888` lösten stattdessen einen Fehler aus.  Das JSON-Literal `'null'` ist weiterhin ein Dokument, das verglichen werden kann.
 
 * * *
 

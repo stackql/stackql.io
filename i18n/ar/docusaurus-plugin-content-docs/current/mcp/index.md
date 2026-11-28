@@ -32,7 +32,7 @@ export const MCP_TOOL_CATEGORIES = [
       {
         name: 'reload_credentials',
         href: '/mcp/reload_credentials',
-        description: 'إعادة تحميل بيانات الاعتماد من ملف dotenv المحدد بالعلامة --env.file والإبلاغ عن الحالة لكل موفر'
+        description: 'إعادة تحميل بيانات الاعتماد من الملف المحدد بالعلامة --env.file والإبلاغ عن الحالة لكل موفر'
       }
     ]
   },
@@ -63,7 +63,7 @@ export const MCP_TOOL_CATEGORIES = [
       {
         name: 'describe_method',
         href: '/mcp/describe_method',
-        description: 'عقد الإدخال والإخراج الكامل لأسلوب وصول واحد: الإدخالات وحقول الإخراج'
+        description: 'عقد الإدخال والإخراج ذو الأنواع المحددة لأسلوب وصول واحد: الإدخالات وحقول الإخراج، موسعة حسب العمق أو المسار'
       }
     ]
   },
@@ -128,6 +128,17 @@ export const MCP_TOOL_CATEGORIES = [
         name: 'run_lifecycle_operation',
         href: '/mcp/run_lifecycle_operation',
         description: 'تنفيذ عملية دورة حياة EXEC في StackQL'
+      }
+    ]
+  },
+  {
+    id: 'files',
+    name: 'الملفات (ملحق)',
+    tools: [
+      {
+        name: 'attach_policy_document',
+        href: '/mcp/attach_policy_document',
+        description: 'إرفاق مستند سياسة أو امتثال كمورد MCP (مع ملحق الملفات فقط)'
       }
     ]
   }

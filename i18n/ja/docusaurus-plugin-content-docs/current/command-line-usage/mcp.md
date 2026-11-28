@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - クラウドインベントリ
-description: "AI エージェント向けに StackQL を Model Context Protocol サーバーとして実行する stackql mcp コマンド：デプロイモード、安全モード、認証情報の再読み込み、監査ログ。"
+description: "AI エージェント向けに StackQL を Model Context Protocol サーバーとして実行する stackql mcp コマンド：デプロイモード、クライアント認証、安全モード、リクエストの制限、拡張機能、認証情報の再読み込み、監査ログ。"
 image: "/img/stackql-featured-image.png"
 ---
 
@@ -116,13 +116,19 @@ TLS はトランスポートを暗号化しますが、クライアントを認�
 |`server.address`|MCP サーバーをバインドするアドレスとポート（例：`127.0.0.1:9912`）。HTTP トランスポートのみ。|`http` の場合|
 |`server.tls_cert_file`|HTTPS 用の TLS 証明書ファイルのパス。|いいえ|
 |`server.tls_key_file`|HTTPS 用の TLS 秘密鍵ファイルのパス。|いいえ|
-|`server.auth_token_env_var`|事前共有された Bearer トークンを保持する環境変数の名前。設定すると、すべての HTTP リクエストに `Authorization: Bearer <token>` が必要になります。変数が未設定または空の場合、サーバーは起動を拒否します。[HTTP クライアント認証](#http-client-authentication)を参照してください。|`http` の場合、これか `allow_unauthenticated` のいずれか|
-|`server.allow_unauthenticated`|クライアント認証なしで HTTP トランスポートを提供するための明示的なオプトイン。デフォルトは `false` です。|`http` の場合、これか `auth_token_env_var` のいずれか|
+|`server.auth_token_env_var`|事前共有された Bearer トークンを保持する環境変数の名前。設定すると、すべての HTTP リクエストに `Authorization: Bearer <token>` が必要になります。変数が未設定または空の場合、サーバーは起動を拒否します。[HTTP クライアント認証](#http-client-authentication)を参照してください。|`http` の場合、これ、`oauth`、`allow_unauthenticated` のいずれか|
+|`server.oauth`|OAuth リソースサーバーの設定。すべての HTTP リクエストに、信頼できる外部の認可サーバーが発行した署名付き JWT が必要になります。`auth_token_env_var` や `allow_unauthenticated` とは併用できません。[OAuth JWT 認証](#oauth-jwt-authentication)を参照してください。|`http` の場合、これ、`auth_token_env_var`、`allow_unauthenticated` のいずれか|
+|`server.allow_unauthenticated`|クライアント認証なしで HTTP トランスポートを提供するための明示的なオプトイン。デフォルトは `false` です。|`http` の場合、これ、`auth_token_env_var`、`oauth` のいずれか|
+|`server.approval_key_env_var`|[承認リクエスト](#server-modes)とともに返される承認の状態に署名する HMAC-SHA256 キーを保持する環境変数の名前。値は 32 バイト以上である必要があり、ログや監査に記録されることはありません。設定しない場合は、プロセスごとにランダムなキーが使用されます。これは `stdio` と単一の HTTP インスタンスに適しています。ロードバランサーの背後にあるセッションレスの HTTP デプロイでは、すべてのインスタンスに同じ値を設定してください。|いいえ|
 |`server.mode`|ミューテーションとライフサイクル操作をゲート制御する安全コントラクト。`read_only`、`safe`（デフォルト）、`delete_safe`、`full_access` のいずれか。[サーバーモード](#server-modes)を参照してください。|いいえ|
 |`server.read_only`|`mode: read_only` の**レガシー**なブール値エイリアス。両方のフィールドが設定されている場合は `mode` が優先されます。|いいえ|
+|`server.max_concurrent_requests`|プロセスのすべてのクライアントにわたって同時に実行できるバックエンド呼び出しの最大数。それを超える呼び出しはキューに入ります。デフォルトは `100` です。`0` または負の値を指定すると上限がなくなります。[リクエストの制限](#request-limits)を参照してください。|いいえ|
+|`server.request_timeout`|1 回のバックエンド呼び出しの持ち時間（キューでの待機時間を含む）。`"30s"` や `"2m"` などの期間文字列で指定します。デフォルトは `"30s"` です。`"0s"` または負の値を指定すると期限がなくなります。[リクエストの制限](#request-limits)を参照してください。|いいえ|
+|`server.render`|ツール結果のテキストのデフォルトのレンダリング：`markdown`（デフォルト）または `json`。ツール呼び出しの `format` 引数がこれより優先されます。|いいえ|
 |`server.stateless`|セッションなし（`Mcp-Session-Id` なし）で Streamable HTTP を提供します。プロトコルリビジョン `2026-07-28` は HTTP 上でこの方式で提供されます。デフォルトは `false` です。`stdio` では無視されます。[プロトコルリビジョンのサポート](#protocol-revision-support)を参照してください。|いいえ|
 |`server.protocol_version`|公開する最新のプロトコルリビジョン：`auto`（デフォルト）、`2026-07-28`、または `2025-11-25` などの古いリビジョン。`2026-07-28` を指定すると、Streamable HTTP では `stateless` が暗黙的に有効になります。[リビジョンの固定](#pinning-the-revision)を参照してください。|いいえ|
 |`server.audit`|監査サブシステムの設定。`audit.format`（`jsonl` または `otel`）を含みます。[監査ログ](#audit-log)を参照してください。|いいえ|
+|`server.extensions`|オプトイン方式の MCP 拡張機能：`skills`、`tasks`、`files`。いずれもデフォルトでは無効です。[MCP 拡張機能](#mcp-extensions)を参照してください。|いいえ|
 
 ##### バックエンド設定（リバースプロキシモードのみ） {#backend-configuration-reverse-proxy-mode-only}
 
@@ -144,6 +150,7 @@ TLS はトランスポートを暗号化しますが、クライアントを認�
 |--|--|
 |`enabled_tools`|サーバーが公開を許可されるツール名の配列。省略した場合または空の場合は、すべての組み込みツールが登録されます。限られたサブセットだけを公開する場合に使用します（例：読み取り専用のインベントリサーバー）。|
 |`enabled_prompts`|プロンプト名の配列。`enabled_tools` と同じセマンティクスで、プロンプトに適用されます。|
+|`enabled_resources`|リソース名の配列。`enabled_tools` と同じセマンティクスで、リソースに適用されます。すべてのリソースが除外された場合、リソース機能は宣言されません。|
 
 <br/>
 
@@ -155,6 +162,13 @@ TLS はトランスポートを暗号化しますが、クライアントを認�
   "enabled_tools": ["server_info", "list_providers"]
 }
 ```
+
+##### その他のトップレベルフィールド {#other-top-level-fields}
+
+| フィールド | 説明 |
+|--|--|
+|`disable_instructions`|`true` の場合、`initialize` の結果（および `stackql://docs/instructions` リソース）で通常返されるサーバーの指示を返さないようにします。デフォルトは `false` です。|
+|`query_library`|[`query_library_search`](/mcp/query_library_search) ツールと [`query_library_get`](/mcp/query_library_get) ツールが、公開されている Query Library を読み取る場所。キー：`base_url`（デフォルトは `https://stackql.io/docs/query-library`、または `STACKQL_QUERY_LIBRARY_BASE_URL` 環境変数）、`fallback_url`（デフォルトは GitHub の raw ミラー）、`offline`（`true` の場合、バイナリに組み込まれたスナップショットのみを提供します。`STACKQL_QUERY_LIBRARY_OFFLINE` でも指定できます）、`ttl_seconds`（マニフェストのキャッシュの有効期間、デフォルトは `300`。`STACKQL_QUERY_LIBRARY_TTL` でも指定できます）。設定値は環境変数より優先されます。すべての取得が失敗した場合、ツールはキャッシュされたコピーまたは組み込みのコピーを提供し、レスポンスに `stale` のフラグを付けます。|
 
 * * *
 
@@ -215,6 +229,36 @@ stackql mcp --mcp.server.type=stdio --mcp.protocol.version=2025-11-25
 
 Streamable HTTP のリクエストボディの上限は 4 MiB（超えると HTTP 413）、1000 階層より深くネストされた JSON は解析前に拒否され、`stdio` の 1 フレームの上限は 8 MiB です。これらの制限はいずれも設定できません。いずれも、サーバーが受け付ける SQL 文よりはるかに大きな値です。
 
+Streamable HTTP のリスナーには、固定の接続制限も適用されます。リクエストヘッダーの読み取りのタイムアウトは 10 秒、リクエスト全体の読み取りのタイムアウトは 30 秒、キープアライブのアイドルタイムアウトは 60 秒、リクエストヘッダーの上限は 1 MiB です。Streamable HTTP のレスポンスはイベントを配信する間開いたままになることがあるため、書き込みのタイムアウトはありません。これらの制限は、後述の[リクエストの制限](#request-limits)とは独立して適用されます。
+
+#### レスポンスのキャッシュメタデータ {#response-cache-metadata}
+
+リビジョン `2026-07-28` では、一覧の結果（`tools/list`、`prompts/list`、`resources/list`、およびスキルの一覧）に、有効期間 30 秒のプライベートなキャッシュメタデータが付きます。リソースの内容と `server/discover` の結果は、プライベートかつ即座に古くなるものとしてマークされます。クエリの結果がキャッシュされることはありません。
+
+* * *
+
+### リクエストの制限 {#request-limits}
+
+:::note
+
+この制限は StackQL `v1.1.959` 以降のリリースで適用されます。
+
+:::
+
+`server.max_concurrent_requests` と `server.request_timeout` は、サーバーのバックエンド処理を制限します。デフォルトは、同時に実行できるバックエンド呼び出しが 100、タイムアウトが 30 秒です。`server` オブジェクトでほかのフィールドを設定している場合でも、省略した設定はデフォルトのままです。明示的な `0`（タイムアウトの場合は `"0s"`）または負の値を指定すると、その制限が無効になります。
+
+```bash
+stackql mcp \
+  --mcp.server.type=http \
+  --mcp.config '{"server": {"transport": "http", "address": "127.0.0.1:9912", "allow_unauthenticated": true, "max_concurrent_requests": 8, "request_timeout": "2m"}}'
+```
+
+- 制限はバックエンド処理（クエリ、検出、レジストリと認証情報の呼び出し）に適用され、プロセスのすべてのクライアントで共有されます。`server_info` はバックエンド処理を行わないため、制限されることはありません。
+- `max_concurrent_requests` は実行中の呼び出しの数に上限を設け、それを超える呼び出しはキューに入ります。`request_timeout` は、キューでの待機時間を含む 1 回の呼び出しの持ち時間です。そのため、両方を設定してください。タイムアウトがないと、キューに入った呼び出しはクライアントが諦めるまで待機します。
+- [モード](#server-modes)によって拒否された呼び出しや、ユーザーの承認を待っている呼び出しは、スロットを占有せず、持ち時間も消費しません。
+- どちらの結果も、該当する設定を示すツールエラーとなり、監査ログに書き込まれます。`server busy` は呼び出しが実行されなかったことを意味し、安全に再試行できます。タイムアウトしたミューテーションまたはライフサイクルの呼び出しは、すでにプロバイダーで反映されている可能性があるため、再試行する前にその状態を確認してください。
+- `request_timeout` には、想定される最も遅い呼び出しより長い値を選択してください。これを超えた呼び出しはキャンセルされます。長時間かかるネイティブ IaC の実行は、独自のタイムアウトを持つ[タスク](#tasks)として実行できます。
+
 * * *
 
 ### 認証情報の（再）読み込み（`--env.file` + `reload_credentials`） {#credential-resourcing---envfile--reload_credentials}
@@ -230,7 +274,7 @@ Streamable HTTP のリクエストボディの上限は 4 MiB（超えると HTT
 - 認証情報の環境変数がない状態でデスクトップクライアント（Claude Desktop、Cursor など）から起動された MCP `stdio` サーバーは、それらの変数を参照できません。クライアントは自身の環境をサブプロセスに渡すためです。
 - ローテーションされた短期間有効な認証情報は、長時間実行されているサーバーセッションに反映されません。
 
-`--env.file` フラグは、変更可能な認証情報ストアとして機能する dotenv 形式のファイルを指定することで、両方の問題を解消します。
+`--env.file` フラグは、変更可能な認証情報ストアとして機能する認証情報ファイルを指定することで、両方の問題を解消します。
 
 ```bash
 stackql mcp --mcp.server.type=stdio --env.file /path/to/stackql-credentials.env
@@ -241,18 +285,26 @@ stackql mcp --mcp.server.type=stdio --env.file /path/to/stackql-credentials.env
 このファイルは、すべてのエントリポイント（`exec`、`shell`、`srv`、`registry`、`mcp`）で起動時にプロセス環境に読み込まれます。
 
 - フラグが空または未設定の場合は何も行われません。認証情報はリクエスト時にプロセス環境から遅延解決され、従来の動作とまったく同じです。
-- 指定したパスにファイルが存在しない場合は、何もせずに許容されます（ファイルは後から作成できます）。
-- 形式が不正なファイルや読み取れないファイルは、起動時の致命的なエラーになります。
+- ファイルが存在しない場合は、起動時に、拡張子で選択される形式の空のファイルとして作成されます（Unix ではモード `0600`、親ディレクトリも含む）。そのため、パッケージ化されたインストールでは、このフラグを無条件に渡すことができます。既存のファイルが変更されることはありません。
+- 形式が不正なファイルや読み取れないファイルは、起動時の致命的なエラーになります。dotenv ファイルでは、空行でもコメントでもなく、`=` を含まない行があると、`expected KEY=VALUE on line N` で起動が停止します（`v1.0.888` までのリリースでは、その行はスキップされていました）。
 - 値が空でないキーのみが設定されます。既存のプロセス環境変数は上書き**されます**（ファイルが信頼できる唯一の情報源です）。設定が解除されることはありません。
 - このフラグはコマンドラインでのみ指定できます。`.stackqlrc` からは読み込まれません。
 
-ファイル形式は 1 行に 1 つの `KEY=VALUE` です。`#` コメント、空行、省略可能な `export ` プレフィックス、値を囲む省略可能な一重引用符または二重引用符、CRLF 改行はすべて許容されます。
+形式はファイルの拡張子で選択されます。`.toml`、`.yaml`、`.yml`、`.json` で終わるファイルには、文字列のキーとスカラー値を対応付けるフラットなマッピングを 1 つ記述する必要があります（構造化形式の `null` はテキストの `null` になります）。構造化形式は StackQL `v1.1.959` 以降で利用できます。それ以外の拡張子のファイルは dotenv として読み込まれ、1 行に 1 つの `KEY=VALUE` を記述します。`#` コメント、空行、省略可能な `export ` プレフィックス、値を囲む省略可能な一重引用符または二重引用符、CRLF 改行はすべて許容されます。
 
 ```bash
 # stackql-credentials.env
 export OKTA_SECRET_KEY="00abc...xyz"
 STACKQL_GITHUB_USERNAME=myuser
 STACKQL_GITHUB_PASSWORD='ghp_mytoken'
+```
+
+同じ認証情報を YAML で記述した、`stackql-credentials.yaml` という名前のファイル：
+
+```yaml
+OKTA_SECRET_KEY: "00abc...xyz"
+STACKQL_GITHUB_USERNAME: myuser
+STACKQL_GITHUB_PASSWORD: ghp_mytoken
 ```
 
 #### `reload_credentials` {#reload_credentials}
@@ -289,7 +341,7 @@ stackql mcp \
 
 :::info[サーバー認証が必要]
 
-トークンなしでの提供は明示的なオプトインです。`server` に `"allow_unauthenticated": true` を設定してください。どちらのキーもない場合、サーバーは両方のキーを示すメッセージを出して起動時に終了します。トークンの変数が未設定または空の場合も終了します。`v0.12.742` リリース以降、`http` トランスポートを使用する場合は、`server` に `auth_token_env_var` または `"allow_unauthenticated": true` のいずれかを追加する必要があります。
+クライアント認証なしでの提供は明示的なオプトインです。`server` に `"allow_unauthenticated": true` を設定してください。`auth_token_env_var`、[`oauth`](#oauth-jwt-authentication)、`allow_unauthenticated` のいずれもない場合、サーバーは `auth_token_env_var` と `allow_unauthenticated` を示すメッセージを出して起動時に終了します。トークンの変数が未設定または空の場合も終了します。`v0.12.742` リリース以降、`http` トランスポートを使用する場合は、`server` にこれらのいずれかを追加する必要があります。
 
 :::
 
@@ -297,13 +349,63 @@ TLS（`tls_cert_file` / `tls_key_file`）はトランスポートを暗号化し
 
 `v1.0` 以降、[`--access.config`](/command-line-usage/access-management) を指定してサーバーを起動すると、共有トークンによるゲートが呼び出し元ごとの認証に置き換わります。各 HTTPS リクエストは、設定された JWT、静的 Bearer トークン、または相互 TLS の方式で検証され、ポリシールールに照らして認可されます。この場合、サーバーの TLS は必須で、HTTP 経由の `local_os` 認証は拒否されます。また、認証情報のないリクエストがサーバーの環境トークンにフォールバックすることはありません。アクセス管理は `reverse_proxy` サーバータイプでは利用できません。
 
+#### OAuth JWT 認証 {#oauth-jwt-authentication}
+
+:::note
+
+`server.oauth` は StackQL `v1.1.959` 以降で利用できます。
+
+:::
+
+`server.oauth` を設定すると、HTTP トランスポートは OAuth リソースサーバーになります。すべての MCP リクエストには、信頼できる外部の認可サーバーが発行した署名付き JWT を `Authorization: Bearer` ヘッダーに含める必要があります。StackQL はトークンを検証するだけで、トークンの取得や認可サーバーとしての動作は行いません。`jwks_ca_file`、`cache_ttl`、`clock_skew` 以外のすべてのキーが必須です。
+
+```yaml
+server:
+  transport: http
+  address: 127.0.0.1:9912
+  tls_cert_file: /etc/stackql/server_cert.pem
+  tls_key_file: /etc/stackql/server_key.pem
+  oauth:
+    issuer: https://auth.example.com/
+    audience: https://mcp.example.com/
+    resource: https://mcp.example.com/
+    jwks_url: https://auth.example.com/.well-known/jwks.json
+    # jwks_ca_file: /etc/stackql/oauth-issuer-ca.pem
+    metadata_url: https://mcp.example.com/.well-known/oauth-protected-resource
+    scopes: [stackql:query]
+    algorithms: [RS256]
+    cache_ttl: 5m
+    clock_skew: 30s
+```
+
+| キー | 説明 |
+|--|--|
+|`issuer`|想定される `iss` クレーム。|
+|`audience`|想定される `aud` クレーム。|
+|`resource`|リソースメタデータで公開される、保護されたリソースの URI。|
+|`jwks_url`|認可サーバーが署名鍵を公開する場所。リダイレクトはたどりません。|
+|`jwks_ca_file`|プライベートな認可サーバー用の、省略可能な PEM 形式の CA バンドル。省略した場合は、システムの信頼ルートが使用されます。|
+|`metadata_url`|保護されたリソースのメタデータドキュメントの URL。そのパスはルートであってはならず、認証情報なしで提供されます。|
+|`scopes`|すべてのトークンが持つ必要のあるスコープ。|
+|`algorithms`|受け付ける署名アルゴリズム。たとえば `RS256`。RSA 鍵は 2048 から 4096 ビットである必要があります。|
+|`cache_ttl`|取得した署名鍵をキャッシュする期間（上限あり）。|
+|`clock_skew`|トークンの時刻クレームに適用される許容誤差（上限あり）。|
+
+<br/>
+
+- トークンには、設定された発行者とオーディエンス、有効期限、および設定されたすべてのスコープが含まれている必要があります。発行者、JWKS、リソース、メタデータの URL は、すべて HTTPS である必要があります。
+- 不明なキー ID によって鍵のキャッシュが更新されるのは、最大で 1 秒に 1 回です。そのため、古い鍵を廃止する前に代わりの鍵を公開してください。
+- JWKS のレスポンスが利用できない場合や無効な場合は、サーバーエラーとしてフェイルクローズします。無効なトークンは認証で拒否されます。
+- `oauth` は `transport: http` でのみサポートされ、`auth_token_env_var`、`allow_unauthenticated`、またはクライアント証明書認証とは併用できません。TLS を信頼できるリバースプロキシで終端する場合も含め、エンドポイントは HTTPS で提供してください。
+- 不透明トークンのイントロスペクション、即時の取り消し、DPoP または mTLS にバインドされたアクセストークンはサポートされていません。`oauth` を設定しない場合、事前共有された Bearer トークンと `stdio` はこれまでどおりに動作します。
+
 * * *
 
 ### サーバーモード {#server-modes}
 
-`server.mode` で 4 つの安全コントラクトのいずれかを選択します。4 つすべてで `SELECT` とメタデータの読み取りが許可されます。違いはミューテーションとライフサイクル操作の扱いです。
+`server.mode` で 4 つの安全コントラクトのいずれかを選択します。4 つすべてで、メタデータの読み取りと、読み取り専用に分類された `SELECT` 文が許可されます。違いは、ミューテーション、ライフサイクル操作、効果を分類できない文の扱いです。
 
-| モード | `SELECT` / メタデータ | `INSERT` / `UPDATE` / `REPLACE` | `DELETE` | `EXEC`（ライフサイクル） |
+| モード | `SELECT` / メタデータ | `INSERT` / `UPDATE` / `REPLACE` / `MERGE` / `UPSERT` | `DELETE` | `EXEC`（ライフサイクル） |
 |--|--|--|--|--|
 |`read_only`|許可|拒否|拒否|拒否|
 |`safe`（デフォルト）|許可|承認が必要|承認が必要|承認が必要|
@@ -330,6 +432,14 @@ TLS（`tls_cert_file` / `tls_key_file`）はトランスポートを暗号化し
 リリース `v0.12.742` 以降、複数の文を含むペイロードは、すべてのモードで最も権限の高い文によってゲート制御されます。そのため、`SELECT 1; DELETE ...` は `DELETE` として扱われ、監査レコードの `query_class` は `mutation_delete` になります。`validate_select_query` は 1 つの文のみを受け付けます。
 
 :::
+
+#### 文の分類 {#statement-classification}
+
+ゲートは、解析済みの文から SQL を分類します。その際、サブクエリ、ネストされた `EXEC`、同じ文で定義された共通テーブル式をたどります。`v1.1.959` 以降、効果を確定できない文は `unknown` に分類されます。対象は、プロバイダーなしでリレーションを指定する `SELECT`（`USE aws` の後の `ec2.instances`、または同じ文の CTE ではない修飾なしの名前）、`WITH RECURSIVE` クエリ、解析できない `SELECT` または `WITH`、および `SET` と `UNSET` を含め、ゲートが認識しない先頭キーワードを持つその他の文です。`read_only` は `unknown` の文を拒否し、`safe` と `delete_safe` は承認を求め、`full_access` は許可します。通常の読み取りには完全修飾の `provider.service.resource` 名を使用してください。また、`SET` で始まるバッチ（たとえば、同じ呼び出しで[プロバイダーセッション](/getting-started/provider-sessions)を構成する場合）は、`full_access` 以外では承認が必要になると想定してください。
+
+[ネイティブ IaC](/getting-started/native-iac) の文は、SQL 動詞によってゲート制御されます。`INSERT INTO stackql_preview.iac.run`、`INSERT INTO stackql_preview.iac.plan`、`UPDATE stackql_preview.iac.recover` は `mutation_create`、`DELETE FROM stackql_preview.iac.run` は `mutation_delete`、`stackql_preview.iac.plan` または `stackql_preview.iac.ledger` に対する `SELECT` は読み取りです。
+
+分類は完全な効果分析ではありません。完全修飾名であっても、ゲートから効果が見えないビュー、プロバイダーエイリアス、セッション変数の置換に解決される場合があります。そのため、クラウドへの影響に対するセキュリティ境界として `read_only` だけに頼らないでください。公開するツールとプロバイダーの認証情報も制限してください。
 
 #### デフォルトモードの動作変更 {#default-mode-behaviour-change}
 
@@ -373,9 +483,10 @@ stackql mcp \
 |`decision`|`allow` / `refuse_immediate` / `needs_approval_accepted` / `needs_approval_declined` / `needs_approval_cancelled` / `needs_approval_unavailable`.|
 |`query_class`|`select` / `mutation_create` / `mutation_delete` / `lifecycle` / `unknown`。複数の文を含むペイロードでは、最も権限の高い文のクラス。|
 |`sql`|クエリツール（`run_select_query`、`run_mutation_query`、`run_lifecycle_operation`、`validate_select_query`）の SQL 文字列。|
-|`args`|メタデータツール（`list_*`、`describe_method`）では階層フィールド、クエリツールでは SQL + `row_limit`。|
+|`args`|メタデータツール（`list_*`、`describe_method`）では階層フィールド、クエリツールでは SQL + `row_limit`。[`attach_policy_document`](/mcp/attach_policy_document) では、ドキュメントの名前、メディアタイプ、サイズ、ダイジェストのみで、内容は含まれません。|
 |`duration_ms`|ゲート + ハンドラーの実経過時間。|
 |`error`|ツールがエラーになった場合、または拒否された場合のエラーメッセージ。|
+|`task_id`, `task_status`|[タスク](#tasks)として実行された呼び出しの場合：タスク ID。タスクの開始時に書き込まれる決定レコードには `working` が、終了時に書き込まれるレコードには終了ステータスが含まれます。|
 
 <br />
 
@@ -504,16 +615,17 @@ MCP サーバーとして実行すると、StackQL は設定された `enabled_t
 |[`list_services`](/mcp/list_services)|テーブル|プロバイダー配下のサービス。|`provider`|
 |[`list_resources`](/mcp/list_resources)|テーブル|`provider`.`service` 配下のリソース。|`provider`, `service`|
 |[`list_methods`](/mcp/list_methods)|テーブル|リソースのアクセスメソッド（HTTP 操作）と、それぞれが対応する SQL 動詞および必須パラメーター。クエリを書く前に呼び出します。必須の `WHERE` パラメーターはここから推定されます。|`provider`, `service`, `resource`|
-|[`describe_method`](/mcp/describe_method)|KV|1 つのメソッドの完全な I/O コントラクト（常に EXTENDED）：必須および省略可能な入力と、`SELECT` が参照できる出力フィールド。|`provider`, `service`, `resource`, `method`|
+|[`describe_method`](/mcp/describe_method)|KV|1 つのメソッドの型付きの I/O コントラクト：必須および省略可能な入力と、`SELECT` が参照できる出力フィールド。ネストされたスキーマはデフォルトで 1 レベル展開され、`depth` と `path` でさらに掘り下げられます。|`provider`, `service`, `resource`, `method`, `depth?`, `path?`, `descriptions?`, `param_type?`, `include_global?`|
 |[`query_library_search`](/mcp/query_library_search)|テーブル|自然言語の意図から厳選されたクエリテンプレートを検索します。読み取り専用です。ミューテーションのエントリはオプトインが必要で、`read_only` モードでは除外されます。|`intent`, `provider?`, `service?`, `tags?`, `include_mutations?`, `limit?`|
 |[`query_library_get`](/mcp/query_library_get)|KV|テンプレートとそのパラメーター宣言を取得します。`params` が空でない場合は、値を検証し、実行せずにレンダリングされた SQL と `next_tool` を返します。|`id`, `params?`|
 |[`validate_select_query`](/mcp/validate_select_query)|KV|単一の `SELECT` を実行せずに解析し、計画を作成します。`{valid, errors}` を返します。`SELECT` のみで、文は 1 つだけです。|`sql`|
-|[`run_select_query`](/mcp/run_select_query)|テーブル|`SELECT` を実行します。`{rows}` を返します。読み取りのみ。|`sql`, `row_limit?`|
-|[`run_mutation_query`](/mcp/run_mutation_query)|KV|プロバイダーに対して `INSERT`/`UPDATE`/`REPLACE`/`DELETE` を実行します。**実際の副作用があります。** `{messages, timestamp}` を返します。サーバーの[モード](#server-modes)によってゲート制御されます。|`sql`|
-|[`run_lifecycle_operation`](/mcp/run_lifecycle_operation)|KV|stackql の `EXEC` ライフサイクル操作を実行します。`{messages, timestamp}` を返します。サーバーの[モード](#server-modes)によってゲート制御されます。|`sql`|
+|[`run_select_query`](/mcp/run_select_query)|テーブル|`SELECT` を実行します。`{rows}` を返し、エンジンがプロバイダーの 404 などの文ごとのメッセージを報告した場合は `{messages}` も返します。読み取りのみ。|`sql`, `row_limit?`|
+|[`run_mutation_query`](/mcp/run_mutation_query)|KV|プロバイダーに対して `INSERT`/`UPDATE`/`REPLACE`/`DELETE` を実行します。**実際の副作用があります。** `{messages, timestamp}` を返し、文が結果を返す場合（たとえば `RETURNING` を指定した場合）は `rows` も返します。サーバーの[モード](#server-modes)によってゲート制御されます。|`sql`|
+|[`run_lifecycle_operation`](/mcp/run_lifecycle_operation)|KV|stackql の `EXEC` ライフサイクル操作を実行します。`{messages, timestamp}` を返し、文が結果を返す場合は `rows` も返します。サーバーの[モード](#server-modes)によってゲート制御されます。|`sql`|
 |[`list_registry`](/mcp/list_registry)|テーブル|設定されたレジストリで利用可能なプロバイダー（とそのバージョン）。プル済みのプロバイダーのみを一覧表示する `list_providers` とは異なります。|`provider?`|
 |[`pull_provider`](/mcp/pull_provider)|KV|レジストリから 1 つのプロバイダーをローカルキャッシュにインストールします。影響はローカルキャッシュの状態のみで、クラウドのコントロールプレーンやデータプレーンには影響しません。|`provider`, `version?`|
-|[`reload_credentials`](/mcp/reload_credentials)|テーブル|`--env.file` の dotenv ファイルから認証情報をプロセス環境に再読み込みし、プロバイダーごとの解決状況（`ok`、`unresolved`、`not_checked`）を報告します。シークレットの値は返しません。すべてのモードで許可されます。|`provider?`|
+|[`reload_credentials`](/mcp/reload_credentials)|テーブル|`--env.file` のファイルから認証情報をプロセス環境に再読み込みし、プロバイダーごとの解決状況（`ok`、`unresolved`、`not_checked`）を報告します。シークレットの値は返しません。すべてのモードで許可されます。|`provider?`|
+|[`attach_policy_document`](/mcp/attach_policy_document)|テキスト + リソースリンク|[ファイル拡張機能](#file-uploads)が有効な場合にのみ公開されます。ポリシーまたはコンプライアンスのドキュメントを 1 つインラインで受け取り、リソース `stackql://policies/<id>` として提供します。サーバーのメモリのみ。すべてのモードで許可されます。|`document`, `label?`|
 
 SQL を一から書く前に `query_library_search` を確認し、次に `query_library_get` を使用して一致するテンプレートを確認し、レンダリングしてください。クエリツールは、ライブラリのエントリ ID を含む省略可能な `source` も受け付けます。これは帰属を示すためだけのもので、実行には通常のサーバーモードと承認ポリシーが引き続き適用されます。
 
@@ -537,6 +649,100 @@ SQL を一から書く前に `query_library_search` を確認し、次に `query
 |`public_exposure_scan`|インターネットから到達可能なリソース（パブリックストレージ、開放されたセキュリティグループ、パブリック IP アドレス、パブリックなデータベースエンドポイント、公開された Kubernetes サービス）のスキャン。優先順位付きの露出状況の表を返します。|
 |`create_deploy_stack`|ライブでテストしたクエリを使って、`stackql-deploy` スタック（マニフェストと `.iql` リソースファイル）の生成をユーザーに案内します。ミューテーションは `stackql-deploy` 用にレンダリングされ、実行されることはありません。|
 
+### 利用可能な MCP リソース {#available-mcp-resources}
+
+設定された `enabled_resources` 許可リストの範囲で、4 つのリファレンスドキュメントが `resources/list` と `resources/read` を通じて提供されます。
+
+| リソース | URI | 説明 |
+|--|--|--|
+|`stackql_scope_discovery`|`stackql://docs/scope_discovery`|クラウドごとに監査スイープのスコープ（リージョン、プロジェクト、サブスクリプション）を検出する方法と、テスト済みのクエリを含む Query Library のエントリ。|
+|`stackql_server_instructions`|`stackql://docs/instructions`|サーバーの指示。`initialize` のペイロードと同一で、その指示をモデルに渡さないクライアント向けです。|
+|`stackql_audit_rubric`|`stackql://docs/audit_rubric`|監査プロンプトが共有する重大度、ドリフト、削除の確信度の定義。これにより、各プロンプトのレポートを比較可能に保ちます。|
+|`stackql_deploy_stack_authoring`|`stackql://docs/deploy_stack_authoring`|`stackql-deploy` スタックの作成方法。`create_deploy_stack` プロンプトで使用されます。|
+
+<br/>
+
+[ファイル拡張機能](#file-uploads)が有効な場合は、`attach_policy_document` で添付されたドキュメントも `stackql://policies/<id>` として読み取れます。[スキル拡張機能](#skills)が有効な場合は、スキルのファイルを `skill://{+path}` リソーステンプレートを通じて読み取れます。
+
+* * *
+
+### MCP 拡張機能 {#mcp-extensions}
+
+:::note
+
+MCP 拡張機能は StackQL `v1.1.975` 以降で利用できます。
+
+:::
+
+サーバーは 3 つの MCP 拡張機能を実装しています。いずれもデフォルトでは無効で、`--mcp.config` の `server.extensions` ブロックで有効にします。3 つすべてが無効の場合、公開される機能、ツール、プロンプト、リソースの一覧、およびすべての結果は、このブロックがない場合と同じです。そのため、拡張機能をサポートしないクライアントは影響を受けません。
+
+```json
+{"server": {"extensions": {
+  "skills": {"enabled": false, "enabled_skills": []},
+  "tasks":  {"enabled": false, "timeout": "30m", "retention": "1h", "poll_interval": "5s"},
+  "files":  {"enabled": false, "max_inline_bytes": 1048576}
+}}}
+```
+
+| キー | デフォルト | 説明 |
+|--|--|--|
+|`skills.enabled`|`false`|組み込みのスキルをスキル拡張機能で提供します。|
+|`skills.enabled_skills`|すべて|スキル名の許可リスト。`enabled_prompts` と同様です。|
+|`tasks.enabled`|`false`|拡張機能を宣言したクライアントに対して、`run_mutation_query` による時間のかかるネイティブ IaC の呼び出しをタスクとして実行します。|
+|`tasks.timeout`|`30m`|1 つのタスクのバックエンド処理の実時間。タスクでは `server.request_timeout` の代わりに使用されます。|
+|`tasks.retention`|`1h`|完了したタスクを読み取れる期間。|
+|`tasks.poll_interval`|`5s`|公開されるポーリング間隔。|
+|`files.enabled`|`false`|インラインのファイル転送を公開し、`attach_policy_document` ツールも公開します。|
+|`files.max_inline_bytes`|`1048576`|受け付けるファイルの最大サイズ（バイト単位）。上限は 2 MiB で、これによりエンコードされたファイルが HTTP リクエストの上限である 4 MiB に収まります。|
+
+<br/>
+
+有効な拡張機能は、`server/discover` と `initialize` の結果の `capabilities.extensions` で公開されます。クライアントは、サポートする拡張機能をクライアント機能で宣言します（`2026-07-28` ではリクエストごと、それより古いリビジョンでは `initialize` で）。サーバーは各拡張機能の初期リビジョンを実装しているため、`revision` フィールドを含むクライアントの宣言は、宣言されていないものとして扱われます。`stdio` はすべてのプロトコルリビジョンを提供します。Streamable HTTP では、`2026-07-28` のクライアントに `"stateless": true` で提供してください。ステートフルなサーバーはそれらのクライアントとのネゴシエーションで `2025-11-25` に下げ、そのリビジョンでは `initialize` で拡張機能を宣言したクライアントだけがそれを使用するためです。
+
+#### スキル {#skills}
+
+スキル拡張機能（`io.modelcontextprotocol/skills`）は、バイナリに組み込まれた 2 つのスキルを提供します。ライブでテストしたクエリを使って [stackql-deploy](https://stackql-deploy.io/) スタックを作成するための `stackql-deploy` と、[ネイティブ IaC](/getting-started/native-iac) の SQL 文のための `stackql-iac` です。
+
+```bash
+stackql mcp --mcp.server.type=stdio \
+  --mcp.config '{"server": {"transport": "stdio", "extensions": {"skills": {"enabled": true}}}}'
+```
+
+- `skills/list` は、有効な各スキルを 1 つの完全なエントリとして返します。エントリには、URI（`skill://<name>/SKILL.md`）、YAML フロントマター、ファイルのマニフェストが含まれ、各ファイルには提供されるバイト列の `sha256:` ダイジェストとサイズが付きます。
+- `skills/get` は `{"uri": ...}` を受け取り、そのスキルのエントリを返します。不明な URI はエラー `-32602` になります。
+- スキルのファイルは、リソーステンプレート `skill://{+path}` を通じて `resources/read` で読み取ります。そのため、`resources/list` は変わりません。
+
+Claude Code は、バージョン 2.1.331 以降、プロトコルリビジョン `2026-07-28` で MCP サーバーからスキルを読み込みます。
+
+#### タスク {#tasks}
+
+時間のかかる IaC の収束は、そのままでは `server.request_timeout` によって打ち切られてしまいます。タスク拡張機能（`io.modelcontextprotocol/tasks`）が有効な場合、`tools/call` がタスクになるのは、リクエストが拡張機能を宣言し、ツールが `run_mutation_query` で、SQL が `stackql_preview.iac.run` に対する単一の `INSERT` または `DELETE`、あるいは `stackql_preview.iac.plan` に対する `INSERT` である場合に限られます。それ以外の呼び出しはすべて同期的なままです。
+
+```bash
+stackql mcp --mcp.server.type=stdio --preview '{"unstable":true}' \
+  --mcp.config '{"server": {"transport": "stdio", "mode": "safe", "extensions": {"tasks": {"enabled": true, "timeout": "45m"}}}}'
+```
+
+- 承認のラウンドトリップを含むモードのゲートが先に完了します。実行が許可された呼び出しだけがタスクになります。
+- 呼び出しはタスクを返します（`resultType: "task"`、`taskId`、`status: "working"`、ポーリング間隔、およびタイムアウトに保持期間を加えた有効期間）。処理は、同期呼び出しと同じ同時実行スロットを使ってバックグラウンドで実行され、`server.request_timeout` の代わりに `tasks.timeout` が適用されます。
+- `tasks/get` はタスクを返します。`completed` のタスクには、プロバイダーや SQL によるツールエラーも含め、同期呼び出しが返したはずのものと同じ結果が含まれます。タスクが `failed` になるのは、プロトコルエラー、内部障害、または厳格な[障害モード](#failure-modes)での監査書き込みの失敗の場合のみです。
+- `tasks/cancel` は受け付けられて記録されますが、実行は中断されません。収束を途中で止めると、デプロイが中途半端な状態で残る可能性があるためです。`tasks/update` は既知のタスクに対して受け付け応答を返します。`tasks/list`、`tasks/result`、タスクの通知は実装されていません。
+- タスクは、それを作成した呼び出し元（OAuth のサブジェクト、Bearer トークンのクライアント、または `stdio` プロセス）に属します。ほかの呼び出し元のタスク、または不明なタスクや期限切れのタスクは、エラー `-32602` になります。
+- タスクはメモリ内に保持されます。再起動後には残らず、HTTP インスタンス間でも共有されません。そのため、複数インスタンスの HTTP デプロイではタスクはサポートされません。
+
+Claude Code は、CLI バージョン 2.1.304 以降、メインの会話で MCP タスクを実行します。
+
+#### ファイルのアップロード {#file-uploads}
+
+ファイル拡張機能（`io.modelcontextprotocol/files`）は、インライン転送のみが実装されています。`maxInlineBytes` 付きで、アップロード先なしで公開されるため、クライアントはファイルを base64 でエンコードしてツール呼び出しの中で送信します。この拡張機能を有効にすると、ツールが 1 つ追加で公開されます。[`attach_policy_document`](/mcp/attach_policy_document) は、ポリシーまたはコンプライアンスのドキュメント（UTF-8 テキストの OPA/Rego ポリシー、コントロールセット、その他の GRC ドキュメント）をサーバーのメモリに格納し、`stackql://policies/<id>` として提供します。
+
+```bash
+stackql mcp --mcp.server.type=stdio \
+  --mcp.config '{"server": {"transport": "stdio", "extensions": {"files": {"enabled": true}}}}'
+```
+
+Claude がファイルを転送するのは、Connector Directory に掲載され、承認済みのストレージホストを持つコネクターに対してのみです。そのため、ローカルで実行している StackQL サーバーは、現時点では Claude からファイルを受け取りません。
+
 * * *
 
 ### フラグ {#flags}
@@ -547,7 +753,7 @@ SQL を一から書く前に `query_library_search` を確認し、次に `query
 |`--mcp.config`|MCP サーバーの JSON 設定オブジェクト。YAML も受け付けます。|
 |`--mcp.log.format`|監査ログのエンコーディング：`jsonl`（デフォルト）または `otel`（OpenTelemetry OTLP/JSON ログレコード）。`server.audit.format` より優先されます。[ログ形式](#log-format)を参照してください。|
 |`--mcp.protocol.version`|公開する最新のプロトコルリビジョン：`auto`（デフォルト）、`2026-07-28`、または `2025-11-25` などの古いリビジョン。[リビジョンの固定](#pinning-the-revision)を参照してください。|
-|`--env.file`|起動時に読み込まれ、`reload_credentials` ツールによって必要に応じて再読み込みされる dotenv 形式の認証情報ファイル。[認証情報の（再）読み込み](#credential-resourcing---envfile--reload_credentials)を参照してください。|
+|`--env.file`|起動時に読み込まれ、`reload_credentials` ツールによって必要に応じて再読み込みされる認証情報ファイル（dotenv、またはファイルの拡張子で選択される TOML、YAML、JSON）。[認証情報の（再）読み込み](#credential-resourcing---envfile--reload_credentials)を参照してください。|
 |`--pgsrv.port`|PostgreSQL ワイヤプロトコルサーバーの TCP ポート（`stackql srv` と組み合わせて使用）。|
 |`-h`, `--help`|ヘルプ情報を表示します。|
 |`-v`, `--verbose`|追加の出力を含む詳細モードで実行します。|
@@ -558,7 +764,7 @@ SQL を一から書く前に `query_library_search` を確認し、次に `query
 
 :::info
 
-MCP サーバーを起動する前に、プロバイダーの認証に必要な環境変数を設定するか、[`--env.file`](#credential-resourcing---envfile--reload_credentials) で dotenv 形式の認証情報ファイルを指定する必要があります。詳細については、[プロバイダーの使用](/getting-started/using-a-provider)を参照してください。
+MCP サーバーを起動する前に、プロバイダーの認証に必要な環境変数を設定するか、[`--env.file`](#credential-resourcing---envfile--reload_credentials) で認証情報ファイルを指定する必要があります。詳細については、[プロバイダーの使用](/getting-started/using-a-provider)を参照してください。
 
 :::
 
@@ -839,7 +1045,8 @@ Claude Desktop については、Anthropic Connector Directory への掲載（�
 - 書き込みを行うべきでないインベントリ用や分析用のエージェントには、`mode: read_only` を固定します。
 - 作成や更新は自由に行いたいが、破壊的な操作には人間の確認を挟みたい場合は、`mode: delete_safe` を固定します。
 - `mode: full_access` は信頼できる自動化パイプライン専用とし、誰かがレビューする監査ログと組み合わせる場合にのみ使用します。
-- 他のプロセスやホストから到達できる HTTP リスナーには、`server.auth_token_env_var` を設定します。`allow_unauthenticated` はローカル開発用です。TLS だけではクライアントは認証されません。
+- 他のプロセスやホストから到達できる HTTP リスナーには、`server.auth_token_env_var` または `server.oauth` を設定します。`allow_unauthenticated` はローカル開発用です。TLS だけではクライアントは認証されません。
+- `server.request_timeout` は想定される最も遅い呼び出しより長く設定し、時間のかかるネイティブ IaC の実行には[タスク](#tasks)を有効にします。
 
 :::caution
 

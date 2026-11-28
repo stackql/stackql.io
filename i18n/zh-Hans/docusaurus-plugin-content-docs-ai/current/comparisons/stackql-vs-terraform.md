@@ -7,7 +7,7 @@ faq:
   - question: StackQL 能取代 Terraform 吗？
     answer: 对于部分工作负载可以。StackQL 可以通过 INSERT、UPDATE 和 DELETE 创建、更新和删除云资源，stackql-deploy 框架则增加了无需状态文件的声明式多资源堆栈部署。在大型依赖图、模块生态和成熟的团队工作流方面，Terraform 仍然更强。许多团队保留 Terraform 用于预配，并增加 StackQL 用于查询、审计和漂移检测。
   - question: StackQL 会读取 Terraform 状态文件吗？
-    answer: 不会。StackQL 有意不设状态文件，也不解析 Terraform 的状态文件。它直接查询 Provider API，这正是它适合用来验证 Terraform 管理的环境是否与其声明的状态一致的原因。
+    answer: 不会。StackQL 不解析 Terraform 的状态，它的查询以及 INSERT、UPDATE 和 DELETE 语句本身也不保存任何状态。它直接查询 Provider API，这正是它适合用来验证 Terraform 管理的环境是否与其声明的状态一致的原因。预览版原生 IaC 关系（stackql_preview.iac，自 v1.1.975 起）会为其管理的资源保存一个本地账本，记录的是标识和依赖关系，而不是资源属性的副本。
   - question: Terraform 能查询基础设施吗？
     answer: 只在有限的意义上可以。Terraform 数据源可以在 plan 期间读取特定属性，terraform show 可以转储已记录的状态，但 Terraform 没有通用的查询能力：没有跨资源和 Provider 的过滤、聚合或连接。查询是 StackQL 的核心功能。
 ---
@@ -42,11 +42,11 @@ Terraform 是声明式预配工具：你编写描述期望状态的 HCL，Terraf
 | 语言 | HCL | SQL |
 | 查询能力 | 极少（数据源） | 完整的 SELECT，支持 WHERE、GROUP BY、JOIN，包括跨 Provider |
 | 变更模型 | 由 diff 驱动的 apply | 直接执行 INSERT / UPDATE / DELETE / EXEC |
-| 依赖规划 | 基于图，在 plan 阶段 | 按查询顺序；通过 stackql-deploy 进行堆栈编排 |
+| 依赖规划 | 基于图，在 plan 阶段 | 按查询顺序；通过 stackql-deploy 进行堆栈编排；预览版原生 IaC 关系按依赖顺序进行收敛、预览和销毁 |
 | 漂移处理 | 在 refresh/plan 时针对受管资源检测 | 任何实时查询都是当前状态；可与任何基线比较 |
 | Provider 模型 | 编译的 Go 插件 | 来自开放注册表的、基于 OpenAPI 的声明式规范 |
 | 智能体可访问性 | CLI 和 HCL，为人设计 | 自描述的 SQL 接口面加内置 MCP 服务器 |
-| 状态文件 | 必需 | 无 |
+| 状态文件 | 必需 | 查询和 SQL 变更没有状态文件；预览版原生 IaC 关系保存资源标识的账本，不保存属性 |
 
 其中两项差异最为关键。第一，Provider 模型：Terraform 的 Provider 是编译后的程序，因此覆盖范围取决于插件开发；StackQL 的 Provider 是数据（扩展的 OpenAPI 规范），因此任何有文档记载的 API 操作，无论属于控制平面还是数据平面，都可以被映射。第二，事实来源：Terraform 的状态文件只描述 Terraform 管理的资源，而 StackQL 能看到凭据可见的一切，无论是否受管。未受管的资源恰恰是审计和事件响应需要找到的资源。
 

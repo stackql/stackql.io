@@ -64,9 +64,16 @@ Các phép gán trong một danh sách `SET` được áp dụng theo thứ tự
 |--|--|
 | `name` hoặc `"name"` | Lưu một biến phiên vô hướng, được giải tham chiếu dưới dạng `$name` trong các câu lệnh sau. Chỉ riêng dấu chấm không chọn cấu hình: `"providers.saved"` là một biến có tên `providers.saved`. Cách viết cũ `"variables.name"` là bí danh của `name`. |
 | `"$.auth.<provider>.<field>"` | Đặt một trường của ngữ cảnh xác thực của provider cho phiên này. Các trường là các khóa của đối tượng [`--auth`](/command-line-usage/global-flags) cho provider đó, ví dụ `credentialsenvvar`, `password` hoặc `token_url`. |
+| `"$.auth.<provider>"` | Thay thế toàn bộ tài liệu xác thực của provider cho phiên này, theo định dạng `--auth`. |
 | `"$.providers.<alias>"` | Liên kết một bí danh provider với thông tin xác thực, nhãn tenancy, giá trị mặc định của tham số và thiết lập tinh chỉnh riêng. Giá trị là một tài liệu JSON trong một chuỗi, xem [Phiên provider](/getting-started/provider-sessions#provider-aliases). |
+| `"$.tuning_by_provider.<provider>"` | Tinh chỉnh yêu cầu cho một provider chuẩn tắc, ví dụ `{"page_limit": 3}`. Xem [Giá trị mặc định của provider](/getting-started/provider-sessions#provider-defaults). Từ `v1.1.959`. |
+| `"$.params_by_provider.<provider>"` | Giá trị mặc định của tham số yêu cầu cho một provider chuẩn tắc, ví dụ `{"maxResults": "200"}`. Xem [Giá trị mặc định của provider](/getting-started/provider-sessions#provider-defaults). Từ `v1.1.959`. |
+| `"$.document_merge"` | Phủ các bản vá lên tài liệu provider cho phiên này, dưới dạng một đối tượng JSON có mảng `patches` hoặc `@` theo sau là một đường dẫn tệp. Xem [Hợp nhất tài liệu](/getting-started/provider-sessions#document-merge). Từ `v1.1.959`. |
+| `"$.transaction"` | Cấu hình cho giao dịch tiếp theo của phiên, dưới dạng một đối tượng JSON đầy đủ có ít nhất `collection`. Không thể thay đổi khi một giao dịch đang mở. Xem [Giao dịch](/language-spec/transactions#transaction-configuration). Từ `v1.1.959`. |
 | `"$.secrets.<name>"` | Lưu một bí mật trong kho bí mật của phiên. Giá trị là một literal chuỗi, thường là một tài liệu JSON `auth`, được tham chiếu từ bí danh provider dưới dạng `auth_secret`. |
 | `"$.secret_store"` | Chọn một kho bí mật bền vững của hệ điều hành, `{"backend":"os","namespace":"..."}`. Yêu cầu cờ dành cho người vận hành `--allow-persistent-secrets`. |
+
+Mọi đường dẫn khác có tiền tố dấu đô la đều thất bại với lỗi `unknown intrinsic session configuration`.
 
 Mọi dạng chỉ ảnh hưởng đến phiên hiện tại. Các kết nối độc lập tới một máy chủ [`srv`](/command-line-usage/srv) không thấy phép gán của nhau, và mỗi yêu cầu MCP là một phiên riêng, vì vậy khi dùng máy chủ MCP, hãy cấu hình và truy vấn trong cùng một lô câu lệnh.
 

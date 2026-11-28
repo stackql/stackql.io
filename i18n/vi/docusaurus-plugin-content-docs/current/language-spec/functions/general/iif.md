@@ -25,6 +25,8 @@ FROM <multipartIdentifier>;
 ```
 > Về mặt logic, hàm `iif()` tương đương với biểu thức `CASE` dạng `CASE WHEN expression THEN result_if_true ELSE result_if_false END`
 
+> `IF` được chấp nhận làm bí danh của `IIF`, ví dụ `IF(stargazers_count >= 10, 'popular', 'other')`.
+
 ## Đối số {#arguments}
 
 __*expression*__  

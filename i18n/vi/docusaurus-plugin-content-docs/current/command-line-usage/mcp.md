@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - kiểm kê đám mây
-description: "Lệnh stackql mcp chạy StackQL làm máy chủ Model Context Protocol cho tác nhân AI: chế độ triển khai, chế độ an toàn, nạp lại thông tin xác thực và nhật ký kiểm tra."
+description: "Lệnh stackql mcp chạy StackQL làm máy chủ Model Context Protocol cho tác nhân AI: chế độ triển khai, xác thực ứng dụng khách, chế độ an toàn, giới hạn yêu cầu, phần mở rộng, nạp lại thông tin xác thực và nhật ký kiểm tra."
 image: "/img/stackql-featured-image.png"
 ---
 
@@ -116,13 +116,19 @@ Cờ `--mcp.config` nhận một đối tượng JSON có cấu trúc như sau.
 |`server.address`|Địa chỉ và cổng mà máy chủ MCP liên kết (ví dụ: `127.0.0.1:9912`). Chỉ cho phương thức truyền tải HTTP.|Với `http`|
 |`server.tls_cert_file`|Đường dẫn tới tệp chứng chỉ TLS cho HTTPS.|Không|
 |`server.tls_key_file`|Đường dẫn tới tệp khóa riêng TLS cho HTTPS.|Không|
-|`server.auth_token_env_var`|Tên của một biến môi trường chứa bearer token chia sẻ trước. Khi được đặt, mọi yêu cầu HTTP phải mang `Authorization: Bearer <token>`; máy chủ từ chối khởi động nếu biến chưa được đặt hoặc rỗng. Xem [Xác thực ứng dụng khách HTTP](#http-client-authentication).|Một trong hai: trường này hoặc `allow_unauthenticated`, với `http`|
-|`server.allow_unauthenticated`|Bật một cách rõ ràng việc phục vụ phương thức truyền tải HTTP mà không xác thực ứng dụng khách. Mặc định: `false`.|Một trong hai: trường này hoặc `auth_token_env_var`, với `http`|
+|`server.auth_token_env_var`|Tên của một biến môi trường chứa bearer token chia sẻ trước. Khi được đặt, mọi yêu cầu HTTP phải mang `Authorization: Bearer <token>`; máy chủ từ chối khởi động nếu biến chưa được đặt hoặc rỗng. Xem [Xác thực ứng dụng khách HTTP](#http-client-authentication).|Một trong ba: trường này, `oauth` hoặc `allow_unauthenticated`, với `http`|
+|`server.oauth`|Cấu hình máy chủ tài nguyên OAuth: mọi yêu cầu HTTP phải mang một JWT đã ký từ một máy chủ ủy quyền bên ngoài đáng tin cậy. Không thể kết hợp với `auth_token_env_var` hoặc `allow_unauthenticated`. Xem [Xác thực OAuth JWT](#oauth-jwt-authentication).|Một trong ba: trường này, `auth_token_env_var` hoặc `allow_unauthenticated`, với `http`|
+|`server.allow_unauthenticated`|Bật một cách rõ ràng việc phục vụ phương thức truyền tải HTTP mà không xác thực ứng dụng khách. Mặc định: `false`.|Một trong ba: trường này, `auth_token_env_var` hoặc `oauth`, với `http`|
+|`server.approval_key_env_var`|Tên của một biến môi trường chứa khóa HMAC-SHA256 dùng để ký trạng thái yêu cầu phê duyệt được trả về kèm theo một [yêu cầu phê duyệt](#server-modes). Giá trị phải có ít nhất 32 byte và không bao giờ được ghi nhật ký hay ghi vào nhật ký kiểm tra. Khi không được đặt, mỗi tiến trình dùng một khóa ngẫu nhiên, phù hợp với `stdio` và một instance HTTP duy nhất; hãy đặt cùng một giá trị trên mọi instance của một triển khai HTTP không có phiên đứng sau bộ cân bằng tải.|Không|
 |`server.mode`|Hợp đồng an toàn kiểm soát các thao tác thay đổi dữ liệu và thao tác vòng đời. Một trong `read_only`, `safe` (mặc định), `delete_safe`, `full_access`. Xem [Chế độ máy chủ](#server-modes).|Không|
 |`server.read_only`|Bí danh boolean **cũ** cho `mode: read_only`. Khi cả hai trường đều được đặt, `mode` được ưu tiên.|Không|
+|`server.max_concurrent_requests`|Số lệnh gọi backend tối đa đang được xử lý trên tất cả ứng dụng khách của tiến trình; các lệnh gọi tiếp theo phải xếp hàng. Mặc định: `100`; `0` hoặc một giá trị âm sẽ bỏ giới hạn. Xem [Giới hạn yêu cầu](#request-limits).|Không|
+|`server.request_timeout`|Ngân sách thời gian cho một lệnh gọi backend, bao gồm cả thời gian chờ trong hàng đợi, dưới dạng chuỗi thời lượng như `"30s"` hoặc `"2m"`. Mặc định: `"30s"`; `"0s"` hoặc một giá trị âm sẽ bỏ thời hạn. Xem [Giới hạn yêu cầu](#request-limits).|Không|
+|`server.render`|Cách hiển thị mặc định cho văn bản kết quả của công cụ: `markdown` (mặc định) hoặc `json`. Đối số `format` của một lệnh gọi công cụ sẽ ghi đè thiết lập này.|Không|
 |`server.stateless`|Phục vụ Streamable HTTP không có phiên (không có `Mcp-Session-Id`), đây là cách bản sửa đổi giao thức `2026-07-28` được phục vụ qua HTTP. Mặc định: `false`. Bị bỏ qua với `stdio`. Xem [Hỗ trợ bản sửa đổi giao thức](#protocol-revision-support).|Không|
 |`server.protocol_version`|Bản sửa đổi giao thức mới nhất được công bố: `auto` (mặc định), `2026-07-28` hoặc một bản sửa đổi cũ hơn như `2025-11-25`. `2026-07-28` ngụ ý `stateless` với Streamable HTTP. Xem [Ghim phiên bản sửa đổi](#pinning-the-revision).|Không|
 |`server.audit`|Cấu hình hệ thống con kiểm tra, bao gồm `audit.format` (`jsonl` hoặc `otel`). Xem [Nhật ký kiểm tra](#audit-log).|Không|
+|`server.extensions`|Các phần mở rộng MCP cần chủ động bật: `skills`, `tasks` và `files`, mỗi phần mở rộng đều tắt theo mặc định. Xem [Phần mở rộng MCP](#mcp-extensions).|Không|
 
 ##### Cấu hình backend (chỉ chế độ reverse proxy) {#backend-configuration-reverse-proxy-mode-only}
 
@@ -144,6 +150,7 @@ DSN backend nên bao gồm tham số `default_query_exec_mode=simple_protocol` �
 |--|--|
 |`enabled_tools`|Mảng tên các công cụ mà máy chủ được phép công bố. Khi bị bỏ qua hoặc rỗng, mọi công cụ tích hợp sẵn đều được đăng ký. Dùng để chỉ cung cấp một tập con hẹp (ví dụ: một máy chủ kiểm kê chỉ đọc).|
 |`enabled_prompts`|Mảng tên lời nhắc. Cùng ngữ nghĩa với `enabled_tools` nhưng áp dụng cho các lời nhắc.|
+|`enabled_resources`|Mảng tên tài nguyên. Cùng ngữ nghĩa với `enabled_tools` nhưng áp dụng cho các tài nguyên. Khi mọi tài nguyên đều bị lọc bỏ, khả năng tài nguyên không được khai báo.|
 
 <br/>
 
@@ -155,6 +162,13 @@ Ví dụ - một máy chủ chỉ công bố `server_info` và `list_providers`:
   "enabled_tools": ["server_info", "list_providers"]
 }
 ```
+
+##### Các trường cấp cao nhất khác {#other-top-level-fields}
+
+| Trường | Mô tả |
+|--|--|
+|`disable_instructions`|`true` tắt các chỉ dẫn máy chủ vốn được trả về trong kết quả `initialize` (và trong tài nguyên `stackql://docs/instructions`). Mặc định: `false`.|
+|`query_library`|Nơi các công cụ [`query_library_search`](/mcp/query_library_search) và [`query_library_get`](/mcp/query_library_get) đọc Query Library đã phát hành. Các khóa: `base_url` (mặc định `https://stackql.io/docs/query-library`, hoặc biến môi trường `STACKQL_QUERY_LIBRARY_BASE_URL`), `fallback_url` (theo mặc định là một bản sao raw trên GitHub), `offline` (`true` chỉ phục vụ ảnh chụp nhanh được nhúng trong tệp nhị phân; cũng có thể dùng `STACKQL_QUERY_LIBRARY_OFFLINE`) và `ttl_seconds` (thời gian tồn tại của cache manifest, mặc định `300`; cũng có thể dùng `STACKQL_QUERY_LIBRARY_TTL`). Giá trị cấu hình được ưu tiên hơn biến môi trường. Khi mọi lần tải đều thất bại, các công cụ phục vụ bản sao trong cache hoặc bản được nhúng và gắn cờ `stale` cho phản hồi.|
 
 * * *
 
@@ -215,6 +229,36 @@ Mọi giá trị khác đều không vượt qua bước kiểm tra tính hợp 
 
 Phần thân yêu cầu Streamable HTTP bị giới hạn ở 4 MiB (HTTP 413 nếu vượt quá), JSON lồng nhau sâu hơn 1000 cấp bị từ chối trước khi phân tích cú pháp, và một frame `stdio` đơn lẻ bị giới hạn ở 8 MiB. Không giới hạn nào trong số này có thể cấu hình; tất cả đều cao hơn nhiều so với mọi câu lệnh SQL mà máy chủ chấp nhận.
 
+Listener Streamable HTTP cũng áp dụng các giới hạn kết nối cố định: thời gian chờ 10 giây để đọc header của yêu cầu, thời gian chờ 30 giây để đọc toàn bộ một yêu cầu, thời gian chờ nhàn rỗi keep-alive 60 giây và tối đa 1 MiB cho header của yêu cầu. Không có thời gian chờ ghi, vì một phản hồi Streamable HTTP có thể vẫn mở trong khi truyền các sự kiện. Các giới hạn này được áp dụng độc lập với [giới hạn yêu cầu](#request-limits) bên dưới.
+
+#### Siêu dữ liệu cache của phản hồi {#response-cache-metadata}
+
+Trên bản sửa đổi `2026-07-28`, các kết quả danh sách (`tools/list`, `prompts/list`, `resources/list` và danh sách skill) mang siêu dữ liệu cache riêng tư với thời gian tồn tại 30 giây; nội dung tài nguyên và kết quả `server/discover` được đánh dấu là riêng tư và hết hạn ngay lập tức. Kết quả truy vấn không bao giờ được lưu vào cache.
+
+* * *
+
+### Giới hạn yêu cầu {#request-limits}
+
+:::note
+
+Các giới hạn được thực thi từ StackQL `v1.1.959` trở đi.
+
+:::
+
+`server.max_concurrent_requests` và `server.request_timeout` giới hạn công việc backend của máy chủ. Giá trị mặc định là 100 lệnh gọi backend đồng thời và thời gian chờ 30 giây, và một thiết lập bị bỏ qua vẫn giữ giá trị mặc định ngay cả khi đối tượng `server` đặt các trường khác. Một giá trị `0` tường minh (`"0s"` với thời gian chờ) hoặc một giá trị âm sẽ tắt giới hạn đó.
+
+```bash
+stackql mcp \
+  --mcp.server.type=http \
+  --mcp.config '{"server": {"transport": "http", "address": "127.0.0.1:9912", "allow_unauthenticated": true, "max_concurrent_requests": 8, "request_timeout": "2m"}}'
+```
+
+- Các giới hạn áp dụng cho công việc backend (truy vấn, khám phá, lệnh gọi registry và lệnh gọi thông tin xác thực) và được dùng chung bởi mọi ứng dụng khách của tiến trình. `server_info` không thực hiện công việc backend và không bao giờ bị giới hạn.
+- `max_concurrent_requests` giới hạn số lệnh gọi đang được xử lý; các lệnh gọi tiếp theo phải xếp hàng. `request_timeout` là ngân sách thời gian cho một lệnh gọi, bao gồm cả thời gian chờ trong hàng đợi, vì vậy hãy đặt cả hai: nếu không có thời gian chờ, một lệnh gọi trong hàng đợi sẽ chờ cho đến khi ứng dụng khách của nó bỏ cuộc.
+- Một lệnh gọi bị [chế độ](#server-modes) từ chối, hoặc đang chờ người dùng phê duyệt, không chiếm slot nào và không tiêu tốn ngân sách thời gian của nó.
+- Cả hai kết quả đều là lỗi công cụ nêu tên thiết lập và được ghi vào nhật ký kiểm tra. `server busy` nghĩa là lệnh gọi chưa hề chạy và có thể thử lại an toàn. Một lệnh gọi thay đổi dữ liệu hoặc lệnh gọi vòng đời đã hết thời gian chờ có thể đã có hiệu lực tại provider, vì vậy hãy kiểm tra trạng thái của nó trước khi thử lại.
+- Chọn `request_timeout` lớn hơn lệnh gọi chậm nhất mà bạn dự kiến; một lệnh gọi vượt quá giá trị này sẽ bị hủy. Các lần chạy IaC gốc kéo dài có thể chạy dưới dạng [tác vụ](#tasks), vốn có thời gian chờ riêng.
+
 * * *
 
 ### Nạp (lại) thông tin xác thực (`--env.file` + `reload_credentials`) {#credential-resourcing---envfile--reload_credentials}
@@ -230,7 +274,7 @@ Khối biến môi trường của một tiến trình được cố định khi
 - Một máy chủ MCP `stdio` do một ứng dụng khách trên máy tính (Claude Desktop, Cursor, v.v.) khởi tạo mà không có các biến môi trường chứa thông tin xác thực sẽ không bao giờ thấy được chúng - ứng dụng khách truyền môi trường của chính nó cho tiến trình con.
 - Thông tin xác thực ngắn hạn sau khi được xoay vòng không bao giờ đến được một phiên máy chủ chạy lâu dài.
 
-Cờ `--env.file` khắc phục cả hai vấn đề bằng cách chỉ định một tệp kiểu dotenv đóng vai trò kho thông tin xác thực có thể thay đổi:
+Cờ `--env.file` khắc phục cả hai vấn đề bằng cách chỉ định một tệp thông tin xác thực đóng vai trò kho thông tin xác thực có thể thay đổi:
 
 ```bash
 stackql mcp --mcp.server.type=stdio --env.file /path/to/stackql-credentials.env
@@ -241,18 +285,26 @@ stackql mcp --mcp.server.type=stdio --env.file /path/to/stackql-credentials.env
 Tệp được nạp vào môi trường tiến trình khi khởi động với mọi điểm vào (`exec`, `shell`, `srv`, `registry`, `mcp`):
 
 - Khi cờ rỗng hoặc không được đặt, không có gì xảy ra - thông tin xác thực được phân giải trễ từ môi trường tiến trình tại thời điểm yêu cầu, đúng như hành vi trước đây.
-- Tệp không tồn tại tại đường dẫn đã cho được chấp nhận và không làm gì cả (tệp có thể được tạo sau).
-- Tệp sai định dạng hoặc không đọc được gây lỗi nghiêm trọng khi khởi động.
+- Tệp không tồn tại sẽ được tạo khi khởi động, rỗng và ở định dạng mà phần đuôi tệp chọn (chế độ `0600` trên Unix, bao gồm cả các thư mục cha), để các bản cài đặt dạng gói có thể truyền cờ này vô điều kiện. Tệp đã tồn tại không bao giờ bị sửa đổi.
+- Tệp sai định dạng hoặc không đọc được gây lỗi nghiêm trọng khi khởi động. Trong tệp dotenv, một dòng không trống, không phải chú thích và không có `=` sẽ dừng quá trình khởi động với `expected KEY=VALUE on line N` (các bản phát hành tới `v1.0.888` bỏ qua dòng đó).
 - Chỉ các khóa có giá trị không rỗng mới được đặt; các biến môi trường hiện có của tiến trình **có** bị ghi đè (tệp là nguồn dữ liệu gốc); không bao giờ có biến nào bị hủy thiết lập.
 - Cờ này chỉ dùng trên dòng lệnh - cờ không được nạp từ `.stackqlrc`.
 
-Định dạng tệp là một `KEY=VALUE` trên mỗi dòng. Chú thích `#`, dòng trống, tiền tố `export ` không bắt buộc, dấu nháy đơn hoặc nháy kép không bắt buộc quanh giá trị, và ký tự kết thúc dòng CRLF đều được chấp nhận:
+Định dạng được chọn theo phần đuôi tệp. Tệp có phần đuôi `.toml`, `.yaml`, `.yml` hoặc `.json` phải chứa một ánh xạ phẳng duy nhất từ khóa chuỗi tới giá trị vô hướng (một `null` có cấu trúc trở thành văn bản `null`); các định dạng có cấu trúc có từ StackQL `v1.1.959` trở đi. Mọi phần đuôi khác được đọc dưới dạng dotenv, một `KEY=VALUE` trên mỗi dòng, trong đó chú thích `#`, dòng trống, tiền tố `export ` không bắt buộc, dấu nháy đơn hoặc nháy kép không bắt buộc quanh giá trị, và ký tự kết thúc dòng CRLF đều được chấp nhận:
 
 ```bash
 # stackql-credentials.env
 export OKTA_SECRET_KEY="00abc...xyz"
 STACKQL_GITHUB_USERNAME=myuser
 STACKQL_GITHUB_PASSWORD='ghp_mytoken'
+```
+
+Cùng thông tin xác thực đó ở dạng YAML, trong tệp có tên `stackql-credentials.yaml`:
+
+```yaml
+OKTA_SECRET_KEY: "00abc...xyz"
+STACKQL_GITHUB_USERNAME: myuser
+STACKQL_GITHUB_PASSWORD: ghp_mytoken
 ```
 
 #### `reload_credentials` {#reload_credentials}
@@ -289,7 +341,7 @@ stackql mcp \
 
 :::info[Bắt buộc xác thực trên máy chủ]
 
-Phục vụ không có token phải được bật một cách rõ ràng: đặt `"allow_unauthenticated": true` trong `server`. Nếu không có khóa nào trong hai khóa này, máy chủ thoát khi khởi động với thông báo nêu tên cả hai; máy chủ cũng thoát nếu biến token chưa được đặt hoặc rỗng. Kể từ bản phát hành `v0.12.742`, bạn phải thêm `auth_token_env_var` hoặc `"allow_unauthenticated": true` vào `server` khi dùng phương thức truyền tải `http`.
+Phục vụ không có xác thực ứng dụng khách phải được bật một cách rõ ràng: đặt `"allow_unauthenticated": true` trong `server`. Nếu không có `auth_token_env_var`, [`oauth`](#oauth-jwt-authentication) hoặc `allow_unauthenticated`, máy chủ thoát khi khởi động với thông báo nêu tên `auth_token_env_var` và `allow_unauthenticated`; máy chủ cũng thoát nếu biến token chưa được đặt hoặc rỗng. Kể từ bản phát hành `v0.12.742`, bạn phải thêm một trong các khóa này vào `server` khi dùng phương thức truyền tải `http`.
 
 :::
 
@@ -297,13 +349,63 @@ TLS (`tls_cert_file` / `tls_key_file`) mã hóa phương thức truyền tải n
 
 Từ `v1.0`, khởi động máy chủ với [`--access.config`](/command-line-usage/access-management) sẽ thay cơ chế kiểm soát bằng token dùng chung bằng xác thực theo từng bên gọi: mỗi yêu cầu HTTPS được xác minh bằng cơ chế JWT, bearer tĩnh hoặc TLS hai chiều đã cấu hình và được ủy quyền theo các quy tắc chính sách. Khi đó TLS phía máy chủ là bắt buộc, xác thực `local_os` bị từ chối qua HTTP, và một yêu cầu không có thông tin xác thực không bao giờ quay về dùng token trong môi trường của máy chủ. Quản lý truy cập không khả dụng với loại máy chủ `reverse_proxy`.
 
+#### Xác thực OAuth JWT {#oauth-jwt-authentication}
+
+:::note
+
+`server.oauth` có từ StackQL `v1.1.959` trở đi.
+
+:::
+
+`server.oauth` biến phương thức truyền tải HTTP thành một máy chủ tài nguyên OAuth: mọi yêu cầu MCP phải mang một JWT đã ký, do một máy chủ ủy quyền bên ngoài đáng tin cậy phát hành, trong header `Authorization: Bearer`. StackQL chỉ xác minh token; StackQL không lấy token và không đóng vai trò máy chủ ủy quyền. Mọi khóa trừ `jwks_ca_file`, `cache_ttl` và `clock_skew` đều bắt buộc:
+
+```yaml
+server:
+  transport: http
+  address: 127.0.0.1:9912
+  tls_cert_file: /etc/stackql/server_cert.pem
+  tls_key_file: /etc/stackql/server_key.pem
+  oauth:
+    issuer: https://auth.example.com/
+    audience: https://mcp.example.com/
+    resource: https://mcp.example.com/
+    jwks_url: https://auth.example.com/.well-known/jwks.json
+    # jwks_ca_file: /etc/stackql/oauth-issuer-ca.pem
+    metadata_url: https://mcp.example.com/.well-known/oauth-protected-resource
+    scopes: [stackql:query]
+    algorithms: [RS256]
+    cache_ttl: 5m
+    clock_skew: 30s
+```
+
+| Khóa | Mô tả |
+|--|--|
+|`issuer`|Claim `iss` mong đợi.|
+|`audience`|Claim `aud` mong đợi.|
+|`resource`|URI của tài nguyên được bảo vệ, được công bố trong siêu dữ liệu tài nguyên.|
+|`jwks_url`|Nơi máy chủ ủy quyền công bố các khóa ký của nó. Không theo chuyển hướng.|
+|`jwks_ca_file`|Gói CA PEM không bắt buộc cho một máy chủ ủy quyền riêng; các gốc tin cậy của hệ thống được dùng khi bỏ qua trường này.|
+|`metadata_url`|URL của tài liệu siêu dữ liệu tài nguyên được bảo vệ. Đường dẫn của URL này, vốn không được là đường dẫn gốc, được phục vụ mà không cần thông tin xác thực.|
+|`scopes`|Các phạm vi mà mọi token phải mang.|
+|`algorithms`|Các thuật toán ký được chấp nhận, ví dụ `RS256`. Khóa RSA phải dài từ 2048 đến 4096 bit.|
+|`cache_ttl`|Thời gian các khóa ký đã tải được lưu trong cache (có giới hạn).|
+|`clock_skew`|Dung sai áp dụng cho các claim thời gian của token (có giới hạn).|
+
+<br/>
+
+- Token phải mang bên phát hành và đối tượng nhận đã cấu hình, thời điểm hết hạn và mọi phạm vi đã cấu hình. URL của bên phát hành, JWKS, tài nguyên và siêu dữ liệu đều phải là HTTPS.
+- Một ID khóa không xác định làm mới cache khóa tối đa một lần mỗi giây, vì vậy hãy công bố khóa thay thế trước khi ngừng dùng khóa cũ.
+- Phản hồi JWKS không khả dụng hoặc không hợp lệ dẫn đến từ chối (fail closed) dưới dạng lỗi máy chủ; token không hợp lệ nhận về một lời từ chối xác thực.
+- `oauth` chỉ được hỗ trợ với `transport: http` và không thể kết hợp với `auth_token_env_var`, `allow_unauthenticated` hoặc xác thực bằng chứng chỉ ứng dụng khách. Hãy phục vụ điểm cuối qua HTTPS, kể cả khi TLS được kết thúc tại một reverse proxy đáng tin cậy.
+- Không hỗ trợ introspection cho token không trong suốt (opaque token), thu hồi tức thì và token truy cập DPoP hoặc token truy cập gắn với mTLS. Khi không có `oauth`, bearer token chia sẻ trước và `stdio` hoạt động như trước.
+
 * * *
 
 ### Chế độ máy chủ {#server-modes}
 
-`server.mode` chọn một trong bốn hợp đồng an toàn. Cả bốn đều cho phép `SELECT` và các thao tác đọc siêu dữ liệu; chúng khác nhau ở cách xử lý các thao tác thay đổi dữ liệu và thao tác vòng đời.
+`server.mode` chọn một trong bốn hợp đồng an toàn. Cả bốn đều cho phép các thao tác đọc siêu dữ liệu và các câu lệnh `SELECT` được phân loại là chỉ đọc; chúng khác nhau ở cách xử lý các thao tác thay đổi dữ liệu, thao tác vòng đời và các câu lệnh mà tác động không thể phân loại được.
 
-| Chế độ | `SELECT` / siêu dữ liệu | `INSERT` / `UPDATE` / `REPLACE` | `DELETE` | `EXEC` (vòng đời) |
+| Chế độ | `SELECT` / siêu dữ liệu | `INSERT` / `UPDATE` / `REPLACE` / `MERGE` / `UPSERT` | `DELETE` | `EXEC` (vòng đời) |
 |--|--|--|--|--|
 |`read_only`|cho phép|từ chối|từ chối|từ chối|
 |`safe` (mặc định)|cho phép|cần phê duyệt|cần phê duyệt|cần phê duyệt|
@@ -330,6 +432,14 @@ Từ `v1.0`, [`run_select_query`](/mcp/run_select_query) từ chối `INSERT`, `
 Từ bản phát hành `v0.12.742`, một payload chứa nhiều câu lệnh được kiểm soát theo câu lệnh có đặc quyền cao nhất của nó ở mọi chế độ, vì vậy `SELECT 1; DELETE ...` được xử lý như một `DELETE` và bản ghi kiểm tra mang `query_class` `mutation_delete`. `validate_select_query` chỉ chấp nhận đúng một câu lệnh.
 
 :::
+
+#### Phân loại câu lệnh {#statement-classification}
+
+Cơ chế kiểm soát phân loại SQL từ câu lệnh đã được phân tích cú pháp, theo dõi các truy vấn con, `EXEC` lồng nhau và các biểu thức bảng chung được định nghĩa trong cùng câu lệnh. Từ `v1.1.959`, một câu lệnh mà tác động không thể xác định được phân loại là `unknown`: một `SELECT` nêu tên một quan hệ mà không có provider của nó (`ec2.instances` sau `USE aws`, hoặc một tên trần không phải CTE của cùng câu lệnh), một truy vấn `WITH RECURSIVE`, một `SELECT` hoặc `WITH` không phân tích cú pháp được, và mọi phần đầu câu lệnh khác mà cơ chế kiểm soát không nhận ra, bao gồm `SET` và `UNSET`. `read_only` từ chối các câu lệnh `unknown`, `safe` và `delete_safe` yêu cầu phê duyệt, còn `full_access` cho phép chúng. Hãy dùng tên `provider.service.resource` đủ điều kiện cho các thao tác đọc thông thường, và dự kiến rằng một lô bắt đầu bằng `SET` (ví dụ một [phiên provider](/getting-started/provider-sessions) được cấu hình trong cùng lệnh gọi) sẽ cần phê duyệt khi không ở chế độ `full_access`.
+
+Các câu lệnh [IaC gốc](/getting-started/native-iac) được kiểm soát theo động từ SQL của chúng: `INSERT INTO stackql_preview.iac.run`, `INSERT INTO stackql_preview.iac.plan` và `UPDATE stackql_preview.iac.recover` là `mutation_create`, `DELETE FROM stackql_preview.iac.run` là `mutation_delete`, và một `SELECT` trên `stackql_preview.iac.plan` hoặc `stackql_preview.iac.ledger` là một thao tác đọc.
+
+Việc phân loại không phải là một phân tích tác động đầy đủ. Một tên đủ điều kiện vẫn có thể được phân giải thành một dạng xem, một bí danh provider hoặc một phép thay thế biến phiên mà cơ chế kiểm soát không thấy được tác động, vì vậy đừng chỉ dựa vào `read_only` làm ranh giới bảo mật cho các tác động lên đám mây: hãy giới hạn cả các công cụ được công bố lẫn thông tin xác thực provider.
 
 #### Thay đổi hành vi của chế độ mặc định {#default-mode-behaviour-change}
 
@@ -373,9 +483,10 @@ Mỗi lệnh gọi công cụ ghi một bản ghi vào đích kiểm tra đã c�
 |`decision`|`allow` / `refuse_immediate` / `needs_approval_accepted` / `needs_approval_declined` / `needs_approval_cancelled` / `needs_approval_unavailable`.|
 |`query_class`|`select` / `mutation_create` / `mutation_delete` / `lifecycle` / `unknown`. Với payload chứa nhiều câu lệnh, đây là loại của câu lệnh có đặc quyền cao nhất.|
 |`sql`|Chuỗi SQL cho các công cụ truy vấn (`run_select_query`, `run_mutation_query`, `run_lifecycle_operation`, `validate_select_query`).|
-|`args`|Các trường phân cấp cho công cụ siêu dữ liệu (`list_*`, `describe_method`); SQL + `row_limit` cho công cụ truy vấn.|
+|`args`|Các trường phân cấp cho công cụ siêu dữ liệu (`list_*`, `describe_method`); SQL + `row_limit` cho công cụ truy vấn. Với [`attach_policy_document`](/mcp/attach_policy_document), chỉ có tên, kiểu phương tiện, kích thước và hash của tài liệu, không bao giờ có nội dung của nó.|
 |`duration_ms`|Thời lượng thực tế của cơ chế kiểm soát + trình xử lý.|
 |`error`|Thông báo lỗi nếu công cụ gặp lỗi hoặc bị từ chối.|
+|`task_id`, `task_status`|Với một lệnh gọi chạy dưới dạng [tác vụ](#tasks): ID tác vụ, với `working` trên bản ghi quyết định được ghi khi tác vụ bắt đầu và trạng thái kết thúc trên bản ghi được ghi khi tác vụ hoàn tất.|
 
 <br />
 
@@ -504,16 +615,17 @@ Nhấp vào tên công cụ bất kỳ để xem trang tham khảo đầy đủ,
 |[`list_services`](/mcp/list_services)|Bảng|Các dịch vụ thuộc một provider.|`provider`|
 |[`list_resources`](/mcp/list_resources)|Bảng|Các tài nguyên thuộc một `provider`.`service`.|`provider`, `service`|
 |[`list_methods`](/mcp/list_methods)|Bảng|Các phương thức truy cập (thao tác HTTP) của một tài nguyên, kèm động từ SQL mà mỗi phương thức ánh xạ tới và các tham số bắt buộc của phương thức đó. Gọi trước khi viết bất kỳ truy vấn nào - đây là nơi suy ra các tham số `WHERE` bắt buộc.|`provider`, `service`, `resource`|
-|[`describe_method`](/mcp/describe_method)|KV|Hợp đồng I/O đầy đủ của một phương thức (luôn EXTENDED): các đầu vào bắt buộc và không bắt buộc, cùng các trường đầu ra mà một `SELECT` có thể tham chiếu.|`provider`, `service`, `resource`, `method`|
+|[`describe_method`](/mcp/describe_method)|KV|Hợp đồng I/O có kiểu của một phương thức: các đầu vào bắt buộc và không bắt buộc, cùng các trường đầu ra mà một `SELECT` có thể tham chiếu. Lược đồ lồng nhau theo mặc định được mở rộng một cấp; `depth` và `path` cho phép đi sâu hơn.|`provider`, `service`, `resource`, `method`, `depth?`, `path?`, `descriptions?`, `param_type?`, `include_global?`|
 |[`query_library_search`](/mcp/query_library_search)|Bảng|Tìm các template truy vấn được tuyển chọn theo ý định diễn đạt bằng ngôn ngữ tự nhiên. Chỉ đọc; các mục thay đổi dữ liệu cần chủ động bật và bị loại trừ ở chế độ `read_only`.|`intent`, `provider?`, `service?`, `tags?`, `include_mutations?`, `limit?`|
 |[`query_library_get`](/mcp/query_library_get)|KV|Lấy một template và các khai báo tham số của nó. Với `params` không rỗng, kiểm tra tính hợp lệ của các giá trị và trả về SQL đã được tạo từ template cùng `next_tool`, mà không thực thi.|`id`, `params?`|
 |[`validate_select_query`](/mcp/validate_select_query)|KV|Phân tích cú pháp và lập kế hoạch cho một `SELECT` duy nhất mà không thực thi. Trả về `{valid, errors}`. Chỉ `SELECT`; đúng một câu lệnh.|`sql`|
-|[`run_select_query`](/mcp/run_select_query)|Bảng|Thực thi một `SELECT`. Trả về `{rows}`. Chỉ đọc.|`sql`, `row_limit?`|
-|[`run_mutation_query`](/mcp/run_mutation_query)|KV|Thực thi `INSERT`/`UPDATE`/`REPLACE`/`DELETE` đối với provider. **Có tác dụng phụ thực sự.** Trả về `{messages, timestamp}`. Được kiểm soát bởi [chế độ máy chủ](#server-modes).|`sql`|
-|[`run_lifecycle_operation`](/mcp/run_lifecycle_operation)|KV|Thực thi một thao tác vòng đời `EXEC` của stackql. Trả về `{messages, timestamp}`. Được kiểm soát bởi [chế độ máy chủ](#server-modes).|`sql`|
+|[`run_select_query`](/mcp/run_select_query)|Bảng|Thực thi một `SELECT`. Trả về `{rows}`, thêm `{messages}` khi công cụ truy vấn báo cáo thông báo cho từng câu lệnh, chẳng hạn một lỗi 404 của provider. Chỉ đọc.|`sql`, `row_limit?`|
+|[`run_mutation_query`](/mcp/run_mutation_query)|KV|Thực thi `INSERT`/`UPDATE`/`REPLACE`/`DELETE` đối với provider. **Có tác dụng phụ thực sự.** Trả về `{messages, timestamp}`, thêm `rows` khi câu lệnh trả về kết quả (ví dụ với `RETURNING`). Được kiểm soát bởi [chế độ máy chủ](#server-modes).|`sql`|
+|[`run_lifecycle_operation`](/mcp/run_lifecycle_operation)|KV|Thực thi một thao tác vòng đời `EXEC` của stackql. Trả về `{messages, timestamp}`, thêm `rows` khi câu lệnh trả về kết quả. Được kiểm soát bởi [chế độ máy chủ](#server-modes).|`sql`|
 |[`list_registry`](/mcp/list_registry)|Bảng|Các provider (và phiên bản của chúng) có trong registry đã cấu hình. Khác với `list_providers`, công cụ chỉ liệt kê các provider đã tải xuống.|`provider?`|
 |[`pull_provider`](/mcp/pull_provider)|KV|Cài đặt một provider từ registry vào bộ nhớ đệm cục bộ. Chỉ ảnh hưởng đến trạng thái bộ nhớ đệm cục bộ - không tác động đến mặt phẳng điều khiển hay mặt phẳng dữ liệu đám mây.|`provider`, `version?`|
-|[`reload_credentials`](/mcp/reload_credentials)|Bảng|Nạp lại thông tin xác thực từ tệp dotenv `--env.file` vào môi trường tiến trình và báo cáo trạng thái phân giải theo từng provider (`ok`, `unresolved`, `not_checked`). Không bao giờ trả về giá trị bí mật. Được cho phép ở mọi chế độ.|`provider?`|
+|[`reload_credentials`](/mcp/reload_credentials)|Bảng|Nạp lại thông tin xác thực từ tệp `--env.file` vào môi trường tiến trình và báo cáo trạng thái phân giải theo từng provider (`ok`, `unresolved`, `not_checked`). Không bao giờ trả về giá trị bí mật. Được cho phép ở mọi chế độ.|`provider?`|
+|[`attach_policy_document`](/mcp/attach_policy_document)|Văn bản + liên kết tài nguyên|Chỉ được công bố khi bật [phần mở rộng tệp](#file-uploads). Nhận nội tuyến một tài liệu chính sách hoặc tài liệu tuân thủ và cung cấp nó dưới dạng tài nguyên `stackql://policies/<id>`. Chỉ trong bộ nhớ máy chủ. Được cho phép ở mọi chế độ.|`document`, `label?`|
 
 Tham khảo `query_library_search` trước khi tự viết SQL từ đầu, sau đó dùng `query_library_get` để xem xét một template phù hợp và tạo SQL từ template đó. Các công cụ truy vấn cũng chấp nhận `source` không bắt buộc chứa ID mục Query Library, chỉ dùng để ghi nhận nguồn; việc thực thi vẫn tuân theo chế độ máy chủ và chính sách phê duyệt thông thường.
 
@@ -537,6 +649,100 @@ Bảy lời nhắc được công bố, tùy theo danh sách cho phép `enabled_
 |`public_exposure_scan`|Quét tìm các tài nguyên có thể truy cập từ internet (bộ lưu trữ công khai, nhóm bảo mật mở, địa chỉ IP công khai, điểm cuối cơ sở dữ liệu công khai, dịch vụ Kubernetes bị lộ ra ngoài); trả về một bảng mức độ phơi bày, sắp xếp theo mức độ ưu tiên.|
 |`create_deploy_stack`|Hướng dẫn người dùng tạo một stack `stackql-deploy` (manifest và các tệp tài nguyên `.iql`) với các truy vấn được kiểm thử trực tiếp. Các thao tác thay đổi dữ liệu được tạo cho `stackql-deploy` chứ không bao giờ được thực thi.|
 
+### Các tài nguyên MCP hiện có {#available-mcp-resources}
+
+Bốn tài liệu tham khảo được phục vụ qua `resources/list` và `resources/read`, tùy theo danh sách cho phép `enabled_resources`.
+
+| Tài nguyên | URI | Mô tả |
+|--|--|--|
+|`stackql_scope_discovery`|`stackql://docs/scope_discovery`|Cách khám phá phạm vi của một lượt kiểm tra theo từng đám mây (khu vực, dự án, gói đăng ký), cùng các mục Query Library chứa các truy vấn đã được kiểm thử.|
+|`stackql_server_instructions`|`stackql://docs/instructions`|Các chỉ dẫn máy chủ, giống hệt payload `initialize`, dành cho các ứng dụng khách không chuyển các chỉ dẫn đó cho mô hình.|
+|`stackql_audit_rubric`|`stackql://docs/audit_rubric`|Các định nghĩa về mức độ nghiêm trọng, sai lệch và độ tin cậy khi xóa được dùng chung bởi các lời nhắc kiểm tra, để báo cáo của chúng luôn so sánh được với nhau.|
+|`stackql_deploy_stack_authoring`|`stackql://docs/deploy_stack_authoring`|Cách soạn một stack `stackql-deploy`, được lời nhắc `create_deploy_stack` sử dụng.|
+
+<br/>
+
+Khi bật [phần mở rộng tệp](#file-uploads), các tài liệu được đính kèm bằng `attach_policy_document` cũng có thể đọc được dưới dạng `stackql://policies/<id>`, và khi bật [phần mở rộng skill](#skills), các tệp skill có thể đọc được qua template tài nguyên `skill://{+path}`.
+
+* * *
+
+### Phần mở rộng MCP {#mcp-extensions}
+
+:::note
+
+Các phần mở rộng MCP có từ StackQL `v1.1.975` trở đi.
+
+:::
+
+Máy chủ hiện thực ba phần mở rộng MCP. Mỗi phần mở rộng đều tắt theo mặc định và được bật trong khối `server.extensions` của `--mcp.config`. Khi cả ba đều tắt, các khả năng được công bố, danh sách công cụ, lời nhắc và tài nguyên cùng mọi kết quả đều giống như khi không có khối này, vì vậy các ứng dụng khách không hỗ trợ phần mở rộng không bị ảnh hưởng.
+
+```json
+{"server": {"extensions": {
+  "skills": {"enabled": false, "enabled_skills": []},
+  "tasks":  {"enabled": false, "timeout": "30m", "retention": "1h", "poll_interval": "5s"},
+  "files":  {"enabled": false, "max_inline_bytes": 1048576}
+}}}
+```
+
+| Khóa | Mặc định | Mô tả |
+|--|--|--|
+|`skills.enabled`|`false`|Phục vụ các skill được nhúng qua phần mở rộng skill.|
+|`skills.enabled_skills`|tất cả|Danh sách cho phép tên skill, giống như `enabled_prompts`.|
+|`tasks.enabled`|`false`|Chạy các lệnh gọi IaC gốc kéo dài của `run_mutation_query` dưới dạng tác vụ cho các ứng dụng khách khai báo phần mở rộng này.|
+|`tasks.timeout`|`30m`|Giới hạn thời gian thực tế cho công việc backend của một tác vụ; thay thế `server.request_timeout` cho các tác vụ.|
+|`tasks.retention`|`1h`|Thời gian một tác vụ đã hoàn tất vẫn còn đọc được.|
+|`tasks.poll_interval`|`5s`|Khoảng thời gian thăm dò được công bố.|
+|`files.enabled`|`false`|Công bố khả năng truyền tệp nội tuyến và công bố công cụ `attach_policy_document`.|
+|`files.max_inline_bytes`|`1048576`|Kích thước tệp lớn nhất được chấp nhận, tính bằng byte; tối đa 2 MiB, giúp một tệp đã mã hóa vẫn nằm trong giới hạn yêu cầu HTTP 4 MiB.|
+
+<br/>
+
+Một phần mở rộng đã bật được công bố trong `capabilities.extensions` ở kết quả `server/discover` và `initialize`. Ứng dụng khách khai báo các phần mở rộng mà nó hỗ trợ trong các khả năng của ứng dụng khách (theo từng yêu cầu trên `2026-07-28`, trong `initialize` trên các bản sửa đổi cũ hơn). Máy chủ hiện thực bản sửa đổi ban đầu của mỗi phần mở rộng, vì vậy một khai báo của ứng dụng khách có mang trường `revision` sẽ được xem như chưa khai báo. `stdio` phục vụ mọi bản sửa đổi giao thức; trên Streamable HTTP, hãy phục vụ các ứng dụng khách `2026-07-28` với `"stateless": true`, vì một máy chủ có trạng thái sẽ thương lượng chúng xuống `2025-11-25`, nơi chỉ ứng dụng khách khai báo phần mở rộng trong `initialize` mới dùng được nó.
+
+#### Skill {#skills}
+
+Phần mở rộng skill (`io.modelcontextprotocol/skills`) phục vụ hai skill được nhúng trong tệp nhị phân: `stackql-deploy`, để soạn các stack [stackql-deploy](https://stackql-deploy.io/) với các truy vấn được kiểm thử trực tiếp, và `stackql-iac`, cho các câu lệnh SQL [IaC gốc](/getting-started/native-iac).
+
+```bash
+stackql mcp --mcp.server.type=stdio \
+  --mcp.config '{"server": {"transport": "stdio", "extensions": {"skills": {"enabled": true}}}}'
+```
+
+- `skills/list` trả về mọi skill đã bật dưới dạng một mục hoàn chỉnh: URI của skill (`skill://<name>/SKILL.md`), front matter YAML của nó và một manifest các tệp của nó, mỗi tệp kèm hash `sha256:` và kích thước của các byte được phục vụ.
+- `skills/get` nhận `{"uri": ...}` và trả về mục của skill đó; một URI không xác định trả về lỗi `-32602`.
+- Các tệp skill được đọc bằng `resources/read` thông qua template tài nguyên `skill://{+path}`, vì vậy `resources/list` không thay đổi.
+
+Claude Code tải skill từ máy chủ MCP kể từ phiên bản 2.1.331, trên bản sửa đổi giao thức `2026-07-28`.
+
+#### Tác vụ {#tasks}
+
+Nếu không có phần mở rộng này, một lần làm hội tụ IaC kéo dài sẽ bị `server.request_timeout` cắt ngang. Khi bật phần mở rộng tác vụ (`io.modelcontextprotocol/tasks`), một `tools/call` chỉ trở thành tác vụ khi yêu cầu khai báo phần mở rộng, công cụ là `run_mutation_query`, và SQL là một câu lệnh `INSERT` hoặc `DELETE` đơn lẻ trên `stackql_preview.iac.run` hoặc một `INSERT` trên `stackql_preview.iac.plan`. Mọi lệnh gọi khác vẫn đồng bộ.
+
+```bash
+stackql mcp --mcp.server.type=stdio --preview '{"unstable":true}' \
+  --mcp.config '{"server": {"transport": "stdio", "mode": "safe", "extensions": {"tasks": {"enabled": true, "timeout": "45m"}}}}'
+```
+
+- Cơ chế kiểm soát theo chế độ, bao gồm cả vòng phê duyệt, hoàn tất trước; chỉ một lệnh gọi đã được cho phép chạy mới trở thành tác vụ.
+- Lệnh gọi trả về một tác vụ (`resultType: "task"`, `taskId`, `status: "working"`, một khoảng thời gian thăm dò và thời gian tồn tại bằng thời gian chờ cộng với thời gian lưu giữ). Công việc chạy nền thông qua cùng các slot đồng thời như các lệnh gọi đồng bộ, với `tasks.timeout` thay cho `server.request_timeout`.
+- `tasks/get` trả về tác vụ; một tác vụ `completed` mang cùng kết quả mà một lệnh gọi đồng bộ lẽ ra đã trả về, bao gồm cả lỗi công cụ từ provider hoặc từ SQL. Một tác vụ chỉ ở trạng thái `failed` khi có lỗi giao thức, lỗi nội bộ hoặc lỗi ghi nhật ký kiểm tra dưới một [chế độ xử lý lỗi](#failure-modes) nghiêm ngặt.
+- `tasks/cancel` được xác nhận và ghi lại nhưng không làm gián đoạn lần chạy, vì dừng một lần làm hội tụ giữa chừng có thể để lại một triển khai dở dang. `tasks/update` xác nhận một tác vụ đã biết. `tasks/list`, `tasks/result` và thông báo tác vụ chưa được hiện thực.
+- Một tác vụ thuộc về bên gọi đã tạo ra nó (chủ thể OAuth, ứng dụng khách dùng bearer token hoặc tiến trình `stdio`); tác vụ của bên gọi khác, hoặc tác vụ không xác định hay đã hết hạn, trả về lỗi `-32602`.
+- Tác vụ được lưu trong bộ nhớ: chúng không tồn tại sau khi khởi động lại và không được chia sẻ giữa các instance HTTP, vì vậy một triển khai HTTP nhiều instance không hỗ trợ tác vụ.
+
+Claude Code chạy tác vụ MCP kể từ CLI phiên bản 2.1.304, trong cuộc hội thoại chính.
+
+#### Tải tệp lên {#file-uploads}
+
+Phần mở rộng tệp (`io.modelcontextprotocol/files`) chỉ được hiện thực cho truyền tải nội tuyến: phần mở rộng được công bố với `maxInlineBytes` và không có đích tải lên, vì vậy ứng dụng khách gửi tệp được mã hóa base64 bên trong lệnh gọi công cụ. Việc bật phần mở rộng này công bố thêm một công cụ, [`attach_policy_document`](/mcp/attach_policy_document), công cụ lưu một tài liệu chính sách hoặc tài liệu tuân thủ (một chính sách OPA/Rego, một bộ biện pháp kiểm soát hoặc một tài liệu GRC khác dưới dạng văn bản UTF-8) trong bộ nhớ máy chủ và cung cấp nó dưới dạng `stackql://policies/<id>`.
+
+```bash
+stackql mcp --mcp.server.type=stdio \
+  --mcp.config '{"server": {"transport": "stdio", "extensions": {"files": {"enabled": true}}}}'
+```
+
+Claude chỉ truyền tệp cho các connector được liệt kê trong Connector Directory với các host lưu trữ đã được phê duyệt, vì vậy một máy chủ StackQL chạy cục bộ chưa nhận được tệp từ Claude.
+
 * * *
 
 ### Cờ {#flags}
@@ -547,7 +753,7 @@ Bảy lời nhắc được công bố, tùy theo danh sách cho phép `enabled_
 |`--mcp.config`|Đối tượng cấu hình JSON cho máy chủ MCP. YAML cũng được chấp nhận.|
 |`--mcp.log.format`|Cách mã hóa nhật ký kiểm tra: `jsonl` (mặc định) hoặc `otel` (bản ghi nhật ký OTLP/JSON của OpenTelemetry). Ghi đè `server.audit.format`. Xem [Định dạng nhật ký](#log-format).|
 |`--mcp.protocol.version`|Bản sửa đổi giao thức mới nhất được công bố: `auto` (mặc định), `2026-07-28` hoặc một bản sửa đổi cũ hơn như `2025-11-25`. Xem [Ghim phiên bản sửa đổi](#pinning-the-revision).|
-|`--env.file`|Tệp thông tin xác thực kiểu dotenv được nạp khi khởi động và được công cụ `reload_credentials` nạp lại khi cần. Xem [Nạp (lại) thông tin xác thực](#credential-resourcing---envfile--reload_credentials).|
+|`--env.file`|Tệp thông tin xác thực (dotenv, hoặc TOML, YAML hay JSON theo phần đuôi tệp) được nạp khi khởi động và được công cụ `reload_credentials` nạp lại khi cần. Xem [Nạp (lại) thông tin xác thực](#credential-resourcing---envfile--reload_credentials).|
 |`--pgsrv.port`|Cổng TCP cho máy chủ giao thức wire của PostgreSQL (dùng với `stackql srv`).|
 |`-h`, `--help`|In thông tin trợ giúp.|
 |`-v`, `--verbose`|Chạy ở chế độ chi tiết với đầu ra bổ sung.|
@@ -558,7 +764,7 @@ Bảy lời nhắc được công bố, tùy theo danh sách cho phép `enabled_
 
 :::info
 
-Bạn cần đặt các biến môi trường cần thiết cho việc xác thực provider trước khi khởi động máy chủ MCP, hoặc chỉ định một tệp thông tin xác thực kiểu dotenv bằng [`--env.file`](#credential-resourcing---envfile--reload_credentials). Để biết thêm thông tin, hãy xem [Sử dụng provider](/getting-started/using-a-provider).
+Bạn cần đặt các biến môi trường cần thiết cho việc xác thực provider trước khi khởi động máy chủ MCP, hoặc chỉ định một tệp thông tin xác thực bằng [`--env.file`](#credential-resourcing---envfile--reload_credentials). Để biết thêm thông tin, hãy xem [Sử dụng provider](/getting-started/using-a-provider).
 
 :::
 
@@ -839,7 +1045,8 @@ Và riêng về an toàn:
 - Ghim `mode: read_only` cho các tác nhân kiểm kê hoặc phân tích không bao giờ được phép ghi.
 - Ghim `mode: delete_safe` khi bạn muốn tự do tạo/cập nhật nhưng vẫn muốn có con người tham gia quyết định đối với các thao tác phá hủy.
 - Chỉ dùng `mode: full_access` cho các pipeline tự động hóa đáng tin cậy, và chỉ khi kết hợp với một nhật ký kiểm tra có người xem xét.
-- Đặt `server.auth_token_env_var` trên mọi listener HTTP mà các tiến trình hoặc máy khác có thể truy cập; `allow_unauthenticated` dành cho phát triển cục bộ. Chỉ riêng TLS không xác thực được ứng dụng khách.
+- Đặt `server.auth_token_env_var` hoặc `server.oauth` trên mọi listener HTTP mà các tiến trình hoặc máy khác có thể truy cập; `allow_unauthenticated` dành cho phát triển cục bộ. Chỉ riêng TLS không xác thực được ứng dụng khách.
+- Đặt `server.request_timeout` lớn hơn lệnh gọi chậm nhất mà bạn dự kiến, và bật [tác vụ](#tasks) cho các lần chạy IaC gốc kéo dài.
 
 :::caution
 

@@ -20,7 +20,7 @@ StackQL exposes a desired-state engine as SQL relations under `stackql_preview.i
 
 :::caution[Preview]
 
-Native IaC is a preview feature: behaviour, syntax and output may change between releases without notice, so do not rely on it in production.  The SQL verbs described here are available in StackQL releases from `v1.1.975`.  Releases from `v1.0` to `v1.1.959` used `SELECT` on `stackql_preview.iac.run` and `stackql_preview.iac.destroy`, which are retired.
+Native IaC is a preview feature: behaviour, syntax and output may change between releases without notice, so do not rely on it in production.  The SQL verbs described here are available in StackQL releases from `v1.1.975`.  Releases from `v1.0` to `v1.1.959` used `SELECT` on `stackql_preview.iac.run` and `stackql_preview.iac.destroy` instead; neither form is accepted any more.
 
 :::
 
@@ -131,7 +131,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `region` and any other column | `run`, `plan` | Not consumed by StackQL: passed through as the run's execution scope (provider parameters).  Rejected by `ledger` and `recover`. |
 | `run_id` | `run` | Optional.  StackQL stamps each execution with a unique `<UTC timestamp>-<random>` ID when omitted; an explicit ID must be unique within the state directory. |
 | `change_set` | `plan` `INSERT` | Required.  The `change_set` string from a preview row. |
-| `keys` | `run` `DELETE` | Optional.  A non-empty JSON array of resource keys for a partial destroy, for example `'["subnet"]'`. |
+| `keys` | `run` `DELETE` | Optional.  A non-empty JSON array of resource keys for a partial destroy, for example `'["aws/ec2/subnet"]'`. |
 | `resource_key` | `ledger`, `recover` | Optional filter on `ledger`; required on `recover`. |
 | `version`, `outcome`, `identity` | `recover` | See [Recovery](#recovery). |
 

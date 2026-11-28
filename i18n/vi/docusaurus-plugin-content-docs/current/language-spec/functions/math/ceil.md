@@ -10,7 +10,7 @@ keywords:
 description: "Hàm CEIL trong StackQL: làm tròn lên một đối số dạng số đến số nguyên gần nhất."
 image: "/img/stackql-featured-image.png"
 ---
-Làm tròn lên một đối số dạng số đến số nguyên gần nhất.  
+Làm tròn lên một đối số dạng số đến số nguyên gần nhất.  `CEILING` được chấp nhận làm bí danh.
 
 Xem thêm:  
 [[`SELECT`]](/language-spec/select) 
