@@ -44,6 +44,8 @@ stackql shell --preview '{"unstable":true,"iacStateRoot":"/srv/stackql/iac"}'
 
 ## Отношения и глаголы {#relations-and-verbs}
 
+<div className="table-stack-mobile">
+
 | Инструкция | Действие |
 |--|--|
 | `INSERT INTO stackql_preview.iac.run` | Приводит коллекцию в соответствие с желаемым состоянием: создает, обновляет или оставляет без изменений каждый ресурс. |
@@ -53,6 +55,8 @@ stackql shell --preview '{"unstable":true,"iacStateRoot":"/srv/stackql/iac"}'
 | `UPDATE stackql_preview.iac.recover` | Записывает проверенный оператором результат для ожидающей записи книги учета.  Только локальная книга учета; без вызовов провайдера. |
 | `SELECT ... FROM stackql_preview.iac.ledger` | Читает идентификаторы и фазы ресурсов.  Без блокировок, журналов и вызовов провайдера. |
 | `INSERT INTO stackql_preview.iac.run (blueprint, ...)` | Приводит в соответствие встроенную типовую конфигурацию, например `aws_vpc_subnet`. |
+
+</div>
 
 <br/>
 

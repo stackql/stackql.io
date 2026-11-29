@@ -44,6 +44,8 @@ stackql shell --preview '{"unstable":true,"iacStateRoot":"/srv/stackql/iac"}'
 
 ## العلاقات والأفعال {#relations-and-verbs}
 
+<div className="table-stack-mobile">
+
 | الجملة | الأثر |
 |--|--|
 | `INSERT INTO stackql_preview.iac.run` | توائم مجموعة مع الحالة المطلوبة: تنشئ كل مورد أو تحدثه أو تتركه دون تغيير. |
@@ -53,6 +55,8 @@ stackql shell --preview '{"unstable":true,"iacStateRoot":"/srv/stackql/iac"}'
 | `UPDATE stackql_preview.iac.recover` | تسجل نتيجة تحقق منها المشغل لإدخال معلق في دفتر الأستاذ.  دفتر الأستاذ المحلي فقط؛ لا استدعاءات للموفر. |
 | `SELECT ... FROM stackql_preview.iac.ledger` | تقرأ هويات الموارد ومراحلها.  لا أقفال ولا دفاتر يومية ولا استدعاءات للموفر. |
 | `INSERT INTO stackql_preview.iac.run (blueprint, ...)` | توائم تصميمًا مرجعيًا مدمجًا مثل `aws_vpc_subnet`. |
+
+</div>
 
 <br/>
 
