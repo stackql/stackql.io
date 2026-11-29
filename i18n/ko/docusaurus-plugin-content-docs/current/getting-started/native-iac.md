@@ -44,6 +44,8 @@ stackql shell --preview '{"unstable":true,"iacStateRoot":"/srv/stackql/iac"}'
 
 ## 관계 및 동사 {#relations-and-verbs}
 
+<div className="table-stack-mobile">
+
 | 문 | 효과 |
 |--|--|
 | `INSERT INTO stackql_preview.iac.run` | 컬렉션을 원하는 상태로 수렴시킵니다. 각 리소스를 생성하거나 업데이트하거나 변경 없이 그대로 둡니다. |
@@ -53,6 +55,8 @@ stackql shell --preview '{"unstable":true,"iacStateRoot":"/srv/stackql/iac"}'
 | `UPDATE stackql_preview.iac.recover` | 보류 중인 원장 항목에 대해 운영자가 확인한 결과를 기록합니다. 로컬 원장에만 적용되며 프로바이더를 호출하지 않습니다. |
 | `SELECT ... FROM stackql_preview.iac.ledger` | 리소스 ID와 단계를 읽습니다. 잠금, 저널, 프로바이더 호출은 없습니다. |
 | `INSERT INTO stackql_preview.iac.run (blueprint, ...)` | `aws_vpc_subnet` 같은 기본 제공 블루프린트를 수렴시킵니다. |
+
+</div>
 
 <br/>
 

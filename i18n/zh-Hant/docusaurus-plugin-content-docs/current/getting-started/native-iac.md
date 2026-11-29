@@ -44,6 +44,8 @@ stackql shell --preview '{"unstable":true,"iacStateRoot":"/srv/stackql/iac"}'
 
 ## 關聯與動詞 {#relations-and-verbs}
 
+<div className="table-stack-mobile">
+
 | 陳述式 | 效果 |
 |--|--|
 | `INSERT INTO stackql_preview.iac.run` | 將集合收斂到期望狀態：建立、更新每個資源，或使其維持不變。 |
@@ -53,6 +55,8 @@ stackql shell --preview '{"unstable":true,"iacStateRoot":"/srv/stackql/iac"}'
 | `UPDATE stackql_preview.iac.recover` | 為擱置中的帳本項目記錄經維運人員驗證的結果。僅限本機帳本；不呼叫 Provider。 |
 | `SELECT ... FROM stackql_preview.iac.ledger` | 讀取資源識別值與階段。不使用鎖定、日誌，也不呼叫 Provider。 |
 | `INSERT INTO stackql_preview.iac.run (blueprint, ...)` | 收斂內建藍圖，例如 `aws_vpc_subnet`。 |
+
+</div>
 
 <br/>
 

@@ -44,6 +44,8 @@ Làm hội tụ, xem trước và dỡ bỏ cũng cần thông tin xác thực c
 
 ## Quan hệ và động từ {#relations-and-verbs}
 
+<div className="table-stack-mobile">
+
 | Câu lệnh | Tác dụng |
 |--|--|
 | `INSERT INTO stackql_preview.iac.run` | Làm hội tụ một tập hợp về trạng thái mong muốn: tạo, cập nhật hoặc giữ nguyên từng tài nguyên. |
@@ -53,6 +55,8 @@ Làm hội tụ, xem trước và dỡ bỏ cũng cần thông tin xác thực c
 | `UPDATE stackql_preview.iac.recover` | Ghi lại một kết quả đã được người vận hành xác minh cho một mục sổ cái đang chờ xử lý.  Chỉ sổ cái cục bộ; không có lệnh gọi provider. |
 | `SELECT ... FROM stackql_preview.iac.ledger` | Đọc danh tính và giai đoạn của tài nguyên.  Không dùng cơ chế khóa, journal hay lệnh gọi provider. |
 | `INSERT INTO stackql_preview.iac.run (blueprint, ...)` | Làm hội tụ một blueprint tích hợp sẵn như `aws_vpc_subnet`. |
+
+</div>
 
 <br/>
 
