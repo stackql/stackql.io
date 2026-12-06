@@ -3,5 +3,5 @@ grammar AUTH;
 import common;
 
 authStatement
-    : AUTH (LOGIN (provider? INTERACTIVE?)| REVOKE)  ';'
-    ;   
+    : AUTH (LOGIN provider INTERACTIVE? | REVOKE provider) ';'
+    ;

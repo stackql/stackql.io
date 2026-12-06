@@ -130,6 +130,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `state` | every statement | Optional directory name, relative to and inside the IaC state root.  Default: the root itself. |
 | `region` and any other column | `run`, `plan` | Not consumed by StackQL: passed through as the run's execution scope (provider parameters).  Rejected by `ledger` and `recover`. |
 | `run_id` | `run` | Optional.  StackQL stamps each execution with a unique `<UTC timestamp>-<random>` ID when omitted; an explicit ID must be unique within the state directory. |
+| `prune` | `run` `INSERT`, `plan` `SELECT` | Optional, `0` (default) or `1`.  With `1`, resources recorded in the collection's ledger but missing from the specification are deleted.  See [Pruning omitted resources](#pruning-omitted-resources).  From `v1.2.1025`. |
 | `change_set` | `plan` `INSERT` | Required.  The `change_set` string from a preview row. |
 | `keys` | `run` `DELETE` | Optional.  A non-empty JSON array of resource keys for a partial destroy, for example `'["aws/ec2/subnet"]'`. |
 | `resource_key` | `ledger`, `recover` | Optional filter on `ledger`; required on `recover`. |
@@ -260,7 +261,33 @@ WHERE collection = 'my-collection' AND state = 'demo' AND region = 'ap-southeast
 RETURNING *;
 ```
 
-After a partial destroy, remove the deleted declarations from the specification before converging again: omitting a resource does not delete it, and reapplying its declaration recreates it.
+After a partial destroy, remove the deleted declarations from the specification before converging again: without [pruning](#pruning-omitted-resources), omitting a resource does not delete it, and reapplying its declaration recreates it.
+
+## Pruning omitted resources {#pruning-omitted-resources}
+
+From `v1.2.1025`, a converge can also delete what the specification no longer declares.  Pass the complete desired state with `prune = 1`.  The ledger supplies the identity of each omitted resource; StackQL converges the retained resources first, then deletes the omitted ones, dependents first:
+
+```sql
+INSERT INTO stackql_preview.iac.run (resources_file, collection, state, region, prune)
+VALUES ('/path/to/smaller-collection.json', 'my-collection', 'demo', 'ap-southeast-2', 1)
+RETURNING *;
+```
+
+To review the deletions first, add `prune = 1` to the preview.  Each omitted resource is returned with `action = 'delete'` and `reason = 'Omitted from desired state'`, and the returned change set carries the pruning, so applying it with `INSERT INTO stackql_preview.iac.plan` deletes exactly what was previewed:
+
+```sql
+SELECT resource_key, action, reason, change_set
+FROM stackql_preview.iac.plan
+WHERE collection = 'my-collection' AND resources = '<inline JSON specification>' AND prune = 1;
+```
+
+Pruning is refused, before anything is changed, in these cases:
+
+- The specification is empty: `omnisdk: pruning requires a nonempty desired state; use Destroy to remove the whole collection`.  Use [`DELETE FROM stackql_preview.iac.run`](#destroy) to remove a whole collection.
+- An omitted resource has no confirmed identity in the ledger, for example after an interrupted run: `omnisdk: cannot prune <key> without a confirmed identity`.  Resolve it with [recovery](#recovery) first.
+- A retained resource depends on an omitted one: `omnisdk: cannot prune <key>: retained resource <key> depends on it`.
+
+`prune` takes only `0` or `1`; any other value fails with `IaC prune must be 0 or 1`.  Omit `prune` to keep resources that are missing from the specification.
 
 ## Ledger and state location {#ledger-and-state-location}
 
@@ -336,7 +363,7 @@ Start the [MCP server](/command-line-usage/mcp) with the preview opt-in, for exa
 |--|--|--|--|--|--|
 | `SELECT` on `plan` or `ledger`, `SHOW`, `DESCRIBE` | `select` | allow | allow | allow | allow |
 | `INSERT INTO` `run` or `plan`, `UPDATE` `recover` | `mutation_create` | refuse | approval | allow | allow |
-| `DELETE FROM` `run` | `mutation_delete` | refuse | approval | approval | allow |
+| `DELETE FROM` `run`; `INSERT INTO` `run` with a `prune` column (from `v1.2.1025`) | `mutation_delete` | refuse | approval | approval | allow |
 | A batch containing `SET` or `UNSET` | `unknown` | refuse | approval | approval | allow |
 
 <br/>
@@ -345,7 +372,7 @@ Converge and destroy can take longer than the server's `request_timeout`.  With 
 
 ## Permissions {#permissions}
 
-With [access management](/command-line-usage/access-management) enabled, a converge requires `execute` on `host/sql/insert` and `host/iac/run`, a destroy `host/sql/delete` and `host/iac/destroy`, and a recovery `host/sql/update` and `host/iac/recover`, in addition to the provider operation and credential grants the resources need.
+With [access management](/command-line-usage/access-management) enabled, a converge requires `execute` on `host/sql/insert` and `host/iac/run`, a destroy `host/sql/delete` and `host/iac/destroy`, and a recovery `host/sql/update` and `host/iac/recover`, in addition to the provider operation and credential grants the resources need.  A converge with `prune = 1`, and an `INSERT` into `plan` that applies a pruning change set, also require `execute` on `host/iac/destroy`.
 
 ## Troubleshooting {#troubleshooting}
 

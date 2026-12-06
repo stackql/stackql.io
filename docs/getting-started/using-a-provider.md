@@ -43,6 +43,8 @@ Authenticating to a cloud provider is often the first step in a StackQL routine.
 
 Authentication is performed using environment variables set on the system (or sourced as secrets in a CI system), each provider will have its own default unique variables used for authentication, so consult the documentation for your provider using the [StackQL Provider Registry documentation](/providers).  The variables can also be sourced from a dotenv-style file at startup using the [`--env.file`](/command-line-usage/global-flags) global flag.  
 
+From `v1.2.1025`, a provider can instead be signed in to from the terminal with [`AUTH LOGIN`](/language-spec/auth) (OAuth, or AWS IAM Identity Center), and a CI job or Kubernetes pod can exchange its workload identity token for cloud credentials.  See [Sign-in and Federation](/getting-started/sign-in-and-federation).
+
 :::tip
 
 You can authenticate to multiple providers in the same interactive shell or non-interactive batch routine by setting the authentication variables of each provider, for example:  

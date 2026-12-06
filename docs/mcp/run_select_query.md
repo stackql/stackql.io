@@ -25,7 +25,7 @@ See also:
 | Argument | Required | Description |
 |--|--|--|
 |`sql`|Yes|A `SELECT` statement.  Metadata statements (`SHOW`, `DESCRIBE`, `DESC`, `EXPLAIN`) are classed as read-only by the policy gate and accepted too; `DESC` is recognised in StackQL releases from `v0.12.732`.|
-|`row_limit`|No|Cap on the number of rows returned to the client.  `0` (default) means no client-side cap.|
+|`row_limit`|No|Cap on the number of rows returned to the client.  `0` (default) means no client-side cap.  Enforced by every server type from `v1.2.1025`; earlier releases of the `http` and `stdio` server types returned every row whatever the limit.|
 |`source`|No|Query library entry ID when the SQL came from [`query_library_get`](/mcp/query_library_get). Attribution only; does not change execution or approvals.|
 |`format`|No|Text rendering: `markdown` or `json`. When omitted, uses the server's render setting.|
 
@@ -40,6 +40,8 @@ See also:
 <br/>
 
 From `v1.1.959`, per-statement engine messages, such as a provider HTTP error, are returned in the tool result: a `messages` array beside `rows` in the structured payload and a labelled `messages` block after the rendered rows.  Long messages are truncated and the list is capped, with a marker reporting anything cut; a statement with no messages has no `messages` field.  An empty result with a 404 message is the normal answer for an object that does not exist.  Over the `reverse_proxy` backend, engine messages are not available to the client.
+
+A SQL `NULL` is returned as JSON `null` in `rows` and as an empty cell in the markdown rendering.  Before `v1.2.1025` the `reverse_proxy` server type returned `""`, `false` or `0` for a `NULL` value, depending on the column type, and rendered it as `<nil>`.
 
 * * *
 

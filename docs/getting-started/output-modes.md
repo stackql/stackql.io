@@ -15,6 +15,21 @@ See also:
 
 Results returned from StackQL queries can be formatted in tabular (table) format, as well as json, jsonl (newline delimited JSON), csv, text or otel (OpenTelemetry log records) format.  JSON, JSONL and CSV formats can be used to interchange data with other programs; the `otel` format ships a result set to an OpenTelemetry backend as a timestamped snapshot.  The desired output format is configured using the `--output` StackQL flag.
 
+### Results and diagnostics {#results-and-diagnostics}
+
+Results go to standard output, or to the file named by [`--outfile`](/command-line-usage/global-flags).  Diagnostics (errors, provider messages and sign-in prompts) go to standard error, or to the destination named by `--errfile`, which takes `stderr`, `stdout`, `/dev/null` or a file path.  `/dev/null` discards on every platform, Windows included, for both flags.  `--errfile` and `/dev/null` are available in StackQL releases from `v1.2.1025`.
+
+Discarding diagnostics leaves a clean stream for tools such as `jq`, for example when empty provider responses produce messages that are of no interest:
+
+```shell
+stackql exec --output jsonl --errfile=/dev/null \
+"select name, location from google.storage.buckets where project = 'stackql-demo'" | jq .
+```
+
+With `--errfile=/dev/null` an error is not shown either, so check the exit status in scripts.  [`AUTH LOGIN`](/language-spec/auth) writes its sign-in URL to the diagnostic destination, so do not discard diagnostics in a session that signs in.
+
+The `jsonl` and `otel` formats write and flush each row as soon as it is complete, and from `v1.2.1025` so do `json`, `csv` and `text`, so a consumer reading the output sees a row before the next page of results is fetched.  The `table` format waits for the whole result, to size its columns.
+
 ### `table` Output Format {#table-output-format}
 Results can be formatted in a table format using the `table` value for the `--output` parameter as shown below (this is the default value for the StackQL interactive shell):
 
@@ -49,7 +64,7 @@ and zone = 'australia-southeast1-a'" \
 ,{"id":"2586731219281477960","name":"demo-instance-2"}]
 ```
 
-The whole result is written as one JSON array, however many batches the rows arrive in.  If the result stream fails partway, the rows read so far are written as one valid array and the error goes to stderr.  Releases up to `v1.0.888` could print several concatenated arrays for a provider query returning more than 100 rows.
+The whole result is written as one JSON array, however many batches the rows arrive in.  From `v1.2.1025` each object is written and flushed as its row arrives, and the array is closed when the result ends.  If the result stream fails partway, the rows read so far are written as one valid array and the error goes to stderr.  Releases up to `v1.0.888` could print several concatenated arrays for a provider query returning more than 100 rows.
 
 
 ### `jsonl` Output {#jsonl-output}
@@ -82,7 +97,7 @@ id,name
 5584456226809282885,demo-instance-3
 ```
 
-If the result stream fails partway, or a later chunk of rows cannot be decoded, the header and the rows already completed are still written before the error is reported.
+If the result stream fails partway, or a later chunk of rows cannot be decoded, the header and the rows already completed are still written before the error is reported.  From `v1.2.1025` this includes the rows of the same chunk that were decoded before the failing row, and the `table` and `text` formats behave the same way.
 
 #### Csv Output Example (with alternative delimiter) {#csv-output-example-with-alternative-delimiter}
 An alternate delimiter can be specified for the `csv` output format using the `-d` switch as shown below:
