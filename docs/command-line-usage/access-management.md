@@ -31,7 +31,7 @@ stackql --access.config '{"path": "/etc/stackql/access.json"}' shell
 
 `--access.config` takes a JSON envelope with a single `path` key; a bare file path is also accepted.  The configuration is loaded once at startup, so rotate keys or policy through a controlled restart.
 
-While access management is enabled only `exec`, `shell`, `mcp` and `version` run; other commands, including `registry`, refuse rather than bypass the protected path.  `srv` and the MCP `reverse_proxy` server type also refuse, because the PostgreSQL wire dependency does not yet expose per-connection authentication evidence.  The SQL `AUTH` and `AUTH REVOKE` statements refuse in protected mode; provision provider credentials through host configuration instead.  A protected `exec` that fails returns exit status `1` after presenting the error.
+While access management is enabled only `exec`, `shell`, `mcp` and `version` run; other commands, including `registry`, refuse rather than bypass the protected path.  `srv` and the MCP `reverse_proxy` server type also refuse, because the PostgreSQL wire dependency does not yet expose per-connection authentication evidence.  The SQL `AUTH LOGIN` and `AUTH REVOKE` statements refuse in protected mode; provision provider credentials through host configuration instead.  A protected `exec` that fails returns exit status `1` after presenting the error.
 
 ## Authentication modes {#authentication-modes}
 

@@ -83,7 +83,7 @@ The sign-in is held in memory by the session and ends with the process.
 
 ## AWS IAM Identity Center {#aws-iam-identity-center}
 
-StackQL runs the IAM Identity Center device login itself and signs AWS requests with the temporary credentials of the role it is assigned.  The AWS CLI is not needed.  You need a permission set that allows the queries you want to run in the target account, for example `ec2:DescribeVpcs` for the query below.
+StackQL runs the IAM Identity Center device login itself and signs AWS requests with the temporary credentials of the permission set role assigned to the signed-in user.  The AWS CLI is not needed.  You need a permission set that allows the queries you want to run in the target account, for example `ec2:DescribeVpcs` for the query below.
 
 1. Configure a named profile in `~/.aws/config`, or in the file named by `AWS_CONFIG_FILE`, with the account, permission set role, portal URL and Identity Center region from your AWS administrator:
 
@@ -215,7 +215,7 @@ Set `oidc: true` on the step, register the workspace's issuer and audience in AW
 
 ### Kubernetes {#kubernetes}
 
-Run StackQL in a pod with a dedicated service account, and mount a projected service account token.  With an AWS trust policy that accepts the cluster's issuer, the audience `sts.amazonaws.com` and the subject `system:serviceaccount:<namespace>:<service-account>`:
+Run StackQL in a pod with a dedicated service account, and mount a projected service account token.  The AWS role's trust policy must accept the cluster's issuer, the audience `sts.amazonaws.com` and the subject `system:serviceaccount:<namespace>:<service-account>`.  The token is projected with that audience:
 
 ```yaml
 volumes:

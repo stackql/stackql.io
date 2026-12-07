@@ -54,7 +54,7 @@ Starts the sign-in flow that the provider's [`--auth`](/command-line-usage/globa
 
 `AUTH REVOKE <provider>` ends an OAuth sign-in held by the session, and for AWS IAM Identity Center deletes the saved login, so the next query needs a new `AUTH LOGIN`.  Credentials from environment variables or key files are not revoked: for a service account the statement fails with `service account credentials cannot be revoked through AUTH REVOKE`.
 
-Both statements run in the interactive shell and in `stackql exec`.  The sign-in belongs to the session: an OAuth sign-in lasts until the process ends, and an AWS IAM Identity Center login is also saved under the application root for later processes.  With [access management](/command-line-usage/access-management) enabled, `AUTH` and `AUTH REVOKE` are refused; provision provider credentials through host configuration instead.
+Both statements run in the interactive shell and in `stackql exec`.  The sign-in belongs to the session: an OAuth sign-in lasts until the process ends, and an AWS IAM Identity Center login is also saved under the application root for later processes.  With [access management](/command-line-usage/access-management) enabled, `AUTH LOGIN` and `AUTH REVOKE` are refused; provision provider credentials through host configuration instead.
 
 * * *
 
@@ -65,7 +65,8 @@ Both statements run in the interactive shell and in `stackql exec`.  The sign-in
 The shell is started with an `aws_identity_center` entry naming an AWS profile that uses an `sso_session`.  `AUTH LOGIN` prints a verification address and code; after approval in a browser, queries in the same shell are signed with the role's temporary credentials:
 
 ```bash
-stackql shell --auth='{"aws":{"type":"aws_identity_center","aws_profile":"engineering"}}'
+env -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY -u AWS_SESSION_TOKEN \
+  stackql shell --auth='{"aws":{"type":"aws_identity_center","aws_profile":"engineering"}}'
 ```
 
 ```sql

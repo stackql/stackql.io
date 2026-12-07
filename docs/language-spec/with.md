@@ -277,7 +277,7 @@ JOIN google.storage.buckets AS b ON b.project = p.projectId;
 
 Replace the organization ID with your own, or seed the anchor with `'folders/<folder id>'` to inventory one folder subtree.  The credential needs permission to list folders, projects and buckets in that scope.
 
-A container with no subfolders, or a project with no buckets, returns a response without the expected list, and StackQL writes a message such as `error processing response: unknown key folders` to the diagnostic stream.  The rows are complete and the exit status is `0`.  To keep these messages out of a pipeline, send diagnostics elsewhere with [`--errfile`](/command-line-usage/global-flags), for example:
+For a container with no subfolders, or a project with no buckets, the API returns a response without the expected list, and StackQL writes a message such as `error processing response: unknown key folders` to the diagnostic stream.  The rows are complete and the exit status is `0`.  To keep these messages out of a pipeline, send diagnostics elsewhere with [`--errfile`](/command-line-usage/global-flags), for example:
 
 ```bash
 stackql exec --output jsonl --errfile=/dev/null -i bucket-inventory.iql | jq .
