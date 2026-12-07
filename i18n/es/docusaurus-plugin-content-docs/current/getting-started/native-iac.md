@@ -44,6 +44,8 @@ La convergencia, la previsualización y la destrucción también necesitan crede
 
 ## Relaciones y verbos {#relations-and-verbs}
 
+<div className="table-stack-mobile">
+
 | Instrucción | Efecto |
 |--|--|
 | `INSERT INTO stackql_preview.iac.run` | Hace converger una colección hacia el estado deseado: crea, actualiza o deja sin cambios cada recurso. |
@@ -53,6 +55,8 @@ La convergencia, la previsualización y la destrucción también necesitan crede
 | `UPDATE stackql_preview.iac.recover` | Registra un resultado verificado por el operador para una entrada pendiente del libro mayor.  Solo el libro mayor local; sin llamadas al provider. |
 | `SELECT ... FROM stackql_preview.iac.ledger` | Lee las identidades y fases de los recursos.  Sin bloqueos, diarios ni llamadas al provider. |
 | `INSERT INTO stackql_preview.iac.run (blueprint, ...)` | Hace converger un blueprint incorporado como `aws_vpc_subnet`. |
+
+</div>
 
 <br/>
 

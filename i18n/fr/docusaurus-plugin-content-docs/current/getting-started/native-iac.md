@@ -44,6 +44,8 @@ La convergence, la prévisualisation et la destruction nécessitent aussi des id
 
 ## Relations et verbes {#relations-and-verbs}
 
+<div className="table-stack-mobile">
+
 | Instruction | Effet |
 |--|--|
 | `INSERT INTO stackql_preview.iac.run` | Fait converger une collection vers l'état souhaité : crée, met à jour ou laisse inchangée chaque ressource. |
@@ -53,6 +55,8 @@ La convergence, la prévisualisation et la destruction nécessitent aussi des id
 | `UPDATE stackql_preview.iac.recover` | Enregistre un résultat vérifié par l'exploitant pour une entrée du grand livre en attente.  Grand livre local uniquement ; aucun appel au provider. |
 | `SELECT ... FROM stackql_preview.iac.ledger` | Lit les identités et les phases des ressources.  Aucun verrou, aucun journal, aucun appel au provider. |
 | `INSERT INTO stackql_preview.iac.run (blueprint, ...)` | Fait converger un blueprint intégré tel que `aws_vpc_subnet`. |
+
+</div>
 
 <br/>
 
