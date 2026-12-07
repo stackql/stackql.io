@@ -49,14 +49,30 @@ function CardContainer({className, href, target, children}) {
     </Link>
   );
 }
+// A snake_case title (the MCP tool cards) may wrap after an underscore:
+// with no break opportunity, a tool name such as run_lifecycle_operation
+// moved under its icon and still ran into the card's padding.
+function wrappableTitle(title) {
+  if (typeof title !== 'string' || !title.includes('_')) {
+    return title;
+  }
+  return title.split('_').map((part, i) => (
+    <React.Fragment key={i}>
+      {i > 0 && '_'}
+      {i > 0 && <wbr />}
+      {part}
+    </React.Fragment>
+  ));
+}
 function CardLayout({className, href, target, icon, title, description}) {
   return (
     <CardContainer href={href} target={target} className={className}>
       <Heading
         as="h2"
-        className={clsx('text--truncate', styles.cardTitle)}
+        className={styles.cardTitle}
         title={title}>
-        {icon} {title}
+        {icon}
+        <span className={styles.cardTitleText}>{wrappableTitle(title)}</span>
       </Heading>
       {description && (
         <p
@@ -91,8 +107,10 @@ function useItemIcon(item, defaultIcon) {
     const className = clsx(styles.cardIcon, cp.invertOnDark && styles.cardIconInvert);
     return <img src={src} alt="" className={className} />;
   }
-  if (cp.emoji) return <span className={styles.cardEmoji}>{cp.emoji}</span>;
-  return defaultIcon;
+  // Every emoji, the default one included, is an element of the same height
+  // as a line of the title, so it lines up with the first line like the
+  // image icons do.
+  return <span className={styles.cardEmoji}>{cp.emoji || defaultIcon}</span>;
 }
 
 function CardCategory({item}) {
