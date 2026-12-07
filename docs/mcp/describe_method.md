@@ -43,7 +43,7 @@ A view is limited to 4096 schema nodes; a larger one fails with an error asking 
 
 :::info
 
-Identifiers may not contain whitespace, semicolons or backslashes; such input is refused before any statement is built.  From `v1.2.1025` the provider name may also not contain quotes, backticks, slashes or `..`, and is refused with `forbidden characters in provider`.
+Identifiers may not contain whitespace, semicolons or backslashes; such input is refused before any statement is built.  From `v1.2.1028` the provider name may also not contain quotes, backticks, slashes or `..`, and is refused with `forbidden characters in provider`.
 
 :::
 

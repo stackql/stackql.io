@@ -134,7 +134,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `state` | todas as instruções | Nome de diretório opcional, relativo à raiz de estado da IaC e dentro dela.  Valor padrão: a própria raiz. |
 | `region` e qualquer outra coluna | `run`, `plan` | Não são consumidas pelo StackQL: são repassadas como o escopo da execução (parâmetros do provider).  Rejeitadas por `ledger` e `recover`. |
 | `run_id` | `run` | Opcional.  Quando ele é omitido, o StackQL marca cada execução com um ID único `<UTC timestamp>-<random>`; um ID explícito deve ser único no diretório de estado. |
-| `prune` | `run` `INSERT`, `plan` `SELECT` | Opcional, `0` (padrão) ou `1`.  Com `1`, os recursos registrados no livro-razão da coleção, mas ausentes da especificação, são excluídos.  Consulte [Remover recursos omitidos](#pruning-omitted-resources).  A partir da `v1.2.1025`. |
+| `prune` | `run` `INSERT`, `plan` `SELECT` | Opcional, `0` (padrão) ou `1`.  Com `1`, os recursos registrados no livro-razão da coleção, mas ausentes da especificação, são excluídos.  Consulte [Remover recursos omitidos](#pruning-omitted-resources).  A partir da `v1.2.1028`. |
 | `change_set` | `plan` `INSERT` | Obrigatório.  A string `change_set` de uma linha da visualização prévia. |
 | `keys` | `run` `DELETE` | Opcional.  Um array JSON não vazio de chaves de recursos para uma destruição parcial, por exemplo `'["aws/ec2/subnet"]'`. |
 | `resource_key` | `ledger`, `recover` | Filtro opcional em `ledger`; obrigatório em `recover`. |
@@ -269,7 +269,7 @@ Depois de uma destruição parcial, remova da especificação as declarações d
 
 ## Remover recursos omitidos {#pruning-omitted-resources}
 
-A partir da `v1.2.1025`, uma convergência também pode excluir o que a especificação não declara mais.  Passe o estado desejado completo com `prune = 1`.  O livro-razão fornece a identidade de cada recurso omitido; o StackQL faz convergir primeiro os recursos mantidos e depois exclui os omitidos, começando pelos dependentes:
+A partir da `v1.2.1028`, uma convergência também pode excluir o que a especificação não declara mais.  Passe o estado desejado completo com `prune = 1`.  O livro-razão fornece a identidade de cada recurso omitido; o StackQL faz convergir primeiro os recursos mantidos e depois exclui os omitidos, começando pelos dependentes:
 
 ```sql
 INSERT INTO stackql_preview.iac.run (resources_file, collection, state, region, prune)
@@ -367,7 +367,7 @@ Inicie o [servidor MCP](/command-line-usage/mcp) com a ativação explícita da 
 |--|--|--|--|--|--|
 | `SELECT` em `plan` ou `ledger`, `SHOW`, `DESCRIBE` | `select` | permite | permite | permite | permite |
 | `INSERT INTO` `run` ou `plan`, `UPDATE` `recover` | `mutation_create` | recusa | requer aprovação | permite | permite |
-| `DELETE FROM` `run`; `INSERT INTO` `run` com uma coluna `prune` (a partir da `v1.2.1025`) | `mutation_delete` | recusa | requer aprovação | requer aprovação | permite |
+| `DELETE FROM` `run`; `INSERT INTO` `run` com uma coluna `prune` (a partir da `v1.2.1028`) | `mutation_delete` | recusa | requer aprovação | requer aprovação | permite |
 | Um lote que contém `SET` ou `UNSET` | `unknown` | recusa | requer aprovação | requer aprovação | permite |
 
 <br/>

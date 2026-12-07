@@ -101,7 +101,7 @@ Join, CTE, dan subkueri me-resolve variabel relasinya dengan cara yang sama.  Ni
 
 ## Variabel yang dicadangkan {#reserved-variables}
 
-`recursive_materialize` adalah variabel sesi yang dibaca oleh StackQL sendiri.  Jika bernilai `true`, kueri dengan [CTE rekursif](/language-spec/with#recursive-ctes) menunggu rekursinya selesai dengan sukses sebelum kueri utama dimulai, sehingga rekursi yang gagal tidak mengembalikan baris parsial.  Variabel ini hanya menerima `true` atau `false` (`SET recursive_materialize = 'yes'` gagal dengan `recursive_materialize requires a boolean`) dan bernilai `false` jika belum ditetapkan.  Tersedia mulai StackQL `v1.2.1025`.
+`recursive_materialize` adalah variabel sesi yang dibaca oleh StackQL sendiri.  Jika bernilai `true`, kueri dengan [CTE rekursif](/language-spec/with#recursive-ctes) menunggu rekursinya selesai dengan sukses sebelum kueri utama dimulai, sehingga rekursi yang gagal tidak mengembalikan baris parsial.  Variabel ini hanya menerima `true` atau `false` (`SET recursive_materialize = 'yes'` gagal dengan `recursive_materialize requires a boolean`) dan bernilai `false` jika belum ditetapkan.  Tersedia mulai StackQL `v1.2.1028`.
 
 ```sql
 SELECT $recursive_materialize AS enabled;

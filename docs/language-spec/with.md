@@ -49,7 +49,7 @@ SELECT ... FROM cte_name ...;
 ## Arguments {#arguments}
 
 __*RECURSIVE*__  
-Optional keyword that lets a CTE reference itself, for queries that traverse hierarchical data such as folder trees or organizational units.  Available in StackQL releases from `v1.2.1025`; see [Recursive CTEs](#recursive-ctes).
+Optional keyword that lets a CTE reference itself, for queries that traverse hierarchical data such as folder trees or organizational units.  Available in StackQL releases from `v1.2.1028`; see [Recursive CTEs](#recursive-ctes).
 
 __*cte_name*__  
 The name assigned to the CTE. This name can be referenced in the main query as if it were a table.
@@ -185,7 +185,7 @@ FROM recent_releases;
 
 ## Recursive CTEs {#recursive-ctes}
 
-A recursive CTE references itself, so one statement can walk a hierarchy whose depth is not known in advance.  The recursive term can join a provider resource on a column of the rows found so far: each iteration sends requests for the rows the previous iteration produced, until an iteration produces no new rows.  Recursive CTEs are available in StackQL releases from `v1.2.1025`; earlier releases refused `WITH RECURSIVE`.
+A recursive CTE references itself, so one statement can walk a hierarchy whose depth is not known in advance.  The recursive term can join a provider resource on a column of the rows found so far: each iteration sends requests for the rows the previous iteration produced, until an iteration produces no new rows.  Recursive CTEs are available in StackQL releases from `v1.2.1028`; earlier releases refused `WITH RECURSIVE`.
 
 ```sql
 WITH RECURSIVE cte_name (columns) AS (

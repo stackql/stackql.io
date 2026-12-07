@@ -17,7 +17,7 @@ Hasil yang dikembalikan oleh kueri StackQL dapat diformat dalam format tabular (
 
 ### Hasil dan diagnostik {#results-and-diagnostics}
 
-Hasil dikirim ke output standar, atau ke file yang disebutkan oleh [`--outfile`](/command-line-usage/global-flags).  Diagnostik (error, pesan provider, dan permintaan login) dikirim ke error standar, atau ke tujuan yang disebutkan oleh `--errfile`, yang menerima `stderr`, `stdout`, `/dev/null`, atau jalur file.  Untuk kedua flag, `/dev/null` membuang isinya di semua platform, termasuk Windows.  `--errfile` dan `/dev/null` tersedia mulai StackQL `v1.2.1025`.
+Hasil dikirim ke output standar, atau ke file yang disebutkan oleh [`--outfile`](/command-line-usage/global-flags).  Diagnostik (error, pesan provider, dan permintaan login) dikirim ke error standar, atau ke tujuan yang disebutkan oleh `--errfile`, yang menerima `stderr`, `stdout`, `/dev/null`, atau jalur file.  Untuk kedua flag, `/dev/null` membuang isinya di semua platform, termasuk Windows.  `--errfile` dan `/dev/null` tersedia mulai StackQL `v1.2.1028`.
 
 Membuang diagnostik menyisakan aliran yang bersih untuk alat seperti `jq`, misalnya saat respons provider yang kosong menghasilkan pesan yang tidak diperlukan:
 
@@ -28,7 +28,7 @@ stackql exec --output jsonl --errfile=/dev/null \
 
 Dengan `--errfile=/dev/null`, error juga tidak ditampilkan, jadi periksa status keluar di skrip.  [`AUTH LOGIN`](/language-spec/auth) menulis URL login ke tujuan diagnostik, jadi jangan membuang diagnostik dalam sesi yang melakukan login.
 
-Format `jsonl` dan `otel` menulis setiap baris dan langsung melakukan flush begitu baris tersebut lengkap, dan mulai `v1.2.1025` begitu pula `json`, `csv`, dan `text`, sehingga konsumen yang membaca output melihat suatu baris sebelum halaman hasil berikutnya diambil.  Format `table` menunggu seluruh hasil untuk menentukan lebar kolomnya.
+Format `jsonl` dan `otel` menulis setiap baris dan langsung melakukan flush begitu baris tersebut lengkap, dan mulai `v1.2.1028` begitu pula `json`, `csv`, dan `text`, sehingga konsumen yang membaca output melihat suatu baris sebelum halaman hasil berikutnya diambil.  Format `table` menunggu seluruh hasil untuk menentukan lebar kolomnya.
 
 ### Format output `table` {#table-output-format}
 Hasil dapat diformat sebagai tabel menggunakan nilai `table` untuk parameter `--output` seperti yang ditunjukkan di bawah ini (ini adalah nilai default untuk shell interaktif StackQL):
@@ -64,7 +64,7 @@ and zone = 'australia-southeast1-a'" \
 ,{"id":"2586731219281477960","name":"demo-instance-2"}]
 ```
 
-Seluruh hasil ditulis sebagai satu array JSON, berapa pun jumlah batch tempat baris tersebut tiba.  Mulai `v1.2.1025`, setiap objek ditulis dan di-flush saat barisnya tiba, dan array ditutup saat hasil berakhir.  Jika aliran hasil gagal di tengah jalan, baris yang sudah dibaca ditulis sebagai satu array yang valid dan error dikirim ke stderr.  Rilis hingga `v1.0.888` dapat mencetak beberapa array yang digabungkan untuk kueri provider yang mengembalikan lebih dari 100 baris.
+Seluruh hasil ditulis sebagai satu array JSON, berapa pun jumlah batch tempat baris tersebut tiba.  Mulai `v1.2.1028`, setiap objek ditulis dan di-flush saat barisnya tiba, dan array ditutup saat hasil berakhir.  Jika aliran hasil gagal di tengah jalan, baris yang sudah dibaca ditulis sebagai satu array yang valid dan error dikirim ke stderr.  Rilis hingga `v1.0.888` dapat mencetak beberapa array yang digabungkan untuk kueri provider yang mengembalikan lebih dari 100 baris.
 
 
 ### Output `jsonl` {#jsonl-output}
@@ -97,7 +97,7 @@ id,name
 5584456226809282885,demo-instance-3
 ```
 
-Jika aliran hasil gagal di tengah jalan, atau potongan baris berikutnya tidak dapat didekode, header dan baris yang sudah lengkap tetap ditulis sebelum error dilaporkan.  Mulai `v1.2.1025`, hal ini mencakup baris dari potongan yang sama yang telah didekode sebelum baris yang gagal, dan format `table` serta `text` berperilaku dengan cara yang sama.
+Jika aliran hasil gagal di tengah jalan, atau potongan baris berikutnya tidak dapat didekode, header dan baris yang sudah lengkap tetap ditulis sebelum error dilaporkan.  Mulai `v1.2.1028`, hal ini mencakup baris dari potongan yang sama yang telah didekode sebelum baris yang gagal, dan format `table` serta `text` berperilaku dengan cara yang sama.
 
 #### Contoh output CSV (dengan pembatas alternatif) {#csv-output-example-with-alternative-delimiter}
 Pembatas alternatif dapat ditentukan untuk format output `csv` menggunakan flag `-d` seperti yang ditunjukkan di bawah ini:

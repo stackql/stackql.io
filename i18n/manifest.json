@@ -8,7 +8,7 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "bd00d67748f33a2fe77ca6f8514e6368392e1aad",
+          "blob": "69c54c5df210fc9c7c58ea6d36f0bf0ae8328413",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/exec.md": {
@@ -16,11 +16,11 @@
           "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "4cac2ed9da296915c3459df8bb9a2b6efd358d01",
+          "blob": "250e9f0bafb4bf8260bee9d6feece1c8c8514df7",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "519d1fcfe055500fdb50b332de9834bb0e97969e",
+          "blob": "68f7e0e74e723645c7e5fdd16e7edaaef7bdc8c3",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/registry.md": {
@@ -48,7 +48,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/native-iac.md": {
-          "blob": "081d4f99211678061a9a3e2ed36de1e25b18cc16",
+          "blob": "88da36a5b26fcf4716c058c54a7cde385f4f9bd9",
           "at": "2026-12-07"
         },
         "docs/getting-started/otel-recipes.md": {
@@ -56,7 +56,7 @@
           "at": "2026-11-20"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "17981da6a317722e7ecf3c1656b9d7289afd1963",
+          "blob": "c730cfd1751cb17b93cdbc1439237c640306847f",
           "at": "2026-12-07"
         },
         "docs/getting-started/provider-sessions.md": {
@@ -68,11 +68,11 @@
           "at": "2026-11-20"
         },
         "docs/getting-started/session-variables.md": {
-          "blob": "af6849fc81078f7e7a30e54117897b9815a12130",
+          "blob": "8a84ed2743c0f590394b43bbf31b2797d5105ca5",
           "at": "2026-12-07"
         },
         "docs/getting-started/sign-in-and-federation.md": {
-          "blob": "632f8527b9a06847c9fd8ef128800ef82861fc58",
+          "blob": "212c3e3ccf0dc8ee682379dd3948a75c447082b7",
           "at": "2026-12-07"
         },
         "docs/getting-started/templating.md": {
@@ -80,7 +80,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
-          "blob": "ac50538004466e761bdd0ea4479c19d8f8e98189",
+          "blob": "d512d31ac0d2daf647721c264acb5f81f9690b2f",
           "at": "2026-12-07"
         },
         "docs/getting-started/using-stackql.md": {
@@ -100,7 +100,7 @@
           "at": "2026-11-22"
         },
         "docs/language-spec/auth.md": {
-          "blob": "6534d9e8ba715c9aea422f57b01e9da340542634",
+          "blob": "95904508d7e18ff7d12acb1689987ec9feaafb39",
           "at": "2026-12-07"
         },
         "docs/language-spec/createview.md": {
@@ -628,7 +628,7 @@
           "at": "2026-11-20"
         },
         "docs/language-spec/with.md": {
-          "blob": "776e60da5ff5386889569fbe9ce0df28c66ae1d0",
+          "blob": "85f18387d7a1c1be47dc36800de077d207e47cb8",
           "at": "2026-12-07"
         },
         "docs/mcp/attach_policy_document.md": {
@@ -636,7 +636,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/describe_method.md": {
-          "blob": "7440f1cb4ad7d9e4716d271088a8ccc4e2f02002",
+          "blob": "a18f8783e601012be79288fc91610df817367daf",
           "at": "2026-12-07"
         },
         "docs/mcp/embedded/dotnet.md": {
@@ -672,7 +672,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
-          "blob": "9588ec639e6f6f712bc5a4f5462b2306769b029e",
+          "blob": "6d93ece805e91722f5248c7b3bc3670d0f7d3d2c",
           "at": "2026-12-07"
         },
         "docs/mcp/list_providers.md": {
@@ -684,11 +684,11 @@
           "at": "2026-11-22"
         },
         "docs/mcp/list_resources.md": {
-          "blob": "3294ff727ca4d88f811b7d3385f7f644f8c6f2ae",
+          "blob": "7a2a6f700815fba516c3f622cb6229407bbc1386",
           "at": "2026-12-07"
         },
         "docs/mcp/list_services.md": {
-          "blob": "7a662c84399bd869f89d32f2e06f81f5398f6836",
+          "blob": "bc57f2635a498760d31b75f21207fbfbaed85ed0",
           "at": "2026-12-07"
         },
         "docs/mcp/pull_provider.md": {
@@ -716,7 +716,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "48698a9aa990b9fd1fb61815bb1b74e72a3b3192",
+          "blob": "e0ec911a3d8b11f8ec57a29ffecb0246dbe50302",
           "at": "2026-12-07"
         },
         "docs/mcp/server_info.md": {
@@ -764,7 +764,7 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "bd00d67748f33a2fe77ca6f8514e6368392e1aad",
+          "blob": "69c54c5df210fc9c7c58ea6d36f0bf0ae8328413",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/exec.md": {
@@ -772,11 +772,11 @@
           "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "4cac2ed9da296915c3459df8bb9a2b6efd358d01",
+          "blob": "250e9f0bafb4bf8260bee9d6feece1c8c8514df7",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "519d1fcfe055500fdb50b332de9834bb0e97969e",
+          "blob": "68f7e0e74e723645c7e5fdd16e7edaaef7bdc8c3",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/registry.md": {
@@ -804,7 +804,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/native-iac.md": {
-          "blob": "081d4f99211678061a9a3e2ed36de1e25b18cc16",
+          "blob": "88da36a5b26fcf4716c058c54a7cde385f4f9bd9",
           "at": "2026-12-07"
         },
         "docs/getting-started/otel-recipes.md": {
@@ -812,7 +812,7 @@
           "at": "2026-11-16"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "17981da6a317722e7ecf3c1656b9d7289afd1963",
+          "blob": "c730cfd1751cb17b93cdbc1439237c640306847f",
           "at": "2026-12-07"
         },
         "docs/getting-started/provider-sessions.md": {
@@ -824,11 +824,11 @@
           "at": "2026-11-15"
         },
         "docs/getting-started/session-variables.md": {
-          "blob": "af6849fc81078f7e7a30e54117897b9815a12130",
+          "blob": "8a84ed2743c0f590394b43bbf31b2797d5105ca5",
           "at": "2026-12-07"
         },
         "docs/getting-started/sign-in-and-federation.md": {
-          "blob": "632f8527b9a06847c9fd8ef128800ef82861fc58",
+          "blob": "212c3e3ccf0dc8ee682379dd3948a75c447082b7",
           "at": "2026-12-07"
         },
         "docs/getting-started/templating.md": {
@@ -836,7 +836,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
-          "blob": "ac50538004466e761bdd0ea4479c19d8f8e98189",
+          "blob": "d512d31ac0d2daf647721c264acb5f81f9690b2f",
           "at": "2026-12-07"
         },
         "docs/getting-started/using-stackql.md": {
@@ -856,7 +856,7 @@
           "at": "2026-11-22"
         },
         "docs/language-spec/auth.md": {
-          "blob": "6534d9e8ba715c9aea422f57b01e9da340542634",
+          "blob": "95904508d7e18ff7d12acb1689987ec9feaafb39",
           "at": "2026-12-07"
         },
         "docs/language-spec/createview.md": {
@@ -1384,7 +1384,7 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/with.md": {
-          "blob": "776e60da5ff5386889569fbe9ce0df28c66ae1d0",
+          "blob": "85f18387d7a1c1be47dc36800de077d207e47cb8",
           "at": "2026-12-07"
         },
         "docs/mcp/attach_policy_document.md": {
@@ -1392,7 +1392,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/describe_method.md": {
-          "blob": "7440f1cb4ad7d9e4716d271088a8ccc4e2f02002",
+          "blob": "a18f8783e601012be79288fc91610df817367daf",
           "at": "2026-12-07"
         },
         "docs/mcp/embedded/dotnet.md": {
@@ -1428,7 +1428,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
-          "blob": "9588ec639e6f6f712bc5a4f5462b2306769b029e",
+          "blob": "6d93ece805e91722f5248c7b3bc3670d0f7d3d2c",
           "at": "2026-12-07"
         },
         "docs/mcp/list_providers.md": {
@@ -1440,11 +1440,11 @@
           "at": "2026-11-22"
         },
         "docs/mcp/list_resources.md": {
-          "blob": "3294ff727ca4d88f811b7d3385f7f644f8c6f2ae",
+          "blob": "7a2a6f700815fba516c3f622cb6229407bbc1386",
           "at": "2026-12-07"
         },
         "docs/mcp/list_services.md": {
-          "blob": "7a662c84399bd869f89d32f2e06f81f5398f6836",
+          "blob": "bc57f2635a498760d31b75f21207fbfbaed85ed0",
           "at": "2026-12-07"
         },
         "docs/mcp/pull_provider.md": {
@@ -1472,7 +1472,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "48698a9aa990b9fd1fb61815bb1b74e72a3b3192",
+          "blob": "e0ec911a3d8b11f8ec57a29ffecb0246dbe50302",
           "at": "2026-12-07"
         },
         "docs/mcp/server_info.md": {
@@ -1520,7 +1520,7 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "bd00d67748f33a2fe77ca6f8514e6368392e1aad",
+          "blob": "69c54c5df210fc9c7c58ea6d36f0bf0ae8328413",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/exec.md": {
@@ -1528,11 +1528,11 @@
           "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "4cac2ed9da296915c3459df8bb9a2b6efd358d01",
+          "blob": "250e9f0bafb4bf8260bee9d6feece1c8c8514df7",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "519d1fcfe055500fdb50b332de9834bb0e97969e",
+          "blob": "68f7e0e74e723645c7e5fdd16e7edaaef7bdc8c3",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/registry.md": {
@@ -1560,7 +1560,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/native-iac.md": {
-          "blob": "081d4f99211678061a9a3e2ed36de1e25b18cc16",
+          "blob": "88da36a5b26fcf4716c058c54a7cde385f4f9bd9",
           "at": "2026-12-07"
         },
         "docs/getting-started/otel-recipes.md": {
@@ -1568,7 +1568,7 @@
           "at": "2026-11-16"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "17981da6a317722e7ecf3c1656b9d7289afd1963",
+          "blob": "c730cfd1751cb17b93cdbc1439237c640306847f",
           "at": "2026-12-07"
         },
         "docs/getting-started/provider-sessions.md": {
@@ -1580,11 +1580,11 @@
           "at": "2026-11-15"
         },
         "docs/getting-started/session-variables.md": {
-          "blob": "af6849fc81078f7e7a30e54117897b9815a12130",
+          "blob": "8a84ed2743c0f590394b43bbf31b2797d5105ca5",
           "at": "2026-12-07"
         },
         "docs/getting-started/sign-in-and-federation.md": {
-          "blob": "632f8527b9a06847c9fd8ef128800ef82861fc58",
+          "blob": "212c3e3ccf0dc8ee682379dd3948a75c447082b7",
           "at": "2026-12-07"
         },
         "docs/getting-started/templating.md": {
@@ -1592,7 +1592,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
-          "blob": "ac50538004466e761bdd0ea4479c19d8f8e98189",
+          "blob": "d512d31ac0d2daf647721c264acb5f81f9690b2f",
           "at": "2026-12-07"
         },
         "docs/getting-started/using-stackql.md": {
@@ -1612,7 +1612,7 @@
           "at": "2026-11-22"
         },
         "docs/language-spec/auth.md": {
-          "blob": "6534d9e8ba715c9aea422f57b01e9da340542634",
+          "blob": "95904508d7e18ff7d12acb1689987ec9feaafb39",
           "at": "2026-12-07"
         },
         "docs/language-spec/createview.md": {
@@ -2140,7 +2140,7 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/with.md": {
-          "blob": "776e60da5ff5386889569fbe9ce0df28c66ae1d0",
+          "blob": "85f18387d7a1c1be47dc36800de077d207e47cb8",
           "at": "2026-12-07"
         },
         "docs/mcp/attach_policy_document.md": {
@@ -2148,7 +2148,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/describe_method.md": {
-          "blob": "7440f1cb4ad7d9e4716d271088a8ccc4e2f02002",
+          "blob": "a18f8783e601012be79288fc91610df817367daf",
           "at": "2026-12-07"
         },
         "docs/mcp/embedded/dotnet.md": {
@@ -2184,7 +2184,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
-          "blob": "9588ec639e6f6f712bc5a4f5462b2306769b029e",
+          "blob": "6d93ece805e91722f5248c7b3bc3670d0f7d3d2c",
           "at": "2026-12-07"
         },
         "docs/mcp/list_providers.md": {
@@ -2196,11 +2196,11 @@
           "at": "2026-11-22"
         },
         "docs/mcp/list_resources.md": {
-          "blob": "3294ff727ca4d88f811b7d3385f7f644f8c6f2ae",
+          "blob": "7a2a6f700815fba516c3f622cb6229407bbc1386",
           "at": "2026-12-07"
         },
         "docs/mcp/list_services.md": {
-          "blob": "7a662c84399bd869f89d32f2e06f81f5398f6836",
+          "blob": "bc57f2635a498760d31b75f21207fbfbaed85ed0",
           "at": "2026-12-07"
         },
         "docs/mcp/pull_provider.md": {
@@ -2228,7 +2228,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "48698a9aa990b9fd1fb61815bb1b74e72a3b3192",
+          "blob": "e0ec911a3d8b11f8ec57a29ffecb0246dbe50302",
           "at": "2026-12-07"
         },
         "docs/mcp/server_info.md": {
@@ -2276,7 +2276,7 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "bd00d67748f33a2fe77ca6f8514e6368392e1aad",
+          "blob": "69c54c5df210fc9c7c58ea6d36f0bf0ae8328413",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/exec.md": {
@@ -2284,11 +2284,11 @@
           "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "4cac2ed9da296915c3459df8bb9a2b6efd358d01",
+          "blob": "250e9f0bafb4bf8260bee9d6feece1c8c8514df7",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "519d1fcfe055500fdb50b332de9834bb0e97969e",
+          "blob": "68f7e0e74e723645c7e5fdd16e7edaaef7bdc8c3",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/registry.md": {
@@ -2316,7 +2316,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/native-iac.md": {
-          "blob": "081d4f99211678061a9a3e2ed36de1e25b18cc16",
+          "blob": "88da36a5b26fcf4716c058c54a7cde385f4f9bd9",
           "at": "2026-12-07"
         },
         "docs/getting-started/otel-recipes.md": {
@@ -2324,7 +2324,7 @@
           "at": "2026-11-16"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "17981da6a317722e7ecf3c1656b9d7289afd1963",
+          "blob": "c730cfd1751cb17b93cdbc1439237c640306847f",
           "at": "2026-12-07"
         },
         "docs/getting-started/provider-sessions.md": {
@@ -2336,11 +2336,11 @@
           "at": "2026-11-15"
         },
         "docs/getting-started/session-variables.md": {
-          "blob": "af6849fc81078f7e7a30e54117897b9815a12130",
+          "blob": "8a84ed2743c0f590394b43bbf31b2797d5105ca5",
           "at": "2026-12-07"
         },
         "docs/getting-started/sign-in-and-federation.md": {
-          "blob": "632f8527b9a06847c9fd8ef128800ef82861fc58",
+          "blob": "212c3e3ccf0dc8ee682379dd3948a75c447082b7",
           "at": "2026-12-07"
         },
         "docs/getting-started/templating.md": {
@@ -2348,7 +2348,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
-          "blob": "ac50538004466e761bdd0ea4479c19d8f8e98189",
+          "blob": "d512d31ac0d2daf647721c264acb5f81f9690b2f",
           "at": "2026-12-07"
         },
         "docs/getting-started/using-stackql.md": {
@@ -2368,7 +2368,7 @@
           "at": "2026-11-22"
         },
         "docs/language-spec/auth.md": {
-          "blob": "6534d9e8ba715c9aea422f57b01e9da340542634",
+          "blob": "95904508d7e18ff7d12acb1689987ec9feaafb39",
           "at": "2026-12-07"
         },
         "docs/language-spec/createview.md": {
@@ -2896,7 +2896,7 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/with.md": {
-          "blob": "776e60da5ff5386889569fbe9ce0df28c66ae1d0",
+          "blob": "85f18387d7a1c1be47dc36800de077d207e47cb8",
           "at": "2026-12-07"
         },
         "docs/mcp/attach_policy_document.md": {
@@ -2904,7 +2904,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/describe_method.md": {
-          "blob": "7440f1cb4ad7d9e4716d271088a8ccc4e2f02002",
+          "blob": "a18f8783e601012be79288fc91610df817367daf",
           "at": "2026-12-07"
         },
         "docs/mcp/embedded/dotnet.md": {
@@ -2940,7 +2940,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
-          "blob": "9588ec639e6f6f712bc5a4f5462b2306769b029e",
+          "blob": "6d93ece805e91722f5248c7b3bc3670d0f7d3d2c",
           "at": "2026-12-07"
         },
         "docs/mcp/list_providers.md": {
@@ -2952,11 +2952,11 @@
           "at": "2026-11-22"
         },
         "docs/mcp/list_resources.md": {
-          "blob": "3294ff727ca4d88f811b7d3385f7f644f8c6f2ae",
+          "blob": "7a2a6f700815fba516c3f622cb6229407bbc1386",
           "at": "2026-12-07"
         },
         "docs/mcp/list_services.md": {
-          "blob": "7a662c84399bd869f89d32f2e06f81f5398f6836",
+          "blob": "bc57f2635a498760d31b75f21207fbfbaed85ed0",
           "at": "2026-12-07"
         },
         "docs/mcp/pull_provider.md": {
@@ -2984,7 +2984,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "48698a9aa990b9fd1fb61815bb1b74e72a3b3192",
+          "blob": "e0ec911a3d8b11f8ec57a29ffecb0246dbe50302",
           "at": "2026-12-07"
         },
         "docs/mcp/server_info.md": {
@@ -3032,7 +3032,7 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "bd00d67748f33a2fe77ca6f8514e6368392e1aad",
+          "blob": "69c54c5df210fc9c7c58ea6d36f0bf0ae8328413",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/exec.md": {
@@ -3040,11 +3040,11 @@
           "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "4cac2ed9da296915c3459df8bb9a2b6efd358d01",
+          "blob": "250e9f0bafb4bf8260bee9d6feece1c8c8514df7",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "519d1fcfe055500fdb50b332de9834bb0e97969e",
+          "blob": "68f7e0e74e723645c7e5fdd16e7edaaef7bdc8c3",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/registry.md": {
@@ -3072,7 +3072,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/native-iac.md": {
-          "blob": "081d4f99211678061a9a3e2ed36de1e25b18cc16",
+          "blob": "88da36a5b26fcf4716c058c54a7cde385f4f9bd9",
           "at": "2026-12-07"
         },
         "docs/getting-started/otel-recipes.md": {
@@ -3080,7 +3080,7 @@
           "at": "2026-11-16"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "17981da6a317722e7ecf3c1656b9d7289afd1963",
+          "blob": "c730cfd1751cb17b93cdbc1439237c640306847f",
           "at": "2026-12-07"
         },
         "docs/getting-started/provider-sessions.md": {
@@ -3092,11 +3092,11 @@
           "at": "2026-11-16"
         },
         "docs/getting-started/session-variables.md": {
-          "blob": "af6849fc81078f7e7a30e54117897b9815a12130",
+          "blob": "8a84ed2743c0f590394b43bbf31b2797d5105ca5",
           "at": "2026-12-07"
         },
         "docs/getting-started/sign-in-and-federation.md": {
-          "blob": "632f8527b9a06847c9fd8ef128800ef82861fc58",
+          "blob": "212c3e3ccf0dc8ee682379dd3948a75c447082b7",
           "at": "2026-12-07"
         },
         "docs/getting-started/templating.md": {
@@ -3104,7 +3104,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
-          "blob": "ac50538004466e761bdd0ea4479c19d8f8e98189",
+          "blob": "d512d31ac0d2daf647721c264acb5f81f9690b2f",
           "at": "2026-12-07"
         },
         "docs/getting-started/using-stackql.md": {
@@ -3124,7 +3124,7 @@
           "at": "2026-11-22"
         },
         "docs/language-spec/auth.md": {
-          "blob": "6534d9e8ba715c9aea422f57b01e9da340542634",
+          "blob": "95904508d7e18ff7d12acb1689987ec9feaafb39",
           "at": "2026-12-07"
         },
         "docs/language-spec/createview.md": {
@@ -3652,7 +3652,7 @@
           "at": "2026-11-16"
         },
         "docs/language-spec/with.md": {
-          "blob": "776e60da5ff5386889569fbe9ce0df28c66ae1d0",
+          "blob": "85f18387d7a1c1be47dc36800de077d207e47cb8",
           "at": "2026-12-07"
         },
         "docs/mcp/attach_policy_document.md": {
@@ -3660,7 +3660,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/describe_method.md": {
-          "blob": "7440f1cb4ad7d9e4716d271088a8ccc4e2f02002",
+          "blob": "a18f8783e601012be79288fc91610df817367daf",
           "at": "2026-12-07"
         },
         "docs/mcp/embedded/dotnet.md": {
@@ -3696,7 +3696,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
-          "blob": "9588ec639e6f6f712bc5a4f5462b2306769b029e",
+          "blob": "6d93ece805e91722f5248c7b3bc3670d0f7d3d2c",
           "at": "2026-12-07"
         },
         "docs/mcp/list_providers.md": {
@@ -3708,11 +3708,11 @@
           "at": "2026-11-22"
         },
         "docs/mcp/list_resources.md": {
-          "blob": "3294ff727ca4d88f811b7d3385f7f644f8c6f2ae",
+          "blob": "7a2a6f700815fba516c3f622cb6229407bbc1386",
           "at": "2026-12-07"
         },
         "docs/mcp/list_services.md": {
-          "blob": "7a662c84399bd869f89d32f2e06f81f5398f6836",
+          "blob": "bc57f2635a498760d31b75f21207fbfbaed85ed0",
           "at": "2026-12-07"
         },
         "docs/mcp/pull_provider.md": {
@@ -3740,7 +3740,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "48698a9aa990b9fd1fb61815bb1b74e72a3b3192",
+          "blob": "e0ec911a3d8b11f8ec57a29ffecb0246dbe50302",
           "at": "2026-12-07"
         },
         "docs/mcp/server_info.md": {
@@ -3788,7 +3788,7 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "bd00d67748f33a2fe77ca6f8514e6368392e1aad",
+          "blob": "69c54c5df210fc9c7c58ea6d36f0bf0ae8328413",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/exec.md": {
@@ -3796,11 +3796,11 @@
           "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "4cac2ed9da296915c3459df8bb9a2b6efd358d01",
+          "blob": "250e9f0bafb4bf8260bee9d6feece1c8c8514df7",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "519d1fcfe055500fdb50b332de9834bb0e97969e",
+          "blob": "68f7e0e74e723645c7e5fdd16e7edaaef7bdc8c3",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/registry.md": {
@@ -3828,7 +3828,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/native-iac.md": {
-          "blob": "081d4f99211678061a9a3e2ed36de1e25b18cc16",
+          "blob": "88da36a5b26fcf4716c058c54a7cde385f4f9bd9",
           "at": "2026-12-07"
         },
         "docs/getting-started/otel-recipes.md": {
@@ -3836,7 +3836,7 @@
           "at": "2026-11-16"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "17981da6a317722e7ecf3c1656b9d7289afd1963",
+          "blob": "c730cfd1751cb17b93cdbc1439237c640306847f",
           "at": "2026-12-07"
         },
         "docs/getting-started/provider-sessions.md": {
@@ -3848,11 +3848,11 @@
           "at": "2026-11-15"
         },
         "docs/getting-started/session-variables.md": {
-          "blob": "af6849fc81078f7e7a30e54117897b9815a12130",
+          "blob": "8a84ed2743c0f590394b43bbf31b2797d5105ca5",
           "at": "2026-12-07"
         },
         "docs/getting-started/sign-in-and-federation.md": {
-          "blob": "632f8527b9a06847c9fd8ef128800ef82861fc58",
+          "blob": "212c3e3ccf0dc8ee682379dd3948a75c447082b7",
           "at": "2026-12-07"
         },
         "docs/getting-started/templating.md": {
@@ -3860,7 +3860,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
-          "blob": "ac50538004466e761bdd0ea4479c19d8f8e98189",
+          "blob": "d512d31ac0d2daf647721c264acb5f81f9690b2f",
           "at": "2026-12-07"
         },
         "docs/getting-started/using-stackql.md": {
@@ -3880,7 +3880,7 @@
           "at": "2026-11-22"
         },
         "docs/language-spec/auth.md": {
-          "blob": "6534d9e8ba715c9aea422f57b01e9da340542634",
+          "blob": "95904508d7e18ff7d12acb1689987ec9feaafb39",
           "at": "2026-12-07"
         },
         "docs/language-spec/createview.md": {
@@ -4408,7 +4408,7 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/with.md": {
-          "blob": "776e60da5ff5386889569fbe9ce0df28c66ae1d0",
+          "blob": "85f18387d7a1c1be47dc36800de077d207e47cb8",
           "at": "2026-12-07"
         },
         "docs/mcp/attach_policy_document.md": {
@@ -4416,7 +4416,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/describe_method.md": {
-          "blob": "7440f1cb4ad7d9e4716d271088a8ccc4e2f02002",
+          "blob": "a18f8783e601012be79288fc91610df817367daf",
           "at": "2026-12-07"
         },
         "docs/mcp/embedded/dotnet.md": {
@@ -4452,7 +4452,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
-          "blob": "9588ec639e6f6f712bc5a4f5462b2306769b029e",
+          "blob": "6d93ece805e91722f5248c7b3bc3670d0f7d3d2c",
           "at": "2026-12-07"
         },
         "docs/mcp/list_providers.md": {
@@ -4464,11 +4464,11 @@
           "at": "2026-11-22"
         },
         "docs/mcp/list_resources.md": {
-          "blob": "3294ff727ca4d88f811b7d3385f7f644f8c6f2ae",
+          "blob": "7a2a6f700815fba516c3f622cb6229407bbc1386",
           "at": "2026-12-07"
         },
         "docs/mcp/list_services.md": {
-          "blob": "7a662c84399bd869f89d32f2e06f81f5398f6836",
+          "blob": "bc57f2635a498760d31b75f21207fbfbaed85ed0",
           "at": "2026-12-07"
         },
         "docs/mcp/pull_provider.md": {
@@ -4496,7 +4496,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "48698a9aa990b9fd1fb61815bb1b74e72a3b3192",
+          "blob": "e0ec911a3d8b11f8ec57a29ffecb0246dbe50302",
           "at": "2026-12-07"
         },
         "docs/mcp/server_info.md": {
@@ -4544,7 +4544,7 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "bd00d67748f33a2fe77ca6f8514e6368392e1aad",
+          "blob": "69c54c5df210fc9c7c58ea6d36f0bf0ae8328413",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/exec.md": {
@@ -4552,11 +4552,11 @@
           "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "4cac2ed9da296915c3459df8bb9a2b6efd358d01",
+          "blob": "250e9f0bafb4bf8260bee9d6feece1c8c8514df7",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "519d1fcfe055500fdb50b332de9834bb0e97969e",
+          "blob": "68f7e0e74e723645c7e5fdd16e7edaaef7bdc8c3",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/registry.md": {
@@ -4584,7 +4584,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/native-iac.md": {
-          "blob": "081d4f99211678061a9a3e2ed36de1e25b18cc16",
+          "blob": "88da36a5b26fcf4716c058c54a7cde385f4f9bd9",
           "at": "2026-12-07"
         },
         "docs/getting-started/otel-recipes.md": {
@@ -4592,7 +4592,7 @@
           "at": "2026-11-16"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "17981da6a317722e7ecf3c1656b9d7289afd1963",
+          "blob": "c730cfd1751cb17b93cdbc1439237c640306847f",
           "at": "2026-12-07"
         },
         "docs/getting-started/provider-sessions.md": {
@@ -4604,11 +4604,11 @@
           "at": "2026-11-15"
         },
         "docs/getting-started/session-variables.md": {
-          "blob": "af6849fc81078f7e7a30e54117897b9815a12130",
+          "blob": "8a84ed2743c0f590394b43bbf31b2797d5105ca5",
           "at": "2026-12-07"
         },
         "docs/getting-started/sign-in-and-federation.md": {
-          "blob": "632f8527b9a06847c9fd8ef128800ef82861fc58",
+          "blob": "212c3e3ccf0dc8ee682379dd3948a75c447082b7",
           "at": "2026-12-07"
         },
         "docs/getting-started/templating.md": {
@@ -4616,7 +4616,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
-          "blob": "ac50538004466e761bdd0ea4479c19d8f8e98189",
+          "blob": "d512d31ac0d2daf647721c264acb5f81f9690b2f",
           "at": "2026-12-07"
         },
         "docs/getting-started/using-stackql.md": {
@@ -4636,7 +4636,7 @@
           "at": "2026-11-22"
         },
         "docs/language-spec/auth.md": {
-          "blob": "6534d9e8ba715c9aea422f57b01e9da340542634",
+          "blob": "95904508d7e18ff7d12acb1689987ec9feaafb39",
           "at": "2026-12-07"
         },
         "docs/language-spec/createview.md": {
@@ -5164,7 +5164,7 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/with.md": {
-          "blob": "776e60da5ff5386889569fbe9ce0df28c66ae1d0",
+          "blob": "85f18387d7a1c1be47dc36800de077d207e47cb8",
           "at": "2026-12-07"
         },
         "docs/mcp/attach_policy_document.md": {
@@ -5172,7 +5172,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/describe_method.md": {
-          "blob": "7440f1cb4ad7d9e4716d271088a8ccc4e2f02002",
+          "blob": "a18f8783e601012be79288fc91610df817367daf",
           "at": "2026-12-07"
         },
         "docs/mcp/embedded/dotnet.md": {
@@ -5208,7 +5208,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
-          "blob": "9588ec639e6f6f712bc5a4f5462b2306769b029e",
+          "blob": "6d93ece805e91722f5248c7b3bc3670d0f7d3d2c",
           "at": "2026-12-07"
         },
         "docs/mcp/list_providers.md": {
@@ -5220,11 +5220,11 @@
           "at": "2026-11-22"
         },
         "docs/mcp/list_resources.md": {
-          "blob": "3294ff727ca4d88f811b7d3385f7f644f8c6f2ae",
+          "blob": "7a2a6f700815fba516c3f622cb6229407bbc1386",
           "at": "2026-12-07"
         },
         "docs/mcp/list_services.md": {
-          "blob": "7a662c84399bd869f89d32f2e06f81f5398f6836",
+          "blob": "bc57f2635a498760d31b75f21207fbfbaed85ed0",
           "at": "2026-12-07"
         },
         "docs/mcp/pull_provider.md": {
@@ -5252,7 +5252,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "48698a9aa990b9fd1fb61815bb1b74e72a3b3192",
+          "blob": "e0ec911a3d8b11f8ec57a29ffecb0246dbe50302",
           "at": "2026-12-07"
         },
         "docs/mcp/server_info.md": {
@@ -5300,7 +5300,7 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "bd00d67748f33a2fe77ca6f8514e6368392e1aad",
+          "blob": "69c54c5df210fc9c7c58ea6d36f0bf0ae8328413",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/exec.md": {
@@ -5308,11 +5308,11 @@
           "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "4cac2ed9da296915c3459df8bb9a2b6efd358d01",
+          "blob": "250e9f0bafb4bf8260bee9d6feece1c8c8514df7",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "519d1fcfe055500fdb50b332de9834bb0e97969e",
+          "blob": "68f7e0e74e723645c7e5fdd16e7edaaef7bdc8c3",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/registry.md": {
@@ -5340,7 +5340,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/native-iac.md": {
-          "blob": "081d4f99211678061a9a3e2ed36de1e25b18cc16",
+          "blob": "88da36a5b26fcf4716c058c54a7cde385f4f9bd9",
           "at": "2026-12-07"
         },
         "docs/getting-started/otel-recipes.md": {
@@ -5348,7 +5348,7 @@
           "at": "2026-11-16"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "17981da6a317722e7ecf3c1656b9d7289afd1963",
+          "blob": "c730cfd1751cb17b93cdbc1439237c640306847f",
           "at": "2026-12-07"
         },
         "docs/getting-started/provider-sessions.md": {
@@ -5360,11 +5360,11 @@
           "at": "2026-11-15"
         },
         "docs/getting-started/session-variables.md": {
-          "blob": "af6849fc81078f7e7a30e54117897b9815a12130",
+          "blob": "8a84ed2743c0f590394b43bbf31b2797d5105ca5",
           "at": "2026-12-07"
         },
         "docs/getting-started/sign-in-and-federation.md": {
-          "blob": "632f8527b9a06847c9fd8ef128800ef82861fc58",
+          "blob": "212c3e3ccf0dc8ee682379dd3948a75c447082b7",
           "at": "2026-12-07"
         },
         "docs/getting-started/templating.md": {
@@ -5372,7 +5372,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
-          "blob": "ac50538004466e761bdd0ea4479c19d8f8e98189",
+          "blob": "d512d31ac0d2daf647721c264acb5f81f9690b2f",
           "at": "2026-12-07"
         },
         "docs/getting-started/using-stackql.md": {
@@ -5392,7 +5392,7 @@
           "at": "2026-11-22"
         },
         "docs/language-spec/auth.md": {
-          "blob": "6534d9e8ba715c9aea422f57b01e9da340542634",
+          "blob": "95904508d7e18ff7d12acb1689987ec9feaafb39",
           "at": "2026-12-07"
         },
         "docs/language-spec/createview.md": {
@@ -5920,7 +5920,7 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/with.md": {
-          "blob": "776e60da5ff5386889569fbe9ce0df28c66ae1d0",
+          "blob": "85f18387d7a1c1be47dc36800de077d207e47cb8",
           "at": "2026-12-07"
         },
         "docs/mcp/attach_policy_document.md": {
@@ -5928,7 +5928,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/describe_method.md": {
-          "blob": "7440f1cb4ad7d9e4716d271088a8ccc4e2f02002",
+          "blob": "a18f8783e601012be79288fc91610df817367daf",
           "at": "2026-12-07"
         },
         "docs/mcp/embedded/dotnet.md": {
@@ -5964,7 +5964,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
-          "blob": "9588ec639e6f6f712bc5a4f5462b2306769b029e",
+          "blob": "6d93ece805e91722f5248c7b3bc3670d0f7d3d2c",
           "at": "2026-12-07"
         },
         "docs/mcp/list_providers.md": {
@@ -5976,11 +5976,11 @@
           "at": "2026-11-22"
         },
         "docs/mcp/list_resources.md": {
-          "blob": "3294ff727ca4d88f811b7d3385f7f644f8c6f2ae",
+          "blob": "7a2a6f700815fba516c3f622cb6229407bbc1386",
           "at": "2026-12-07"
         },
         "docs/mcp/list_services.md": {
-          "blob": "7a662c84399bd869f89d32f2e06f81f5398f6836",
+          "blob": "bc57f2635a498760d31b75f21207fbfbaed85ed0",
           "at": "2026-12-07"
         },
         "docs/mcp/pull_provider.md": {
@@ -6008,7 +6008,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "48698a9aa990b9fd1fb61815bb1b74e72a3b3192",
+          "blob": "e0ec911a3d8b11f8ec57a29ffecb0246dbe50302",
           "at": "2026-12-07"
         },
         "docs/mcp/server_info.md": {
@@ -6232,7 +6232,7 @@
           "at": "2026-11-22"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "bd00d67748f33a2fe77ca6f8514e6368392e1aad",
+          "blob": "69c54c5df210fc9c7c58ea6d36f0bf0ae8328413",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/exec.md": {
@@ -6240,11 +6240,11 @@
           "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "4cac2ed9da296915c3459df8bb9a2b6efd358d01",
+          "blob": "250e9f0bafb4bf8260bee9d6feece1c8c8514df7",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "519d1fcfe055500fdb50b332de9834bb0e97969e",
+          "blob": "68f7e0e74e723645c7e5fdd16e7edaaef7bdc8c3",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/registry.md": {
@@ -6272,7 +6272,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/native-iac.md": {
-          "blob": "081d4f99211678061a9a3e2ed36de1e25b18cc16",
+          "blob": "88da36a5b26fcf4716c058c54a7cde385f4f9bd9",
           "at": "2026-12-07"
         },
         "docs/getting-started/otel-recipes.md": {
@@ -6280,7 +6280,7 @@
           "at": "2026-11-22"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "17981da6a317722e7ecf3c1656b9d7289afd1963",
+          "blob": "c730cfd1751cb17b93cdbc1439237c640306847f",
           "at": "2026-12-07"
         },
         "docs/getting-started/provider-sessions.md": {
@@ -6292,11 +6292,11 @@
           "at": "2026-11-22"
         },
         "docs/getting-started/session-variables.md": {
-          "blob": "af6849fc81078f7e7a30e54117897b9815a12130",
+          "blob": "8a84ed2743c0f590394b43bbf31b2797d5105ca5",
           "at": "2026-12-07"
         },
         "docs/getting-started/sign-in-and-federation.md": {
-          "blob": "632f8527b9a06847c9fd8ef128800ef82861fc58",
+          "blob": "212c3e3ccf0dc8ee682379dd3948a75c447082b7",
           "at": "2026-12-07"
         },
         "docs/getting-started/templating.md": {
@@ -6304,7 +6304,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
-          "blob": "ac50538004466e761bdd0ea4479c19d8f8e98189",
+          "blob": "d512d31ac0d2daf647721c264acb5f81f9690b2f",
           "at": "2026-12-07"
         },
         "docs/getting-started/using-stackql.md": {
@@ -6324,7 +6324,7 @@
           "at": "2026-11-22"
         },
         "docs/language-spec/auth.md": {
-          "blob": "6534d9e8ba715c9aea422f57b01e9da340542634",
+          "blob": "95904508d7e18ff7d12acb1689987ec9feaafb39",
           "at": "2026-12-07"
         },
         "docs/language-spec/createview.md": {
@@ -6852,7 +6852,7 @@
           "at": "2026-11-22"
         },
         "docs/language-spec/with.md": {
-          "blob": "776e60da5ff5386889569fbe9ce0df28c66ae1d0",
+          "blob": "85f18387d7a1c1be47dc36800de077d207e47cb8",
           "at": "2026-12-07"
         },
         "docs/mcp/attach_policy_document.md": {
@@ -6860,7 +6860,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/describe_method.md": {
-          "blob": "7440f1cb4ad7d9e4716d271088a8ccc4e2f02002",
+          "blob": "a18f8783e601012be79288fc91610df817367daf",
           "at": "2026-12-07"
         },
         "docs/mcp/embedded/dotnet.md": {
@@ -6896,7 +6896,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
-          "blob": "9588ec639e6f6f712bc5a4f5462b2306769b029e",
+          "blob": "6d93ece805e91722f5248c7b3bc3670d0f7d3d2c",
           "at": "2026-12-07"
         },
         "docs/mcp/list_providers.md": {
@@ -6908,11 +6908,11 @@
           "at": "2026-11-22"
         },
         "docs/mcp/list_resources.md": {
-          "blob": "3294ff727ca4d88f811b7d3385f7f644f8c6f2ae",
+          "blob": "7a2a6f700815fba516c3f622cb6229407bbc1386",
           "at": "2026-12-07"
         },
         "docs/mcp/list_services.md": {
-          "blob": "7a662c84399bd869f89d32f2e06f81f5398f6836",
+          "blob": "bc57f2635a498760d31b75f21207fbfbaed85ed0",
           "at": "2026-12-07"
         },
         "docs/mcp/pull_provider.md": {
@@ -6940,7 +6940,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "48698a9aa990b9fd1fb61815bb1b74e72a3b3192",
+          "blob": "e0ec911a3d8b11f8ec57a29ffecb0246dbe50302",
           "at": "2026-12-07"
         },
         "docs/mcp/server_info.md": {
@@ -6988,7 +6988,7 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "bd00d67748f33a2fe77ca6f8514e6368392e1aad",
+          "blob": "69c54c5df210fc9c7c58ea6d36f0bf0ae8328413",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/exec.md": {
@@ -6996,11 +6996,11 @@
           "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "4cac2ed9da296915c3459df8bb9a2b6efd358d01",
+          "blob": "250e9f0bafb4bf8260bee9d6feece1c8c8514df7",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "519d1fcfe055500fdb50b332de9834bb0e97969e",
+          "blob": "68f7e0e74e723645c7e5fdd16e7edaaef7bdc8c3",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/registry.md": {
@@ -7028,7 +7028,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/native-iac.md": {
-          "blob": "081d4f99211678061a9a3e2ed36de1e25b18cc16",
+          "blob": "88da36a5b26fcf4716c058c54a7cde385f4f9bd9",
           "at": "2026-12-07"
         },
         "docs/getting-started/otel-recipes.md": {
@@ -7036,7 +7036,7 @@
           "at": "2026-11-21"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "17981da6a317722e7ecf3c1656b9d7289afd1963",
+          "blob": "c730cfd1751cb17b93cdbc1439237c640306847f",
           "at": "2026-12-07"
         },
         "docs/getting-started/provider-sessions.md": {
@@ -7048,11 +7048,11 @@
           "at": "2026-11-21"
         },
         "docs/getting-started/session-variables.md": {
-          "blob": "af6849fc81078f7e7a30e54117897b9815a12130",
+          "blob": "8a84ed2743c0f590394b43bbf31b2797d5105ca5",
           "at": "2026-12-07"
         },
         "docs/getting-started/sign-in-and-federation.md": {
-          "blob": "632f8527b9a06847c9fd8ef128800ef82861fc58",
+          "blob": "212c3e3ccf0dc8ee682379dd3948a75c447082b7",
           "at": "2026-12-07"
         },
         "docs/getting-started/templating.md": {
@@ -7060,7 +7060,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
-          "blob": "ac50538004466e761bdd0ea4479c19d8f8e98189",
+          "blob": "d512d31ac0d2daf647721c264acb5f81f9690b2f",
           "at": "2026-12-07"
         },
         "docs/getting-started/using-stackql.md": {
@@ -7080,7 +7080,7 @@
           "at": "2026-11-22"
         },
         "docs/language-spec/auth.md": {
-          "blob": "6534d9e8ba715c9aea422f57b01e9da340542634",
+          "blob": "95904508d7e18ff7d12acb1689987ec9feaafb39",
           "at": "2026-12-07"
         },
         "docs/language-spec/createview.md": {
@@ -7608,7 +7608,7 @@
           "at": "2026-11-21"
         },
         "docs/language-spec/with.md": {
-          "blob": "776e60da5ff5386889569fbe9ce0df28c66ae1d0",
+          "blob": "85f18387d7a1c1be47dc36800de077d207e47cb8",
           "at": "2026-12-07"
         },
         "docs/mcp/attach_policy_document.md": {
@@ -7616,7 +7616,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/describe_method.md": {
-          "blob": "7440f1cb4ad7d9e4716d271088a8ccc4e2f02002",
+          "blob": "a18f8783e601012be79288fc91610df817367daf",
           "at": "2026-12-07"
         },
         "docs/mcp/embedded/dotnet.md": {
@@ -7652,7 +7652,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
-          "blob": "9588ec639e6f6f712bc5a4f5462b2306769b029e",
+          "blob": "6d93ece805e91722f5248c7b3bc3670d0f7d3d2c",
           "at": "2026-12-07"
         },
         "docs/mcp/list_providers.md": {
@@ -7664,11 +7664,11 @@
           "at": "2026-11-22"
         },
         "docs/mcp/list_resources.md": {
-          "blob": "3294ff727ca4d88f811b7d3385f7f644f8c6f2ae",
+          "blob": "7a2a6f700815fba516c3f622cb6229407bbc1386",
           "at": "2026-12-07"
         },
         "docs/mcp/list_services.md": {
-          "blob": "7a662c84399bd869f89d32f2e06f81f5398f6836",
+          "blob": "bc57f2635a498760d31b75f21207fbfbaed85ed0",
           "at": "2026-12-07"
         },
         "docs/mcp/pull_provider.md": {
@@ -7696,7 +7696,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "48698a9aa990b9fd1fb61815bb1b74e72a3b3192",
+          "blob": "e0ec911a3d8b11f8ec57a29ffecb0246dbe50302",
           "at": "2026-12-07"
         },
         "docs/mcp/server_info.md": {
@@ -7744,7 +7744,7 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "bd00d67748f33a2fe77ca6f8514e6368392e1aad",
+          "blob": "69c54c5df210fc9c7c58ea6d36f0bf0ae8328413",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/exec.md": {
@@ -7752,11 +7752,11 @@
           "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "4cac2ed9da296915c3459df8bb9a2b6efd358d01",
+          "blob": "250e9f0bafb4bf8260bee9d6feece1c8c8514df7",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "519d1fcfe055500fdb50b332de9834bb0e97969e",
+          "blob": "68f7e0e74e723645c7e5fdd16e7edaaef7bdc8c3",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/registry.md": {
@@ -7784,7 +7784,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/native-iac.md": {
-          "blob": "081d4f99211678061a9a3e2ed36de1e25b18cc16",
+          "blob": "88da36a5b26fcf4716c058c54a7cde385f4f9bd9",
           "at": "2026-12-07"
         },
         "docs/getting-started/otel-recipes.md": {
@@ -7792,7 +7792,7 @@
           "at": "2026-11-20"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "17981da6a317722e7ecf3c1656b9d7289afd1963",
+          "blob": "c730cfd1751cb17b93cdbc1439237c640306847f",
           "at": "2026-12-07"
         },
         "docs/getting-started/provider-sessions.md": {
@@ -7804,11 +7804,11 @@
           "at": "2026-11-20"
         },
         "docs/getting-started/session-variables.md": {
-          "blob": "af6849fc81078f7e7a30e54117897b9815a12130",
+          "blob": "8a84ed2743c0f590394b43bbf31b2797d5105ca5",
           "at": "2026-12-07"
         },
         "docs/getting-started/sign-in-and-federation.md": {
-          "blob": "632f8527b9a06847c9fd8ef128800ef82861fc58",
+          "blob": "212c3e3ccf0dc8ee682379dd3948a75c447082b7",
           "at": "2026-12-07"
         },
         "docs/getting-started/templating.md": {
@@ -7816,7 +7816,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
-          "blob": "ac50538004466e761bdd0ea4479c19d8f8e98189",
+          "blob": "d512d31ac0d2daf647721c264acb5f81f9690b2f",
           "at": "2026-12-07"
         },
         "docs/getting-started/using-stackql.md": {
@@ -7836,7 +7836,7 @@
           "at": "2026-11-22"
         },
         "docs/language-spec/auth.md": {
-          "blob": "6534d9e8ba715c9aea422f57b01e9da340542634",
+          "blob": "95904508d7e18ff7d12acb1689987ec9feaafb39",
           "at": "2026-12-07"
         },
         "docs/language-spec/createview.md": {
@@ -8364,7 +8364,7 @@
           "at": "2026-11-20"
         },
         "docs/language-spec/with.md": {
-          "blob": "776e60da5ff5386889569fbe9ce0df28c66ae1d0",
+          "blob": "85f18387d7a1c1be47dc36800de077d207e47cb8",
           "at": "2026-12-07"
         },
         "docs/mcp/attach_policy_document.md": {
@@ -8372,7 +8372,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/describe_method.md": {
-          "blob": "7440f1cb4ad7d9e4716d271088a8ccc4e2f02002",
+          "blob": "a18f8783e601012be79288fc91610df817367daf",
           "at": "2026-12-07"
         },
         "docs/mcp/embedded/dotnet.md": {
@@ -8408,7 +8408,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
-          "blob": "9588ec639e6f6f712bc5a4f5462b2306769b029e",
+          "blob": "6d93ece805e91722f5248c7b3bc3670d0f7d3d2c",
           "at": "2026-12-07"
         },
         "docs/mcp/list_providers.md": {
@@ -8420,11 +8420,11 @@
           "at": "2026-11-22"
         },
         "docs/mcp/list_resources.md": {
-          "blob": "3294ff727ca4d88f811b7d3385f7f644f8c6f2ae",
+          "blob": "7a2a6f700815fba516c3f622cb6229407bbc1386",
           "at": "2026-12-07"
         },
         "docs/mcp/list_services.md": {
-          "blob": "7a662c84399bd869f89d32f2e06f81f5398f6836",
+          "blob": "bc57f2635a498760d31b75f21207fbfbaed85ed0",
           "at": "2026-12-07"
         },
         "docs/mcp/pull_provider.md": {
@@ -8452,7 +8452,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "48698a9aa990b9fd1fb61815bb1b74e72a3b3192",
+          "blob": "e0ec911a3d8b11f8ec57a29ffecb0246dbe50302",
           "at": "2026-12-07"
         },
         "docs/mcp/server_info.md": {
@@ -8676,7 +8676,7 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "bd00d67748f33a2fe77ca6f8514e6368392e1aad",
+          "blob": "69c54c5df210fc9c7c58ea6d36f0bf0ae8328413",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/exec.md": {
@@ -8684,11 +8684,11 @@
           "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "4cac2ed9da296915c3459df8bb9a2b6efd358d01",
+          "blob": "250e9f0bafb4bf8260bee9d6feece1c8c8514df7",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "519d1fcfe055500fdb50b332de9834bb0e97969e",
+          "blob": "68f7e0e74e723645c7e5fdd16e7edaaef7bdc8c3",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/registry.md": {
@@ -8716,7 +8716,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/native-iac.md": {
-          "blob": "081d4f99211678061a9a3e2ed36de1e25b18cc16",
+          "blob": "88da36a5b26fcf4716c058c54a7cde385f4f9bd9",
           "at": "2026-12-07"
         },
         "docs/getting-started/otel-recipes.md": {
@@ -8724,7 +8724,7 @@
           "at": "2026-11-16"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "17981da6a317722e7ecf3c1656b9d7289afd1963",
+          "blob": "c730cfd1751cb17b93cdbc1439237c640306847f",
           "at": "2026-12-07"
         },
         "docs/getting-started/provider-sessions.md": {
@@ -8736,11 +8736,11 @@
           "at": "2026-11-15"
         },
         "docs/getting-started/session-variables.md": {
-          "blob": "af6849fc81078f7e7a30e54117897b9815a12130",
+          "blob": "8a84ed2743c0f590394b43bbf31b2797d5105ca5",
           "at": "2026-12-07"
         },
         "docs/getting-started/sign-in-and-federation.md": {
-          "blob": "632f8527b9a06847c9fd8ef128800ef82861fc58",
+          "blob": "212c3e3ccf0dc8ee682379dd3948a75c447082b7",
           "at": "2026-12-07"
         },
         "docs/getting-started/templating.md": {
@@ -8748,7 +8748,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
-          "blob": "ac50538004466e761bdd0ea4479c19d8f8e98189",
+          "blob": "d512d31ac0d2daf647721c264acb5f81f9690b2f",
           "at": "2026-12-07"
         },
         "docs/getting-started/using-stackql.md": {
@@ -8768,7 +8768,7 @@
           "at": "2026-11-22"
         },
         "docs/language-spec/auth.md": {
-          "blob": "6534d9e8ba715c9aea422f57b01e9da340542634",
+          "blob": "95904508d7e18ff7d12acb1689987ec9feaafb39",
           "at": "2026-12-07"
         },
         "docs/language-spec/createview.md": {
@@ -9296,7 +9296,7 @@
           "at": "2026-11-15"
         },
         "docs/language-spec/with.md": {
-          "blob": "776e60da5ff5386889569fbe9ce0df28c66ae1d0",
+          "blob": "85f18387d7a1c1be47dc36800de077d207e47cb8",
           "at": "2026-12-07"
         },
         "docs/mcp/attach_policy_document.md": {
@@ -9304,7 +9304,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/describe_method.md": {
-          "blob": "7440f1cb4ad7d9e4716d271088a8ccc4e2f02002",
+          "blob": "a18f8783e601012be79288fc91610df817367daf",
           "at": "2026-12-07"
         },
         "docs/mcp/embedded/dotnet.md": {
@@ -9340,7 +9340,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
-          "blob": "9588ec639e6f6f712bc5a4f5462b2306769b029e",
+          "blob": "6d93ece805e91722f5248c7b3bc3670d0f7d3d2c",
           "at": "2026-12-07"
         },
         "docs/mcp/list_providers.md": {
@@ -9352,11 +9352,11 @@
           "at": "2026-11-22"
         },
         "docs/mcp/list_resources.md": {
-          "blob": "3294ff727ca4d88f811b7d3385f7f644f8c6f2ae",
+          "blob": "7a2a6f700815fba516c3f622cb6229407bbc1386",
           "at": "2026-12-07"
         },
         "docs/mcp/list_services.md": {
-          "blob": "7a662c84399bd869f89d32f2e06f81f5398f6836",
+          "blob": "bc57f2635a498760d31b75f21207fbfbaed85ed0",
           "at": "2026-12-07"
         },
         "docs/mcp/pull_provider.md": {
@@ -9384,7 +9384,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "48698a9aa990b9fd1fb61815bb1b74e72a3b3192",
+          "blob": "e0ec911a3d8b11f8ec57a29ffecb0246dbe50302",
           "at": "2026-12-07"
         },
         "docs/mcp/server_info.md": {
@@ -9608,7 +9608,7 @@
           "at": "2026-11-21"
         },
         "docs/command-line-usage/access-management.md": {
-          "blob": "bd00d67748f33a2fe77ca6f8514e6368392e1aad",
+          "blob": "69c54c5df210fc9c7c58ea6d36f0bf0ae8328413",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/exec.md": {
@@ -9616,11 +9616,11 @@
           "at": "2026-11-28"
         },
         "docs/command-line-usage/global-flags.md": {
-          "blob": "4cac2ed9da296915c3459df8bb9a2b6efd358d01",
+          "blob": "250e9f0bafb4bf8260bee9d6feece1c8c8514df7",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/mcp.md": {
-          "blob": "519d1fcfe055500fdb50b332de9834bb0e97969e",
+          "blob": "68f7e0e74e723645c7e5fdd16e7edaaef7bdc8c3",
           "at": "2026-12-07"
         },
         "docs/command-line-usage/registry.md": {
@@ -9648,7 +9648,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/native-iac.md": {
-          "blob": "081d4f99211678061a9a3e2ed36de1e25b18cc16",
+          "blob": "88da36a5b26fcf4716c058c54a7cde385f4f9bd9",
           "at": "2026-12-07"
         },
         "docs/getting-started/otel-recipes.md": {
@@ -9656,7 +9656,7 @@
           "at": "2026-11-20"
         },
         "docs/getting-started/output-modes.md": {
-          "blob": "17981da6a317722e7ecf3c1656b9d7289afd1963",
+          "blob": "c730cfd1751cb17b93cdbc1439237c640306847f",
           "at": "2026-12-07"
         },
         "docs/getting-started/provider-sessions.md": {
@@ -9668,11 +9668,11 @@
           "at": "2026-11-20"
         },
         "docs/getting-started/session-variables.md": {
-          "blob": "af6849fc81078f7e7a30e54117897b9815a12130",
+          "blob": "8a84ed2743c0f590394b43bbf31b2797d5105ca5",
           "at": "2026-12-07"
         },
         "docs/getting-started/sign-in-and-federation.md": {
-          "blob": "632f8527b9a06847c9fd8ef128800ef82861fc58",
+          "blob": "212c3e3ccf0dc8ee682379dd3948a75c447082b7",
           "at": "2026-12-07"
         },
         "docs/getting-started/templating.md": {
@@ -9680,7 +9680,7 @@
           "at": "2026-11-28"
         },
         "docs/getting-started/using-a-provider.md": {
-          "blob": "ac50538004466e761bdd0ea4479c19d8f8e98189",
+          "blob": "d512d31ac0d2daf647721c264acb5f81f9690b2f",
           "at": "2026-12-07"
         },
         "docs/getting-started/using-stackql.md": {
@@ -9700,7 +9700,7 @@
           "at": "2026-11-22"
         },
         "docs/language-spec/auth.md": {
-          "blob": "6534d9e8ba715c9aea422f57b01e9da340542634",
+          "blob": "95904508d7e18ff7d12acb1689987ec9feaafb39",
           "at": "2026-12-07"
         },
         "docs/language-spec/createview.md": {
@@ -10228,7 +10228,7 @@
           "at": "2026-11-20"
         },
         "docs/language-spec/with.md": {
-          "blob": "776e60da5ff5386889569fbe9ce0df28c66ae1d0",
+          "blob": "85f18387d7a1c1be47dc36800de077d207e47cb8",
           "at": "2026-12-07"
         },
         "docs/mcp/attach_policy_document.md": {
@@ -10236,7 +10236,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/describe_method.md": {
-          "blob": "7440f1cb4ad7d9e4716d271088a8ccc4e2f02002",
+          "blob": "a18f8783e601012be79288fc91610df817367daf",
           "at": "2026-12-07"
         },
         "docs/mcp/embedded/dotnet.md": {
@@ -10272,7 +10272,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/list_methods.md": {
-          "blob": "9588ec639e6f6f712bc5a4f5462b2306769b029e",
+          "blob": "6d93ece805e91722f5248c7b3bc3670d0f7d3d2c",
           "at": "2026-12-07"
         },
         "docs/mcp/list_providers.md": {
@@ -10284,11 +10284,11 @@
           "at": "2026-11-22"
         },
         "docs/mcp/list_resources.md": {
-          "blob": "3294ff727ca4d88f811b7d3385f7f644f8c6f2ae",
+          "blob": "7a2a6f700815fba516c3f622cb6229407bbc1386",
           "at": "2026-12-07"
         },
         "docs/mcp/list_services.md": {
-          "blob": "7a662c84399bd869f89d32f2e06f81f5398f6836",
+          "blob": "bc57f2635a498760d31b75f21207fbfbaed85ed0",
           "at": "2026-12-07"
         },
         "docs/mcp/pull_provider.md": {
@@ -10316,7 +10316,7 @@
           "at": "2026-11-28"
         },
         "docs/mcp/run_select_query.md": {
-          "blob": "48698a9aa990b9fd1fb61815bb1b74e72a3b3192",
+          "blob": "e0ec911a3d8b11f8ec57a29ffecb0246dbe50302",
           "at": "2026-12-07"
         },
         "docs/mcp/server_info.md": {

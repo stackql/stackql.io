@@ -134,7 +134,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `state` | jeder Anweisung | Optionaler Verzeichnisname, relativ zur und innerhalb der IaC-Zustandswurzel.  Standard: die Wurzel selbst. |
 | `region` und jede andere Spalte | `run`, `plan` | Wird von StackQL nicht ausgewertet: als Ausführungsbereich des Laufs (Provider-Parameter) durchgereicht.  Von `ledger` und `recover` abgelehnt. |
 | `run_id` | `run` | Optional.  StackQL versieht jede Ausführung mit einer eindeutigen ID der Form `<UTC timestamp>-<random>`, wenn sie fehlt; eine explizite ID muss innerhalb des Zustandsverzeichnisses eindeutig sein. |
-| `prune` | `run` `INSERT`, `plan` `SELECT` | Optional, `0` (Standard) oder `1`.  Mit `1` werden Ressourcen gelöscht, die im Ledger der Sammlung aufgezeichnet sind, aber in der Spezifikation fehlen.  Siehe [Weggelassene Ressourcen bereinigen](#pruning-omitted-resources).  Ab `v1.2.1025`. |
+| `prune` | `run` `INSERT`, `plan` `SELECT` | Optional, `0` (Standard) oder `1`.  Mit `1` werden Ressourcen gelöscht, die im Ledger der Sammlung aufgezeichnet sind, aber in der Spezifikation fehlen.  Siehe [Weggelassene Ressourcen bereinigen](#pruning-omitted-resources).  Ab `v1.2.1028`. |
 | `change_set` | `plan` `INSERT` | Erforderlich.  Der `change_set`-String aus einer Vorschauzeile. |
 | `keys` | `run` `DELETE` | Optional.  Ein nicht leeres JSON-Array von Ressourcenschlüsseln für einen teilweisen Abbau, zum Beispiel `'["aws/ec2/subnet"]'`. |
 | `resource_key` | `ledger`, `recover` | Optionaler Filter bei `ledger`; erforderlich bei `recover`. |
@@ -269,7 +269,7 @@ Entfernen Sie nach einem teilweisen Abbau die gelöschten Deklarationen aus der 
 
 ## Weggelassene Ressourcen bereinigen {#pruning-omitted-resources}
 
-Ab `v1.2.1025` kann eine Angleichung auch löschen, was die Spezifikation nicht mehr deklariert.  Übergeben Sie den vollständigen Sollzustand mit `prune = 1`.  Das Ledger liefert die Identität jeder weggelassenen Ressource; StackQL gleicht zuerst die beibehaltenen Ressourcen an und löscht dann die weggelassenen, abhängige Ressourcen zuerst:
+Ab `v1.2.1028` kann eine Angleichung auch löschen, was die Spezifikation nicht mehr deklariert.  Übergeben Sie den vollständigen Sollzustand mit `prune = 1`.  Das Ledger liefert die Identität jeder weggelassenen Ressource; StackQL gleicht zuerst die beibehaltenen Ressourcen an und löscht dann die weggelassenen, abhängige Ressourcen zuerst:
 
 ```sql
 INSERT INTO stackql_preview.iac.run (resources_file, collection, state, region, prune)
@@ -367,7 +367,7 @@ Starten Sie den [MCP-Server](/command-line-usage/mcp) mit dem Preview-Opt-in, zu
 |--|--|--|--|--|--|
 | `SELECT` auf `plan` oder `ledger`, `SHOW`, `DESCRIBE` | `select` | erlaubt | erlaubt | erlaubt | erlaubt |
 | `INSERT INTO` `run` oder `plan`, `UPDATE` `recover` | `mutation_create` | abgelehnt | Genehmigung | erlaubt | erlaubt |
-| `DELETE FROM` `run`; `INSERT INTO` `run` mit einer Spalte `prune` (ab `v1.2.1025`) | `mutation_delete` | abgelehnt | Genehmigung | Genehmigung | erlaubt |
+| `DELETE FROM` `run`; `INSERT INTO` `run` mit einer Spalte `prune` (ab `v1.2.1028`) | `mutation_delete` | abgelehnt | Genehmigung | Genehmigung | erlaubt |
 | Ein Batch mit `SET` oder `UNSET` | `unknown` | abgelehnt | Genehmigung | Genehmigung | erlaubt |
 
 <br/>

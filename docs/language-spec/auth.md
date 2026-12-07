@@ -14,7 +14,7 @@ image: "/img/stackql-featured-image.png"
 ---
 import RailroadDiagram from '/js/RailroadDiagram/RailroadDiagram.js';
 
-Signs in to a provider for the current session, or ends a sign-in.  Interactive sign-in is available in StackQL releases from `v1.2.1025`.
+Signs in to a provider for the current session, or ends a sign-in.  Interactive sign-in is available in StackQL releases from `v1.2.1028`.
 
 See also:  
 [[ Sign-in and Federation ]](/getting-started/sign-in-and-federation) [[ Using a Provider ]](/getting-started/using-a-provider) [[` SET `]](/language-spec/set)

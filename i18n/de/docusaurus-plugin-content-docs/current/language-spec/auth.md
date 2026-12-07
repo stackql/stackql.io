@@ -14,7 +14,7 @@ image: "/img/stackql-featured-image.png"
 ---
 import RailroadDiagram from '/js/RailroadDiagram/RailroadDiagram.js';
 
-Meldet sich für die aktuelle Sitzung bei einem Provider an oder beendet eine Anmeldung.  Die interaktive Anmeldung ist in StackQL-Releases ab `v1.2.1025` verfügbar.
+Meldet sich für die aktuelle Sitzung bei einem Provider an oder beendet eine Anmeldung.  Die interaktive Anmeldung ist in StackQL-Releases ab `v1.2.1028` verfügbar.
 
 Siehe auch:  
 [[ Anmeldung und Identitätsverbund ]](/getting-started/sign-in-and-federation) [[ Einen Provider verwenden ]](/getting-started/using-a-provider) [[` SET `]](/language-spec/set)

@@ -134,7 +134,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `state` | 每条语句 | 可选的目录名，相对于 IaC 状态根目录且位于其中。默认：根目录本身。 |
 | `region` 和任何其他列 | `run`、`plan` | StackQL 不使用这些列：它们作为运行的执行范围（Provider 参数）透传。`ledger` 和 `recover` 会拒绝这些列。 |
 | `run_id` | `run` | 可选。省略时，StackQL 为每次执行标记一个唯一的 `<UTC timestamp>-<random>` ID；显式指定的 ID 在状态目录内必须唯一。 |
-| `prune` | `run` `INSERT`、`plan` `SELECT` | 可选，`0`（默认）或 `1`。为 `1` 时，会删除记录在集合账本中但规范中缺失的资源。参阅[修剪已省略的资源](#pruning-omitted-resources)。自 `v1.2.1025` 起。 |
+| `prune` | `run` `INSERT`、`plan` `SELECT` | 可选，`0`（默认）或 `1`。为 `1` 时，会删除记录在集合账本中但规范中缺失的资源。参阅[修剪已省略的资源](#pruning-omitted-resources)。自 `v1.2.1028` 起。 |
 | `change_set` | `plan` `INSERT` | 必需。预览行中的 `change_set` 字符串。 |
 | `keys` | `run` `DELETE` | 可选。用于部分销毁的非空资源键 JSON 数组，例如 `'["aws/ec2/subnet"]'`。 |
 | `resource_key` | `ledger`、`recover` | 在 `ledger` 上为可选的过滤条件；在 `recover` 上为必需。 |
@@ -269,7 +269,7 @@ RETURNING *;
 
 ## 修剪已省略的资源 {#pruning-omitted-resources}
 
-自 `v1.2.1025` 起，收敛还可以删除规范中不再声明的资源。使用 `prune = 1` 传入完整的期望状态。账本提供每个已省略资源的标识；StackQL 先收敛保留的资源，然后删除已省略的资源，依赖方优先：
+自 `v1.2.1028` 起，收敛还可以删除规范中不再声明的资源。使用 `prune = 1` 传入完整的期望状态。账本提供每个已省略资源的标识；StackQL 先收敛保留的资源，然后删除已省略的资源，依赖方优先：
 
 ```sql
 INSERT INTO stackql_preview.iac.run (resources_file, collection, state, region, prune)
@@ -367,7 +367,7 @@ UNSET "$.document_merge";
 |--|--|--|--|--|--|
 | 对 `plan` 或 `ledger` 的 `SELECT`、`SHOW`、`DESCRIBE` | `select` | 允许 | 允许 | 允许 | 允许 |
 | `INSERT INTO` `run` 或 `plan`、`UPDATE` `recover` | `mutation_create` | 拒绝 | 需要审批 | 允许 | 允许 |
-| `DELETE FROM` `run`；带 `prune` 列的 `INSERT INTO` `run`（自 `v1.2.1025` 起） | `mutation_delete` | 拒绝 | 需要审批 | 需要审批 | 允许 |
+| `DELETE FROM` `run`；带 `prune` 列的 `INSERT INTO` `run`（自 `v1.2.1028` 起） | `mutation_delete` | 拒绝 | 需要审批 | 需要审批 | 允许 |
 | 包含 `SET` 或 `UNSET` 的批次 | `unknown` | 拒绝 | 需要审批 | 需要审批 | 允许 |
 
 <br/>

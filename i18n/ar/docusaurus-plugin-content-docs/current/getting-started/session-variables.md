@@ -101,7 +101,7 @@ LIMIT $row_count;
 
 ## المتغيرات المحجوزة {#reserved-variables}
 
-المتغير `recursive_materialize` هو متغير جلسة يقرؤه StackQL نفسه.  عندما تكون قيمته `true`، ينتظر الاستعلام الذي يحتوي على [تعبير CTE عودي](/language-spec/with#recursive-ctes) اكتمال العودية بنجاح قبل بدء الاستعلام الرئيسي، لذا لا تعيد العودية الفاشلة أي صفوف جزئية.  لا يقبل إلا `true` أو `false` (تفشل `SET recursive_materialize = 'yes'` مع الخطأ `recursive_materialize requires a boolean`)، ويُقرأ بالقيمة `false` عندما لا يكون معينًا.  متاح في StackQL من الإصدار `v1.2.1025` فصاعدًا.
+المتغير `recursive_materialize` هو متغير جلسة يقرؤه StackQL نفسه.  عندما تكون قيمته `true`، ينتظر الاستعلام الذي يحتوي على [تعبير CTE عودي](/language-spec/with#recursive-ctes) اكتمال العودية بنجاح قبل بدء الاستعلام الرئيسي، لذا لا تعيد العودية الفاشلة أي صفوف جزئية.  لا يقبل إلا `true` أو `false` (تفشل `SET recursive_materialize = 'yes'` مع الخطأ `recursive_materialize requires a boolean`)، ويُقرأ بالقيمة `false` عندما لا يكون معينًا.  متاح في StackQL من الإصدار `v1.2.1028` فصاعدًا.
 
 ```sql
 SELECT $recursive_materialize AS enabled;

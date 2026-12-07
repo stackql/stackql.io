@@ -17,7 +17,7 @@ image: "/img/stackql-featured-image.png"
 另請參閱：  
 [[` AUTH `]](/language-spec/auth) [[ 使用 Provider ]](/getting-started/using-a-provider) [[ Provider 工作階段 ]](/getting-started/provider-sessions)
 
-大多數 Provider 會從環境變數或金鑰檔案進行驗證，如[使用 Provider](/getting-started/using-a-provider) 所述。自 `v1.2.1025` 起，StackQL 也支援兩種不需要在執行它的機器上存放長期祕密的驗證方式：
+大多數 Provider 會從環境變數或金鑰檔案進行驗證，如[使用 Provider](/getting-started/using-a-provider) 所述。自 `v1.2.1028` 起，StackQL 也支援兩種不需要在執行它的機器上存放長期祕密的驗證方式：
 
 - **互動式登入**，適用於在終端機前操作的人員：[`AUTH LOGIN`](/language-spec/auth) 會為授予已登入使用者存取權的 API 執行 OAuth 2.0 授權碼流程，或在不使用 AWS CLI 的情況下執行 AWS IAM Identity Center（SSO）裝置登入。
 - **工作負載同盟**，適用於 CI 作業與 Kubernetes Pod：平台簽發給工作負載的身分權杖，會在要求需要時交換為短期雲端憑證。

@@ -49,7 +49,7 @@ SELECT ... FROM cte_name ...;
 ## Argumentos {#arguments}
 
 __*RECURSIVE*__  
-Palavra-chave opcional que permite que uma CTE faça referência a si mesma, para consultas que percorrem dados hierárquicos, como árvores de pastas ou unidades organizacionais.  Disponível a partir do StackQL `v1.2.1025`; consulte [CTEs recursivas](#recursive-ctes).
+Palavra-chave opcional que permite que uma CTE faça referência a si mesma, para consultas que percorrem dados hierárquicos, como árvores de pastas ou unidades organizacionais.  Disponível a partir do StackQL `v1.2.1028`; consulte [CTEs recursivas](#recursive-ctes).
 
 __*cte_name*__  
 O nome atribuído à CTE. Esse nome pode ser referenciado na consulta principal como se fosse uma tabela.
@@ -185,7 +185,7 @@ FROM recent_releases;
 
 ## CTEs recursivas {#recursive-ctes}
 
-Uma CTE recursiva faz referência a si mesma, de modo que uma única instrução pode percorrer uma hierarquia cuja profundidade não é conhecida de antemão.  O termo recursivo pode fazer join de um recurso de provider por uma coluna das linhas encontradas até o momento: cada iteração envia solicitações para as linhas que a iteração anterior produziu, até que uma iteração não produza nenhuma linha nova.  As CTEs recursivas estão disponíveis a partir do StackQL `v1.2.1025`; as versões anteriores recusavam `WITH RECURSIVE`.
+Uma CTE recursiva faz referência a si mesma, de modo que uma única instrução pode percorrer uma hierarquia cuja profundidade não é conhecida de antemão.  O termo recursivo pode fazer join de um recurso de provider por uma coluna das linhas encontradas até o momento: cada iteração envia solicitações para as linhas que a iteração anterior produziu, até que uma iteração não produza nenhuma linha nova.  As CTEs recursivas estão disponíveis a partir do StackQL `v1.2.1028`; as versões anteriores recusavam `WITH RECURSIVE`.
 
 ```sql
 WITH RECURSIVE cte_name (columns) AS (

@@ -14,7 +14,7 @@ image: "/img/stackql-featured-image.png"
 ---
 import RailroadDiagram from '/js/RailroadDiagram/RailroadDiagram.js';
 
-为当前会话登录 Provider，或结束登录。交互式登录在 `v1.2.1025` 及之后的 StackQL 发布版本中可用。
+为当前会话登录 Provider，或结束登录。交互式登录在 `v1.2.1028` 及之后的 StackQL 发布版本中可用。
 
 另请参阅：  
 [[ 登录与身份联合 ]](/getting-started/sign-in-and-federation) [[ 使用 Provider ]](/getting-started/using-a-provider) [[` SET `]](/language-spec/set)

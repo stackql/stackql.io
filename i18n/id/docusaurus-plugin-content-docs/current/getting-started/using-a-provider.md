@@ -43,7 +43,7 @@ Melakukan autentikasi ke penyedia cloud sering kali merupakan langkah pertama da
 
 Autentikasi dilakukan menggunakan variabel lingkungan yang ditetapkan di sistem (atau diambil sebagai rahasia di sistem CI); setiap provider memiliki variabel default unik sendiri yang digunakan untuk autentikasi, karena itu lihat dokumentasi provider Anda melalui [dokumentasi StackQL Provider Registry](/providers).  Variabel tersebut juga dapat dimuat dari file bergaya dotenv saat startup menggunakan flag global [`--env.file`](/command-line-usage/global-flags).  
 
-Mulai `v1.2.1025`, sebagai gantinya Anda dapat login ke provider dari terminal dengan [`AUTH LOGIN`](/language-spec/auth) (OAuth, atau AWS IAM Identity Center), dan job CI atau pod Kubernetes dapat menukar token identitas beban kerjanya dengan kredensial cloud.  Lihat [Login dan federasi](/getting-started/sign-in-and-federation).
+Mulai `v1.2.1028`, sebagai gantinya Anda dapat login ke provider dari terminal dengan [`AUTH LOGIN`](/language-spec/auth) (OAuth, atau AWS IAM Identity Center), dan job CI atau pod Kubernetes dapat menukar token identitas beban kerjanya dengan kredensial cloud.  Lihat [Login dan federasi](/getting-started/sign-in-and-federation).
 
 :::tip
 

@@ -49,7 +49,7 @@ SELECT ... FROM cte_name ...;
 ## 参数 {#arguments}
 
 __*RECURSIVE*__  
-可选关键字，允许 CTE 引用自身，用于遍历文件夹树或组织单位等层次结构数据的查询。在 `v1.2.1025` 及之后的 StackQL 发布版本中可用；参阅[递归 CTE](#recursive-ctes)。
+可选关键字，允许 CTE 引用自身，用于遍历文件夹树或组织单位等层次结构数据的查询。在 `v1.2.1028` 及之后的 StackQL 发布版本中可用；参阅[递归 CTE](#recursive-ctes)。
 
 __*cte_name*__  
 为 CTE 指定的名称。在主查询中可以像引用表一样引用该名称。
@@ -185,7 +185,7 @@ FROM recent_releases;
 
 ## 递归 CTE {#recursive-ctes}
 
-递归 CTE 会引用自身，因此一条语句即可遍历深度事先未知的层次结构。递归项可以按目前已找到的行中的某一列连接 Provider 资源：每次迭代都会针对上一次迭代产生的行发送请求，直到某次迭代不再产生新行为止。递归 CTE 在 `v1.2.1025` 及之后的 StackQL 发布版本中可用；更早的发布版本会拒绝 `WITH RECURSIVE`。
+递归 CTE 会引用自身，因此一条语句即可遍历深度事先未知的层次结构。递归项可以按目前已找到的行中的某一列连接 Provider 资源：每次迭代都会针对上一次迭代产生的行发送请求，直到某次迭代不再产生新行为止。递归 CTE 在 `v1.2.1028` 及之后的 StackQL 发布版本中可用；更早的发布版本会拒绝 `WITH RECURSIVE`。
 
 ```sql
 WITH RECURSIVE cte_name (columns) AS (

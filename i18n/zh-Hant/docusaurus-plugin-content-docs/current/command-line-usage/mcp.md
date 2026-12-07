@@ -437,9 +437,9 @@ server:
 
 管控機制會根據剖析後的陳述式來分類 SQL，並追蹤子查詢、巢狀 `EXEC`，以及同一陳述式中定義的通用資料表運算式（CTE）。從 `v1.1.959` 起，無法確定其效果的陳述式會被分類為 `unknown`：對未指定 Provider 名稱之關聯執行的 `SELECT`（`USE aws` 之後的 `ec2.instances`，或不是同一陳述式之 CTE 的單純名稱）、`WITH RECURSIVE` 查詢、無法剖析的 `SELECT` 或 `WITH`，以及管控機制無法辨識的任何其他陳述式開頭，包括 `SET` 和 `UNSET`。`read_only` 會拒絕 `unknown` 陳述式，`safe` 和 `delete_safe` 會要求核准，`full_access` 則會允許。一般讀取請使用完整限定的 `provider.service.resource` 名稱；以 `SET` 開頭的批次（例如在同一次呼叫中設定的 [Provider 工作階段](/getting-started/provider-sessions)），在 `full_access` 以外的模式中預期需要核准。
 
-[原生 IaC](/getting-started/native-iac) 陳述式依其 SQL 動詞管控：`INSERT INTO stackql_preview.iac.run`、`INSERT INTO stackql_preview.iac.plan` 和 `UPDATE stackql_preview.iac.recover` 為 `mutation_create`，`DELETE FROM stackql_preview.iac.run` 為 `mutation_delete`，而對 `stackql_preview.iac.plan` 或 `stackql_preview.iac.ledger` 的 `SELECT` 則是讀取。自 `v1.2.1025` 起，資料行清單包含 `prune` 的 `INSERT INTO stackql_preview.iac.run` 為 `mutation_delete`，因為[修剪收斂](/getting-started/native-iac#pruning-omitted-resources)會刪除資源。類別取決於資料行清單，而不是值，因此 `prune` 為 `0` 時也會以相同方式分類；不需要修剪時，請省略該資料行。即使 `INSERT INTO stackql_preview.iac.plan` 所套用的變更集是以修剪預覽產生的，它仍為 `mutation_create`，因此請在套用修剪預覽之前先檢閱它。
+[原生 IaC](/getting-started/native-iac) 陳述式依其 SQL 動詞管控：`INSERT INTO stackql_preview.iac.run`、`INSERT INTO stackql_preview.iac.plan` 和 `UPDATE stackql_preview.iac.recover` 為 `mutation_create`，`DELETE FROM stackql_preview.iac.run` 為 `mutation_delete`，而對 `stackql_preview.iac.plan` 或 `stackql_preview.iac.ledger` 的 `SELECT` 則是讀取。自 `v1.2.1028` 起，資料行清單包含 `prune` 的 `INSERT INTO stackql_preview.iac.run` 為 `mutation_delete`，因為[修剪收斂](/getting-started/native-iac#pruning-omitted-resources)會刪除資源。類別取決於資料行清單，而不是值，因此 `prune` 為 `0` 時也會以相同方式分類；不需要修剪時，請省略該資料行。即使 `INSERT INTO stackql_preview.iac.plan` 所套用的變更集是以修剪預覽產生的，它仍為 `mutation_create`，因此請在套用修剪預覽之前先檢閱它。
 
-自 `v1.2.1025` 起可以執行[遞迴 CTE](/language-spec/with#recursive-ctes)，但它仍會分類為 `unknown`，因此 `read_only` 會拒絕它，`safe` 和 `delete_safe` 會要求核准。
+自 `v1.2.1028` 起可以執行[遞迴 CTE](/language-spec/with#recursive-ctes)，但它仍會分類為 `unknown`，因此 `read_only` 會拒絕它，`safe` 和 `delete_safe` 會要求核准。
 
 分類並不是完整的效果分析。完整限定名稱仍可能解析為檢視、Provider 別名或工作階段變數替換，而管控機制看不到其效果，因此請勿只依賴 `read_only` 作為雲端效果的安全界限：也請限制所發佈的工具和 Provider 憑證。
 

@@ -134,7 +134,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `state` | 所有陳述式 | 選用的目錄名稱，相對於 IaC 狀態根目錄且位於其內。預設：根目錄本身。 |
 | `region` 及任何其他資料行 | `run`, `plan` | StackQL 不會使用：會作為執行的執行範圍（Provider 參數）傳遞。`ledger` 和 `recover` 會拒絕這類資料行。 |
 | `run_id` | `run` | 選用。省略時，StackQL 會為每次執行標記唯一的 `<UTC timestamp>-<random>` ID；明確指定的 ID 在狀態目錄內必須是唯一的。 |
-| `prune` | `run` `INSERT`, `plan` `SELECT` | 選用，`0`（預設）或 `1`。設為 `1` 時，會刪除記錄在集合帳本中、但規格中沒有的資源。請參閱[修剪省略的資源](#pruning-omitted-resources)。從 `v1.2.1025` 起提供。 |
+| `prune` | `run` `INSERT`, `plan` `SELECT` | 選用，`0`（預設）或 `1`。設為 `1` 時，會刪除記錄在集合帳本中、但規格中沒有的資源。請參閱[修剪省略的資源](#pruning-omitted-resources)。從 `v1.2.1028` 起提供。 |
 | `change_set` | `plan` `INSERT` | 必要。預覽資料列中的 `change_set` 字串。 |
 | `keys` | `run` `DELETE` | 選用。用於部分銷毀的非空白 JSON 資源鍵陣列，例如 `'["aws/ec2/subnet"]'`。 |
 | `resource_key` | `ledger`, `recover` | 在 `ledger` 上為選用的篩選條件；在 `recover` 上為必要。 |
@@ -269,7 +269,7 @@ RETURNING *;
 
 ## 修剪省略的資源 {#pruning-omitted-resources}
 
-自 `v1.2.1025` 起，收斂也可以刪除規格不再宣告的資源。請以 `prune = 1` 傳入完整的期望狀態。帳本會提供每個省略資源的識別值；StackQL 會先收斂保留的資源，再刪除省略的資源，相依資源會先刪除：
+自 `v1.2.1028` 起，收斂也可以刪除規格不再宣告的資源。請以 `prune = 1` 傳入完整的期望狀態。帳本會提供每個省略資源的識別值；StackQL 會先收斂保留的資源，再刪除省略的資源，相依資源會先刪除：
 
 ```sql
 INSERT INTO stackql_preview.iac.run (resources_file, collection, state, region, prune)
@@ -367,7 +367,7 @@ UNSET "$.document_merge";
 |--|--|--|--|--|--|
 | 對 `plan` 或 `ledger` 的 `SELECT`、`SHOW`、`DESCRIBE` | `select` | 允許 | 允許 | 允許 | 允許 |
 | 對 `run` 或 `plan` 的 `INSERT INTO`、對 `recover` 的 `UPDATE` | `mutation_create` | 拒絕 | 需要核准 | 允許 | 允許 |
-| 對 `run` 的 `DELETE FROM`；帶有 `prune` 資料行、對 `run` 的 `INSERT INTO`（從 `v1.2.1025` 起） | `mutation_delete` | 拒絕 | 需要核准 | 需要核准 | 允許 |
+| 對 `run` 的 `DELETE FROM`；帶有 `prune` 資料行、對 `run` 的 `INSERT INTO`（從 `v1.2.1028` 起） | `mutation_delete` | 拒絕 | 需要核准 | 需要核准 | 允許 |
 | 包含 `SET` 或 `UNSET` 的批次 | `unknown` | 拒絕 | 需要核准 | 需要核准 | 允許 |
 
 <br/>

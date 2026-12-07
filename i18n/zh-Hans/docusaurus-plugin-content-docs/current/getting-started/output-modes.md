@@ -17,7 +17,7 @@ StackQL 查询返回的结果可以格式化为表格（table）格式，也可�
 
 ### 结果与诊断信息 {#results-and-diagnostics}
 
-结果写入标准输出，或写入 [`--outfile`](/command-line-usage/global-flags) 指定的文件。诊断信息（错误、Provider 消息和登录提示）写入标准错误，或写入 `--errfile` 指定的目标位置，该标志接受 `stderr`、`stdout`、`/dev/null` 或文件路径。对于这两个标志，`/dev/null` 在所有平台（包括 Windows）上都表示丢弃。`--errfile` 和 `/dev/null` 在 `v1.2.1025` 及之后的 StackQL 发布版本中可用。
+结果写入标准输出，或写入 [`--outfile`](/command-line-usage/global-flags) 指定的文件。诊断信息（错误、Provider 消息和登录提示）写入标准错误，或写入 `--errfile` 指定的目标位置，该标志接受 `stderr`、`stdout`、`/dev/null` 或文件路径。对于这两个标志，`/dev/null` 在所有平台（包括 Windows）上都表示丢弃。`--errfile` 和 `/dev/null` 在 `v1.2.1028` 及之后的 StackQL 发布版本中可用。
 
 丢弃诊断信息可以为 `jq` 等工具留下干净的输出流，例如当空的 Provider 响应产生无关紧要的消息时：
 
@@ -28,7 +28,7 @@ stackql exec --output jsonl --errfile=/dev/null \
 
 使用 `--errfile=/dev/null` 时，错误也不会显示，因此应在脚本中检查退出状态。[`AUTH LOGIN`](/language-spec/auth) 会将登录 URL 写入诊断信息的目标位置，因此不要在需要登录的会话中丢弃诊断信息。
 
-`jsonl` 和 `otel` 格式会在每一行完成后立即写出并刷新；自 `v1.2.1025` 起，`json`、`csv` 和 `text` 也是如此，因此读取输出的程序可以在获取下一页结果之前看到该行。`table` 格式会等待整个结果，以确定列宽。
+`jsonl` 和 `otel` 格式会在每一行完成后立即写出并刷新；自 `v1.2.1028` 起，`json`、`csv` 和 `text` 也是如此，因此读取输出的程序可以在获取下一页结果之前看到该行。`table` 格式会等待整个结果，以确定列宽。
 
 ### `table` 输出格式 {#table-output-format}
 如下所示，将 `--output` 参数的值设为 `table`，即可将结果格式化为表格格式（这是 StackQL 交互式 shell 的默认值）：
@@ -64,7 +64,7 @@ and zone = 'australia-southeast1-a'" \
 ,{"id":"2586731219281477960","name":"demo-instance-2"}]
 ```
 
-无论行分多少批到达，整个结果都作为一个 JSON 数组写出。自 `v1.2.1025` 起，每个对象会在其行到达时写出并刷新，数组在结果结束时闭合。如果结果流中途失败，已读取的行会作为一个有效的数组写出，错误则输出到 stderr。`v1.0.888` 及更早的发布版本在 Provider 查询返回超过 100 行时，可能会输出多个首尾相接的数组。
+无论行分多少批到达，整个结果都作为一个 JSON 数组写出。自 `v1.2.1028` 起，每个对象会在其行到达时写出并刷新，数组在结果结束时闭合。如果结果流中途失败，已读取的行会作为一个有效的数组写出，错误则输出到 stderr。`v1.0.888` 及更早的发布版本在 Provider 查询返回超过 100 行时，可能会输出多个首尾相接的数组。
 
 
 ### `jsonl` 输出 {#jsonl-output}
@@ -97,7 +97,7 @@ id,name
 5584456226809282885,demo-instance-3
 ```
 
-如果结果流中途失败，或者后续某个行块无法解码，在报告错误之前，标题行和已经完成的行仍会被写出。自 `v1.2.1025` 起，这也包括同一行块中在失败行之前已解码的行，`table` 和 `text` 格式的行为也相同。
+如果结果流中途失败，或者后续某个行块无法解码，在报告错误之前，标题行和已经完成的行仍会被写出。自 `v1.2.1028` 起，这也包括同一行块中在失败行之前已解码的行，`table` 和 `text` 格式的行为也相同。
 
 #### CSV 输出示例（使用其他分隔符） {#csv-output-example-with-alternative-delimiter}
 如下所示，可以使用 `-d` 开关为 `csv` 输出格式指定其他分隔符：

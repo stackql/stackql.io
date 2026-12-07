@@ -17,7 +17,7 @@ Les résultats renvoyés par les requêtes StackQL peuvent être présentés au 
 
 ### Résultats et diagnostics {#results-and-diagnostics}
 
-Les résultats sont écrits sur la sortie standard, ou dans le fichier désigné par [`--outfile`](/command-line-usage/global-flags). Les diagnostics (erreurs, messages des providers et demandes de connexion) sont écrits sur la sortie d'erreur standard, ou vers la destination désignée par `--errfile`, qui accepte `stderr`, `stdout`, `/dev/null` ou un chemin de fichier. Pour les deux options, `/dev/null` ignore la sortie sur toutes les plateformes, y compris Windows. `--errfile` et `/dev/null` sont disponibles à partir de StackQL `v1.2.1025`.
+Les résultats sont écrits sur la sortie standard, ou dans le fichier désigné par [`--outfile`](/command-line-usage/global-flags). Les diagnostics (erreurs, messages des providers et demandes de connexion) sont écrits sur la sortie d'erreur standard, ou vers la destination désignée par `--errfile`, qui accepte `stderr`, `stdout`, `/dev/null` ou un chemin de fichier. Pour les deux options, `/dev/null` ignore la sortie sur toutes les plateformes, y compris Windows. `--errfile` et `/dev/null` sont disponibles à partir de StackQL `v1.2.1028`.
 
 Ignorer les diagnostics laisse un flux propre pour des outils tels que `jq`, par exemple lorsque des réponses vides des providers produisent des messages sans intérêt :
 
@@ -28,7 +28,7 @@ stackql exec --output jsonl --errfile=/dev/null \
 
 Avec `--errfile=/dev/null`, une erreur n'est pas affichée non plus : vérifiez donc le code de sortie dans les scripts. [`AUTH LOGIN`](/language-spec/auth) écrit son URL de connexion vers la destination des diagnostics : n'ignorez donc pas les diagnostics dans une session qui se connecte.
 
-Les formats `jsonl` et `otel` écrivent chaque ligne et la vident du tampon dès qu'elle est complète, et à partir de `v1.2.1025` les formats `json`, `csv` et `text` font de même : un consommateur qui lit la sortie voit donc une ligne avant que la page de résultats suivante soit récupérée. Le format `table` attend la totalité du résultat pour dimensionner ses colonnes.
+Les formats `jsonl` et `otel` écrivent chaque ligne et la vident du tampon dès qu'elle est complète, et à partir de `v1.2.1028` les formats `json`, `csv` et `text` font de même : un consommateur qui lit la sortie voit donc une ligne avant que la page de résultats suivante soit récupérée. Le format `table` attend la totalité du résultat pour dimensionner ses colonnes.
 
 ### Format de sortie `table` {#table-output-format}
 Les résultats peuvent être présentés sous forme de tableau en donnant la valeur `table` au paramètre `--output`, comme indiqué ci-dessous (c'est la valeur par défaut du shell interactif StackQL) :
@@ -64,7 +64,7 @@ and zone = 'australia-southeast1-a'" \
 ,{"id":"2586731219281477960","name":"demo-instance-2"}]
 ```
 
-L'ensemble du résultat est écrit sous la forme d'un seul tableau JSON, quel que soit le nombre de lots dans lesquels les lignes arrivent. À partir de `v1.2.1025`, chaque objet est écrit et vidé du tampon dès l'arrivée de sa ligne, et le tableau est fermé à la fin du résultat. Si le flux de résultats échoue en cours de route, les lignes lues jusque-là sont écrites sous la forme d'un seul tableau valide et l'erreur est envoyée sur stderr. Les versions jusqu'à `v1.0.888` incluse pouvaient afficher plusieurs tableaux concaténés pour une requête de provider renvoyant plus de 100 lignes.
+L'ensemble du résultat est écrit sous la forme d'un seul tableau JSON, quel que soit le nombre de lots dans lesquels les lignes arrivent. À partir de `v1.2.1028`, chaque objet est écrit et vidé du tampon dès l'arrivée de sa ligne, et le tableau est fermé à la fin du résultat. Si le flux de résultats échoue en cours de route, les lignes lues jusque-là sont écrites sous la forme d'un seul tableau valide et l'erreur est envoyée sur stderr. Les versions jusqu'à `v1.0.888` incluse pouvaient afficher plusieurs tableaux concaténés pour une requête de provider renvoyant plus de 100 lignes.
 
 
 ### Sortie `jsonl` {#jsonl-output}
@@ -97,7 +97,7 @@ id,name
 5584456226809282885,demo-instance-3
 ```
 
-Si le flux de résultats échoue en cours de route, ou si un bloc de lignes ultérieur ne peut pas être décodé, l'en-tête et les lignes déjà complètes sont tout de même écrits avant que l'erreur soit signalée. À partir de `v1.2.1025`, cela inclut les lignes du même bloc décodées avant la ligne en échec, et les formats `table` et `text` se comportent de la même manière.
+Si le flux de résultats échoue en cours de route, ou si un bloc de lignes ultérieur ne peut pas être décodé, l'en-tête et les lignes déjà complètes sont tout de même écrits avant que l'erreur soit signalée. À partir de `v1.2.1028`, cela inclut les lignes du même bloc décodées avant la ligne en échec, et les formats `table` et `text` se comportent de la même manière.
 
 #### Exemple de sortie CSV (avec un autre délimiteur) {#csv-output-example-with-alternative-delimiter}
 Un autre délimiteur peut être spécifié pour le format de sortie `csv` avec l'option `-d`, comme indiqué ci-dessous :

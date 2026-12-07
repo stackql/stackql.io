@@ -28,7 +28,7 @@ image: "/img/stackql-featured-image.png"
 
 :::info
 
-标识符不能包含空白字符、分号或反斜杠；此类输入会在构建任何语句之前被拒绝。从 `v1.2.1025` 起，Provider 名称还不能包含引号、反引号、斜杠或 `..`，否则会被拒绝并报错 `forbidden characters in provider`。
+标识符不能包含空白字符、分号或反斜杠；此类输入会在构建任何语句之前被拒绝。从 `v1.2.1028` 起，Provider 名称还不能包含引号、反引号、斜杠或 `..`，否则会被拒绝并报错 `forbidden characters in provider`。
 
 :::
 

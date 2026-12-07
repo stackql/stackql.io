@@ -14,7 +14,7 @@ image: "/img/stackql-featured-image.png"
 ---
 import RailroadDiagram from '/js/RailroadDiagram/RailroadDiagram.js';
 
-Inicia sesión en un provider para la sesión actual o finaliza un inicio de sesión.  El inicio de sesión interactivo está disponible a partir de StackQL `v1.2.1025`.
+Inicia sesión en un provider para la sesión actual o finaliza un inicio de sesión.  El inicio de sesión interactivo está disponible a partir de StackQL `v1.2.1028`.
 
 Consulte también:  
 [[ Inicio de sesión y federación ]](/getting-started/sign-in-and-federation) [[ Usar un provider ]](/getting-started/using-a-provider) [[` SET `]](/language-spec/set)

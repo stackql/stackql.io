@@ -25,7 +25,7 @@ Xem thêm:
 | Đối số | Bắt buộc | Mô tả |
 |--|--|--|
 |`sql`|Có|Một câu lệnh `SELECT`.  Các câu lệnh siêu dữ liệu (`SHOW`, `DESCRIBE`, `DESC`, `EXPLAIN`) được cơ chế kiểm soát chính sách xếp vào loại chỉ đọc và cũng được chấp nhận; `DESC` được nhận diện từ StackQL `v0.12.732` trở đi.|
-|`row_limit`|Không|Giới hạn số hàng trả về cho ứng dụng khách.  `0` (mặc định) nghĩa là không giới hạn ở phía ứng dụng khách.  Được mọi loại máy chủ áp dụng từ `v1.2.1025`; các bản phát hành trước của loại máy chủ `http` và `stdio` trả về mọi hàng bất kể giới hạn.|
+|`row_limit`|Không|Giới hạn số hàng trả về cho ứng dụng khách.  `0` (mặc định) nghĩa là không giới hạn ở phía ứng dụng khách.  Được mọi loại máy chủ áp dụng từ `v1.2.1028`; các bản phát hành trước của loại máy chủ `http` và `stdio` trả về mọi hàng bất kể giới hạn.|
 |`source`|Không|ID mục Query Library khi SQL đến từ [`query_library_get`](/mcp/query_library_get). Chỉ dùng để ghi nhận nguồn; không thay đổi việc thực thi hay phê duyệt.|
 |`format`|Không|Định dạng hiển thị văn bản: `markdown` hoặc `json`. Khi không được cung cấp, công cụ dùng thiết lập hiển thị của máy chủ.|
 
@@ -41,7 +41,7 @@ Xem thêm:
 
 Từ `v1.1.959`, các thông báo của công cụ truy vấn cho từng câu lệnh, chẳng hạn một lỗi HTTP của provider, được trả về trong kết quả của công cụ: một mảng `messages` bên cạnh `rows` trong payload có cấu trúc và một khối `messages` có nhãn sau các hàng được hiển thị.  Thông báo dài bị cắt bớt và danh sách bị giới hạn số lượng, kèm một dấu báo cáo những phần đã bị cắt; một câu lệnh không có thông báo thì không có trường `messages`.  Kết quả rỗng kèm thông báo 404 là câu trả lời bình thường cho một đối tượng không tồn tại.  Qua backend `reverse_proxy`, ứng dụng khách không nhận được thông báo của công cụ truy vấn.
 
-Một giá trị SQL `NULL` được trả về dưới dạng JSON `null` trong `rows` và dưới dạng một ô trống trong phần hiển thị markdown.  Trước `v1.2.1025`, loại máy chủ `reverse_proxy` trả về `""`, `false` hoặc `0` cho một giá trị `NULL`, tùy theo kiểu cột, và hiển thị giá trị đó là `<nil>`.
+Một giá trị SQL `NULL` được trả về dưới dạng JSON `null` trong `rows` và dưới dạng một ô trống trong phần hiển thị markdown.  Trước `v1.2.1028`, loại máy chủ `reverse_proxy` trả về `""`, `false` hoặc `0` cho một giá trị `NULL`, tùy theo kiểu cột, và hiển thị giá trị đó là `<nil>`.
 
 * * *
 

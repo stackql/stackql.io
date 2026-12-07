@@ -14,7 +14,7 @@ image: "/img/stackql-featured-image.png"
 ---
 import RailroadDiagram from '/js/RailroadDiagram/RailroadDiagram.js';
 
-تسجل الدخول إلى موفر للجلسة الحالية، أو تنهي تسجيل الدخول.  تسجيل الدخول التفاعلي متاح في StackQL من الإصدار `v1.2.1025` فصاعدًا.
+تسجل الدخول إلى موفر للجلسة الحالية، أو تنهي تسجيل الدخول.  تسجيل الدخول التفاعلي متاح في StackQL من الإصدار `v1.2.1028` فصاعدًا.
 
 راجع أيضًا:  
 [[ تسجيل الدخول والاتحاد ]](/getting-started/sign-in-and-federation) [[ استخدام موفر ]](/getting-started/using-a-provider) [[` SET `]](/language-spec/set)

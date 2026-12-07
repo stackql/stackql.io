@@ -49,7 +49,7 @@ SELECT ... FROM cte_name ...;
 ## 引數 {#arguments}
 
 __*RECURSIVE*__  
-選用的關鍵字，可讓 CTE 參照自身，用於走訪資料夾樹狀結構或組織單位等階層式資料的查詢。StackQL `v1.2.1025` 及更新的發行版本提供此功能；請參閱[遞迴 CTE](#recursive-ctes)。
+選用的關鍵字，可讓 CTE 參照自身，用於走訪資料夾樹狀結構或組織單位等階層式資料的查詢。StackQL `v1.2.1028` 及更新的發行版本提供此功能；請參閱[遞迴 CTE](#recursive-ctes)。
 
 __*cte_name*__  
 指派給 CTE 的名稱。在主查詢中可以像參照資料表一樣參照此名稱。
@@ -185,7 +185,7 @@ FROM recent_releases;
 
 ## 遞迴 CTE {#recursive-ctes}
 
-遞迴 CTE 會參照自身，因此單一陳述式就能走訪事先不知道深度的階層。遞迴項可以依據目前已找到之資料列的某個資料行聯結 Provider 資源：每次反覆運算都會為前一次反覆運算產生的資料列傳送要求，直到某次反覆運算不再產生新的資料列為止。StackQL `v1.2.1025` 及更新的發行版本提供遞迴 CTE；較早的發行版本會拒絕 `WITH RECURSIVE`。
+遞迴 CTE 會參照自身，因此單一陳述式就能走訪事先不知道深度的階層。遞迴項可以依據目前已找到之資料列的某個資料行聯結 Provider 資源：每次反覆運算都會為前一次反覆運算產生的資料列傳送要求，直到某次反覆運算不再產生新的資料列為止。StackQL `v1.2.1028` 及更新的發行版本提供遞迴 CTE；較早的發行版本會拒絕 `WITH RECURSIVE`。
 
 ```sql
 WITH RECURSIVE cte_name (columns) AS (

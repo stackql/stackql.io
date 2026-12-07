@@ -14,7 +14,7 @@ image: "/img/stackql-featured-image.png"
 ---
 import RailroadDiagram from '/js/RailroadDiagram/RailroadDiagram.js';
 
-為目前工作階段登入 Provider，或結束登入。StackQL `v1.2.1025` 及更新的發行版本提供互動式登入。
+為目前工作階段登入 Provider，或結束登入。StackQL `v1.2.1028` 及更新的發行版本提供互動式登入。
 
 另請參閱：  
 [[ 登入與同盟 ]](/getting-started/sign-in-and-federation) [[ 使用 Provider ]](/getting-started/using-a-provider) [[` SET `]](/language-spec/set)

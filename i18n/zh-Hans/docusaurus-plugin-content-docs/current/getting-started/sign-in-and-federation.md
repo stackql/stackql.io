@@ -17,7 +17,7 @@ image: "/img/stackql-featured-image.png"
 另请参阅：  
 [[` AUTH `]](/language-spec/auth) [[ 使用 Provider ]](/getting-started/using-a-provider) [[ Provider 会话 ]](/getting-started/provider-sessions)
 
-大多数 Provider 通过环境变量或密钥文件进行身份验证，如[使用 Provider](/getting-started/using-a-provider) 中所述。从 `v1.2.1025` 起，StackQL 还支持两种身份验证方式，它们都不需要在运行 StackQL 的计算机上保存长期机密：
+大多数 Provider 通过环境变量或密钥文件进行身份验证，如[使用 Provider](/getting-started/using-a-provider) 中所述。从 `v1.2.1028` 起，StackQL 还支持两种身份验证方式，它们都不需要在运行 StackQL 的计算机上保存长期机密：
 
 - **交互式登录**，适用于在终端前操作的人员：[`AUTH LOGIN`](/language-spec/auth) 会针对向已登录用户授予访问权限的 API 运行 OAuth 2.0 授权代码流，或者在不使用 AWS CLI 的情况下执行 AWS IAM Identity Center（SSO）设备登录。
 - **工作负载身份联合**，适用于 CI 作业和 Kubernetes Pod：当请求需要凭据时，平台颁发给工作负载的身份令牌会被交换为短期云凭据。

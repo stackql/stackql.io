@@ -101,7 +101,7 @@ LIMIT $row_count;
 
 ## 予約済み変数 {#reserved-variables}
 
-`recursive_materialize` は、StackQL 自体が読み取るセッション変数です。`true` の場合、[再帰 CTE](/language-spec/with#recursive-ctes) を含むクエリは、再帰が正常に完了するのを待ってからメインクエリを開始します。そのため、失敗した再帰は部分的な行を返しません。受け付ける値は `true` または `false` のみで（`SET recursive_materialize = 'yes'` は `recursive_materialize requires a boolean` で失敗します）、設定されていない場合は `false` として読み取られます。StackQL `v1.2.1025` 以降で利用できます。
+`recursive_materialize` は、StackQL 自体が読み取るセッション変数です。`true` の場合、[再帰 CTE](/language-spec/with#recursive-ctes) を含むクエリは、再帰が正常に完了するのを待ってからメインクエリを開始します。そのため、失敗した再帰は部分的な行を返しません。受け付ける値は `true` または `false` のみで（`SET recursive_materialize = 'yes'` は `recursive_materialize requires a boolean` で失敗します）、設定されていない場合は `false` として読み取られます。StackQL `v1.2.1028` 以降で利用できます。
 
 ```sql
 SELECT $recursive_materialize AS enabled;

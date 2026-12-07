@@ -43,7 +43,7 @@ Una vista está limitada a 4096 nodos de esquema; una mayor falla con un error q
 
 :::info
 
-Los identificadores no pueden contener espacios en blanco, signos de punto y coma ni barras invertidas; una entrada de ese tipo se rechaza antes de construir ninguna instrucción.  A partir de `v1.2.1025`, el nombre del provider tampoco puede contener comillas, acentos graves, barras ni `..`, y se rechaza con `forbidden characters in provider`.
+Los identificadores no pueden contener espacios en blanco, signos de punto y coma ni barras invertidas; una entrada de ese tipo se rechaza antes de construir ninguna instrucción.  A partir de `v1.2.1028`, el nombre del provider tampoco puede contener comillas, acentos graves, barras ni `..`, y se rechaza con `forbidden characters in provider`.
 
 :::
 

@@ -437,9 +437,9 @@ server:
 
 门控根据解析后的语句对 SQL 进行分类，并跟踪子查询、嵌套的 `EXEC` 以及在同一语句中定义的公用表表达式。自 `v1.1.959` 起，无法确定其效果的语句会被分类为 `unknown`：包括指定了关系但未指定其 Provider 的 `SELECT`（`USE aws` 之后的 `ec2.instances`，或者不是同一语句中 CTE 的裸名称）、`WITH RECURSIVE` 查询、无法解析的 `SELECT` 或 `WITH`，以及门控无法识别的任何其他语句开头，包括 `SET` 和 `UNSET`。`read_only` 拒绝 `unknown` 语句，`safe` 和 `delete_safe` 请求审批，`full_access` 允许这些语句。对于普通读取，应使用完全限定的 `provider.service.resource` 名称，并且应预期以 `SET` 开头的批次（例如在同一调用中配置的 [Provider 会话](/getting-started/provider-sessions)）在 `full_access` 之外需要审批。
 
-[原生 IaC](/getting-started/native-iac) 语句按其 SQL 动词进行门控：`INSERT INTO stackql_preview.iac.run`、`INSERT INTO stackql_preview.iac.plan` 和 `UPDATE stackql_preview.iac.recover` 属于 `mutation_create`，`DELETE FROM stackql_preview.iac.run` 属于 `mutation_delete`，对 `stackql_preview.iac.plan` 或 `stackql_preview.iac.ledger` 的 `SELECT` 属于读取。自 `v1.2.1025` 起，列列表中包含 `prune` 的 `INSERT INTO stackql_preview.iac.run` 属于 `mutation_delete`，因为[带修剪的收敛](/getting-started/native-iac#pruning-omitted-resources)会删除资源。类别取决于列列表而不是值，因此 `prune` 为 `0` 时也按同样方式分类；不需要修剪时应省略该列。即使所应用的变更集在预览时启用了修剪，`INSERT INTO stackql_preview.iac.plan` 仍属于 `mutation_create`，因此应在应用之前审查带修剪的预览。
+[原生 IaC](/getting-started/native-iac) 语句按其 SQL 动词进行门控：`INSERT INTO stackql_preview.iac.run`、`INSERT INTO stackql_preview.iac.plan` 和 `UPDATE stackql_preview.iac.recover` 属于 `mutation_create`，`DELETE FROM stackql_preview.iac.run` 属于 `mutation_delete`，对 `stackql_preview.iac.plan` 或 `stackql_preview.iac.ledger` 的 `SELECT` 属于读取。自 `v1.2.1028` 起，列列表中包含 `prune` 的 `INSERT INTO stackql_preview.iac.run` 属于 `mutation_delete`，因为[带修剪的收敛](/getting-started/native-iac#pruning-omitted-resources)会删除资源。类别取决于列列表而不是值，因此 `prune` 为 `0` 时也按同样方式分类；不需要修剪时应省略该列。即使所应用的变更集在预览时启用了修剪，`INSERT INTO stackql_preview.iac.plan` 仍属于 `mutation_create`，因此应在应用之前审查带修剪的预览。
 
-[递归 CTE](/language-spec/with#recursive-ctes) 自 `v1.2.1025` 起可以运行，但仍被分类为 `unknown`，因此 `read_only` 会拒绝它，`safe` 和 `delete_safe` 会请求审批。
+[递归 CTE](/language-spec/with#recursive-ctes) 自 `v1.2.1028` 起可以运行，但仍被分类为 `unknown`，因此 `read_only` 会拒绝它，`safe` 和 `delete_safe` 会请求审批。
 
 分类并不是完整的效果分析。完全限定的名称仍可能解析为视图、Provider 别名或会话变量替换，而门控无法看到其效果，因此不要仅依赖 `read_only` 作为针对云端效果的安全边界：还应限制所发布的工具和 Provider 凭据。
 

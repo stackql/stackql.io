@@ -17,7 +17,7 @@ image: "/img/stackql-featured-image.png"
 Lihat juga:  
 [[` AUTH `]](/language-spec/auth) [[ Menggunakan provider ]](/getting-started/using-a-provider) [[ Sesi provider ]](/getting-started/provider-sessions)
 
-Sebagian besar provider melakukan autentikasi dari variabel lingkungan atau file kunci, seperti yang dijelaskan di [Menggunakan provider](/getting-started/using-a-provider).  Mulai `v1.2.1025`, StackQL juga mendukung dua cara autentikasi yang tidak memerlukan rahasia berumur panjang di mesin yang menjalankannya:
+Sebagian besar provider melakukan autentikasi dari variabel lingkungan atau file kunci, seperti yang dijelaskan di [Menggunakan provider](/getting-started/using-a-provider).  Mulai `v1.2.1028`, StackQL juga mendukung dua cara autentikasi yang tidak memerlukan rahasia berumur panjang di mesin yang menjalankannya:
 
 - **Login interaktif**, untuk pengguna di terminal: [`AUTH LOGIN`](/language-spec/auth) menjalankan alur kode otorisasi OAuth 2.0 untuk API yang memberikan akses kepada pengguna yang sudah login, atau login perangkat AWS IAM Identity Center (SSO) tanpa AWS CLI.
 - **Federasi beban kerja**, untuk job CI dan pod Kubernetes: token identitas yang diterbitkan platform untuk beban kerja ditukar dengan kredensial cloud berumur pendek saat permintaan memerlukannya.

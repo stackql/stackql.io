@@ -14,7 +14,7 @@ image: "/img/stackql-featured-image.png"
 ---
 import RailroadDiagram from '/js/RailroadDiagram/RailroadDiagram.js';
 
-현재 세션에서 프로바이더에 로그인하거나 로그인을 종료합니다.  대화형 로그인은 StackQL `v1.2.1025` 이상에서 사용할 수 있습니다.
+현재 세션에서 프로바이더에 로그인하거나 로그인을 종료합니다.  대화형 로그인은 StackQL `v1.2.1028` 이상에서 사용할 수 있습니다.
 
 참고 항목:  
 [[ 로그인 및 페더레이션 ]](/getting-started/sign-in-and-federation) [[ 프로바이더 사용 ]](/getting-started/using-a-provider) [[` SET `]](/language-spec/set)
