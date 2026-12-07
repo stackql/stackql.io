@@ -31,7 +31,7 @@ stackql --access.config '{"path": "/etc/stackql/access.json"}' shell
 
 `--access.config` 接受只含單一 `path` 鍵的 JSON 封套；也接受單純的檔案路徑。設定只在啟動時載入一次，因此請透過受控制的重新啟動來輪替金鑰或政策。
 
-啟用存取管理時，只有 `exec`、`shell`、`mcp` 和 `version` 可以執行；其他命令（包括 `registry`）會拒絕執行，而不會繞過受保護的路徑。`srv` 和 MCP `reverse_proxy` 伺服器類型也會拒絕執行，因為 PostgreSQL 線路協定的相依套件尚未公開每個連線的驗證證據。SQL `AUTH` 和 `AUTH REVOKE` 陳述式在受保護模式下會拒絕執行；請改為透過主機設定佈建 Provider 憑證。受保護的 `exec` 失敗時，會在顯示錯誤後傳回結束狀態 `1`。
+啟用存取管理時，只有 `exec`、`shell`、`mcp` 和 `version` 可以執行；其他命令（包括 `registry`）會拒絕執行，而不會繞過受保護的路徑。`srv` 和 MCP `reverse_proxy` 伺服器類型也會拒絕執行，因為 PostgreSQL 線路協定的相依套件尚未公開每個連線的驗證證據。SQL `AUTH LOGIN` 和 `AUTH REVOKE` 陳述式在受保護模式下會拒絕執行；請改為透過主機設定佈建 Provider 憑證。受保護的 `exec` 失敗時，會在顯示錯誤後傳回結束狀態 `1`。
 
 ## 驗證模式 {#authentication-modes}
 
@@ -147,7 +147,7 @@ stackql --access.config '{"path":"/etc/stackql/access.json"}' \
 |--|--|--|
 | `host/sql/read` | `execute` | 隱含讀取者群組以外的讀取陳述式 |
 | `host/sql/exec` | `execute` | 原生 `EXEC`，包括巢狀 `EXEC` |
-| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | [原生 IaC](/getting-started/native-iac) 的收斂（`INSERT`）、銷毀（`DELETE`）和復原（`UPDATE`）陳述式，除了 `host/sql/insert`、`host/sql/delete` 或 `host/sql/update` 之外也必須具備（從 `v1.1.975` 起；較早的發行版本使用 `SELECT` 語法） |
+| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | [原生 IaC](/getting-started/native-iac) 的收斂（`INSERT`）、銷毀（`DELETE`）和復原（`UPDATE`）陳述式，除了 `host/sql/insert`、`host/sql/delete` 或 `host/sql/update` 之外也必須具備（從 `v1.1.975` 起；較早的發行版本使用 `SELECT` 語法）。從 `v1.2.1025` 起，使用 `prune = 1` 的收斂，或變更集包含修剪的計畫套用，也需要 `host/iac/destroy` |
 | `host/sql/begin`, `host/sql/commit`, `host/sql/rollback` | `execute` | [交易](/language-spec/transactions)控制陳述式；之後，擁有權和權限檢查會套用至交易中的每個作業 |
 | `host/function/<name>` | `execute` | 不在已知純函式小型允許清單中的函式 |
 | `host/backend` | `read` | 不透明的已儲存和外部後端關聯 |

@@ -99,6 +99,16 @@ LIMIT $row_count;
 
 Joins, CTEs und Unterabfragen lösen ihre Relationsvariablen auf dieselbe Weise auf.  Relationswerte mit Punkten haben bis zu vier Komponenten.  Variablen sind keine beliebigen SQL-Fragmente: Ein Schlüsselwort, eine kommagetrennte Spaltenliste oder eine ganze `WHERE`-Klausel kann nicht eingesetzt werden.
 
+## Reservierte Variablen {#reserved-variables}
+
+`recursive_materialize` ist eine Sitzungsvariable, die StackQL selbst liest.  Ist sie `true`, wartet eine Abfrage mit einer [rekursiven CTE](/language-spec/with#recursive-ctes), bis ihre Rekursion erfolgreich abgeschlossen ist, bevor die Hauptabfrage startet, sodass eine fehlgeschlagene Rekursion keine Teilergebnisse zurückgibt.  Sie akzeptiert nur `true` oder `false` (`SET recursive_materialize = 'yes'` schlägt mit `recursive_materialize requires a boolean` fehl) und wird als `false` gelesen, wenn sie nicht gesetzt ist.  Verfügbar in StackQL-Releases ab `v1.2.1025`.
+
+```sql
+SELECT $recursive_materialize AS enabled;
+SET recursive_materialize = true;
+UNSET recursive_materialize;
+```
+
 ## Gültigkeitsbereich und Isolation {#scope-and-isolation}
 
 Variablen gehören zu der Sitzung, die sie gesetzt hat.  Getrennte Verbindungen zu einem `stackql srv`-Server haben getrennte Variablen, ebenso getrennte `exec`-Aufrufe.  Jede MCP-Anfrage ist eine eigene Sitzung, daher müssen ein `SET` und die Abfrage, die es verwendet, im selben Anweisungs-Batch gesendet werden.  Neue Sitzungen beginnen ohne Variablen.

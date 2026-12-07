@@ -8,7 +8,7 @@
     "description": "The generated-index page title for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Getting Started.link.generated-index.description": {
-    "message": "基本概念と最初のステップ：リソース階層、StackQL の使用、プロバイダーの使用、出力モード、変数、セッション変数、プロバイダーセッション、テンプレート機能",
+    "message": "基本概念と最初のステップ：リソース階層、StackQL の使用、プロバイダーの使用、サインインとフェデレーション、出力モード、変数、セッション変数、プロバイダーセッション、テンプレート機能、ネイティブ IaC",
     "description": "The generated-index page description for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Command Line Usage": {

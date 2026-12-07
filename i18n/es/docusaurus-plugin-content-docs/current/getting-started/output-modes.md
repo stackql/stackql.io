@@ -15,6 +15,21 @@ Consulte también:
 
 Los resultados que devuelven las consultas de StackQL se pueden presentar en formato tabular (table), así como en formato json, jsonl (JSON delimitado por saltos de línea), csv, text u otel (registros de log de OpenTelemetry). Los formatos JSON, JSONL y CSV sirven para intercambiar datos con otros programas; el formato `otel` envía un conjunto de resultados a un backend de OpenTelemetry como una instantánea con marca de tiempo. El formato de salida deseado se configura con la opción `--output` de StackQL.
 
+### Resultados y diagnósticos {#results-and-diagnostics}
+
+Los resultados van a la salida estándar o al archivo indicado por [`--outfile`](/command-line-usage/global-flags).  Los mensajes de diagnóstico (errores, mensajes del provider y solicitudes de inicio de sesión) van al error estándar o al destino indicado por `--errfile`, que acepta `stderr`, `stdout`, `/dev/null` o una ruta de archivo.  `/dev/null` descarta en todas las plataformas, incluido Windows, con ambas opciones.  `--errfile` y `/dev/null` están disponibles a partir de StackQL `v1.2.1025`.
+
+Descartar los mensajes de diagnóstico deja un flujo limpio para herramientas como `jq`, por ejemplo cuando las respuestas vacías del provider producen mensajes que no interesan:
+
+```shell
+stackql exec --output jsonl --errfile=/dev/null \
+"select name, location from google.storage.buckets where project = 'stackql-demo'" | jq .
+```
+
+Con `--errfile=/dev/null` tampoco se muestra ningún error, así que compruebe el estado de salida en los scripts.  [`AUTH LOGIN`](/language-spec/auth) escribe su URL de inicio de sesión en el destino de diagnóstico, así que no descarte los mensajes de diagnóstico en una sesión en la que vaya a iniciar sesión.
+
+Los formatos `jsonl` y `otel` escriben cada fila y la vuelcan a la salida en cuanto está completa, y a partir de `v1.2.1025` también lo hacen `json`, `csv` y `text`, de modo que un consumidor que lee la salida ve una fila antes de que se obtenga la siguiente página de resultados.  El formato `table` espera al resultado completo para ajustar el ancho de sus columnas.
+
 ### Formato de salida `table` {#table-output-format}
 Los resultados se pueden presentar en formato de tabla con el valor `table` del parámetro `--output`, como se muestra a continuación (es el valor predeterminado del shell interactivo de StackQL):
 
@@ -49,7 +64,7 @@ and zone = 'australia-southeast1-a'" \
 ,{"id":"2586731219281477960","name":"demo-instance-2"}]
 ```
 
-El resultado completo se escribe como un único array JSON, sea cual sea el número de lotes en que lleguen las filas.  Si el flujo de resultados falla a mitad, las filas leídas hasta ese momento se escriben como un único array válido y el error se envía a stderr.  Las versiones hasta `v1.0.888` podían imprimir varios arrays concatenados para una consulta de provider que devolviera más de 100 filas.
+El resultado completo se escribe como un único array JSON, sea cual sea el número de lotes en que lleguen las filas.  A partir de `v1.2.1025`, cada objeto se escribe y se vuelca a la salida a medida que llega su fila, y el array se cierra cuando termina el resultado.  Si el flujo de resultados falla a mitad, las filas leídas hasta ese momento se escriben como un único array válido y el error se envía a stderr.  Las versiones hasta `v1.0.888` podían imprimir varios arrays concatenados para una consulta de provider que devolviera más de 100 filas.
 
 
 ### Salida `jsonl` {#jsonl-output}
@@ -82,7 +97,7 @@ id,name
 5584456226809282885,demo-instance-3
 ```
 
-Si el flujo de resultados falla a mitad, o no se puede decodificar un bloque posterior de filas, el encabezado y las filas ya completadas se escriben igualmente antes de que se notifique el error.
+Si el flujo de resultados falla a mitad, o no se puede decodificar un bloque posterior de filas, el encabezado y las filas ya completadas se escriben igualmente antes de que se notifique el error.  A partir de `v1.2.1025`, esto incluye las filas del mismo bloque que se decodificaron antes de la fila que falla, y los formatos `table` y `text` se comportan de la misma forma.
 
 #### Ejemplo de salida CSV (con delimitador alternativo) {#csv-output-example-with-alternative-delimiter}
 Se puede especificar un delimitador alternativo para el formato de salida `csv` con la opción `-d`, como se muestra a continuación:

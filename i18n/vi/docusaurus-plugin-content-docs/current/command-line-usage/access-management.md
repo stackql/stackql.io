@@ -31,7 +31,7 @@ stackql --access.config '{"path": "/etc/stackql/access.json"}' shell
 
 Cờ `--access.config` nhận một đối tượng JSON bao ngoài với một khóa `path` duy nhất; một đường dẫn tệp đơn thuần cũng được chấp nhận.  Cấu hình được nạp một lần khi khởi động, vì vậy hãy xoay vòng khóa hoặc chính sách thông qua một lần khởi động lại có kiểm soát.
 
-Khi quản lý truy cập được bật, chỉ các lệnh `exec`, `shell`, `mcp` và `version` chạy; các lệnh khác, bao gồm `registry`, từ chối chạy thay vì bỏ qua luồng xử lý được bảo vệ.  Lệnh `srv` và loại máy chủ MCP `reverse_proxy` cũng từ chối, vì phần phụ thuộc giao thức wire của PostgreSQL chưa cung cấp bằng chứng xác thực cho từng kết nối.  Các câu lệnh SQL `AUTH` và `AUTH REVOKE` bị từ chối ở chế độ được bảo vệ; thay vào đó, hãy cấp phát thông tin xác thực provider thông qua cấu hình máy chủ.  Một lệnh `exec` được bảo vệ khi thất bại sẽ trả về trạng thái thoát `1` sau khi hiển thị lỗi.
+Khi quản lý truy cập được bật, chỉ các lệnh `exec`, `shell`, `mcp` và `version` chạy; các lệnh khác, bao gồm `registry`, từ chối chạy thay vì bỏ qua luồng xử lý được bảo vệ.  Lệnh `srv` và loại máy chủ MCP `reverse_proxy` cũng từ chối, vì phần phụ thuộc giao thức wire của PostgreSQL chưa cung cấp bằng chứng xác thực cho từng kết nối.  Các câu lệnh SQL `AUTH LOGIN` và `AUTH REVOKE` bị từ chối ở chế độ được bảo vệ; thay vào đó, hãy cấp phát thông tin xác thực provider thông qua cấu hình host.  Một lệnh `exec` được bảo vệ khi thất bại sẽ trả về trạng thái thoát `1` sau khi hiển thị lỗi.
 
 ## Chế độ xác thực {#authentication-modes}
 
@@ -147,7 +147,7 @@ Nhóm `readers` ngầm định nắm giữ khả năng đọc SQL an toàn của
 |--|--|--|
 | `host/sql/read` | `execute` | Câu lệnh đọc ngoài nhóm đọc ngầm định |
 | `host/sql/exec` | `execute` | `EXEC` gốc, bao gồm cả `EXEC` lồng nhau |
-| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | Các câu lệnh làm hội tụ (`INSERT`), dỡ bỏ (`DELETE`) và khôi phục (`UPDATE`) của [IaC gốc](/getting-started/native-iac), bắt buộc bên cạnh `host/sql/insert`, `host/sql/delete` hoặc `host/sql/update` (từ `v1.1.975`; các bản phát hành trước dùng cú pháp `SELECT`) |
+| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | Các câu lệnh làm hội tụ (`INSERT`), dỡ bỏ (`DELETE`) và khôi phục (`UPDATE`) của [IaC gốc](/getting-started/native-iac), bắt buộc bên cạnh `host/sql/insert`, `host/sql/delete` hoặc `host/sql/update` (từ `v1.1.975`; các bản phát hành trước dùng cú pháp `SELECT`).  Từ `v1.2.1025`, một lần làm hội tụ với `prune = 1`, hoặc một lần áp dụng kế hoạch có bộ thay đổi thực hiện cắt tỉa, cũng cần `host/iac/destroy` |
 | `host/sql/begin`, `host/sql/commit`, `host/sql/rollback` | `execute` | Các câu lệnh điều khiển [giao dịch](/language-spec/transactions); sau đó các kiểm tra quyền sở hữu và quyền được áp dụng cho mọi thao tác trong giao dịch |
 | `host/function/<name>` | `execute` | Các hàm nằm ngoài danh sách cho phép nhỏ gồm các hàm được biết là thuần túy |
 | `host/backend` | `read` | Các quan hệ backend lưu trữ và bên ngoài dạng không trong suốt |

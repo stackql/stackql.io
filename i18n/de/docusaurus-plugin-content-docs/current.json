@@ -8,7 +8,7 @@
     "description": "The generated-index page title for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Getting Started.link.generated-index.description": {
-    "message": "Grundkonzepte und erste Schritte: die Ressourcenhierarchie, StackQL ausführen, einen Provider verwenden, Ausgabemodi, Variablen, Sitzungsvariablen, Provider-Sitzungen und Templating",
+    "message": "Grundkonzepte und erste Schritte: die Ressourcenhierarchie, StackQL ausführen, einen Provider verwenden, Anmeldung und Identitätsverbund, Ausgabemodi, Variablen, Sitzungsvariablen, Provider-Sitzungen, Templating und natives IaC",
     "description": "The generated-index page description for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Command Line Usage": {

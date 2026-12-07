@@ -43,6 +43,8 @@ SHOW PROVIDERS;
 
 身份验证通过系统上设置的环境变量（或在 CI 系统中以机密形式提供的环境变量）完成，每个 Provider 都有各自默认的专用身份验证变量，因此请通过 [StackQL Provider Registry 文档](/providers)查阅你所用 Provider 的文档。也可以使用全局标志 [`--env.file`](/command-line-usage/global-flags) 在启动时从 dotenv 风格的文件中加载这些变量。  
 
+从 `v1.2.1025` 起，你也可以改为在终端中使用 [`AUTH LOGIN`](/language-spec/auth) 登录 Provider（OAuth 或 AWS IAM Identity Center），CI 作业或 Kubernetes Pod 则可以将其工作负载身份令牌交换为云凭据。请参阅[登录与身份联合](/getting-started/sign-in-and-federation)。
+
 :::tip
 
 通过设置每个 Provider 的身份验证变量，你可以在同一个交互式 shell 或非交互式批处理例程中向多个 Provider 进行身份验证，例如：  

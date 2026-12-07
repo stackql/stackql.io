@@ -99,6 +99,16 @@ LIMIT $row_count;
 
 连接、CTE 和子查询以相同的方式解析其关系变量。以点分隔的关系值最多有 4 个组成部分。变量不是任意的 SQL 片段：关键字、以逗号分隔的列列表或整个 `WHERE` 子句都不能被替换进来。
 
+## 保留变量 {#reserved-variables}
+
+`recursive_materialize` 是由 StackQL 自身读取的会话变量。为 `true` 时，包含[递归 CTE](/language-spec/with#recursive-ctes) 的查询会等待递归成功完成后再开始主查询，因此失败的递归不会返回部分行。它只接受 `true` 或 `false`（`SET recursive_materialize = 'yes'` 会失败并报错 `recursive_materialize requires a boolean`），未设置时读取为 `false`。在 `v1.2.1025` 及之后的 StackQL 发布版本中可用。
+
+```sql
+SELECT $recursive_materialize AS enabled;
+SET recursive_materialize = true;
+UNSET recursive_materialize;
+```
+
 ## 作用域与隔离 {#scope-and-isolation}
 
 变量属于设置它们的会话。到 `stackql srv` 服务器的不同连接拥有各自独立的变量，不同的 `exec` 调用也是如此。每个 MCP 请求都是一个独立的会话，因此 `SET` 和使用它的查询必须在同一个语句批次中发送。新会话开始时没有任何变量。

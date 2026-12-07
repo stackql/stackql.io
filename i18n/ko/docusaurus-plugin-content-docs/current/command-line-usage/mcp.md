@@ -437,7 +437,9 @@ server:
 
 게이트는 하위 쿼리, 중첩된 `EXEC`, 같은 문에서 정의된 공통 테이블 식을 따라가며 구문 분석된 문을 기준으로 SQL을 분류합니다. `v1.1.959`부터는 효과를 확정할 수 없는 문이 `unknown`으로 분류됩니다. 여기에는 프로바이더 없이 관계 이름을 지정하는 `SELECT` 문(`USE aws` 다음의 `ec2.instances`, 또는 같은 문의 CTE가 아닌 단순 이름), `WITH RECURSIVE` 쿼리, 구문 분석할 수 없는 `SELECT` 또는 `WITH` 문, 그리고 게이트가 인식하지 못하는 키워드로 시작하는 그 밖의 모든 문(`SET`과 `UNSET` 포함)이 해당됩니다. `read_only` 모드는 `unknown` 문을 거부하고, `safe` 모드와 `delete_safe` 모드는 승인을 요청하며, `full_access` 모드는 허용합니다. 일반적인 읽기에는 정규화된 `provider.service.resource` 이름을 사용하고, `SET`으로 시작하는 배치(예: 같은 호출에서 구성한 [프로바이더 세션](/getting-started/provider-sessions))는 `full_access` 모드가 아니면 승인이 필요하다는 점을 고려하세요.
 
-[네이티브 IaC](/getting-started/native-iac) 문은 SQL 동사에 의해 게이트 제어됩니다. `INSERT INTO stackql_preview.iac.run`, `INSERT INTO stackql_preview.iac.plan`, `UPDATE stackql_preview.iac.recover`는 `mutation_create`이고, `DELETE FROM stackql_preview.iac.run`은 `mutation_delete`이며, `stackql_preview.iac.plan` 또는 `stackql_preview.iac.ledger`에 대한 `SELECT` 문은 읽기입니다.
+[네이티브 IaC](/getting-started/native-iac) 문은 SQL 동사에 의해 게이트 제어됩니다. `INSERT INTO stackql_preview.iac.run`, `INSERT INTO stackql_preview.iac.plan`, `UPDATE stackql_preview.iac.recover`는 `mutation_create`이고, `DELETE FROM stackql_preview.iac.run`은 `mutation_delete`이며, `stackql_preview.iac.plan` 또는 `stackql_preview.iac.ledger`에 대한 `SELECT` 문은 읽기입니다. `v1.2.1025`부터는 열 목록에 `prune` 열이 포함된 `INSERT INTO stackql_preview.iac.run` 문이 `mutation_delete`로 분류됩니다. [정리를 포함한 수렴](/getting-started/native-iac#pruning-omitted-resources)은 리소스를 삭제하기 때문입니다. 클래스는 값이 아니라 열 목록에 따라 결정되므로 `prune` 값이 `0`이어도 같은 방식으로 분류됩니다. 정리가 필요하지 않으면 이 열을 생략하세요. `INSERT INTO stackql_preview.iac.plan` 문은 적용하는 변경 세트를 정리를 포함하여 미리 본 경우에도 `mutation_create`로 유지되므로, 정리를 포함한 미리 보기는 적용하기 전에 검토하세요.
+
+[재귀 CTE](/language-spec/with#recursive-ctes)는 `v1.2.1025`부터 실행되지만 여전히 `unknown`으로 분류되므로, `read_only` 모드는 이를 거부하고 `safe` 모드와 `delete_safe` 모드는 승인을 요청합니다.
 
 분류는 완전한 효과 분석이 아닙니다. 정규화된 이름이라도 게이트가 효과를 확인할 수 없는 뷰, 프로바이더 별칭 또는 세션 변수 대체로 확인될 수 있습니다. 따라서 클라우드 효과에 대한 보안 경계로 `read_only` 모드에만 의존하지 말고, 게시되는 도구와 프로바이더 자격 증명도 제한하세요.
 

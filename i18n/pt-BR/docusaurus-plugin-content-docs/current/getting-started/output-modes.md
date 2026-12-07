@@ -15,6 +15,21 @@ Veja também:
 
 Os resultados retornados pelas consultas do StackQL podem ser formatados em formato tabular (table), bem como nos formatos json, jsonl (JSON delimitado por quebras de linha), csv, text ou otel (registros de log do OpenTelemetry).  Os formatos JSON, JSONL e CSV podem ser usados para trocar dados com outros programas; o formato `otel` envia um conjunto de resultados a um backend do OpenTelemetry como um snapshot com carimbo de data/hora.  O formato de saída desejado é configurado com a opção `--output` do StackQL.
 
+### Resultados e diagnósticos {#results-and-diagnostics}
+
+Os resultados vão para a saída padrão ou para o arquivo indicado por [`--outfile`](/command-line-usage/global-flags).  Os diagnósticos (erros, mensagens do provider e solicitações de login) vão para o erro padrão ou para o destino indicado por `--errfile`, que aceita `stderr`, `stdout`, `/dev/null` ou um caminho de arquivo.  `/dev/null` descarta a saída em todas as plataformas, inclusive no Windows, nas duas opções.  `--errfile` e `/dev/null` estão disponíveis a partir do StackQL `v1.2.1025`.
+
+Descartar os diagnósticos deixa um fluxo limpo para ferramentas como `jq`, por exemplo, quando respostas vazias do provider produzem mensagens sem interesse:
+
+```shell
+stackql exec --output jsonl --errfile=/dev/null \
+"select name, location from google.storage.buckets where project = 'stackql-demo'" | jq .
+```
+
+Com `--errfile=/dev/null`, um erro também não é exibido, então verifique o status de saída nos scripts.  [`AUTH LOGIN`](/language-spec/auth) grava a URL de login no destino dos diagnósticos, então não descarte os diagnósticos em uma sessão que faz login.
+
+Os formatos `jsonl` e `otel` gravam e liberam (flush) cada linha assim que ela fica completa, e, a partir da `v1.2.1025`, `json`, `csv` e `text` fazem o mesmo, de modo que um consumidor que lê a saída vê uma linha antes de a próxima página de resultados ser buscada.  O formato `table` espera o resultado inteiro para dimensionar as colunas.
+
 ### Formato de saída `table` {#table-output-format}
 Os resultados podem ser formatados como tabela com o valor `table` do parâmetro `--output`, como mostrado abaixo (este é o valor padrão do shell interativo do StackQL):
 
@@ -49,7 +64,7 @@ and zone = 'australia-southeast1-a'" \
 ,{"id":"2586731219281477960","name":"demo-instance-2"}]
 ```
 
-O resultado inteiro é gravado como um único array JSON, não importa em quantos lotes as linhas cheguem.  Se o fluxo de resultados falhar no meio, as linhas lidas até então são gravadas como um único array válido e o erro vai para stderr.  As versões até a `v1.0.888` podiam imprimir vários arrays concatenados para uma consulta de provider que retornasse mais de 100 linhas.
+O resultado inteiro é gravado como um único array JSON, não importa em quantos lotes as linhas cheguem.  A partir da `v1.2.1025`, cada objeto é gravado e liberado (flush) assim que a sua linha chega, e o array é fechado quando o resultado termina.  Se o fluxo de resultados falhar no meio, as linhas lidas até então são gravadas como um único array válido e o erro vai para stderr.  As versões até a `v1.0.888` podiam imprimir vários arrays concatenados para uma consulta de provider que retornasse mais de 100 linhas.
 
 
 ### Saída `jsonl` {#jsonl-output}
@@ -82,7 +97,7 @@ id,name
 5584456226809282885,demo-instance-3
 ```
 
-Se o fluxo de resultados falhar no meio, ou se um bloco posterior de linhas não puder ser decodificado, o cabeçalho e as linhas já concluídas ainda são gravados antes de o erro ser informado.
+Se o fluxo de resultados falhar no meio, ou se um bloco posterior de linhas não puder ser decodificado, o cabeçalho e as linhas já concluídas ainda são gravados antes de o erro ser informado.  A partir da `v1.2.1025`, isso inclui as linhas do mesmo bloco que foram decodificadas antes da linha com falha, e os formatos `table` e `text` se comportam da mesma forma.
 
 #### Exemplo de saída csv (com delimitador alternativo) {#csv-output-example-with-alternative-delimiter}
 Um delimitador alternativo pode ser especificado para o formato de saída `csv` com a opção `-d`, como mostrado abaixo:

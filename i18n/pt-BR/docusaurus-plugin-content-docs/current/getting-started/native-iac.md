@@ -130,6 +130,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `state` | todas as instruções | Nome de diretório opcional, relativo à raiz de estado da IaC e dentro dela.  Valor padrão: a própria raiz. |
 | `region` e qualquer outra coluna | `run`, `plan` | Não são consumidas pelo StackQL: são repassadas como o escopo da execução (parâmetros do provider).  Rejeitadas por `ledger` e `recover`. |
 | `run_id` | `run` | Opcional.  Quando ele é omitido, o StackQL marca cada execução com um ID único `<UTC timestamp>-<random>`; um ID explícito deve ser único no diretório de estado. |
+| `prune` | `run` `INSERT`, `plan` `SELECT` | Opcional, `0` (padrão) ou `1`.  Com `1`, os recursos registrados no livro-razão da coleção, mas ausentes da especificação, são excluídos.  Consulte [Remover recursos omitidos](#pruning-omitted-resources).  A partir da `v1.2.1025`. |
 | `change_set` | `plan` `INSERT` | Obrigatório.  A string `change_set` de uma linha da visualização prévia. |
 | `keys` | `run` `DELETE` | Opcional.  Um array JSON não vazio de chaves de recursos para uma destruição parcial, por exemplo `'["aws/ec2/subnet"]'`. |
 | `resource_key` | `ledger`, `recover` | Filtro opcional em `ledger`; obrigatório em `recover`. |
@@ -260,7 +261,33 @@ WHERE collection = 'my-collection' AND state = 'demo' AND region = 'ap-southeast
 RETURNING *;
 ```
 
-Depois de uma destruição parcial, remova da especificação as declarações dos recursos excluídos antes de convergir de novo: omitir um recurso não o exclui, e reaplicar a declaração dele o recria.
+Depois de uma destruição parcial, remova da especificação as declarações dos recursos excluídos antes de convergir de novo: sem a [remoção de recursos omitidos](#pruning-omitted-resources), omitir um recurso não o exclui, e reaplicar a declaração dele o recria.
+
+## Remover recursos omitidos {#pruning-omitted-resources}
+
+A partir da `v1.2.1025`, uma convergência também pode excluir o que a especificação não declara mais.  Passe o estado desejado completo com `prune = 1`.  O livro-razão fornece a identidade de cada recurso omitido; o StackQL faz convergir primeiro os recursos mantidos e depois exclui os omitidos, começando pelos dependentes:
+
+```sql
+INSERT INTO stackql_preview.iac.run (resources_file, collection, state, region, prune)
+VALUES ('/path/to/smaller-collection.json', 'my-collection', 'demo', 'ap-southeast-2', 1)
+RETURNING *;
+```
+
+Para revisar as exclusões antes, adicione `prune = 1` à visualização prévia.  Cada recurso omitido é retornado com `action = 'delete'` e `reason = 'Omitted from desired state'`, e o conjunto de alterações retornado inclui a remoção, de modo que aplicá-lo com `INSERT INTO stackql_preview.iac.plan` exclui exatamente o que foi visualizado previamente:
+
+```sql
+SELECT resource_key, action, reason, change_set
+FROM stackql_preview.iac.plan
+WHERE collection = 'my-collection' AND resources = '<inline JSON specification>' AND prune = 1;
+```
+
+A remoção é recusada, antes de qualquer alteração, nestes casos:
+
+- A especificação está vazia: `omnisdk: pruning requires a nonempty desired state; use Destroy to remove the whole collection`.  Use [`DELETE FROM stackql_preview.iac.run`](#destroy) para remover uma coleção inteira.
+- Um recurso omitido não tem identidade confirmada no livro-razão, por exemplo, depois de uma execução interrompida: `omnisdk: cannot prune <key> without a confirmed identity`.  Resolva isso antes com a [recuperação](#recovery).
+- Um recurso mantido depende de um omitido: `omnisdk: cannot prune <key>: retained resource <key> depends on it`.
+
+`prune` aceita somente `0` ou `1`; qualquer outro valor falha com `IaC prune must be 0 or 1`.  Omita `prune` para manter os recursos ausentes da especificação.
 
 ## Livro-razão e local do estado {#ledger-and-state-location}
 
@@ -336,7 +363,7 @@ Inicie o [servidor MCP](/command-line-usage/mcp) com a ativação explícita da 
 |--|--|--|--|--|--|
 | `SELECT` em `plan` ou `ledger`, `SHOW`, `DESCRIBE` | `select` | permite | permite | permite | permite |
 | `INSERT INTO` `run` ou `plan`, `UPDATE` `recover` | `mutation_create` | recusa | requer aprovação | permite | permite |
-| `DELETE FROM` `run` | `mutation_delete` | recusa | requer aprovação | requer aprovação | permite |
+| `DELETE FROM` `run`; `INSERT INTO` `run` com uma coluna `prune` (a partir da `v1.2.1025`) | `mutation_delete` | recusa | requer aprovação | requer aprovação | permite |
 | Um lote que contém `SET` ou `UNSET` | `unknown` | recusa | requer aprovação | requer aprovação | permite |
 
 <br/>
@@ -345,7 +372,7 @@ A convergência e a destruição podem levar mais tempo que o `request_timeout` 
 
 ## Permissões {#permissions}
 
-Com o [gerenciamento de acesso](/command-line-usage/access-management) habilitado, uma convergência exige `execute` em `host/sql/insert` e `host/iac/run`, uma destruição, em `host/sql/delete` e `host/iac/destroy`, e uma recuperação, em `host/sql/update` e `host/iac/recover`, além das permissões de operações de provider e de credenciais de que os recursos precisam.
+Com o [gerenciamento de acesso](/command-line-usage/access-management) habilitado, uma convergência exige `execute` em `host/sql/insert` e `host/iac/run`, uma destruição, em `host/sql/delete` e `host/iac/destroy`, e uma recuperação, em `host/sql/update` e `host/iac/recover`, além das permissões de operações de provider e de credenciais de que os recursos precisam.  Uma convergência com `prune = 1` e um `INSERT` em `plan` que aplica um conjunto de alterações com remoção também exigem `execute` em `host/iac/destroy`.
 
 ## Solução de problemas {#troubleshooting}
 

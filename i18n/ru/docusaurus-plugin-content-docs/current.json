@@ -8,7 +8,7 @@
     "description": "The generated-index page title for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Getting Started.link.generated-index.description": {
-    "message": "Основные понятия и первые шаги: иерархия ресурсов, запуск StackQL, использование провайдера, режимы вывода, переменные, переменные сеанса, сеансы провайдеров и шаблонизация",
+    "message": "Основные понятия и первые шаги: иерархия ресурсов, запуск StackQL, использование провайдера, вход и федерация, режимы вывода, переменные, переменные сеанса, сеансы провайдеров, шаблонизация и нативная IaC",
     "description": "The generated-index page description for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Command Line Usage": {

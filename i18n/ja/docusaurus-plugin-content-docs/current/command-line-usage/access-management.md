@@ -31,7 +31,7 @@ stackql --access.config '{"path": "/etc/stackql/access.json"}' shell
 
 `--access.config` は、`path` キーを 1 つだけ持つ JSON エンベロープを受け取ります。ファイルパスをそのまま指定することもできます。設定は起動時に 1 回だけ読み込まれるため、キーやポリシーのローテーションは計画的な再起動によって行ってください。
 
-アクセス管理が有効な間は、`exec`、`shell`、`mcp`、`version` だけが実行されます。`registry` を含むほかのコマンドは、保護されたパスを迂回せずに実行を拒否します。`srv` と MCP の `reverse_proxy` サーバータイプも拒否します。PostgreSQL ワイヤプロトコルの依存関係が、接続ごとの認証の証跡をまだ公開していないためです。SQL の `AUTH` 文と `AUTH REVOKE` 文は、保護モードでは拒否されます。代わりに、ホストの設定を通じてプロバイダーの認証情報をプロビジョニングしてください。保護された `exec` が失敗すると、エラーを表示した後に終了ステータス `1` を返します。
+アクセス管理が有効な間は、`exec`、`shell`、`mcp`、`version` だけが実行されます。`registry` を含むほかのコマンドは、保護されたパスを迂回せずに実行を拒否します。`srv` と MCP の `reverse_proxy` サーバータイプも拒否します。PostgreSQL ワイヤプロトコルの依存関係が、接続ごとの認証の証跡をまだ公開していないためです。SQL の `AUTH LOGIN` 文と `AUTH REVOKE` 文は、保護モードでは拒否されます。代わりに、ホストの設定を通じてプロバイダーの認証情報をプロビジョニングしてください。保護された `exec` が失敗すると、エラーを表示した後に終了ステータス `1` を返します。
 
 ## 認証モード {#authentication-modes}
 
@@ -147,7 +147,7 @@ stackql --access.config '{"path":"/etc/stackql/access.json"}' \
 |--|--|--|
 | `host/sql/read` | `execute` | 暗黙のリーダーグループ外の読み取り文 |
 | `host/sql/exec` | `execute` | ネストされた `EXEC` を含む、ネイティブの `EXEC` |
-| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | [ネイティブ IaC](/getting-started/native-iac) の収束（`INSERT`）、破棄（`DELETE`）、復旧（`UPDATE`）の文。`host/sql/insert`、`host/sql/delete` または `host/sql/update` に加えて必要です（`v1.1.975` 以降。それより前のリリースでは `SELECT` 構文を使用していました） |
+| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | [ネイティブ IaC](/getting-started/native-iac) の収束（`INSERT`）、破棄（`DELETE`）、復旧（`UPDATE`）の文。`host/sql/insert`、`host/sql/delete` または `host/sql/update` に加えて必要です（`v1.1.975` 以降。それより前のリリースでは `SELECT` 構文を使用していました）。`v1.2.1025` 以降、`prune = 1` を指定した収束、またはプルーニングを含む変更セットによるプランの適用には、`host/iac/destroy` も必要です |
 | `host/sql/begin`, `host/sql/commit`, `host/sql/rollback` | `execute` | [トランザクション](/language-spec/transactions)の制御文。以降、トランザクション内のすべての操作に所有権と権限のチェックが適用されます |
 | `host/function/<name>` | `execute` | 既知の純粋関数からなる小さな許可リストに含まれない関数 |
 | `host/backend` | `read` | 不透明な、保存済みおよび外部のバックエンドリレーション |

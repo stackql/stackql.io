@@ -43,6 +43,8 @@ SHOW PROVIDERS;
 
 驗證是使用系統上設定的環境變數（或在 CI 系統中以祕密形式提供的變數）來執行，每個 Provider 都有各自預設的專用驗證變數，因此請透過 [StackQL Provider 登錄庫文件](/providers) 查閱您所用 Provider 的文件。也可以在啟動時使用 [`--env.file`](/command-line-usage/global-flags) 全域旗標，從 dotenv 樣式的檔案載入這些變數。  
 
+自 `v1.2.1025` 起，您也可以改為從終端機以 [`AUTH LOGIN`](/language-spec/auth) 登入 Provider（OAuth 或 AWS IAM Identity Center），而 CI 作業或 Kubernetes Pod 則可以將其工作負載身分權杖交換為雲端憑證。請參閱[登入與同盟](/getting-started/sign-in-and-federation)。
+
 :::tip
 
 您可以設定每個 Provider 的驗證變數，在同一個互動式 shell 或非互動式批次工作流程中向多個 Provider 進行驗證，例如：  

@@ -8,7 +8,7 @@
     "description": "The generated-index page title for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Getting Started.link.generated-index.description": {
-    "message": "Khái niệm cốt lõi và những bước đầu tiên: phân cấp tài nguyên, chạy StackQL, sử dụng provider, chế độ đầu ra, biến, biến phiên, phiên provider và sử dụng template",
+    "message": "Khái niệm cốt lõi và những bước đầu tiên: phân cấp tài nguyên, chạy StackQL, sử dụng provider, đăng nhập và liên kết danh tính, chế độ đầu ra, biến, biến phiên, phiên provider, sử dụng template và IaC gốc",
     "description": "The generated-index page description for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Command Line Usage": {

@@ -130,6 +130,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `state` | setiap pernyataan | Nama direktori opsional, relatif terhadap dan berada di dalam root status IaC.  Nilai default: root itu sendiri. |
 | `region` dan kolom lainnya | `run`, `plan` | Tidak digunakan oleh StackQL: diteruskan sebagai cakupan eksekusi (parameter provider).  Ditolak oleh `ledger` dan `recover`. |
 | `run_id` | `run` | Opsional.  Jika dihilangkan, StackQL memberi setiap eksekusi ID unik `<UTC timestamp>-<random>`; ID eksplisit harus unik dalam direktori status. |
+| `prune` | `run` `INSERT`, `plan` `SELECT` | Opsional, `0` (default) atau `1`.  Dengan `1`, sumber daya yang tercatat di buku besar koleksi tetapi tidak ada dalam spesifikasi akan dihapus.  Lihat [Memangkas sumber daya yang dihilangkan](#pruning-omitted-resources).  Mulai `v1.2.1025`. |
 | `change_set` | `plan` `INSERT` | Wajib.  String `change_set` dari baris pratinjau. |
 | `keys` | `run` `DELETE` | Opsional.  Array JSON yang tidak kosong berisi kunci sumber daya untuk pembongkaran parsial, misalnya `'["aws/ec2/subnet"]'`. |
 | `resource_key` | `ledger`, `recover` | Filter opsional pada `ledger`; wajib pada `recover`. |
@@ -260,7 +261,33 @@ WHERE collection = 'my-collection' AND state = 'demo' AND region = 'ap-southeast
 RETURNING *;
 ```
 
-Setelah pembongkaran parsial, hapus deklarasi sumber daya yang sudah dibongkar dari spesifikasi sebelum menyelaraskan lagi: menghilangkan sumber daya dari spesifikasi tidak menghapusnya, dan menerapkan ulang deklarasinya akan membuatnya kembali.
+Setelah pembongkaran parsial, hapus deklarasi sumber daya yang sudah dibongkar dari spesifikasi sebelum menyelaraskan lagi: tanpa [pemangkasan](#pruning-omitted-resources), menghilangkan sumber daya dari spesifikasi tidak menghapusnya, dan menerapkan ulang deklarasinya akan membuatnya kembali.
+
+## Memangkas sumber daya yang dihilangkan {#pruning-omitted-resources}
+
+Mulai `v1.2.1025`, penyelarasan juga dapat menghapus apa yang tidak lagi dideklarasikan oleh spesifikasi.  Berikan status yang diinginkan secara lengkap dengan `prune = 1`.  Buku besar menyediakan identitas setiap sumber daya yang dihilangkan; StackQL menyelaraskan sumber daya yang dipertahankan terlebih dahulu, lalu menghapus sumber daya yang dihilangkan, dimulai dari sumber daya dependen:
+
+```sql
+INSERT INTO stackql_preview.iac.run (resources_file, collection, state, region, prune)
+VALUES ('/path/to/smaller-collection.json', 'my-collection', 'demo', 'ap-southeast-2', 1)
+RETURNING *;
+```
+
+Untuk meninjau penghapusan terlebih dahulu, tambahkan `prune = 1` ke pratinjau.  Setiap sumber daya yang dihilangkan dikembalikan dengan `action = 'delete'` dan `reason = 'Omitted from desired state'`, dan set perubahan yang dikembalikan membawa pemangkasan tersebut, sehingga menerapkannya dengan `INSERT INTO stackql_preview.iac.plan` menghapus persis apa yang telah dipratinjau:
+
+```sql
+SELECT resource_key, action, reason, change_set
+FROM stackql_preview.iac.plan
+WHERE collection = 'my-collection' AND resources = '<inline JSON specification>' AND prune = 1;
+```
+
+Pemangkasan ditolak, sebelum apa pun diubah, dalam kasus berikut:
+
+- Spesifikasi kosong: `omnisdk: pruning requires a nonempty desired state; use Destroy to remove the whole collection`.  Gunakan [`DELETE FROM stackql_preview.iac.run`](#destroy) untuk menghapus seluruh koleksi.
+- Sumber daya yang dihilangkan tidak memiliki identitas yang terkonfirmasi di buku besar, misalnya setelah eksekusi yang terputus: `omnisdk: cannot prune <key> without a confirmed identity`.  Selesaikan terlebih dahulu dengan [pemulihan](#recovery).
+- Sumber daya yang dipertahankan bergantung pada sumber daya yang dihilangkan: `omnisdk: cannot prune <key>: retained resource <key> depends on it`.
+
+`prune` hanya menerima `0` atau `1`; nilai lain gagal dengan `IaC prune must be 0 or 1`.  Jangan sertakan `prune` untuk mempertahankan sumber daya yang tidak ada dalam spesifikasi.
 
 ## Buku besar dan lokasi status {#ledger-and-state-location}
 
@@ -336,7 +363,7 @@ Mulai [server MCP](/command-line-usage/mcp) dengan aktivasi eksplisit fitur prat
 |--|--|--|--|--|--|
 | `SELECT` pada `plan` atau `ledger`, `SHOW`, `DESCRIBE` | `select` | izinkan | izinkan | izinkan | izinkan |
 | `INSERT INTO` `run` atau `plan`, `UPDATE` `recover` | `mutation_create` | tolak | perlu persetujuan | izinkan | izinkan |
-| `DELETE FROM` `run` | `mutation_delete` | tolak | perlu persetujuan | perlu persetujuan | izinkan |
+| `DELETE FROM` `run`; `INSERT INTO` `run` dengan kolom `prune` (mulai `v1.2.1025`) | `mutation_delete` | tolak | perlu persetujuan | perlu persetujuan | izinkan |
 | Batch yang berisi `SET` atau `UNSET` | `unknown` | tolak | perlu persetujuan | perlu persetujuan | izinkan |
 
 <br/>
@@ -345,7 +372,7 @@ Penyelarasan dan pembongkaran dapat berlangsung lebih lama daripada `request_tim
 
 ## Izin {#permissions}
 
-Dengan [manajemen akses](/command-line-usage/access-management) yang diaktifkan, penyelarasan memerlukan `execute` pada `host/sql/insert` dan `host/iac/run`, pembongkaran memerlukan `host/sql/delete` dan `host/iac/destroy`, dan pemulihan memerlukan `host/sql/update` dan `host/iac/recover`, selain izin operasi provider dan izin kredensial yang diperlukan oleh sumber daya.
+Dengan [manajemen akses](/command-line-usage/access-management) yang diaktifkan, penyelarasan memerlukan `execute` pada `host/sql/insert` dan `host/iac/run`, pembongkaran memerlukan `host/sql/delete` dan `host/iac/destroy`, dan pemulihan memerlukan `host/sql/update` dan `host/iac/recover`, selain izin operasi provider dan izin kredensial yang diperlukan oleh sumber daya.  Penyelarasan dengan `prune = 1`, dan `INSERT` ke `plan` yang menerapkan set perubahan pemangkasan, juga memerlukan `execute` pada `host/iac/destroy`.
 
 ## Pemecahan masalah {#troubleshooting}
 

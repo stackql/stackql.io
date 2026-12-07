@@ -141,6 +141,40 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | outstanding / pending (IaC status) | offen / ausstehend |
 | tombstone | Tombstone (der) |
 
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+
+| English | German |
+|---|---|
+| page title "Sign-in and Federation" | "Anmeldung und Identitätsverbund" (also in links to the page and the Getting Started sidebar description) |
+| sign in / sign-in (noun) | anmelden / Anmeldung (die); credentials stay "Anmeldedaten" |
+| interactive sign-in / sign-in prompt | interaktive Anmeldung / Anmeldeaufforderung (die) |
+| federation / workload (identity) federation | Identitätsverbund (der) / Workload-Identitätsverbund (der); "Verbund" as Microsoft Learn and AWS write it, not "Föderation" |
+| identity token / workload identity token | Identitätstoken (das) / Workload-Identitätstoken; OpenID-Connect-Identitätstoken |
+| exchange (a token) / token exchange | (gegen ...) austauschen / Token-Austausch (der) |
+| authorization code flow / authorization code grant / client credentials grant | Autorisierungscodeflow (der) / Autorisierungscodegewährung (die) / Gewährung von Client-Anmeldedaten (Microsoft Learn forms, with "Anmeldedaten" for credentials) |
+| device authorization / device login / device flow | Geräteautorisierung / Geräteanmeldung / Geräteflow |
+| authorization server / access token / refresh token | Autorisierungsserver / Zugriffstoken / Aktualisierungstoken |
+| loopback address | Loopback-Adresse, Loopback-IP-Adresse |
+| callback / callback address | Callback (der) / Callback-Adresse; not "Rückruf" |
+| issuer / audience / subject (tokens) | Issuer (der) / Audience (die) / Subject (das), kept in English as the existing OAuth pages write them (they match `iss`, `aud`, `sub` and the config keys); not "Aussteller" / "Zielgruppe" |
+| scope (OAuth) | Scope (der), Scopes; not "Bereich", which already renders execution scope |
+| trust policy | Vertrauensrichtlinie (die) (AWS) |
+| assume (a role) / assumed role / role session name | Rolle übernehmen / übernommene Rolle / Rollensitzungsname (AWS German docs); not "annehmen" |
+| impersonate (a service account) | die Identität eines Dienstkontos übernehmen (Google Cloud) |
+| service account | Dienstkonto (das), also for Kubernetes |
+| prune / pruning; omitted / retained (resource) | bereinigen / Bereinigung (die), heading "Weggelassene Ressourcen bereinigen"; weggelassen / beibehalten |
+| CTE, recursive CTE | die CTE (feminine, from "die Common Table Expression"), rekursive CTE; not "der" or "das CTE" |
+| anchor / recursive term (recursive CTE) | Ankerelement (das) (Microsoft Learn's term for the anchor member) / rekursiver Term (der) |
+| walk (a hierarchy) / iteration | durchlaufen, Durchlauf (der) / Iteration (die), Iterationslimit |
+| materialize / materialization | materialisieren / Materialisierung (die) |
+| streaming / stream (verb) | Streaming (das) / streamen, gestreamt |
+| read-ahead / read ahead | Vorauslesen (das) / im Voraus lesen |
+| diagnostics / diagnostic stream / provider messages | Diagnosemeldungen / Diagnoseausgabe (die); "diagnostic destination" = Ziel der Diagnosemeldungen / Provider-Meldungen |
+| standard output / standard error | Standardausgabe / Standardfehlerausgabe (die); `stdout` and `stderr` stay as code |
+| discard (output) / flush | verwerfen / flushen, geflusht (as the existing output-modes page writes it) |
+| reserved variables | reservierte Variablen |
+| numbers in prose | German grouping from five digits (100.000); four-digit numbers without a separator (1024); numbers in code, error text and command output unchanged |
+
 ## zh-Hans
 
 Audience: Chinese-speaking engineers reading technical documentation (mainland usage). Simplified characters only, never traditional forms. Plain technical-documentation register: declarative, short sentences, no marketing tone, no honorifics. Address the reader as 你 (not 您) and only where the source says "you"; prefer an impersonal sentence when it reads naturally. Keep the English terms that Chinese developers use as they are; do not invent Chinese names for products or APIs.
@@ -391,6 +425,41 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | collection (ledger collection) / journal | 集合 / 日志（持久日志） | |
 | outstanding / pending (IaC status) | 未完成 / 待定 | |
 | tombstone | 墓碑记录 | |
+
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+
+| English | Simplified Chinese | Not |
+|---|---|---|
+| page title "Sign-in and Federation" | 登录与身份联合 | 登录与联合 (bare 联合 reads as "union, joint") |
+| sign in / sign-in (noun) | 登录 | 签入, 登入 |
+| interactive sign-in | 交互式登录 | |
+| federation / workload federation (the field `federation` stays as code) | 身份联合 / 工作负载身份联合 (Google Cloud's term) | 联邦, 工作负载联合 |
+| federated credential / federated principal | 联合凭据 / 联合主体 | 联合凭证 |
+| identity token | 身份令牌 | ID 令牌, 标识令牌 |
+| exchange (a token for credentials) / token exchange endpoint | 交换（"将令牌交换为云凭据"） / 令牌交换端点 | 换取 |
+| authorization code flow / authorization code grant / authorization code / client credentials grant | 授权代码流 / 授权代码授予 / 授权代码 / 客户端凭据授予 (Microsoft Learn) | 授权码流程 |
+| access token / refresh token | 访问令牌 / 刷新令牌 | |
+| device authorization / device login / device flow | 设备授权 / 设备登录 / 设备流程 | |
+| code (entered during a device login) / verification address | 代码 / 验证地址 | 验证码 (reads as a captcha or SMS code) |
+| loopback address | 环回地址 | 回环地址, 本地回送地址 |
+| callback / callback address | 回调 / 回调地址 | |
+| issuer / audience / subject (of a token) | 颁发者 / 受众 / 主题 | 签发者, 发行者 (issuer) |
+| trust policy | 信任策略 | |
+| impersonate (a service account) | 模拟 (Google Cloud zh-CN) | 冒充, 代入 |
+| projected service account token | 投射的服务账号令牌 (Kubernetes zh-CN: 投射卷) | 投影 |
+| permission set (AWS IAM Identity Center) / named profile | 权限集 / 命名配置文件 | |
+| application root (`--approot`) | 应用程序根目录 | |
+| prune / pruning / omitted resource | 修剪 / 修剪 / 已省略的资源; "pruning converge" = 带修剪的收敛 | 裁剪, 清理 (that is cleanup) |
+| desired state | 期望状态 (as the native IaC pages already write it) | 所需状态 |
+| anchor / recursive term (recursive CTE) | 锚点 / 递归项 | 定位点成员 (SQL Server's wording; the source says "anchor", not "anchor member") |
+| iteration / iteration limit | 迭代 / 迭代上限 | |
+| materialize / materialization | 物化 (as in 物化视图) | 实体化, 具体化 |
+| streaming | 流式处理; rows written as they arrive = 流式输出 | |
+| read-ahead | 预读 | |
+| cycle (in data) / mutual recursion | 环 / 相互递归 | 循环 (that is a loop) |
+| diagnostics / diagnostic stream / provider messages | 诊断信息 / 诊断流 / Provider 消息 | |
+| standard output / standard error (`stdout`, `stderr` stay as code) | 标准输出 / 标准错误 | |
+| reserved variables | 保留变量 | |
 
 ## fr
 
@@ -676,6 +745,40 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | collection (ledger collection) / journal | collection (la) / journal (le) | |
 | outstanding (IaC status) | en suspens | |
 | tombstone | marqueur de suppression | |
+
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+
+| English | French | Not |
+|---|---|---|
+| page title "Sign-in and Federation" | "Connexion et fédération" | |
+| sign in / sign-in / sign in again | se connecter / connexion (la) / se reconnecter (Microsoft Learn usage; "connexion" also means a database connection, the context tells them apart) | s'identifier, authentification (that is authentication) |
+| interactive sign-in | connexion interactive | |
+| federation / workload federation | fédération / fédération de charge de travail ("workload identity federation" = fédération d'identité de charge de travail) | fédération de workloads |
+| workload | charge de travail | workload |
+| identity token / workload identity token | jeton d'identité / jeton d'identité de charge de travail | |
+| exchange (a token) / token exchange endpoint | échanger (contre) / point de terminaison d'échange de jetons | |
+| authorization code flow / authorization code grant | flux de code d'autorisation / octroi de code d'autorisation | |
+| client credentials grant | octroi d'identifiants client (the glossary's "identifiants", not Microsoft's "informations d'identification") | octroi d'informations d'identification du client |
+| access token / refresh token / refresh (a token) | jeton d'accès / jeton d'actualisation / actualiser | jeton de rafraîchissement, rafraîchir |
+| device authorization / device login / device flow | autorisation d'appareil / connexion par appareil / flux d'appareil | |
+| loopback address | adresse de bouclage | adresse loopback |
+| callback / callback address | rappel / adresse de rappel | callback |
+| issuer / audience / subject (OIDC) | émetteur / audience / sujet | |
+| trust (an issuer) / trust policy (AWS) | faire confiance à / politique d'approbation (AWS wording, with the glossary's "politique") | stratégie d'approbation |
+| impersonate (a service account) | emprunter l'identité de | usurper |
+| federated credential (Entra) | identifiant fédéré (the glossary rejects "informations d'identification", which Microsoft uses here) | informations d'identification fédérées |
+| permission set (AWS IAM Identity Center) | ensemble d'autorisations (AWS's name for the concept; "permission" stays "permission" elsewhere) | jeu de permissions |
+| prune / pruning | élaguer / élagage; heading "Pruning omitted resources" = "Élaguer les ressources omises" | purger, nettoyer (both read as removing everything) |
+| pruning converge / pruning preview | convergence avec élagage / prévisualisation avec élagage | |
+| anchor (of a recursive CTE) / recursive term | membre d'ancrage (Microsoft Learn) / terme récursif (PostgreSQL French docs) | ancre, cas de base |
+| materialize / materialization | matérialiser / matérialisation (as in "vue matérialisée") | |
+| streaming (rows read while the producer runs) | diffusion en continu; "streamed" = diffusé en continu | streaming |
+| read-ahead / read ahead | lecture anticipée / lire par anticipation (SQL Server wording) | préchargement |
+| organizational unit (OU, AWS) | unité d'organisation (UO) (AWS French docs) | unité organisationnelle |
+| diagnostics / diagnostic stream / diagnostic destination | diagnostics (les) / flux de diagnostic / destination des diagnostics | |
+| standard output / standard error | sortie standard / sortie d'erreur standard (`stdout` and `stderr` stay as code) | erreur standard |
+| sign-in prompt (a message asking the user to sign in) | demande de connexion (same pattern as "demande d'approbation") | invite de connexion, prompt de connexion |
+| reserved variable | variable réservée | |
 
 ## es
 
@@ -971,6 +1074,42 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | collection (ledger collection) / journal | colección / diario | |
 | outstanding (IaC status) | sin completar | |
 | tombstone | marcador de eliminación | |
+
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+
+| English | Spanish | Not |
+|---|---|---|
+| page title "Sign-in and Federation" | "Inicio de sesión y federación" (link text and sidebar description use the same words) | |
+| sign in / sign-in (noun) | iniciar sesión / inicio de sesión (no hyphen); "signed-in user" = usuario que ha iniciado sesión | loguearse, login, acceso (for the noun) |
+| interactive sign-in / device login | inicio de sesión interactivo / inicio de sesión de dispositivo | |
+| start a sign-in (`AUTH LOGIN` without `INTERACTIVE`) | poner en marcha el inicio de sesión (avoids "iniciar el inicio de sesión") | iniciar el inicio de sesión |
+| federation / workload federation | federación / federación de cargas de trabajo; keyword "workload identity federation" = federación de identidades de carga de trabajo | |
+| identity token | token de identidad | |
+| exchange (a token) | intercambiar / intercambio | canjear |
+| authorization code flow / grant | flujo de código de autorización / concesión de código de autorización (Microsoft Learn usage) | otorgamiento |
+| client credentials grant | concesión de credenciales de cliente | |
+| device authorization | autorización de dispositivos (AWS usage) | |
+| refresh token / refresh (a token) | token de actualización / actualizar | token de refresco, refrescar |
+| loopback address | dirección de bucle invertido (Microsoft Learn usage) | dirección loopback, dirección de retorno |
+| callback | devolución de llamada | callback, retrollamada |
+| issuer / audience / subject (token claims) | emisor / audiencia / sujeto ("emisor" and "audiencia" were already used in the MCP OAuth sections) | público (for audience), asunto (for subject) |
+| trust policy | política de confianza | |
+| permission set (IAM Identity Center) | conjunto de permisos | |
+| impersonate (a service account) | suplantar la identidad de | personificar, imitar |
+| runner (CI) | ejecutor (GitHub's own Spanish documentation) | runner |
+| prune / pruning (native IaC) | podar / poda; heading "Podar los recursos omitidos"; "convergencia con poda". Chosen over "eliminar" so the term stays distinct from delete and destroy | depurar (that is debug), purgar |
+| anchor / recursive term (recursive CTE) | término ancla ("un `SELECT` ancla") / término recursivo; the two are kept parallel | miembro delimitador, caso base |
+| walk (a hierarchy) | recorrer / recorrido | caminar |
+| materialize | materializar (as in "vista materializada") | |
+| streaming (rows passed on while a query runs) | transmisión; heading "Transmisión y materialización"; follows "filas transmitidas" in the `--preview` row. A result "stream" is "flujo" (flujo de resultados) | streaming |
+| read-ahead / read ahead | lectura anticipada / leer por adelantado | prelectura |
+| diagnostics / diagnostic stream / diagnostic destination | mensajes de diagnóstico in prose / flujo de diagnóstico / destino de diagnóstico; the heading "Results and diagnostics" is "Resultados y diagnósticos" | diagnósticos as a bare plural noun in prose |
+| standard output / standard error (in prose; `stdout` and `stderr` stay as code) | salida estándar / error estándar | salida de error estándar |
+| provider messages (in the diagnostics list) | mensajes del provider | |
+| flush (a row to the output) | volcar a la salida (already used on output-modes) | vaciar, hacer flush |
+| exit status | estado de salida | código de salida |
+| reserved variables | variables reservadas | |
+| organizational unit (AWS Organizations) | unidad organizativa (OU; plural las OU) | unidad organizacional |
 
 ## ja
 
@@ -1295,6 +1434,41 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | collection (ledger collection) / journal | コレクション / ジャーナル | |
 | outstanding (IaC status) | 未完了 | |
 | tombstone | トゥームストーン | |
+
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+
+| English | Japanese | Not |
+|---|---|---|
+| page title "Sign-in and Federation" | 「サインインとフェデレーション」 | |
+| sign in / sign-in (noun) | サインインする / サインイン (Microsoft and AWS usage; "login" as a noun stays ログイン, a saved login is 保存されたログイン情報) | ログインする (for "sign in"), サインオン |
+| interactive sign-in | 対話型サインイン (as 対話型シェル) | インタラクティブサインイン |
+| federation / workload federation / workload identity federation | フェデレーション / ワークロードフェデレーション / ワークロード ID フェデレーション (identity = ID, as in the main table) | 連携 (Google's 連携 does not match the AWS and Microsoft term) |
+| federated principal / federated credential (Entra) | フェデレーションプリンシパル / フェデレーション認証情報 (Microsoft writes 資格情報, which the main table rejects) | フェデレーション資格情報 |
+| identity token (OIDC) | ID トークン | アイデンティティトークン |
+| exchange (a token) / token exchange endpoint | 交換する / トークン交換エンドポイント | |
+| short-lived / long-lived (credentials, secret) | 有効期間の短い / 有効期間の長い | 短命の |
+| temporary credentials | 一時的な認証情報 | 一時認証情報 |
+| authorization code / authorization code flow / grant | 認可コード / 認可コードフロー / 認可コードグラント | 承認コード (承認 is "approval") |
+| client credentials grant | クライアント認証情報グラント (keeps 認証情報 for "credentials") | クライアントクレデンシャルズグラント |
+| device authorization / device flow / device login | デバイス認可 / デバイスフロー / デバイスログイン | |
+| verification code | 確認コード | 検証コード |
+| loopback address / callback / callback address | ループバックアドレス / コールバック / コールバックアドレス | |
+| refresh (a token) / refresh token | 更新する / リフレッシュトークン (リフレッシュする stays for a materialized view) | |
+| revoke (a sign-in, a credential) | 取り消す | 失効させる |
+| issuer / audience / subject (token claims) | 発行者 / オーディエンス / サブジェクト | |
+| trust (an issuer) / trust policy | 信頼する / 信頼ポリシー | |
+| impersonate (a service account) | 権限を借用する (Google Cloud usage) | なりすます, 偽装する |
+| permission set (IAM Identity Center) | 許可セット (AWS Japanese documentation) | 権限セット, アクセス許可セット |
+| prune / pruning (native IaC) | プルーニングする / プルーニング; "pruning converge" = プルーニングを伴う収束 | 刈り込み, 削除 (deletion is the effect, not the name) |
+| anchor / recursive term (recursive CTE) | アンカー / 再帰項 | 基底部, アンカーメンバー |
+| iteration (recursion) / mutual recursion / cycle | 反復 / 相互再帰 / 循環 | イテレーション |
+| materialize / materialization | マテリアライズする / マテリアライズ (as in the architecture page) | 具体化する, 実体化する |
+| streaming / read-ahead | ストリーミング / 先読み, 先読みする | |
+| diagnostics / diagnostic stream / diagnostic destination | 診断情報 / 診断ストリーム / 診断情報の出力先 | 診断 (alone, for the output) |
+| provider messages / sign-in prompts (kinds of diagnostics) | プロバイダーのメッセージ / サインインの案内 | サインインプロンプト (プロンプト is text sent to a model) |
+| standard output / standard error | 標準出力 / 標準エラー出力 (`stdout` and `stderr` stay as code or as already written) | 標準エラー (alone) |
+| discard (output, `/dev/null`) / exit status | 破棄する / 終了ステータス | |
+| reserved variables | 予約済み変数 | |
 
 ## ko
 
@@ -1637,6 +1811,41 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | outstanding (IaC status) | 미완료 | |
 | tombstone | 툼스톤 | |
 
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+
+| English | Korean | Not |
+|---|---|---|
+| page title "Sign-in and Federation" (and link text to it) | 로그인 및 페더레이션 | |
+| sign in / sign-in (noun) | 로그인하다 / 로그인 | 사인인, 로그온 |
+| interactive sign-in | 대화형 로그인 | 인터랙티브 로그인 |
+| sign-in prompt (the URL and code StackQL prints) | 로그인 안내 | 로그인 프롬프트 (프롬프트 is text sent to a model) |
+| federation / workload federation | 페더레이션 / 워크로드 페더레이션 | 제휴, 연동 (Google Cloud's 제휴 is not what Microsoft or AWS write) |
+| federated credential / federated principal | 페더레이션 자격 증명 / 페더레이션된 보안 주체 | |
+| identity token (OIDC) / workload identity token | ID 토큰 / 워크로드 ID 토큰 | 아이덴티티 토큰 (identity = ID, as in 호출자 ID) |
+| workload identity pool provider (Google Cloud) | 워크로드 ID 풀 공급자 | 워크로드 아이덴티티 풀 공급업체, 워크로드 ID 풀 프로바이더 (공급업체 is "vendor" and 프로바이더 is a StackQL provider) |
+| exchange (a token) / token exchange endpoint | 교환하다 / 토큰 교환 엔드포인트 | |
+| authorization code flow / authorization code grant / client credentials grant | 권한 부여 코드 흐름 / 권한 부여 코드 부여 / 클라이언트 자격 증명 부여 | 인가 코드 (인가 is rejected for authorization) |
+| authorization server / authorization endpoint / token endpoint | 권한 부여 서버 / 권한 부여 엔드포인트 / 토큰 엔드포인트 | |
+| public client / confidential client (OAuth) | 공용 클라이언트 / 기밀 클라이언트 | 퍼블릭 클라이언트 |
+| access token / refresh token / refresh (a token) | 액세스 토큰 / 새로 고침 토큰 / 새로 고치다 | 리프레시 토큰, 갱신 토큰 |
+| device authorization / device login / device flow | 디바이스 권한 부여 / 디바이스 로그인 / 디바이스 흐름 | 장치 권한 부여 |
+| verification code / verification address | 확인 코드 / 확인 주소 | 인증 코드 (인증 is authentication) |
+| loopback address / loopback IP address | 루프백 주소 / 루프백 IP 주소 | |
+| callback / callback address | 콜백 / 콜백 주소 | 리디렉션 주소 |
+| issuer / audience / subject (OIDC token) | 발급자 / 대상 / 주체 (as for JWT) | 오디언스 |
+| trust policy | 신뢰 정책 | |
+| impersonate (a service account) | 가장하다 | 위장하다, 대리하다 |
+| permission set (AWS IAM Identity Center) | 권한 세트 | 권한 집합 |
+| short-lived / long-lived / temporary (credentials, secret) | 수명이 짧은 / 수명이 긴 / 임시 | 단기, 장기 |
+| prune / pruning (native IaC); "Pruning omitted resources" | 정리하다 / 정리; "생략된 리소스 정리"; a pruning converge = 정리를 포함한 수렴 | 프루닝, 가지치기 |
+| anchor / recursive term (recursive CTE) | 앵커 / 재귀 항 | 앵커 멤버, 재귀 멤버 (the source says "term") |
+| walk, traverse (a hierarchy) | 순회하다 | 탐색하다 (탐색 is "discovery") |
+| materialize / materialization | 구체화하다 / 구체화 (as in 구체화된 뷰) | 실체화, 머티리얼라이즈 |
+| streaming / read-ahead | 스트리밍 / 미리 읽기 | |
+| diagnostics / diagnostic stream / diagnostic destination | 진단 메시지 / 진단 스트림 / 진단 메시지 출력 대상 | 진단 정보 |
+| standard output / standard error | 표준 출력 / 표준 오류 | 표준 에러 |
+| reserved variable | 예약된 변수 | 예약 변수 |
+
 ## pt-BR
 
 Audience: Brazilian engineers reading technical documentation. Brazilian Portuguese only, in the spelling of the 1990 orthographic agreement as used in Brazil (ideia, frequente, controle, projeto, seção, ação, atual, econômico): never a European Portuguese form (ficheiro, utilizador, ecrã, registo, equipa, gerir, descarregar, controlo, secção, contacto, "está a executar"). Address the reader as você, with the verb in the third person; present tense, short sentences. Instructions use the imperative in the você form ("Execute o comando a seguir", "Consulte", "Use", "Instale") and task headings use the infinitive ("Instalar o StackQL"). Keep the English terms that Brazilian developers use as a matter of course (the "Kept in English" row); do not coin Portuguese names for products or APIs. No inclusive-writing forms (`@`, `x`, `e` endings); no marketing tone.
@@ -1966,6 +2175,41 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | outstanding (IaC status) | remanescente | |
 | tombstone | tombstone (kept in English) | |
 
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+
+| English | Brazilian Portuguese | Not |
+|---|---|---|
+| page title "Sign-in and Federation" | "Login e federação"; in a list, "o login e a federação" | Entrada e federação, Acesso e federação |
+| sign in / sign-in (noun) | fazer login / login (o); "sign in again" = fazer login novamente (AWS and Google Cloud pt-BR usage; Microsoft's "entrar" reads as "enter") | entrar, entrada, autenticar-se (that is "authenticate"), logar |
+| interactive sign-in / sign-in prompt / sign-in URL / sign-in-required error | login interativo / solicitação de login / URL de login / erro de login obrigatório | prompt de login |
+| signed-in user | usuário conectado | usuário logado |
+| federation / workload federation / workload | federação / federação de cargas de trabalho / carga de trabalho | workload |
+| identity token / workload identity token | token de identidade / token de identidade da carga de trabalho | |
+| exchange (a token) / token exchange endpoint | trocar, troca / endpoint de troca de token | intercambiar |
+| authorization code flow / grant (OAuth) / client credentials grant | fluxo de código de autorização / concessão (a) / concessão de credenciais do cliente (Microsoft Learn usage; the same word is the native IaC "lease", which the context keeps apart) | outorga, grant |
+| authorization server / authorization endpoint / token endpoint | servidor de autorização / endpoint de autorização / endpoint de token | |
+| public client / confidential client / client ID / client secret | cliente público / cliente confidencial / ID do cliente / segredo do cliente | |
+| refresh token / access token / refresh (a token) | token de atualização / token de acesso / atualizar | token de refresh |
+| device authorization / device login / device flow | autorização de dispositivo / login de dispositivo / fluxo de dispositivo | |
+| loopback address | endereço de loopback, endereço IP de loopback (loopback stays in English) | endereço de retorno local |
+| callback | retorno de chamada; "callback address" = endereço de retorno de chamada (Microsoft and AWS pt-BR usage) | callback in prose (the `/callback` path and quoted output stay as they are) |
+| issuer / audience / subject | emissor / público / subject (as in the main table) | |
+| trust (a token, an issuer) / trust policy | confiar em / política de confiança | relação de confiança (for the policy) |
+| impersonate (a service account) | representar (Google Cloud pt-BR usage) | personificar, impersonar |
+| permission set / named profile / shared credentials file | conjunto de permissões / perfil nomeado / arquivo de credenciais compartilhado | |
+| cloud credentials | credenciais do provedor de nuvem ("na nuvem" reads as credentials stored in the cloud) | credenciais cloud, credenciais na nuvem |
+| entry (of the `--auth` object) | entrada (a); "a entrada do provider no objeto `--auth`", as the existing pages write it | item (that is a Query Library entry) |
+| prune / pruning (native IaC) | remover / remoção; heading "Remover recursos omitidos"; "convergência com remoção", "conjunto de alterações com remoção" (chosen over "poda", which few Brazilian readers would recognise as an IaC term) | podar, poda, prune |
+| anchor / recursive term (recursive CTE) | âncora (a) / termo recursivo (o) | membro de ancoragem, caso base |
+| materialize / materialization | materializar / materialização | |
+| streaming | streaming (o), kept in English; heading "Streaming e materialização" | transmissão em fluxo |
+| read-ahead / to read ahead | leitura antecipada / ler antecipadamente | read-ahead, pré-leitura |
+| diagnostics / diagnostic stream / diagnostic destination | diagnósticos / fluxo de diagnóstico / destino dos diagnósticos | |
+| provider messages (diagnostics) | mensagens do provider | avisos (that is "notices") |
+| standard output / standard error | saída padrão / erro padrão (`stdout` and `stderr` stay as code) | saída de erro padrão |
+| reserved variables | variáveis reservadas | |
+| numbers with thousands in prose | Brazilian digit grouping with a dot: 1.024, 100.000; error text, code and command output keep the source digits (1024, 100000) | 1,024 |
+
 ## id
 
 Audience: Indonesian engineers reading technical documentation. Standard formal Indonesian (bahasa Indonesia baku) in the spelling of KBBI and EYD (Edisi V), the register of vendor documentation in Indonesian (Google Cloud, Microsoft Learn, AWS): never Malaysian Malay (fail, kemas kini, muat turun, pangkalan data, perisian, pelayan, rangkaian, boleh for "can", sila, cuba, semak, tetapan, padam) and never colloquial Indonesian (kamu, gak, nggak, aja, bikin, pakai for "use", gimana, udah, banget). Address the reader as Anda, always with a capital A, never kamu, kalian or Saudara; the possessive is "komputer Anda", never a clitic (-mu). Present tense, short sentences. Instructions use the plain imperative of the verb ("Jalankan perintah berikut", "Gunakan", "Lihat", "Instal"), without the particle -lah and without "silakan" or "harap"; task headings use the meN- verb ("Menginstal StackQL", "Membuat template"). Keep the English terms Indonesian developers use as a matter of course (the "Kept in English" row); do not coin Indonesian names for products or APIs. No marketing tone.
@@ -2294,7 +2538,7 @@ Style:
 - Prefer the simple verb to the padded one ("gunakan", not "lakukan penggunaan"; "untuk", not "dalam rangka untuk"). Avoid "adalah" where the sentence reads without it, and do not open sentences with "Dimana" or "Yang mana".
 - List items and table cells end the way the source does: no full stop added to fragments, a full stop where the source item is a full sentence.
 - Quoted command output, log lines and error text stay in English. UI text of third-party consoles (AWS, Azure, Google Cloud, GitHub) stays in English.
-- Numbers, dates, versions and units as in the source; the Indonesian decimal comma is not applied inside code or tables of command output, and prose numbers follow the source.
+- Numbers, dates, versions and units as in the source; the Indonesian decimal comma is not applied inside code or tables of command output, and in prose a grouped number takes the dot (1.024, 100.000), because the comma is the decimal mark (since 2026-12-07; earlier pages may still have the source form).
 - The `description` front matter stays one sentence and under about 170 characters (Indonesian runs 10 to 20 percent longer than English; trim filler rather than facts).
 - `keywords` in front matter: names stay in English, generic terms are translated (`cloud inventory` -> inventaris cloud); keep the number and order of entries.
 - Front matter must stay valid YAML. Keep the quoting of the source value. A value that contains `: ` (a colon followed by a space) or ` #` must be in double quotes, as must a value that starts with a quote, bracket, backtick, `*`, `&`, `!`, `%` or `@`; escape any inner double quote as `\"`. The description pattern "Fungsi X di StackQL: ..." always needs the double quotes the source already has.
@@ -2331,6 +2575,45 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | collection (ledger collection) / journal | koleksi / jurnal | |
 | outstanding (IaC status) | belum tuntas | |
 | tombstone | tombstone (kept in English) | |
+
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+
+| English | Indonesian | Not |
+|---|---|---|
+| page title "Sign-in and Federation" | "Login dan federasi"; in a list or sentence "login dan federasi" | Proses masuk dan federasi |
+| sign in (verb) / sign-in, login (noun) | login ("login ke provider", "login lagi", "login yang tersimpan"); the existing pages already write "belum login", and Google Cloud uses "login"; never an affix on the word | masuk, proses masuk (Microsoft's term, ambiguous next to "masuk ke" = goes into), log masuk, me-login |
+| interactive sign-in / OAuth sign-in (heading) | login interaktif / Login OAuth | |
+| sign-in prompt (the URL and code StackQL prints) | permintaan login (same pattern as "permintaan persetujuan") | prompt login |
+| sign-in-required error | error yang menyatakan bahwa login diperlukan | |
+| device login / device authorization / device flow | login perangkat / otorisasi perangkat / alur perangkat | |
+| federation / workload federation | federasi / federasi beban kerja | federasi workload |
+| workload | beban kerja (as existing pages and Microsoft Learn write it) | workload (in prose) |
+| identity token / workload identity token | token identitas / token identitas beban kerja | token ID |
+| exchange (a token) / token exchange / exchanged token | menukar / pertukaran token / token hasil pertukaran | mengganti (that is override), bertukar |
+| authorization code flow / authorization code grant / client credentials grant | alur kode otorisasi / pemberian kode otorisasi / pemberian kredensial klien | aliran kode otorisasi, hibah |
+| public client / confidential client (OAuth) | klien publik / klien rahasia | klien konfidensial |
+| callback / callback address | callback / alamat callback | panggilan balik |
+| loopback address | alamat loopback | alamat putar balik |
+| refresh token / refresh (a token) | token refresh / menyegarkan, penyegaran (as for a materialized view) | me-refresh, memperbarui (that is update) |
+| revoke | mencabut, pencabutan | membatalkan, menghapus (that is delete) |
+| short-lived / long-lived (credentials, secret) | berumur pendek / berumur panjang | jangka pendek |
+| issuer / audience / subject (OIDC) | penerbit / audiens / subjek (as the existing JWT row) | |
+| trust policy (AWS role) | kebijakan kepercayaan | kebijakan trust |
+| permission set (IAM Identity Center) | set izin (as the AWS console writes it) | permission set, kumpulan izin |
+| impersonate (a service account) | meniru identitas ("meniru identitas akun layanan") | menyamar, impersonasi |
+| prune / pruning (native IaC) | memangkas / pemangkasan; heading "Memangkas sumber daya yang dihilangkan"; "pruning converge" = penyelarasan dengan pemangkasan | prune, membersihkan, menghapus (that is delete) |
+| omitted resource / retained resource | sumber daya yang dihilangkan / sumber daya yang dipertahankan | |
+| anchor / recursive term (recursive CTE) | bagian jangkar (`SELECT` jangkar) / bagian rekursif | anchor, suku rekursif, anggota rekursif |
+| recursion / iteration / mutual recursion | rekursi / iterasi / rekursi timbal balik | |
+| walk (a hierarchy) | menelusuri / penelusuran | berjalan |
+| materialize / materialization (recursive CTE) | diwujudkan / perwujudan; heading "Streaming dan perwujudan" (extends "tampilan terwujud") | dimaterialisasi, materialisasi |
+| streaming (rows passed on while a query runs) | streaming ("secara streaming", as existing pages) | pengaliran, mengalirkan (kept for "stream to a tool") |
+| read-ahead / read ahead | pembacaan di muka / dibaca di muka | read-ahead, baca-depan |
+| diagnostics / diagnostic stream / diagnostic destination | diagnostik / aliran diagnostik / tujuan diagnostik | |
+| provider messages (diagnostics) | pesan provider | pemberitahuan (that is notice) |
+| standard output / standard error | output standar / error standar (as the existing "input/output standar") | keluaran standar, kesalahan standar |
+| discard (output) / exit status / flush | membuang / status keluar / flush, di-flush, melakukan flush | |
+| reserved variables | variabel yang dicadangkan | variabel khusus, variabel cadangan |
 
 ## vi
 
@@ -2708,7 +2991,7 @@ Style:
 - Names of languages, countries, months and days follow Vietnamese capitalization: "tiếng Anh", "tiếng Việt", "tháng 1", "thứ Hai". Product, provider and vendor names keep their own spelling.
 - List items and table cells end the way the source does: no full stop added to fragments, a full stop where the source item is a full sentence.
 - Quoted command output, log lines and error text stay in English. UI text of third-party consoles (AWS, Azure, Google Cloud, GitHub) stays in English.
-- Numbers, dates, versions and units as in the source; the Vietnamese decimal comma and dot thousands separator are not applied inside code or tables of command output, and prose numbers follow the source.
+- Numbers, dates, versions and units as in the source; the Vietnamese decimal comma and dot thousands separator are not applied inside code or tables of command output, and in prose a grouped number takes the dot (1.024, 100.000), because the comma is the decimal mark (since 2026-12-07; earlier pages may still have the source form).
 - The `description` front matter stays one sentence and under about 170 characters (Vietnamese runs 15 to 30 percent longer than English in characters; trim filler rather than facts).
 - `keywords` in front matter: names stay in English, generic terms are translated (`cloud inventory` -> kiểm kê đám mây); keep the number and order of entries.
 - Front matter must stay valid YAML. Keep the quoting of the source value. A value that contains `: ` (a colon followed by a space) or ` #` must be in double quotes, as must a value that starts with a quote, bracket, backtick, `*`, `&`, `!`, `%` or `@`; escape any inner double quote as `\"`. The description pattern "Hàm X trong StackQL: ..." always needs the double quotes the source already has.
@@ -2745,6 +3028,39 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | collection (ledger collection) / journal | tập hợp / journal (kept; "nhật ký" is a log) | |
 | outstanding (IaC status) | còn tồn đọng | |
 | tombstone | bản ghi tombstone | |
+
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+
+| English | Vietnamese | Not |
+|---|---|---|
+| page title "Sign-in and Federation" | "Đăng nhập và liên kết danh tính" (also as link text and in the Getting Started sidebar description) | "Đăng nhập và liên kết" ("liên kết" alone reads as "link") |
+| sign in / a sign-in (noun) / saved login | đăng nhập / lần đăng nhập / thông tin đăng nhập đã lưu; "sign-in-required error" = lỗi yêu cầu đăng nhập; "sign-in prompt" = yêu cầu đăng nhập | phiên đăng nhập ("phiên" is the StackQL session) |
+| interactive sign-in | đăng nhập tương tác | |
+| federation / workload federation, workload identity federation | liên kết danh tính / liên kết danh tính khối lượng công việc (Microsoft Learn) | liên đoàn, "liên kết" alone, federation (in prose) |
+| workload (CI job, Kubernetes pod) / federated credential | khối lượng công việc / thông tin xác thực liên kết | workload (in prose) |
+| identity token / access token / refresh token | token danh tính / token truy cập / token làm mới | mã thông báo |
+| exchange (a token for credentials) / token exchange | trao đổi X lấy Y / trao đổi token; "token exchange endpoint" = điểm cuối trao đổi token | đổi chác |
+| authorization code flow / authorization code | luồng mã ủy quyền / mã ủy quyền | luồng cấp quyền ("cấp quyền" is rejected for authorization) |
+| OAuth grant type (authorization code grant, client credentials grant) | kiểu trao quyền ("kiểu trao quyền mã ủy quyền", "kiểu trao quyền thông tin xác thực ứng dụng khách"), following grant = trao quyền | loại cấp quyền, grant (in prose) |
+| device authorization / device login / device flow | ủy quyền thiết bị / đăng nhập bằng mã thiết bị / luồng thiết bị | |
+| loopback address | địa chỉ loopback (loopback is kept in English) | địa chỉ vòng lặp ngược |
+| callback / callback address | callback / địa chỉ callback | lệnh gọi lại, gọi lại |
+| revoke (a sign-in, credentials) | thu hồi | hủy (that is cancel) |
+| issuer / audience / subject (OIDC, federation) | bên phát hành / đối tượng nhận / chủ thể (as the existing JWT row) | |
+| trust policy / trust (an issuer) | chính sách tin cậy / tin cậy | chính sách ủy thác |
+| impersonate (a service account) | mạo danh (Google Cloud vi) | giả danh, đóng vai |
+| host configuration | cấu hình host (host = host, máy chủ is a server) | cấu hình máy chủ |
+| workload identity pool provider (Google Cloud) | kept in English as a Google Cloud resource name | nhà cung cấp nhóm danh tính khối lượng công việc ("nhà cung cấp" is the cloud vendor) |
+| prune / pruning / omitted resource / retained resource | cắt tỉa / cắt tỉa / tài nguyên bị lược bỏ / tài nguyên được giữ lại; "pruning converge" = lần làm hội tụ có cắt tỉa; "pruning change set" = bộ thay đổi có cắt tỉa | dọn dẹp (that is cleanup), prune (in prose) |
+| recursive CTE / recursion / mutual recursion / iteration / cycle | CTE đệ quy / quá trình đệ quy / đệ quy tương hỗ / lần lặp / chu trình | vòng lặp for an iteration (that is a loop) |
+| anchor / recursive term (of a recursive CTE) | phần neo / phần đệ quy; "anchor `SELECT`" = câu lệnh `SELECT` neo | thành viên neo, thành viên đệ quy (Microsoft's "member" wording does not fit a query part) |
+| materialize / materialization | vật chất hóa (as in dạng xem vật chất hóa); "is materialized automatically" = được vật chất hóa tự động | cụ thể hóa |
+| streaming / stream (rows streamed as produced) | truyền theo luồng / luồng; heading "Streaming and materialization" = "Truyền theo luồng và vật chất hóa" | phát trực tuyến (that is media streaming) |
+| read-ahead | đọc trước ("một hàng đọc trước ở mỗi giai đoạn") | |
+| diagnostics / diagnostic stream / diagnostic destination / provider messages | thông tin chẩn đoán / luồng chẩn đoán / đích của thông tin chẩn đoán / thông báo của provider | |
+| standard output / standard error; discard | đầu ra chuẩn / lỗi chuẩn (`stdout` and `stderr` stay as code); loại bỏ | |
+| reserved variable | biến dành riêng | biến được bảo lưu |
+| large numbers in prose (1,024; 100,000) | Vietnamese grouping with a dot: 1.024, 100.000 (the comma is the decimal mark); code, error text, inline code and command output keep the source form. This replaces "prose numbers follow the source" in the Style list for grouped numbers | 1,024 and 100,000 in prose |
 
 ## ar
 
@@ -3183,6 +3499,41 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | outstanding / pending (IaC status) | عالق / معلق | |
 | tombstone | علامة حذف (tombstone) | |
 
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+
+| English | Arabic | Not |
+|---|---|---|
+| page title "Sign-in and Federation" | تسجيل الدخول والاتحاد | |
+| sign in / sign-in (noun) / signed-in user | تسجيل الدخول / تسجيل الدخول / المستخدم الذي سجل الدخول، مستخدم مسجل الدخول | الولوج، تسجيل الولوج |
+| interactive sign-in | تسجيل الدخول التفاعلي | |
+| federation / workload federation / workload identity federation / federated (credential, principal) | الاتحاد / اتحاد حمل العمل / اتحاد هوية حمل العمل / متحد ("بيانات اعتماد متحدة"، "كيان الأمان المتحد"), as Microsoft Learn writes them | الفيدرالية، التوحيد |
+| workload | حمل العمل (plural أحمال العمل) | عبء العمل |
+| identity token / access token / refresh token | رمز الهوية المميز / رمز الوصول المميز / رمز التحديث المميز | توكن |
+| exchange (a token for credentials) / token exchange | تبادل ... مقابل ("يتبادله مقابل بيانات اعتماد") / تبادل الرموز المميزة | استبدال (that is replace) |
+| authorization code / authorization code flow / authorization code grant | رمز التخويل / تدفق رمز التخويل / منح رمز التخويل | رمز الترخيص (الترخيص is licensing) |
+| authorization server / authorization endpoint / token endpoint | خادم التخويل / نقطة نهاية التخويل / نقطة نهاية الرمز المميز | |
+| client ID / client secret / public client / confidential client / client credentials grant | معرف العميل / سر العميل / عميل عام / عميل سري / منح بيانات اعتماد العميل | |
+| device authorization / device login / device flow | تخويل الجهاز / تسجيل الدخول بتخويل الجهاز / تدفق تخويل الجهاز | |
+| callback / callback address | رد الاتصال / عنوان رد الاتصال | استدعاء (that is a call or an invocation) |
+| loopback address | عنوان الاسترجاع ("عنوان IP للاسترجاع"; already used on the MCP page) | عنوان الحلقة |
+| issuer / audience / subject (OIDC token) | جهة الإصدار / الجمهور / الموضوع (the glossary's JWT row) | المُصدر |
+| trust (an issuer) / trust policy | الوثوق بـ / سياسة الثقة ("سياسة الثقة الخاصة بدور AWS") | |
+| impersonate (a service account) | انتحال هوية ("لانتحال هوية حساب خدمة"), as Google Cloud writes it | التقمص |
+| revoke (a sign-in) | إبطال | إلغاء (that is cancel or unset) |
+| prune / pruning / omitted (resource) | تقليم / التقليم / مغفل ("تقليم الموارد المغفلة"; matches the existing "إغفال مورد" on the native IaC page) | حذف (that is delete), تشذيب |
+| desired state | الحالة المطلوبة | الحالة المرغوبة |
+| recursion / mutual recursion | العودية / العودية المتبادلة | التكرارية (تكرار is an iteration) |
+| anchor (of a recursive CTE) / recursive term | جزء الارتساء / الجزء العودي (as SQL Server docs in Arabic name the anchor member) | المرساة |
+| iteration (of a recursive term) / cycle (in data) | تكرار (plural تكرارات) / حلقة ("بيانات تحتوي على حلقة") | دورة for cycle (read as a training course or a period) |
+| materialize / materialization / materialized | تجسيد / التجسيد / مجسد (from طريقة عرض مجسدة) | تحقيق، مادي |
+| streaming / stream (noun) | البث ("مع البث"، "البث والتجسيد"; as `--preview` already writes "بث الصفوف") / تدفق ("تدفق النتائج"، "تدفق التشخيص") | |
+| read-ahead | القراءة المسبقة | |
+| diagnostics / diagnostic stream / diagnostic destination | رسائل التشخيص / تدفق التشخيص / وجهة التشخيص | التشخيصات alone |
+| standard output / standard error | الإخراج القياسي / الخطأ القياسي (the names `stdout` and `stderr` stay as written where the source writes them) | المخرجات القياسية |
+| provider messages / sign-in prompts | رسائل الموفر / طلبات تسجيل الدخول | مطالبات (glossary rejects مطالبة for a prompt) |
+| reserved variables | المتغيرات المحجوزة | |
+| Kubernetes cluster / pod / mount (a volume) / volume / projected token | نظام مجموعة Kubernetes / وحدة pod / تركيب / وحدة التخزين / رمز مميز مسقط | مجموعة alone for a cluster (that is a collection), تحميل for mount (that is upload) |
+
 ## zh-Hant
 
 Audience: engineers in Taiwan, Hong Kong and Macau reading technical documentation in Traditional Chinese. Traditional characters in the Taiwan standard forms (為, 裡, 著, 線, 啟, 戶, 群, 衛, 峰, 綠), never simplified characters and never the mainland vocabulary that a simplified-to-traditional conversion leaves behind (軟件, 數據, 默認, 信息, 網絡, 用戶, 文檔, 代碼, 字符串, 函數, 對象, 接口, 調用). The vocabulary is that of vendor documentation in Traditional Chinese (Microsoft Learn zh-tw, AWS and Google Cloud zh-TW), which readers in Hong Kong and Macau read as well. Translate from the English source; never convert or adapt the zh-Hans translation, whose vocabulary differs (row and column in particular: mainland 行 is a row, here 資料列 is a row and 資料行 a column). Plain technical-documentation register: declarative, short sentences, no marketing tone. Address the reader as 您, only where the source says "you"; prefer an impersonal sentence when it reads naturally. Keep the English terms that developers in Taiwan and Hong Kong use as they are; do not invent Chinese names for products or APIs.
@@ -3483,6 +3834,41 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | collection (ledger collection) / journal | 集合 / 日誌（持久日誌） | |
 | pending (IaC status) | 擱置中 | |
 | tombstone | 刪除標記（tombstone） | |
+
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+
+| English | Traditional Chinese | Not |
+|---|---|---|
+| page title "Sign-in and Federation" | 「登入與同盟」 | |
+| sign in / sign-in (noun) / interactive sign-in | 登入 / 登入 / 互動式登入 | 登錄, 簽入 |
+| federation / workload federation / workload identity federation | 同盟 / 工作負載同盟 / 工作負載身分同盟 (Microsoft Learn zh-tw writes 同盟) | 聯合, 聯盟 |
+| federated credential (Entra) / federated principal | 同盟憑證 / 同盟主體 (credentials is 憑證 in this glossary) | 同盟認證 |
+| identity token / workload identity token | 身分權杖 / 工作負載身分權杖 | 身份令牌, 識別碼權杖 |
+| exchange (a token for credentials) | 交換（將權杖交換為雲端憑證） | |
+| issue (a token) / issuer | 簽發 / 簽發者 (as access-management) | 頒發, 核發者 |
+| audience (token claim) | 受眾 (as access-management) | 對象 (rejected elsewhere in this glossary as "object") |
+| subject (token claim) | 主旨 (as access-management) | 主體 (that is a principal) |
+| authorization code flow / authorization code grant / client credentials grant | 授權碼流程 / 授權碼授與 / 用戶端憑證授與 | |
+| public client / confidential client / authorization server | 公用用戶端 / 機密用戶端 / 授權伺服器 | |
+| device authorization / device login / device flow | 裝置授權 / 裝置登入 / 裝置流程 | 設備 |
+| verification code (device flow) | 驗證碼 | 代碼 (kept for identifier codes) |
+| callback / callback address | 回呼 / 回呼位址 | 回調 |
+| loopback address | 回送位址 (as mcp.md 回送介面) | 環回, 迴路 |
+| access token / refresh token / refresh / revoke | 存取權杖 / 重新整理權杖 / 重新整理 / 撤銷 | 刷新, 吊銷 |
+| temporary credentials / short-lived / long-lived | 臨時憑證 / 短期 / 長期 | |
+| trust / trust policy | 信任 / 信任政策 | 信任策略 |
+| impersonate (a service account) | 模擬 | 冒充, 假冒 |
+| named profile / permission set (AWS) | 具名設定檔 / 權限集 (permission is 權限 in this glossary) | 許可集 |
+| prune / pruning / pruning converge (native IaC) | 修剪 / 修剪 / 修剪收斂 | 剪除, 清除 |
+| anchor / recursive term (recursive CTE) | 錨點 / 遞迴項 | |
+| iteration / walk (a hierarchy) | 反覆運算 / 走訪 (as Microsoft; 走訪 as the existing with.md) | 迭代, 遍歷 |
+| materialize / materialization | 具體化 (as 具體化檢視) | 物化, 實體化 |
+| streaming / stream | 串流 | 流式 |
+| read-ahead | 預先讀取 | 預讀 |
+| diagnostics / diagnostic stream / diagnostic destination | 診斷資訊 / 診斷串流 / 診斷目的地 | 診斷信息 |
+| standard output / standard error / discard / exit status | 標準輸出 / 標準錯誤 / 捨棄 / 結束狀態 (`stdout`, `stderr` stay as code) | 丟棄, 退出狀態 |
+| sign-in prompt / provider messages | 登入提示訊息 / Provider 訊息 | 提示 alone (that is "tip"), 提示詞 (an LLM prompt) |
+| reserved variables | 保留變數 | |
 
 ## uk
 
@@ -3905,7 +4291,7 @@ Style:
 - Names of languages, months and days are lower case ("англійська мова", "українська", "січень", "понеділок"). Product, provider and vendor names keep their own spelling.
 - List items and table cells end the way the source does: no full stop added to fragments, a full stop where the source item is a full sentence.
 - Quoted command output, log lines and error text stay in English. UI text of third-party consoles (AWS, Azure, Google Cloud, GitHub) stays in English.
-- Numbers, dates, versions and units as in the source; the Ukrainian decimal comma and space thousands separator are not applied inside code or tables of command output, and prose numbers follow the source.
+- Numbers, dates, versions and units as in the source; the Ukrainian decimal comma and space thousands separator are not applied inside code or tables of command output, and in prose a number of five or more digits is grouped with a plain space (100 000) and a four-digit number has no separator (1024), because the comma is the decimal mark (since 2026-12-07; earlier pages may still have the source form).
 - The `description` front matter stays one sentence and under about 170 characters (Ukrainian runs 10 to 25 percent longer than English in characters; trim filler rather than facts).
 - `keywords` in front matter: names stay in English, generic terms are translated (`cloud inventory` -> інвентаризація хмарних ресурсів); keep the number and order of entries.
 - Front matter must stay valid YAML. Keep the quoting of the source value unless the apostrophe rule above forces double quotes. A value that contains `: ` (a colon followed by a space) or ` #` must be in double quotes, as must a value that starts with a quote, bracket, backtick, `*`, `&`, `!`, `%` or `@`; escape any inner double quote as `\"`. The description pattern "Функція X у StackQL: ..." always needs the double quotes the source already has.
@@ -3941,6 +4327,42 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | collection (ledger collection) / journal | колекція / журнал (довговічний журнал) | |
 | outstanding / pending (IaC status) | необроблений / незавершений | |
 | tombstone | надгробний запис | |
+
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+
+| English | Ukrainian | Not |
+|---|---|---|
+| page title "Sign-in and Federation" | Вхід і федерація | |
+| sign in / sign-in (noun) | виконати вхід, увійти / вхід ("виконати вхід для провайдера", "увійдіть знову") | авторизуватися (that is authorization), залогінитися, логін |
+| signed-in user / sign-in prompt / sign-in-required error | користувач, який увійшов у систему / запит на вхід / помилка про обов'язковий вхід | |
+| interactive sign-in | інтерактивний вхід | |
+| federation / workload federation / workload | федерація / федерація робочих навантажень / робоче навантаження | ворклоуд |
+| federated (credential, principal) | федеративний ("федеративні облікові дані", "федеративний principal") | федерований |
+| identity token / workload identity token | токен ідентичності / токен ідентичності робочого навантаження (identity = ідентичність, as in the main table) | токен посвідчення, ID-токен |
+| exchange (a token) / token exchange endpoint | обмін, обміняти ("обмінює його на облікові дані") / кінцева точка обміну токенів | |
+| authorization code flow / authorization code grant / client credentials grant | потік коду авторизації / надання коду авторизації / надання облікових даних клієнта | грант |
+| authorization server / authorization endpoint / token endpoint | сервер авторизації / кінцева точка авторизації / кінцева точка токена | |
+| access token / refresh token | токен доступу / токен оновлення | маркер оновлення (token = токен in the main table) |
+| device authorization / device login / device flow | авторизація пристрою / вхід із пристрою / потік авторизації пристрою | |
+| verification code | код перевірки | код верифікації |
+| loopback address / loopback IP address | адреса loopback / адреса IP loopback (loopback stays Latin per the main table; "IP-адреса" would break the no-hyphenated-suffix rule) | IP-адреса loopback, локальна адреса |
+| callback / callback address | зворотний виклик / адреса зворотного виклику | колбек |
+| trust policy | політика довіри | |
+| impersonate (a service account) | діяти від імені ("діяти від імені облікового запису служби") | імперсонувати, видавати себе за |
+| pod (Kubernetes) / projected (token, volume) / volume / mount | под (Cyrillic, declined: у поді, подів) / проєцьований / том / змонтувати | Pod (in prose) |
+| workload identity pool provider (Google Cloud) | постачальник пулу ідентичностей робочих навантажень (постачальник, because it is not a StackQL provider) | провайдер пулу |
+| runner (GitHub Actions), realm and audience mapper (Keycloak) | kept in Latin, not declined ("у runner", "у realm") | раннер, область (that is a scope) |
+| prune / pruning / pruning converge / pruning change set | очищення / очищення / приведення у відповідність з очищенням / набір змін з очищенням; heading "Pruning omitted resources" = "Очищення пропущених ресурсів" | обрізання, прунінг |
+| anchor (recursive CTE) / anchor `SELECT` | початкова частина / початкова інструкція `SELECT` (clearer than a calque of "anchor"; якір is the regex anchor) | якірна частина, якір |
+| recursive term / iteration / mutual recursion | рекурсивна частина / ітерація / взаємна рекурсія | рекурсивний член |
+| walk (a hierarchy) | обхід, обійти ("обхід папок") | прохід |
+| materialize / materialization | матеріалізувати / матеріалізація | |
+| streaming (rows to the main query or output) / stage | потокова передача / етап | стрімінг |
+| read-ahead / read ahead | попереднє читання / читати наперед | випереджальне читання |
+| diagnostics / diagnostic stream / diagnostic destination | діагностичні повідомлення / потік діагностичних повідомлень / місце призначення діагностичних повідомлень | діагностика (alone), діагностики |
+| standard output / standard error | стандартний вивід / стандартний потік помилок | стандартний вихід, потік помилок stderr (in prose; `stderr` stays as code) |
+| reserved variables | зарезервовані змінні | |
+| numbers in prose with a thousands separator | four digits without a separator, five or more with a plain space ("1024 рази", "100 000 рядків"); the comma is the Ukrainian decimal separator, so the source's "1,024" would read as 1.024. Code, error text and tables of command output stay as in the source | 1,024, 100,000, a non-breaking space |
 
 ## ru
 
@@ -4174,7 +4596,7 @@ Terminology (use the rendering every time; do not alternate with the variants in
 | deprecated | устаревший | депрекейтед |
 | mutual TLS | взаимный TLS (mTLS) | |
 | grant (access, a permission) | предоставлять ("предоставить доступ") | грантовать |
-| identity (caller, resource, OS) | удостоверение ("удостоверение в локальной ОС"); "managed identity" = управляемое удостоверение | идентификатор (that is an identifier), личность |
+| identity (caller, OS) | удостоверение ("удостоверение в локальной ОС"); "managed identity" = управляемое удостоверение | идентификатор (that is an identifier), личность |
 | metadata | метаданные | |
 | rotate (a key, a secret, credentials) | смена, сменить ("регулярная смена ключей") | ротировать |
 | source / re-source (an env file, variables) | загрузить / повторно загрузить; the heading "Credential (re)sourcing" is "(Повторная) загрузка учетных данных" | |
@@ -4377,7 +4799,7 @@ Style:
 - Names of languages, months and days are lower case ("английский язык", "русский", "январь", "понедельник"). Product, provider and vendor names keep their own spelling.
 - List items and table cells end the way the source does: no full stop added to fragments, a full stop where the source item is a full sentence.
 - Quoted command output, log lines and error text stay in English. UI text of third-party consoles (AWS, Azure, Google Cloud, GitHub) stays in English.
-- Numbers, dates, versions and units as in the source; the Russian decimal comma and space thousands separator are not applied inside code or tables of command output, and prose numbers follow the source.
+- Numbers, dates, versions and units as in the source; the Russian decimal comma and space thousands separator are not applied inside code or tables of command output, and in prose a number of five or more digits is grouped with a plain space (100 000) and a four-digit number has no separator (1024), because the comma is the decimal mark (since 2026-12-07; earlier pages may still have the source form).
 - The `description` front matter stays one sentence and under about 170 characters (Russian runs 10 to 25 percent longer than English in characters; trim filler rather than facts).
 - `keywords` in front matter: names stay in English, generic terms are translated (`cloud inventory` -> инвентаризация облачных ресурсов); keep the number and order of entries.
 - Front matter must stay valid YAML. Keep the quoting of the source value. A value that contains `: ` (a colon followed by a space) or ` #` must be in double quotes, as must a value that starts with a quote, bracket, backtick, `*`, `&`, `!`, `%` or `@`; escape any inner double quote as `\"`. The description pattern "Функция X в StackQL: ..." always needs the double quotes the source already has.
@@ -4432,3 +4854,37 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | collection (ledger collection) / journal | коллекция / журнал | |
 | outstanding (IaC status) | незавершенный | |
 | tombstone | маркер удаления | |
+
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+
+| English | Russian | Not |
+|---|---|---|
+| page title "Sign-in and Federation" | "Вход и федерация" (also in link text and the Getting Started sidebar description) | Аутентификация и федерация (sign-in is one way of authenticating, not all of it) |
+| sign in / sign-in / interactive sign-in / signed-in user | войти, выполнить вход ("войти в провайдер", "выполните вход из той же оболочки") / вход / интерактивный вход / пользователь, выполнивший вход | залогиниться, логин, авторизоваться (авторизация is authorization) |
+| sign-in prompt / sign-in-required error (in prose) | запрос на вход / ошибка о необходимости входа | |
+| end a sign-in (`AUTH REVOKE`) / revoke (credentials) | отменить вход; heading "Отмена входа" / отзывать ("учетные данные не отзываются") | завершить вход (reads as completing the sign-in) |
+| federation / workload federation, workload identity federation | федерация / федерация удостоверений рабочих нагрузок (as Google Cloud and Microsoft render workload identity federation) | федерация рабочих нагрузок (reads as federating the workloads) |
+| identity token / workload identity token | токен удостоверения / токен удостоверения рабочей нагрузки | токен идентификатора, ID-токен |
+| identity: two senses | удостоверение for a caller, user or workload identity; идентификатор for a resource's identity recorded by native IaC ("подтвержденный идентификатор в книге учета"); this narrows the existing "identity (caller, resource, OS)" row | удостоверение for a resource ID |
+| exchange (a token) / token exchange | обменять ("обменивает токен на краткосрочные учетные данные") / обмен токенов ("конечная точка обмена токенов") | |
+| access token / refresh token | токен доступа / токен обновления | рефреш-токен |
+| authorization code flow / authorization code grant / client credentials grant | поток кода авторизации / предоставление кода авторизации / предоставление учетных данных клиента | |
+| device authorization / device login / device flow | авторизация устройства / вход по коду устройства / поток авторизации устройства | |
+| verification code | код проверки | код подтверждения (подтверждение is approval, and the same sentence approves the request) |
+| loopback address | адрес loopback, IP-адрес loopback (loopback stays in Latin, as in the "Kept in Latin script" row) | loopback-адрес, адрес замыкания на себя |
+| callback / callback address | обратный вызов / адрес обратного вызова | коллбэк |
+| trust policy | политика доверия ("политика доверия роли AWS") | |
+| impersonate (a service account) | олицетворять ("чтобы олицетворять сервисный аккаунт") | имперсонировать |
+| OAuth, OIDC with a noun | after the noun, no hyphen: клиент OAuth, вход через OAuth, токен OAuth, поставщик пула удостоверений рабочей нагрузки OIDC (neither is on the hyphen list) | OAuth-клиент, OAuth-токен, OIDC-провайдер |
+| prune / pruning (native IaC) | удалять пропущенные ресурсы / удаление пропущенных ресурсов; heading "Удаление пропущенных ресурсов"; the parameter `prune` stays as code | очистка (reads as any clean-up), прунинг, обрезка |
+| omitted / retained resource (native IaC) | пропущенный ресурс (as the existing "пропуск ресурса") / сохраняемый ресурс | исключенный ресурс |
+| CTE (grammatical gender) | neuter, after обобщенное табличное выражение: "рекурсивное CTE", "простое CTE", "ссылается на само себя", "ссылаться на него" | рекурсивный CTE, рекурсивная CTE |
+| anchor / recursive term (recursive CTE) | начальная часть, with "(anchor)" once where it is defined, to match the English code comments / рекурсивная часть (the existing with.md wording) | якорь (that is a regex anchor), закрепленный элемент |
+| iteration / walk (a hierarchy) / mutual recursion | итерация / обход, обойти ("обход иерархии ресурсов Google Cloud") / взаимная рекурсия | |
+| materialize / materialization | материализовать / материализация | |
+| streaming (rows to the main query or output) | потоковая передача ("при потоковой передаче"; "строки передаются потоком" as before) | стриминг |
+| read-ahead | упреждающее чтение ("с упреждающим чтением одной строки") | чтение вперед |
+| diagnostics / diagnostic stream / diagnostic destination / provider messages | диагностические сообщения / поток диагностических сообщений / место назначения диагностических сообщений / сообщения провайдеров | диагностика (alone, reads as the act of diagnosing) |
+| standard output / standard error / flush / discard | стандартный вывод / стандартный поток ошибок (`stdout`, `stderr` as code) / сбрасывать в вывод / отбрасывать | флашить |
+| reserved variable | зарезервированная переменная | |
+| numbers in prose | four digits without a separator (1024), five or more with a plain space every three digits (100 000); code, error text and output tables keep the source digits (`1024`, `100000`) | 1,024 and 100,000 (read as decimals in Russian), a non-breaking space |

@@ -99,6 +99,16 @@ LIMIT $row_count;
 
 Join, CTE, dan subkueri me-resolve variabel relasinya dengan cara yang sama.  Nilai relasi bertitik memiliki paling banyak empat komponen.  Variabel bukan fragmen SQL sembarang: kata kunci, daftar kolom yang dipisahkan koma, atau seluruh klausa `WHERE` tidak dapat disubstitusikan.
 
+## Variabel yang dicadangkan {#reserved-variables}
+
+`recursive_materialize` adalah variabel sesi yang dibaca oleh StackQL sendiri.  Jika bernilai `true`, kueri dengan [CTE rekursif](/language-spec/with#recursive-ctes) menunggu rekursinya selesai dengan sukses sebelum kueri utama dimulai, sehingga rekursi yang gagal tidak mengembalikan baris parsial.  Variabel ini hanya menerima `true` atau `false` (`SET recursive_materialize = 'yes'` gagal dengan `recursive_materialize requires a boolean`) dan bernilai `false` jika belum ditetapkan.  Tersedia mulai StackQL `v1.2.1025`.
+
+```sql
+SELECT $recursive_materialize AS enabled;
+SET recursive_materialize = true;
+UNSET recursive_materialize;
+```
+
 ## Cakupan dan isolasi {#scope-and-isolation}
 
 Variabel dimiliki oleh sesi yang menetapkannya.  Koneksi terpisah ke server `stackql srv` memiliki variabel terpisah, begitu pula pemanggilan `exec` yang terpisah.  Setiap permintaan MCP adalah sesi tersendiri, sehingga pernyataan `SET` dan kueri yang menggunakannya harus dikirim dalam batch pernyataan yang sama.  Sesi baru dimulai tanpa variabel.

@@ -25,7 +25,7 @@ Veja também:
 | Argumento | Obrigatório | Descrição |
 |--|--|--|
 |`sql`|Sim|Uma instrução `SELECT`.  As instruções de metadados (`SHOW`, `DESCRIBE`, `DESC`, `EXPLAIN`) são classificadas como somente leitura pelo controle de políticas e também são aceitas; `DESC` é reconhecido a partir do StackQL `v0.12.732`.|
-|`row_limit`|Não|Limite do número de linhas retornadas ao cliente.  `0` (padrão) significa sem limite do lado do cliente.|
+|`row_limit`|Não|Limite do número de linhas retornadas ao cliente.  `0` (padrão) significa sem limite do lado do cliente.  Aplicado por todos os tipos de servidor a partir da `v1.2.1025`; as versões anteriores dos tipos de servidor `http` e `stdio` retornavam todas as linhas, qualquer que fosse o limite.|
 |`source`|Não|ID do item da Query Library quando o SQL veio de [`query_library_get`](/mcp/query_library_get). Serve apenas para atribuição; não altera a execução nem as aprovações.|
 |`format`|Não|Renderização do texto: `markdown` ou `json`. Quando omitido, usa a configuração de renderização do servidor.|
 
@@ -40,6 +40,8 @@ Veja também:
 <br/>
 
 A partir da `v1.1.959`, as mensagens do mecanismo por instrução, como um erro HTTP do provider, são retornadas no resultado da ferramenta: um array `messages` ao lado de `rows` no payload estruturado e um bloco `messages` rotulado depois das linhas renderizadas.  Mensagens longas são truncadas e a lista é limitada, com um marcador que informa o que foi cortado; uma instrução sem mensagens não tem o campo `messages`.  Um resultado vazio com uma mensagem 404 é a resposta normal para um objeto que não existe.  No backend `reverse_proxy`, as mensagens do mecanismo não ficam disponíveis para o cliente.
+
+Um `NULL` do SQL é retornado como `null` do JSON em `rows` e como uma célula vazia na renderização em markdown.  Antes da `v1.2.1025`, o tipo de servidor `reverse_proxy` retornava `""`, `false` ou `0` para um valor `NULL`, dependendo do tipo da coluna, e o renderizava como `<nil>`.
 
 * * *
 

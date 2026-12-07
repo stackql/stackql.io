@@ -130,6 +130,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `state` | mọi câu lệnh | Tên thư mục không bắt buộc, tương đối so với và nằm trong thư mục gốc trạng thái IaC.  Mặc định: chính thư mục gốc. |
 | `region` và mọi cột khác | `run`, `plan` | Không được StackQL sử dụng: được chuyển tiếp làm phạm vi thực thi của lần chạy (tham số provider).  Bị `ledger` và `recover` từ chối. |
 | `run_id` | `run` | Không bắt buộc.  Khi bị bỏ qua, StackQL gắn cho mỗi lần thực thi một ID duy nhất dạng `<UTC timestamp>-<random>`; một ID tường minh phải là duy nhất trong thư mục trạng thái. |
+| `prune` | `run` `INSERT`, `plan` `SELECT` | Không bắt buộc, `0` (mặc định) hoặc `1`.  Với `1`, các tài nguyên được ghi trong sổ cái của tập hợp nhưng không có trong đặc tả sẽ bị xóa.  Xem [Cắt tỉa tài nguyên bị lược bỏ](#pruning-omitted-resources).  Từ `v1.2.1025`. |
 | `change_set` | `plan` `INSERT` | Bắt buộc.  Chuỗi `change_set` từ một hàng xem trước. |
 | `keys` | `run` `DELETE` | Không bắt buộc.  Một mảng JSON không rỗng gồm các khóa tài nguyên cho thao tác dỡ bỏ một phần, ví dụ `'["aws/ec2/subnet"]'`. |
 | `resource_key` | `ledger`, `recover` | Bộ lọc không bắt buộc trên `ledger`; bắt buộc trên `recover`. |
@@ -260,7 +261,33 @@ WHERE collection = 'my-collection' AND state = 'demo' AND region = 'ap-southeast
 RETURNING *;
 ```
 
-Sau khi dỡ bỏ một phần, hãy xóa khai báo của các tài nguyên đã bị xóa khỏi đặc tả trước khi làm hội tụ lại: bỏ một tài nguyên ra khỏi đặc tả không xóa nó, và áp dụng lại khai báo của nó sẽ tạo lại nó.
+Sau khi dỡ bỏ một phần, hãy xóa khai báo của các tài nguyên đã bị xóa khỏi đặc tả trước khi làm hội tụ lại: nếu không [cắt tỉa](#pruning-omitted-resources), bỏ một tài nguyên ra khỏi đặc tả không xóa nó, và áp dụng lại khai báo của nó sẽ tạo lại nó.
+
+## Cắt tỉa tài nguyên bị lược bỏ {#pruning-omitted-resources}
+
+Từ `v1.2.1025`, một lần làm hội tụ cũng có thể xóa những gì đặc tả không còn khai báo.  Truyền toàn bộ trạng thái mong muốn cùng với `prune = 1`.  Sổ cái cung cấp danh tính của từng tài nguyên bị lược bỏ; StackQL làm hội tụ các tài nguyên được giữ lại trước, rồi xóa các tài nguyên bị lược bỏ, các tài nguyên phụ thuộc trước:
+
+```sql
+INSERT INTO stackql_preview.iac.run (resources_file, collection, state, region, prune)
+VALUES ('/path/to/smaller-collection.json', 'my-collection', 'demo', 'ap-southeast-2', 1)
+RETURNING *;
+```
+
+Để xem xét các thao tác xóa trước, hãy thêm `prune = 1` vào lần xem trước.  Mỗi tài nguyên bị lược bỏ được trả về với `action = 'delete'` và `reason = 'Omitted from desired state'`, và bộ thay đổi được trả về mang theo phần cắt tỉa, vì vậy việc áp dụng nó bằng `INSERT INTO stackql_preview.iac.plan` sẽ xóa đúng những gì đã được xem trước:
+
+```sql
+SELECT resource_key, action, reason, change_set
+FROM stackql_preview.iac.plan
+WHERE collection = 'my-collection' AND resources = '<inline JSON specification>' AND prune = 1;
+```
+
+Thao tác cắt tỉa bị từ chối, trước khi bất kỳ thứ gì bị thay đổi, trong các trường hợp sau:
+
+- Đặc tả rỗng: `omnisdk: pruning requires a nonempty desired state; use Destroy to remove the whole collection`.  Dùng [`DELETE FROM stackql_preview.iac.run`](#destroy) để xóa toàn bộ một tập hợp.
+- Một tài nguyên bị lược bỏ không có danh tính đã được xác nhận trong sổ cái, ví dụ sau một lần chạy bị gián đoạn: `omnisdk: cannot prune <key> without a confirmed identity`.  Hãy giải quyết trước bằng [khôi phục](#recovery).
+- Một tài nguyên được giữ lại phụ thuộc vào một tài nguyên bị lược bỏ: `omnisdk: cannot prune <key>: retained resource <key> depends on it`.
+
+`prune` chỉ nhận `0` hoặc `1`; mọi giá trị khác thất bại với `IaC prune must be 0 or 1`.  Không truyền `prune` để giữ lại các tài nguyên không có trong đặc tả.
 
 ## Sổ cái và vị trí trạng thái {#ledger-and-state-location}
 
@@ -336,7 +363,7 @@ Khởi động [máy chủ MCP](/command-line-usage/mcp) với tùy chọn chủ
 |--|--|--|--|--|--|
 | `SELECT` trên `plan` hoặc `ledger`, `SHOW`, `DESCRIBE` | `select` | cho phép | cho phép | cho phép | cho phép |
 | `INSERT INTO` `run` hoặc `plan`, `UPDATE` `recover` | `mutation_create` | từ chối | cần phê duyệt | cho phép | cho phép |
-| `DELETE FROM` `run` | `mutation_delete` | từ chối | cần phê duyệt | cần phê duyệt | cho phép |
+| `DELETE FROM` `run`; `INSERT INTO` `run` có cột `prune` (từ `v1.2.1025`) | `mutation_delete` | từ chối | cần phê duyệt | cần phê duyệt | cho phép |
 | Một lô chứa `SET` hoặc `UNSET` | `unknown` | từ chối | cần phê duyệt | cần phê duyệt | cho phép |
 
 <br/>
@@ -345,7 +372,7 @@ Làm hội tụ và dỡ bỏ có thể mất nhiều thời gian hơn `request_
 
 ## Quyền {#permissions}
 
-Khi [quản lý truy cập](/command-line-usage/access-management) được bật, một lần làm hội tụ cần quyền `execute` trên `host/sql/insert` và `host/iac/run`, một lần dỡ bỏ cần `host/sql/delete` và `host/iac/destroy`, và một lần khôi phục cần `host/sql/update` và `host/iac/recover`, ngoài các quyền được trao cho thao tác provider và thông tin xác thực mà tài nguyên cần.
+Khi [quản lý truy cập](/command-line-usage/access-management) được bật, một lần làm hội tụ cần quyền `execute` trên `host/sql/insert` và `host/iac/run`, một lần dỡ bỏ cần `host/sql/delete` và `host/iac/destroy`, và một lần khôi phục cần `host/sql/update` và `host/iac/recover`, ngoài các quyền được trao cho thao tác provider và thông tin xác thực mà tài nguyên cần.  Một lần làm hội tụ với `prune = 1`, và một câu lệnh `INSERT` vào `plan` áp dụng một bộ thay đổi có cắt tỉa, cũng cần quyền `execute` trên `host/iac/destroy`.
 
 ## Khắc phục sự cố {#troubleshooting}
 

@@ -8,7 +8,7 @@
     "description": "The generated-index page title for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Getting Started.link.generated-index.description": {
-    "message": "핵심 개념과 첫 단계: 리소스 계층 구조, StackQL 사용, 프로바이더 사용, 출력 모드, 변수, 세션 변수, 프로바이더 세션 및 템플릿 기능",
+    "message": "핵심 개념과 첫 단계: 리소스 계층 구조, StackQL 사용, 프로바이더 사용, 로그인 및 페더레이션, 출력 모드, 변수, 세션 변수, 프로바이더 세션, 템플릿 기능 및 네이티브 IaC",
     "description": "The generated-index page description for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Command Line Usage": {
