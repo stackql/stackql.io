@@ -134,6 +134,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `state` | jeder Anweisung | Optionaler Verzeichnisname, relativ zur und innerhalb der IaC-Zustandswurzel.  Standard: die Wurzel selbst. |
 | `region` und jede andere Spalte | `run`, `plan` | Wird von StackQL nicht ausgewertet: als Ausführungsbereich des Laufs (Provider-Parameter) durchgereicht.  Von `ledger` und `recover` abgelehnt. |
 | `run_id` | `run` | Optional.  StackQL versieht jede Ausführung mit einer eindeutigen ID der Form `<UTC timestamp>-<random>`, wenn sie fehlt; eine explizite ID muss innerhalb des Zustandsverzeichnisses eindeutig sein. |
+| `prune` | `run` `INSERT`, `plan` `SELECT` | Optional, `0` (Standard) oder `1`.  Mit `1` werden Ressourcen gelöscht, die im Ledger der Sammlung aufgezeichnet sind, aber in der Spezifikation fehlen.  Siehe [Weggelassene Ressourcen bereinigen](#pruning-omitted-resources).  Ab `v1.2.1025`. |
 | `change_set` | `plan` `INSERT` | Erforderlich.  Der `change_set`-String aus einer Vorschauzeile. |
 | `keys` | `run` `DELETE` | Optional.  Ein nicht leeres JSON-Array von Ressourcenschlüsseln für einen teilweisen Abbau, zum Beispiel `'["aws/ec2/subnet"]'`. |
 | `resource_key` | `ledger`, `recover` | Optionaler Filter bei `ledger`; erforderlich bei `recover`. |
@@ -264,7 +265,33 @@ WHERE collection = 'my-collection' AND state = 'demo' AND region = 'ap-southeast
 RETURNING *;
 ```
 
-Entfernen Sie nach einem teilweisen Abbau die gelöschten Deklarationen aus der Spezifikation, bevor Sie erneut angleichen: Eine Ressource wegzulassen löscht sie nicht, und ihre Deklaration erneut anzuwenden erstellt sie neu.
+Entfernen Sie nach einem teilweisen Abbau die gelöschten Deklarationen aus der Spezifikation, bevor Sie erneut angleichen: Ohne [Bereinigung](#pruning-omitted-resources) löscht das Weglassen einer Ressource diese nicht, und ihre Deklaration erneut anzuwenden erstellt sie neu.
+
+## Weggelassene Ressourcen bereinigen {#pruning-omitted-resources}
+
+Ab `v1.2.1025` kann eine Angleichung auch löschen, was die Spezifikation nicht mehr deklariert.  Übergeben Sie den vollständigen Sollzustand mit `prune = 1`.  Das Ledger liefert die Identität jeder weggelassenen Ressource; StackQL gleicht zuerst die beibehaltenen Ressourcen an und löscht dann die weggelassenen, abhängige Ressourcen zuerst:
+
+```sql
+INSERT INTO stackql_preview.iac.run (resources_file, collection, state, region, prune)
+VALUES ('/path/to/smaller-collection.json', 'my-collection', 'demo', 'ap-southeast-2', 1)
+RETURNING *;
+```
+
+Um die Löschungen vorher zu prüfen, ergänzen Sie die Vorschau um `prune = 1`.  Jede weggelassene Ressource wird mit `action = 'delete'` und `reason = 'Omitted from desired state'` zurückgegeben, und der zurückgegebene Änderungssatz enthält die Bereinigung, sodass sein Anwenden mit `INSERT INTO stackql_preview.iac.plan` genau das löscht, was die Vorschau gezeigt hat:
+
+```sql
+SELECT resource_key, action, reason, change_set
+FROM stackql_preview.iac.plan
+WHERE collection = 'my-collection' AND resources = '<inline JSON specification>' AND prune = 1;
+```
+
+Die Bereinigung wird in diesen Fällen abgelehnt, bevor etwas geändert wird:
+
+- Die Spezifikation ist leer: `omnisdk: pruning requires a nonempty desired state; use Destroy to remove the whole collection`.  Verwenden Sie [`DELETE FROM stackql_preview.iac.run`](#destroy), um eine ganze Sammlung zu entfernen.
+- Eine weggelassene Ressource hat keine bestätigte Identität im Ledger, zum Beispiel nach einem unterbrochenen Lauf: `omnisdk: cannot prune <key> without a confirmed identity`.  Klären Sie dies zuerst per [Wiederherstellung](#recovery).
+- Eine beibehaltene Ressource hängt von einer weggelassenen ab: `omnisdk: cannot prune <key>: retained resource <key> depends on it`.
+
+`prune` akzeptiert nur `0` oder `1`; jeder andere Wert schlägt mit `IaC prune must be 0 or 1` fehl.  Lassen Sie `prune` weg, um Ressourcen zu behalten, die in der Spezifikation fehlen.
 
 ## Ledger und Speicherort des Zustands {#ledger-and-state-location}
 
@@ -340,7 +367,7 @@ Starten Sie den [MCP-Server](/command-line-usage/mcp) mit dem Preview-Opt-in, zu
 |--|--|--|--|--|--|
 | `SELECT` auf `plan` oder `ledger`, `SHOW`, `DESCRIBE` | `select` | erlaubt | erlaubt | erlaubt | erlaubt |
 | `INSERT INTO` `run` oder `plan`, `UPDATE` `recover` | `mutation_create` | abgelehnt | Genehmigung | erlaubt | erlaubt |
-| `DELETE FROM` `run` | `mutation_delete` | abgelehnt | Genehmigung | Genehmigung | erlaubt |
+| `DELETE FROM` `run`; `INSERT INTO` `run` mit einer Spalte `prune` (ab `v1.2.1025`) | `mutation_delete` | abgelehnt | Genehmigung | Genehmigung | erlaubt |
 | Ein Batch mit `SET` oder `UNSET` | `unknown` | abgelehnt | Genehmigung | Genehmigung | erlaubt |
 
 <br/>
@@ -349,7 +376,7 @@ Angleichung und Abbau können länger dauern als das `request_timeout` des Serve
 
 ## Berechtigungen {#permissions}
 
-Bei aktivierter [Zugriffsverwaltung](/command-line-usage/access-management) erfordert eine Angleichung `execute` auf `host/sql/insert` und `host/iac/run`, ein Abbau `host/sql/delete` und `host/iac/destroy` und eine Wiederherstellung `host/sql/update` und `host/iac/recover`, zusätzlich zu den Berechtigungen für Provider-Operationen und Anmeldedaten, die die Ressourcen benötigen.
+Bei aktivierter [Zugriffsverwaltung](/command-line-usage/access-management) erfordert eine Angleichung `execute` auf `host/sql/insert` und `host/iac/run`, ein Abbau `host/sql/delete` und `host/iac/destroy` und eine Wiederherstellung `host/sql/update` und `host/iac/recover`, zusätzlich zu den Berechtigungen für Provider-Operationen und Anmeldedaten, die die Ressourcen benötigen.  Eine Angleichung mit `prune = 1` und ein `INSERT` in `plan`, das einen Änderungssatz mit Bereinigung anwendet, erfordern außerdem `execute` auf `host/iac/destroy`.
 
 ## Fehlerbehebung {#troubleshooting}
 

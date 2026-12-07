@@ -31,7 +31,7 @@ stackql --access.config '{"path": "/etc/stackql/access.json"}' shell
 
 `--access.config` 플래그는 단일 `path` 키가 있는 JSON 엔벨로프를 받습니다. 파일 경로만 지정해도 됩니다. 구성은 시작 시 한 번 로드되므로, 키나 정책을 교체하려면 통제된 방식으로 다시 시작하세요.
 
-액세스 관리가 활성화되어 있는 동안에는 `exec`, `shell`, `mcp`, `version` 명령만 실행됩니다. `registry` 명령을 비롯한 다른 명령은 보호 경로를 우회하지 않고 실행을 거부합니다. `srv` 명령과 MCP `reverse_proxy` 서버 유형도 실행을 거부합니다. PostgreSQL 와이어 종속성이 아직 연결별 인증 증거를 노출하지 않기 때문입니다. SQL `AUTH` 및 `AUTH REVOKE` 문은 보호 모드에서 거부됩니다. 대신 호스트 구성을 통해 프로바이더 자격 증명을 프로비저닝하세요. 보호된 `exec` 명령이 실패하면 오류를 표시한 후 종료 상태 `1`을 반환합니다.
+액세스 관리가 활성화되어 있는 동안에는 `exec`, `shell`, `mcp`, `version` 명령만 실행됩니다. `registry` 명령을 비롯한 다른 명령은 보호 경로를 우회하지 않고 실행을 거부합니다. `srv` 명령과 MCP `reverse_proxy` 서버 유형도 실행을 거부합니다. PostgreSQL 와이어 종속성이 아직 연결별 인증 증거를 노출하지 않기 때문입니다. SQL `AUTH LOGIN` 및 `AUTH REVOKE` 문은 보호 모드에서 거부됩니다. 대신 호스트 구성을 통해 프로바이더 자격 증명을 프로비저닝하세요. 보호된 `exec` 명령이 실패하면 오류를 표시한 후 종료 상태 `1`을 반환합니다.
 
 ## 인증 모드 {#authentication-modes}
 
@@ -147,7 +147,7 @@ stackql --access.config '{"path":"/etc/stackql/access.json"}' \
 |--|--|--|
 | `host/sql/read` | `execute` | 암시적 읽기 그룹 외부의 읽기 문 |
 | `host/sql/exec` | `execute` | 중첩된 `EXEC` 문을 포함한 네이티브 `EXEC` 문 |
-| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | [네이티브 IaC](/getting-started/native-iac)의 수렴(`INSERT`), 제거(`DELETE`), 복구(`UPDATE`) 문으로, `host/sql/insert`, `host/sql/delete` 또는 `host/sql/update`와 함께 필요(`v1.1.975`부터, 이전 릴리스는 `SELECT` 구문 사용) |
+| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | [네이티브 IaC](/getting-started/native-iac)의 수렴(`INSERT`), 제거(`DELETE`), 복구(`UPDATE`) 문으로, `host/sql/insert`, `host/sql/delete` 또는 `host/sql/update`와 함께 필요(`v1.1.975`부터, 이전 릴리스는 `SELECT` 구문 사용). `v1.2.1025`부터는 `prune = 1`을 지정한 수렴이나 변경 세트에 정리가 포함된 계획 적용에도 `host/iac/destroy` 권한이 필요합니다 |
 | `host/sql/begin`, `host/sql/commit`, `host/sql/rollback` | `execute` | [트랜잭션](/language-spec/transactions) 제어 문으로, 이후 트랜잭션의 모든 작업에 소유권 및 권한 검사가 적용됨 |
 | `host/function/<name>` | `execute` | 알려진 순수 함수로 구성된 작은 허용 목록에 없는 함수 |
 | `host/backend` | `read` | 불투명한 저장 및 외부 백엔드 관계 |

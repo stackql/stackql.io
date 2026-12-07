@@ -99,6 +99,16 @@ LIMIT $row_count;
 
 聯結、CTE 與子查詢也以相同方式解析其關聯變數。以點分隔的關聯值最多有四個元件。變數不是任意的 SQL 片段：無法以變數取代關鍵字、以逗號分隔的資料行清單或整個 `WHERE` 子句。
 
+## 保留變數 {#reserved-variables}
+
+`recursive_materialize` 是由 StackQL 本身讀取的工作階段變數。設為 `true` 時，包含[遞迴 CTE](/language-spec/with#recursive-ctes) 的查詢會等待其遞迴成功完成後，才開始主查詢，因此失敗的遞迴不會傳回部分資料列。它只接受 `true` 或 `false`（`SET recursive_materialize = 'yes'` 會以 `recursive_materialize requires a boolean` 失敗），未設定時讀取為 `false`。StackQL `v1.2.1025` 及更新的發行版本提供此功能。
+
+```sql
+SELECT $recursive_materialize AS enabled;
+SET recursive_materialize = true;
+UNSET recursive_materialize;
+```
+
 ## 範圍與隔離 {#scope-and-isolation}
 
 變數屬於設定它們的工作階段。連到 `stackql srv` 伺服器的不同連線各有各的變數，不同的 `exec` 叫用也是如此。每個 MCP 要求都是獨立的工作階段，因此 `SET` 與使用它的查詢必須在同一個陳述式批次中送出。新的工作階段開始時沒有任何變數。

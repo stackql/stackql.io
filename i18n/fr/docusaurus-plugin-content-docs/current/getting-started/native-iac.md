@@ -134,6 +134,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `state` | toutes les instructions | Nom de répertoire facultatif, relatif à la racine d'état IaC et situé à l'intérieur de celle-ci.  Valeur par défaut : la racine elle-même. |
 | `region` et toute autre colonne | `run`, `plan` | Non consommées par StackQL : transmises telles quelles comme portée de l'exécution (paramètres du provider).  Rejetées par `ledger` et `recover`. |
 | `run_id` | `run` | Facultatif.  StackQL attribue à chaque exécution un ID unique `<UTC timestamp>-<random>` lorsqu'il est omis ; un ID explicite doit être unique dans le répertoire d'état. |
+| `prune` | `run` `INSERT`, `plan` `SELECT` | Facultatif, `0` (valeur par défaut) ou `1`.  Avec `1`, les ressources enregistrées dans le grand livre de la collection mais absentes de la spécification sont supprimées.  Consultez [Élaguer les ressources omises](#pruning-omitted-resources).  À partir de `v1.2.1025`. |
 | `change_set` | `plan` `INSERT` | Obligatoire.  La chaîne `change_set` d'une ligne de prévisualisation. |
 | `keys` | `run` `DELETE` | Facultatif.  Un tableau JSON non vide de clés de ressources pour une destruction partielle, par exemple `'["aws/ec2/subnet"]'`. |
 | `resource_key` | `ledger`, `recover` | Filtre facultatif sur `ledger` ; obligatoire sur `recover`. |
@@ -264,7 +265,33 @@ WHERE collection = 'my-collection' AND state = 'demo' AND region = 'ap-southeast
 RETURNING *;
 ```
 
-Après une destruction partielle, retirez les déclarations supprimées de la spécification avant de faire converger de nouveau : omettre une ressource ne la supprime pas, et réappliquer sa déclaration la recrée.
+Après une destruction partielle, retirez les déclarations supprimées de la spécification avant de faire converger de nouveau : sans [élagage](#pruning-omitted-resources), omettre une ressource ne la supprime pas, et réappliquer sa déclaration la recrée.
+
+## Élaguer les ressources omises {#pruning-omitted-resources}
+
+À partir de `v1.2.1025`, une convergence peut aussi supprimer ce que la spécification ne déclare plus.  Transmettez l'état souhaité complet avec `prune = 1`.  Le grand livre fournit l'identité de chaque ressource omise ; StackQL fait d'abord converger les ressources conservées, puis supprime les ressources omises, en commençant par les ressources dépendantes :
+
+```sql
+INSERT INTO stackql_preview.iac.run (resources_file, collection, state, region, prune)
+VALUES ('/path/to/smaller-collection.json', 'my-collection', 'demo', 'ap-southeast-2', 1)
+RETURNING *;
+```
+
+Pour examiner d'abord les suppressions, ajoutez `prune = 1` à la prévisualisation.  Chaque ressource omise est renvoyée avec `action = 'delete'` et `reason = 'Omitted from desired state'`, et le jeu de modifications renvoyé inclut l'élagage : l'appliquer avec `INSERT INTO stackql_preview.iac.plan` supprime donc exactement ce qui a été prévisualisé :
+
+```sql
+SELECT resource_key, action, reason, change_set
+FROM stackql_preview.iac.plan
+WHERE collection = 'my-collection' AND resources = '<inline JSON specification>' AND prune = 1;
+```
+
+L'élagage est refusé, avant toute modification, dans les cas suivants :
+
+- La spécification est vide : `omnisdk: pruning requires a nonempty desired state; use Destroy to remove the whole collection`.  Utilisez [`DELETE FROM stackql_preview.iac.run`](#destroy) pour supprimer une collection entière.
+- Une ressource omise n'a pas d'identité confirmée dans le grand livre, par exemple après une exécution interrompue : `omnisdk: cannot prune <key> without a confirmed identity`.  Résolvez-la d'abord par une [récupération](#recovery).
+- Une ressource conservée dépend d'une ressource omise : `omnisdk: cannot prune <key>: retained resource <key> depends on it`.
+
+`prune` n'accepte que `0` ou `1` ; toute autre valeur échoue avec `IaC prune must be 0 or 1`.  Omettez `prune` pour conserver les ressources absentes de la spécification.
 
 ## Grand livre et emplacement de l'état {#ledger-and-state-location}
 
@@ -340,7 +367,7 @@ Démarrez le [serveur MCP](/command-line-usage/mcp) avec l'activation explicite 
 |--|--|--|--|--|--|
 | `SELECT` sur `plan` ou `ledger`, `SHOW`, `DESCRIBE` | `select` | autorisé | autorisé | autorisé | autorisé |
 | `INSERT INTO` `run` ou `plan`, `UPDATE` `recover` | `mutation_create` | refusé | approbation | autorisé | autorisé |
-| `DELETE FROM` `run` | `mutation_delete` | refusé | approbation | approbation | autorisé |
+| `DELETE FROM` `run` ; `INSERT INTO` `run` avec une colonne `prune` (à partir de `v1.2.1025`) | `mutation_delete` | refusé | approbation | approbation | autorisé |
 | Un lot contenant `SET` ou `UNSET` | `unknown` | refusé | approbation | approbation | autorisé |
 
 <br/>
@@ -349,7 +376,7 @@ La convergence et la destruction peuvent durer plus longtemps que le `request_ti
 
 ## Permissions {#permissions}
 
-Lorsque la [gestion des accès](/command-line-usage/access-management) est activée, une convergence exige `execute` sur `host/sql/insert` et `host/iac/run`, une destruction `host/sql/delete` et `host/iac/destroy`, et une récupération `host/sql/update` et `host/iac/recover`, en plus des autorisations sur les opérations de provider et les identifiants dont les ressources ont besoin.
+Lorsque la [gestion des accès](/command-line-usage/access-management) est activée, une convergence exige `execute` sur `host/sql/insert` et `host/iac/run`, une destruction `host/sql/delete` et `host/iac/destroy`, et une récupération `host/sql/update` et `host/iac/recover`, en plus des autorisations sur les opérations de provider et les identifiants dont les ressources ont besoin.  Une convergence avec `prune = 1`, ainsi qu'un `INSERT` dans `plan` qui applique un jeu de modifications avec élagage, exigent aussi `execute` sur `host/iac/destroy`.
 
 ## Dépannage {#troubleshooting}
 

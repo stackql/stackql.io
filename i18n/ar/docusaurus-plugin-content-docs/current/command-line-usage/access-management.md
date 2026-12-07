@@ -31,7 +31,7 @@ stackql --access.config '{"path": "/etc/stackql/access.json"}' shell
 
 تقبل العلامة `--access.config` مغلف JSON بمفتاح واحد هو `path`؛ ويُقبل أيضًا مسار ملف مجرد.  يتم تحميل التكوين مرة واحدة عند بدء التشغيل، لذا دوّر المفاتيح أو السياسة من خلال إعادة تشغيل خاضعة للتحكم.
 
-أثناء تمكين إدارة الوصول، لا تعمل إلا الأوامر `exec` و`shell` و`mcp` و`version`؛ أما الأوامر الأخرى، بما فيها `registry`، فترفض العمل بدلًا من تجاوز المسار المحمي.  ويرفض العمل أيضًا الأمر `srv` ونوع الخادم `reverse_proxy` في MCP، لأن تبعية بروتوكول الاتصال الخاص بـ PostgreSQL لا تعرض بعد أدلة المصادقة لكل اتصال.  ترفض جملتا SQL `AUTH` و`AUTH REVOKE` العمل في الوضع المحمي؛ لذا وفّر بيانات اعتماد الموفرين من خلال تكوين المضيف بدلًا من ذلك.  يعيد الأمر `exec` المحمي الذي يفشل حالة الخروج `1` بعد عرض الخطأ.
+أثناء تمكين إدارة الوصول، لا تعمل إلا الأوامر `exec` و`shell` و`mcp` و`version`؛ أما الأوامر الأخرى، بما فيها `registry`، فترفض العمل بدلًا من تجاوز المسار المحمي.  ويرفض العمل أيضًا الأمر `srv` ونوع الخادم `reverse_proxy` في MCP، لأن تبعية بروتوكول الاتصال الخاص بـ PostgreSQL لا تعرض بعد أدلة المصادقة لكل اتصال.  ترفض جملتا SQL `AUTH LOGIN` و`AUTH REVOKE` العمل في الوضع المحمي؛ لذا وفّر بيانات اعتماد الموفرين من خلال تكوين المضيف بدلًا من ذلك.  يعيد الأمر `exec` المحمي الذي يفشل حالة الخروج `1` بعد عرض الخطأ.
 
 ## أوضاع المصادقة {#authentication-modes}
 
@@ -147,7 +147,7 @@ stackql --access.config '{"path":"/etc/stackql/access.json"}' \
 |--|--|--|
 | `host/sql/read` | `execute` | جمل القراءة خارج مجموعة القراء الضمنية |
 | `host/sql/exec` | `execute` | جملة `EXEC` الأصلية، بما في ذلك `EXEC` المتداخلة |
-| `host/iac/run`، `host/iac/destroy`، `host/iac/recover` | `execute` | جمل المواءمة (`INSERT`) والإزالة (`DELETE`) والاستعادة (`UPDATE`) في [IaC الأصلية](/getting-started/native-iac)، وهي مطلوبة بالإضافة إلى `host/sql/insert` أو `host/sql/delete` أو `host/sql/update` (من الإصدار `v1.1.975`؛ كانت الإصدارات السابقة تستخدم بناء جملة `SELECT`) |
+| `host/iac/run`، `host/iac/destroy`، `host/iac/recover` | `execute` | جمل المواءمة (`INSERT`) والإزالة (`DELETE`) والاستعادة (`UPDATE`) في [IaC الأصلية](/getting-started/native-iac)، وهي مطلوبة بالإضافة إلى `host/sql/insert` أو `host/sql/delete` أو `host/sql/update` (من الإصدار `v1.1.975`؛ كانت الإصدارات السابقة تستخدم بناء جملة `SELECT`).  من الإصدار `v1.2.1025`، تتطلب المواءمة مع `prune = 1`، أو تطبيق خطة تتضمن مجموعة تغييراتها تقليمًا، `host/iac/destroy` أيضًا |
 | `host/sql/begin`، `host/sql/commit`، `host/sql/rollback` | `execute` | جمل التحكم في [المعاملات](/language-spec/transactions)؛ وتنطبق بعد ذلك عمليات التحقق من الملكية والأذونات على كل عملية في المعاملة |
 | `host/function/<name>` | `execute` | الدوال خارج قائمة السماح الصغيرة للدوال المعروفة بأنها نقية |
 | `host/backend` | `read` | علاقات واجهة SQL الخلفية المخزنة والخارجية غير الشفافة |

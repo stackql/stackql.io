@@ -134,6 +134,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `state` | كل جملة | اسم دليل اختياري، نسبي إلى جذر حالة IaC وداخله.  الافتراضي: الجذر نفسه. |
 | `region` وأي عمود آخر | `run`، `plan` | لا يستهلكها StackQL: تُمرر كنطاق تنفيذ لعملية التشغيل (معلمات الموفر).  ترفضها `ledger` و`recover`. |
 | `run_id` | `run` | اختيارية.  يختم StackQL كل تنفيذ بمعرف فريد `<UTC timestamp>-<random>` عند حذفها؛ ويجب أن يكون المعرف الصريح فريدًا داخل دليل الحالة. |
+| `prune` | `run` `INSERT`، `plan` `SELECT` | اختيارية، `0` (افتراضي) أو `1`.  مع `1`، تُحذف الموارد المسجلة في دفتر أستاذ المجموعة وغير الموجودة في المواصفة.  راجع [تقليم الموارد المغفلة](#pruning-omitted-resources).  من الإصدار `v1.2.1025`. |
 | `change_set` | `plan` `INSERT` | مطلوبة.  السلسلة النصية `change_set` من صف معاينة. |
 | `keys` | `run` `DELETE` | اختيارية.  مصفوفة JSON غير فارغة من مفاتيح الموارد لإزالة جزئية، على سبيل المثال `'["aws/ec2/subnet"]'`. |
 | `resource_key` | `ledger`، `recover` | مرشح اختياري على `ledger`؛ ومطلوبة على `recover`. |
@@ -264,7 +265,33 @@ WHERE collection = 'my-collection' AND state = 'demo' AND region = 'ap-southeast
 RETURNING *;
 ```
 
-بعد الإزالة الجزئية، احذف تعريفات الموارد المحذوفة من المواصفة قبل المواءمة مرة أخرى: إغفال مورد لا يحذفه، وإعادة تطبيق تعريفه تعيد إنشاءه.
+بعد الإزالة الجزئية، احذف تعريفات الموارد المحذوفة من المواصفة قبل المواءمة مرة أخرى: بدون [التقليم](#pruning-omitted-resources)، إغفال مورد لا يحذفه، وإعادة تطبيق تعريفه تعيد إنشاءه.
+
+## تقليم الموارد المغفلة {#pruning-omitted-resources}
+
+من الإصدار `v1.2.1025`، يمكن لعملية المواءمة أيضًا حذف ما لم تعد المواصفة تعلنه.  مرّر الحالة المطلوبة الكاملة مع `prune = 1`.  يوفر دفتر الأستاذ هوية كل مورد مغفل؛ ويواءم StackQL الموارد التي يتم الاحتفاظ بها أولًا، ثم يحذف الموارد المغفلة، بدءًا بالموارد التابعة:
+
+```sql
+INSERT INTO stackql_preview.iac.run (resources_file, collection, state, region, prune)
+VALUES ('/path/to/smaller-collection.json', 'my-collection', 'demo', 'ap-southeast-2', 1)
+RETURNING *;
+```
+
+لمراجعة عمليات الحذف أولًا، أضف `prune = 1` إلى المعاينة.  يُعاد كل مورد مغفل مع `action = 'delete'` و`reason = 'Omitted from desired state'`، وتحمل مجموعة التغييرات المعادة عملية التقليم، لذا يؤدي تطبيقها باستخدام `INSERT INTO stackql_preview.iac.plan` إلى حذف ما تمت معاينته بالضبط:
+
+```sql
+SELECT resource_key, action, reason, change_set
+FROM stackql_preview.iac.plan
+WHERE collection = 'my-collection' AND resources = '<inline JSON specification>' AND prune = 1;
+```
+
+يُرفض التقليم، قبل تغيير أي شيء، في الحالات التالية:
+
+- المواصفة فارغة: `omnisdk: pruning requires a nonempty desired state; use Destroy to remove the whole collection`.  استخدم [`DELETE FROM stackql_preview.iac.run`](#destroy) لإزالة مجموعة كاملة.
+- ليس لمورد مغفل هوية مؤكدة في دفتر الأستاذ، على سبيل المثال بعد عملية تشغيل منقطعة: `omnisdk: cannot prune <key> without a confirmed identity`.  عالج ذلك باستخدام [الاستعادة](#recovery) أولًا.
+- يعتمد مورد يتم الاحتفاظ به على مورد مغفل: `omnisdk: cannot prune <key>: retained resource <key> depends on it`.
+
+لا تقبل المعلمة `prune` إلا `0` أو `1`؛ وتفشل أي قيمة أخرى مع الخطأ `IaC prune must be 0 or 1`.  أغفل المعلمة `prune` للاحتفاظ بالموارد غير الموجودة في المواصفة.
 
 ## دفتر الأستاذ وموقع الحالة {#ledger-and-state-location}
 
@@ -340,7 +367,7 @@ UNSET "$.document_merge";
 |--|--|--|--|--|--|
 | `SELECT` على `plan` أو `ledger`، `SHOW`، `DESCRIBE` | `select` | سماح | سماح | سماح | سماح |
 | `INSERT INTO` `run` أو `plan`، `UPDATE` `recover` | `mutation_create` | رفض | يتطلب موافقة | سماح | سماح |
-| `DELETE FROM` `run` | `mutation_delete` | رفض | يتطلب موافقة | يتطلب موافقة | سماح |
+| `DELETE FROM` `run`؛ `INSERT INTO` `run` مع العمود `prune` (من الإصدار `v1.2.1025`) | `mutation_delete` | رفض | يتطلب موافقة | يتطلب موافقة | سماح |
 | دفعة تحتوي على `SET` أو `UNSET` | `unknown` | رفض | يتطلب موافقة | يتطلب موافقة | سماح |
 
 <br/>
@@ -349,7 +376,7 @@ UNSET "$.document_merge";
 
 ## الأذونات {#permissions}
 
-عند تمكين [إدارة الوصول](/command-line-usage/access-management)، تتطلب المواءمة الإذن `execute` على `host/sql/insert` و`host/iac/run`، وتتطلب الإزالة `host/sql/delete` و`host/iac/destroy`، وتتطلب الاستعادة `host/sql/update` و`host/iac/recover`، بالإضافة إلى منح عمليات الموفر وبيانات الاعتماد التي تحتاج إليها الموارد.
+عند تمكين [إدارة الوصول](/command-line-usage/access-management)، تتطلب المواءمة الإذن `execute` على `host/sql/insert` و`host/iac/run`، وتتطلب الإزالة `host/sql/delete` و`host/iac/destroy`، وتتطلب الاستعادة `host/sql/update` و`host/iac/recover`، بالإضافة إلى منح عمليات الموفر وبيانات الاعتماد التي تحتاج إليها الموارد.  تتطلب المواءمة مع `prune = 1`، وجملة `INSERT` في `plan` التي تطبق مجموعة تغييرات تتضمن تقليمًا، الإذن `execute` على `host/iac/destroy` أيضًا.
 
 ## استكشاف الأخطاء وإصلاحها {#troubleshooting}
 

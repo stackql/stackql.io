@@ -8,7 +8,7 @@
     "description": "The generated-index page title for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Getting Started.link.generated-index.description": {
-    "message": "Konsep inti dan langkah pertama: hierarki sumber daya, menjalankan StackQL, menggunakan provider, mode output, variabel, variabel sesi, sesi provider, dan penggunaan template",
+    "message": "Konsep inti dan langkah pertama: hierarki sumber daya, menjalankan StackQL, menggunakan provider, login dan federasi, mode output, variabel, variabel sesi, sesi provider, penggunaan template, dan IaC native",
     "description": "The generated-index page description for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Command Line Usage": {

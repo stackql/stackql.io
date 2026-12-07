@@ -49,7 +49,7 @@ SELECT ... FROM cte_name ...;
 ## Аргументи {#arguments}
 
 __*RECURSIVE*__  
-Необов'язкове ключове слово, що дає змогу CTE посилатися на самого себе й виконувати рекурсивні запити, як-от обхід ієрархічних даних.
+Необов'язкове ключове слово, що дає змогу CTE посилатися на самого себе в запитах, які обходять ієрархічні дані, як-от дерева папок або організаційні підрозділи.  Доступно в StackQL `v1.2.1025` і новіших версіях; див. [Рекурсивні CTE](#recursive-ctes).
 
 __*cte_name*__  
 Ім'я, присвоєне CTE. На це ім'я можна посилатися в основному запиті так, ніби це таблиця.
@@ -185,24 +185,176 @@ FROM recent_releases;
 
 ## Рекурсивні CTE {#recursive-ctes}
 
-Рекурсивні CTE дають змогу CTE посилатися на самого себе, що уможливлює запити, які обходять ієрархічні або графоподібні структури даних.
+Рекурсивний CTE посилається на самого себе, тож одна інструкція може обійти ієрархію, глибина якої заздалегідь невідома.  Рекурсивна частина може з'єднувати ресурс провайдера за стовпцем уже знайдених рядків: кожна ітерація надсилає запити для рядків, отриманих на попередній ітерації, доки ітерація не перестане давати нові рядки.  Рекурсивні CTE доступні в StackQL `v1.2.1025` і новіших версіях; попередні випуски відхиляли `WITH RECURSIVE`.
 
 ```sql
 WITH RECURSIVE cte_name (columns) AS (
-    -- Base case (anchor member)
+    -- anchor: the starting rows, must not reference cte_name
     SELECT ...
-    UNION ALL
-    -- Recursive case (references cte_name)
-    SELECT ... FROM cte_name WHERE ...
+    UNION [ALL]
+    -- recursive term: references cte_name exactly once
+    SELECT ... FROM cte_name JOIN ... WHERE ...
 )
-SELECT * FROM cte_name;
+SELECT ... FROM cte_name;
 ```
 
-:::tip
+### Правила {#recursive-cte-rules}
 
-Рекурсивні CTE - потужний засіб для ієрархічних даних, як-от організаційні структури, файлові системи чи дерева залежностей. Завжди додавайте умову завершення в рекурсивну частину, щоб запобігти нескінченним циклам.
+- Рекурсивний CTE - це одна початкова інструкція `SELECT`, потім `UNION` або `UNION ALL` і потім одна рекурсивна інструкція `SELECT`.  `ORDER BY` і `LIMIT` належать до основного запиту, а не до визначення CTE.
+- Початкова частина не може посилатися на CTE, а рекурсивна частина має посилатися на нього рівно один раз.
+- `UNION` вилучає рядки, що повторюються в різних ітераціях, тому обхід даних, які містять цикл, зупиняється, щойно нові рядки перестають з'являтися.  `UNION ALL` зберігає всі рядки, зокрема дублікати.
+- Список стовпців після імені CTE необов'язковий.  Якщо його вказано, він має містити стільки ж стовпців, скільки повертає початкова частина.
+- `RECURSIVE` застосовується до всього списку `WITH`.  Кілька рекурсивних і звичайних CTE можна визначити разом, і визначення може читати CTE, визначені перед ним.  Два CTE, що посилаються один на одного (взаємна рекурсія), не підтримуються, а рекурсивна частина не може мати власного `WITH`.
 
-:::
+### Генерування послідовності {#generating-a-series}
+
+Початкова частина повертає `1`, а рекурсивна частина додає одиницю до попереднього рядка, доки її не зупинить умова `WHERE`.  Запит не потребує провайдера й дає змогу швидко перевірити синтаксис:
+
+```sql
+WITH RECURSIVE nums(n) AS (
+  SELECT 1 AS n
+  UNION ALL
+  SELECT n + 1 AS n FROM nums WHERE n < 4
+)
+SELECT n FROM nums;
+```
+
+Результат - чотири рядки: `1`, `2`, `3` і `4`.
+
+### Обхід ієрархії ресурсів Google Cloud {#walking-a-google-cloud-resource-hierarchy}
+
+Папки Google Cloud можуть бути вкладені на глибину до десяти рівнів під організацією.  Початкова частина починає обхід з організації, а рекурсивна частина перелічує папки, `parent` яких - контейнер, знайдений на попередній ітерації.  `depth` рахує рівні:
+
+```sql
+SET org_id = '123456789012';
+
+WITH RECURSIVE containers(parent_name, depth) AS (
+  SELECT 'organizations/' || $org_id AS parent_name, 0 AS depth
+  UNION ALL
+  SELECT f.name, c.depth + 1
+  FROM containers AS c
+  JOIN google.cloudresourcemanager.folders AS f ON f.parent = c.parent_name
+)
+SELECT parent_name, depth FROM containers;
+```
+
+Кожен рядок - це контейнер, який може містити проєкти:
+
+```
+|----------------------------|-------|
+|        parent_name         | depth |
+|----------------------------|-------|
+| organizations/123456789012 |     0 |
+|----------------------------|-------|
+| folders/111111111111       |     1 |
+|----------------------------|-------|
+| folders/222222222222       |     1 |
+|----------------------------|-------|
+| folders/333333333333       |     2 |
+|----------------------------|-------|
+```
+
+Наступний CTE та основний запит можуть з'єднувати з контейнерами інші ресурси.  Цей запит перелічує всі бакети Cloud Storage в усіх проєктах організації на будь-якій глибині вкладеності папок.  Запити бакетів для проєкту починаються, щойно проєкт знайдено, поки обхід папок триває (див. [Потокова передача й матеріалізація](#streaming-and-materialization)):
+
+```sql
+SET org_id = '123456789012';
+
+WITH RECURSIVE containers(parent_name) AS (
+  SELECT 'organizations/' || $org_id AS parent_name
+  UNION
+  SELECT f.name
+  FROM containers AS c
+  JOIN google.cloudresourcemanager.folders AS f ON f.parent = c.parent_name
+), project_inventory AS (
+  SELECT c.parent_name, p.projectId
+  FROM containers AS c
+  JOIN google.cloudresourcemanager.projects AS p ON p.parent = c.parent_name
+)
+SELECT p.parent_name, p.projectId, b.name AS bucket_name, b.location AS bucket_location
+FROM project_inventory AS p
+JOIN google.storage.buckets AS b ON b.project = p.projectId;
+```
+
+Замініть ідентифікатор організації своїм або вкажіть у початковій частині `'folders/<folder id>'`, щоб провести інвентаризацію одного піддерева папок.  Облікові дані потребують дозволу на перелічення папок, проєктів і бакетів у цій області.
+
+Для контейнера без вкладених папок або для проєкту без бакетів API повертає відповідь без очікуваного списку, і StackQL записує в потік діагностичних повідомлень повідомлення на кшталт `error processing response: unknown key folders`.  Рядки повні, а код завершення - `0`.  Щоб ці повідомлення не потрапляли в конвеєр, спрямуйте діагностичні повідомлення в інше місце за допомогою [`--errfile`](/command-line-usage/global-flags), наприклад:
+
+```bash
+stackql exec --output jsonl --errfile=/dev/null -i bucket-inventory.iql | jq .
+```
+
+### Обхід AWS Organizations {#walking-aws-organizations}
+
+API AWS Organizations за один раз перелічує організаційні підрозділи (OU) та облікові записи, розташовані безпосередньо під одним батьківським елементом.  Тут початкова частина читає корінь організації, тому жоден ідентифікатор не потрібно прописувати в коді, а рекурсивна частина перелічує OU під кожним уже знайденим OU.  Потім основний запит перелічує облікові записи в корені та в кожному OU:
+
+```sql
+WITH RECURSIVE org_units(ou_id, ou_name, depth) AS (
+  SELECT id AS ou_id, name AS ou_name, 0 AS depth
+  FROM aws.organizations.roots
+  WHERE region = 'us-east-1'
+  UNION ALL
+  SELECT u.id, u.name, o.depth + 1
+  FROM org_units AS o
+  JOIN aws.organizations.organizational_units_for_parents AS u
+    ON u.parent_id = o.ou_id
+  WHERE u.region = 'us-east-1'
+)
+SELECT o.depth, o.ou_name, a.id AS account_id, a.name AS account_name, a.state
+FROM org_units AS o
+JOIN aws.organizations.accounts_for_parents AS a ON a.parent_id = o.ou_id
+WHERE a.region = 'us-east-1'
+ORDER BY o.depth, o.ou_name, a.name;
+```
+
+Виконуйте його з обліковими даними облікового запису керування організації або делегованого адміністратора.  Облікові дані вибираються за іменем провайдера відношення, а не за рядками: ідентифікатор облікового запису, знайдений під час обходу, не перемикає облікові дані.  Щоб обійти дві організації в одній інструкції, прив'яжіть кожну до [псевдоніма провайдера](/getting-started/provider-sessions#provider-aliases) з власними обліковими даними й дайте кожному псевдоніму власний рекурсивний CTE в тому самому списку `WITH`.
+
+### Обмеження {#recursive-cte-limits}
+
+Рекурсивний CTE може виконати свою рекурсивну частину щонайбільше 1024 рази й повернути щонайбільше 100 000 рядків, враховуючи дублікати, які потім вилучає `UNION`.  Запит, якому потрібно більше, завершується помилкою `omnisdk: recursive iteration limit 1024 exceeded` або `omnisdk: recursive row limit 100000 exceeded`.
+
+`LIMIT` в основному запиті не зупиняє рекурсію.  Без умови, що завершує рекурсивну частину, наведений нижче закоментований запит повертає свої п'ять рядків, а потім завершується помилкою, коли рекурсія досягає обмеження кількості ітерацій:
+
+```sql
+/*
+WITH RECURSIVE nums(n) AS (
+  SELECT 1 AS n
+  UNION ALL
+  SELECT n + 1 AS n FROM nums
+)
+SELECT n FROM nums LIMIT 5;
+-- FAILS with omnisdk: recursive iteration limit 1024 exceeded
+*/
+```
+
+Додавайте до кожної рекурсивної частини умову, що її завершує: `WHERE` для лічильника або з'єднання, яке більше не знаходить дочірніх елементів, як в обходах ієрархій вище.
+
+### Потокова передача й матеріалізація {#streaming-and-materialization}
+
+За замовчуванням основний запит читає рядки рекурсивного CTE, поки рекурсія ще виконується, з попереднім читанням одного рядка на кожному етапі.  Запити, що залежать від цих рядків, як-от перелічення бакетів вище, починаються до завершення обходу, а `--output jsonl` виводить перші рядки результату раніше.  Ключ `recursiveRowsAhead` прапорця [`--preview`](/command-line-usage/global-flags) змінює обсяг попереднього читання, наприклад `--preview '{"recursiveRowsAhead": 4}'`.
+
+Рекурсивний CTE, який читається більше одного разу, наприклад з'єднується сам із собою в основному запиті або читається двома наступними CTE, матеріалізується автоматично: рекурсія завершується до початку цих операцій читання.
+
+[Змінна сеансу](/getting-started/session-variables) `recursive_materialize` змушує кожен рекурсивний запит чекати на успішне завершення рекурсії, перш ніж почнеться основний запит.  Під час потокової передачі рекурсія, що завершилася збоєм на півдорозі, уже передала рядки у вивід; якщо встановлено `recursive_materialize`, невдала рекурсія не повертає рядків, а лише помилку:
+
+```sql
+SET recursive_materialize = true;
+
+WITH RECURSIVE nums(n) AS (
+  SELECT 1 AS n
+  UNION ALL
+  SELECT n + 1 AS n FROM nums WHERE n < 4
+)
+SELECT n FROM nums;
+
+SELECT $recursive_materialize AS enabled;
+UNSET recursive_materialize;
+```
+
+Змінна приймає лише `true` або `false`, має значення `false`, якщо її не встановлено, і повертається до `false` після `UNSET`.
+
+### Через сервер MCP {#recursive-ctes-through-the-mcp-server}
+
+[Сервер MCP](/command-line-usage/mcp) класифікує інструкцію `WITH RECURSIVE` як `unknown`, оскільки ефект кожної ітерації неможливо встановити до її виконання.  `read_only` її відхиляє, `safe` і `delete_safe` запитують схвалення, а `full_access` її виконує.
 
 ## Найкращі практики {#best-practices}
 
@@ -210,5 +362,6 @@ SELECT * FROM cte_name;
 2. **Поєднуйте з віконними функціями**: CTE добре працюють із віконними функціями для розширеної аналітики.
 3. **Об'єднуйте кілька CTE в ланцюжок**: посилайтеся на попередні CTE в наступних, щоб крок за кроком будувати складну логіку.
 4. **Зважайте на продуктивність**: хоча CTE покращують читабельність, дуже великі CTE можуть впливати на продуктивність. Тестуйте на реальних обсягах ваших даних.
+5. **Завершуйте кожну рекурсію**: додавайте до кожної рекурсивної частини умову або з'єднання, які зрештою не повертають рядків, і віддавайте перевагу `UNION`, якщо дані можуть містити цикли.
 
-Докладніше див. [https://sqlite.org/lang_with.html](https://sqlite.org/lang_with.html).
+Докладніше про нерекурсивні CTE див. [https://sqlite.org/lang_with.html](https://sqlite.org/lang_with.html).

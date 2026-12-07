@@ -41,13 +41,14 @@ const sidebars = {
       link: {
         type: 'generated-index',
         title: 'Getting Started',
-        description: 'Core concepts and first steps: the resource hierarchy, running StackQL, using a provider, output modes, variables, session variables, provider sessions, templating and native IaC',
+        description: 'Core concepts and first steps: the resource hierarchy, running StackQL, using a provider, sign-in and federation, output modes, variables, session variables, provider sessions, templating and native IaC',
         slug: '/getting-started',
       },
       items: [
         'getting-started/resource-hierarchy',
         'getting-started/using-stackql',
         'getting-started/using-a-provider',
+        'getting-started/sign-in-and-federation',
         'getting-started/claude-desktop',
         'getting-started/output-modes',
         'getting-started/otel-recipes',
@@ -136,6 +137,7 @@ const sidebars = {
         'language-spec/dropview',
         'language-spec/with',
         'language-spec/registry',
+        'language-spec/auth',
         'language-spec/set',
         'language-spec/unset',
         'language-spec/transactions',

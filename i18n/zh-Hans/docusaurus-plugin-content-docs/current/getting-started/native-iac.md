@@ -134,6 +134,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `state` | 每条语句 | 可选的目录名，相对于 IaC 状态根目录且位于其中。默认：根目录本身。 |
 | `region` 和任何其他列 | `run`、`plan` | StackQL 不使用这些列：它们作为运行的执行范围（Provider 参数）透传。`ledger` 和 `recover` 会拒绝这些列。 |
 | `run_id` | `run` | 可选。省略时，StackQL 为每次执行标记一个唯一的 `<UTC timestamp>-<random>` ID；显式指定的 ID 在状态目录内必须唯一。 |
+| `prune` | `run` `INSERT`、`plan` `SELECT` | 可选，`0`（默认）或 `1`。为 `1` 时，会删除记录在集合账本中但规范中缺失的资源。参阅[修剪已省略的资源](#pruning-omitted-resources)。自 `v1.2.1025` 起。 |
 | `change_set` | `plan` `INSERT` | 必需。预览行中的 `change_set` 字符串。 |
 | `keys` | `run` `DELETE` | 可选。用于部分销毁的非空资源键 JSON 数组，例如 `'["aws/ec2/subnet"]'`。 |
 | `resource_key` | `ledger`、`recover` | 在 `ledger` 上为可选的过滤条件；在 `recover` 上为必需。 |
@@ -264,7 +265,33 @@ WHERE collection = 'my-collection' AND state = 'demo' AND region = 'ap-southeast
 RETURNING *;
 ```
 
-部分销毁之后、再次收敛之前，应从规范中删除已删除资源的声明：省略某个资源并不会删除它，而重新应用其声明会重新创建它。
+部分销毁之后、再次收敛之前，应从规范中删除已删除资源的声明：如果不进行[修剪](#pruning-omitted-resources)，省略某个资源并不会删除它，而重新应用其声明会重新创建它。
+
+## 修剪已省略的资源 {#pruning-omitted-resources}
+
+自 `v1.2.1025` 起，收敛还可以删除规范中不再声明的资源。使用 `prune = 1` 传入完整的期望状态。账本提供每个已省略资源的标识；StackQL 先收敛保留的资源，然后删除已省略的资源，依赖方优先：
+
+```sql
+INSERT INTO stackql_preview.iac.run (resources_file, collection, state, region, prune)
+VALUES ('/path/to/smaller-collection.json', 'my-collection', 'demo', 'ap-southeast-2', 1)
+RETURNING *;
+```
+
+如需先审查这些删除，可在预览中添加 `prune = 1`。每个已省略的资源都会以 `action = 'delete'` 和 `reason = 'Omitted from desired state'` 返回，返回的变更集包含该修剪，因此使用 `INSERT INTO stackql_preview.iac.plan` 应用它时，删除的正是预览中的资源：
+
+```sql
+SELECT resource_key, action, reason, change_set
+FROM stackql_preview.iac.plan
+WHERE collection = 'my-collection' AND resources = '<inline JSON specification>' AND prune = 1;
+```
+
+在以下情况下，修剪会在任何更改发生之前被拒绝：
+
+- 规范为空：`omnisdk: pruning requires a nonempty desired state; use Destroy to remove the whole collection`。使用 [`DELETE FROM stackql_preview.iac.run`](#destroy) 删除整个集合。
+- 某个已省略的资源在账本中没有已确认的标识，例如在运行中断之后：`omnisdk: cannot prune <key> without a confirmed identity`。应先通过[恢复](#recovery)解决它。
+- 某个保留的资源依赖于已省略的资源：`omnisdk: cannot prune <key>: retained resource <key> depends on it`。
+
+`prune` 只接受 `0` 或 `1`；其他任何值都会失败并报错 `IaC prune must be 0 or 1`。省略 `prune` 即可保留规范中缺失的资源。
 
 ## 账本与状态位置 {#ledger-and-state-location}
 
@@ -340,7 +367,7 @@ UNSET "$.document_merge";
 |--|--|--|--|--|--|
 | 对 `plan` 或 `ledger` 的 `SELECT`、`SHOW`、`DESCRIBE` | `select` | 允许 | 允许 | 允许 | 允许 |
 | `INSERT INTO` `run` 或 `plan`、`UPDATE` `recover` | `mutation_create` | 拒绝 | 需要审批 | 允许 | 允许 |
-| `DELETE FROM` `run` | `mutation_delete` | 拒绝 | 需要审批 | 需要审批 | 允许 |
+| `DELETE FROM` `run`；带 `prune` 列的 `INSERT INTO` `run`（自 `v1.2.1025` 起） | `mutation_delete` | 拒绝 | 需要审批 | 需要审批 | 允许 |
 | 包含 `SET` 或 `UNSET` 的批次 | `unknown` | 拒绝 | 需要审批 | 需要审批 | 允许 |
 
 <br/>
@@ -349,7 +376,7 @@ UNSET "$.document_merge";
 
 ## 权限 {#permissions}
 
-启用[访问管理](/command-line-usage/access-management)时，收敛需要对 `host/sql/insert` 和 `host/iac/run` 拥有 `execute` 权限，销毁需要对 `host/sql/delete` 和 `host/iac/destroy` 拥有该权限，恢复需要对 `host/sql/update` 和 `host/iac/recover` 拥有该权限，此外还需要资源所需的 Provider 操作和凭据授权。
+启用[访问管理](/command-line-usage/access-management)时，收敛需要对 `host/sql/insert` 和 `host/iac/run` 拥有 `execute` 权限，销毁需要对 `host/sql/delete` 和 `host/iac/destroy` 拥有该权限，恢复需要对 `host/sql/update` 和 `host/iac/recover` 拥有该权限，此外还需要资源所需的 Provider 操作和凭据授权。带 `prune = 1` 的收敛，以及为应用包含修剪的变更集而向 `plan` 执行的 `INSERT`，还需要对 `host/iac/destroy` 拥有 `execute` 权限。
 
 ## 故障排查 {#troubleshooting}
 

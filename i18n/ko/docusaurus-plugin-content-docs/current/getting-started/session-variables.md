@@ -99,6 +99,16 @@ LIMIT $row_count;
 
 조인, CTE 및 하위 쿼리도 같은 방식으로 관계 변수를 확인합니다. 점으로 구분된 관계 값은 최대 4개의 구성 요소를 가집니다. 변수는 임의의 SQL 조각이 아닙니다. 키워드, 쉼표로 구분된 열 목록 또는 `WHERE` 절 전체는 대체할 수 없습니다.
 
+## 예약된 변수 {#reserved-variables}
+
+`recursive_materialize` 변수는 StackQL 자체가 읽는 세션 변수입니다. 값이 `true`이면 [재귀 CTE](/language-spec/with#recursive-ctes)가 있는 쿼리는 주 쿼리가 시작되기 전에 재귀가 성공적으로 완료될 때까지 기다리므로, 실패한 재귀는 일부 행도 반환하지 않습니다. 이 변수에는 `true` 또는 `false`만 사용할 수 있으며(`SET recursive_materialize = 'yes'` 문은 `recursive_materialize requires a boolean` 오류로 실패합니다), 설정되지 않은 경우 `false`로 읽힙니다. StackQL `v1.2.1025` 이상에서 사용할 수 있습니다.
+
+```sql
+SELECT $recursive_materialize AS enabled;
+SET recursive_materialize = true;
+UNSET recursive_materialize;
+```
+
 ## 범위 및 격리 {#scope-and-isolation}
 
 변수는 변수를 설정한 세션에 속합니다. `stackql srv` 서버에 대한 별도의 연결은 각각 별도의 변수를 가지며, 별도의 `exec` 호출도 마찬가지입니다. 각 MCP 요청은 별도의 세션이므로, `SET` 문과 이를 사용하는 쿼리는 같은 문 배치로 보내세요. 새 세션은 변수 없이 시작됩니다.

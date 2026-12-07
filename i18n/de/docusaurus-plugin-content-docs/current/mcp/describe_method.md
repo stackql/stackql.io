@@ -43,7 +43,7 @@ Eine Ansicht ist auf 4096 Schemaknoten begrenzt; eine größere schlägt mit ein
 
 :::info
 
-Bezeichner dürfen keine Whitespace-Zeichen, Semikolons oder Backslashes enthalten; solche Eingaben werden abgewiesen, bevor eine Anweisung erzeugt wird.
+Bezeichner dürfen keine Whitespace-Zeichen, Semikolons oder Backslashes enthalten; solche Eingaben werden abgewiesen, bevor eine Anweisung erzeugt wird.  Ab `v1.2.1025` darf der Provider-Name außerdem keine Anführungszeichen, Backticks, Schrägstriche oder `..` enthalten und wird sonst mit `forbidden characters in provider` abgewiesen.
 
 :::
 

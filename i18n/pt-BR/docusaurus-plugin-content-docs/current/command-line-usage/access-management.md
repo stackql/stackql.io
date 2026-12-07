@@ -31,7 +31,7 @@ stackql --access.config '{"path": "/etc/stackql/access.json"}' shell
 
 `--access.config` recebe um envelope JSON com uma única chave `path`; um caminho de arquivo simples também é aceito.  A configuração é carregada uma única vez na inicialização, portanto faça a rotação de chaves ou de políticas por meio de uma reinicialização controlada.
 
-Enquanto o gerenciamento de acesso está habilitado, somente `exec`, `shell`, `mcp` e `version` são executados; os demais comandos, incluindo `registry`, recusam a execução em vez de contornar o caminho protegido.  `srv` e o tipo de servidor MCP `reverse_proxy` também recusam, porque a dependência do protocolo de comunicação do PostgreSQL ainda não expõe evidências de autenticação por conexão.  As instruções SQL `AUTH` e `AUTH REVOKE` são recusadas no modo protegido; em vez disso, provisione as credenciais dos providers pela configuração do host.  Um `exec` protegido que falha retorna o status de saída `1` depois de apresentar o erro.
+Enquanto o gerenciamento de acesso está habilitado, somente `exec`, `shell`, `mcp` e `version` são executados; os demais comandos, incluindo `registry`, recusam a execução em vez de contornar o caminho protegido.  `srv` e o tipo de servidor MCP `reverse_proxy` também recusam, porque a dependência do protocolo de comunicação do PostgreSQL ainda não expõe evidências de autenticação por conexão.  As instruções SQL `AUTH LOGIN` e `AUTH REVOKE` são recusadas no modo protegido; em vez disso, provisione as credenciais dos providers pela configuração do host.  Um `exec` protegido que falha retorna o status de saída `1` depois de apresentar o erro.
 
 ## Modos de autenticação {#authentication-modes}
 
@@ -147,7 +147,7 @@ O grupo `readers` detém implicitamente a capacidade de leitura SQL segura do ho
 |--|--|--|
 | `host/sql/read` | `execute` | Instruções de leitura fora do grupo implícito de leitores |
 | `host/sql/exec` | `execute` | `EXEC` nativo, incluindo `EXEC` aninhado |
-| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | As instruções de convergência (`INSERT`), de destruição (`DELETE`) e de recuperação (`UPDATE`) da [IaC nativa](/getting-started/native-iac), exigidas além de `host/sql/insert`, `host/sql/delete` ou `host/sql/update` (a partir da `v1.1.975`; as versões anteriores usavam a sintaxe `SELECT`) |
+| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | As instruções de convergência (`INSERT`), de destruição (`DELETE`) e de recuperação (`UPDATE`) da [IaC nativa](/getting-started/native-iac), exigidas além de `host/sql/insert`, `host/sql/delete` ou `host/sql/update` (a partir da `v1.1.975`; as versões anteriores usavam a sintaxe `SELECT`).  A partir da `v1.2.1025`, uma convergência com `prune = 1`, ou a aplicação de um plano cujo conjunto de alterações faz remoção, também exige `host/iac/destroy` |
 | `host/sql/begin`, `host/sql/commit`, `host/sql/rollback` | `execute` | Instruções de controle de [transação](/language-spec/transactions); em seguida, as verificações de propriedade e de permissão se aplicam a todas as operações da transação |
 | `host/function/<name>` | `execute` | Funções fora da pequena lista de permissões de funções reconhecidamente puras |
 | `host/backend` | `read` | Relações de backend armazenadas e externas opacas |

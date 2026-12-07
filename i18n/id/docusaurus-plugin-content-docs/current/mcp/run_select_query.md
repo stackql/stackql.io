@@ -25,7 +25,7 @@ Lihat juga:
 | Argumen | Wajib | Deskripsi |
 |--|--|--|
 |`sql`|Ya|Pernyataan `SELECT`.  Pernyataan metadata (`SHOW`, `DESCRIBE`, `DESC`, `EXPLAIN`) digolongkan sebagai hanya baca oleh gerbang kebijakan dan juga diterima; `DESC` dikenali mulai StackQL `v0.12.732`.|
-|`row_limit`|Tidak|Batas jumlah baris yang dikembalikan ke klien.  `0` (default) berarti tidak ada batas di sisi klien.|
+|`row_limit`|Tidak|Batas jumlah baris yang dikembalikan ke klien.  `0` (default) berarti tidak ada batas di sisi klien.  Diberlakukan oleh semua tipe server mulai `v1.2.1025`; rilis sebelumnya untuk tipe server `http` dan `stdio` mengembalikan semua baris berapa pun batasnya.|
 |`source`|Tidak|ID entri Query Library jika SQL berasal dari [`query_library_get`](/mcp/query_library_get). Hanya untuk atribusi; tidak mengubah eksekusi atau persetujuan.|
 |`format`|Tidak|Perenderan teks: `markdown` atau `json`. Jika dihilangkan, pengaturan render server yang digunakan.|
 
@@ -40,6 +40,8 @@ Lihat juga:
 <br/>
 
 Mulai `v1.1.959`, pesan mesin per pernyataan, seperti error HTTP dari provider, dikembalikan dalam hasil alat: array `messages` di samping `rows` dalam payload terstruktur dan blok `messages` berlabel setelah baris yang dirender.  Pesan yang panjang dipotong dan daftarnya dibatasi, dengan penanda yang melaporkan apa pun yang dipotong; pernyataan tanpa pesan tidak memiliki field `messages`.  Hasil kosong dengan pesan 404 adalah jawaban normal untuk objek yang tidak ada.  Melalui backend `reverse_proxy`, pesan mesin tidak tersedia bagi klien.
+
+`NULL` SQL dikembalikan sebagai `null` JSON di `rows` dan sebagai sel kosong dalam perenderan markdown.  Sebelum `v1.2.1025`, tipe server `reverse_proxy` mengembalikan `""`, `false`, atau `0` untuk nilai `NULL`, bergantung pada tipe kolom, dan merendernya sebagai `<nil>`.
 
 * * *
 

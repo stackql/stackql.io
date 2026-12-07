@@ -43,7 +43,7 @@ Satu tampilan dibatasi hingga 4096 node skema; tampilan yang lebih besar gagal d
 
 :::info
 
-Pengidentifikasi tidak boleh berisi spasi kosong, titik koma, atau garis miring terbalik; input seperti itu ditolak sebelum pernyataan apa pun disusun.
+Pengidentifikasi tidak boleh berisi spasi kosong, titik koma, atau garis miring terbalik; input seperti itu ditolak sebelum pernyataan apa pun disusun.  Mulai `v1.2.1025`, nama provider juga tidak boleh berisi tanda kutip, backtick, garis miring, atau `..`, dan nama seperti itu ditolak dengan `forbidden characters in provider`.
 
 :::
 

@@ -31,7 +31,7 @@ stackql --access.config '{"path": "/etc/stackql/access.json"}' shell
 
 `--access.config` 接受一个只含 `path` 键的 JSON 封装对象；也接受直接传入文件路径。配置只在启动时加载一次，因此轮换密钥或策略需通过受控重启完成。
 
-访问管理启用期间，只有 `exec`、`shell`、`mcp` 和 `version` 可以运行；其他命令，包括 `registry`，会拒绝执行，而不是绕过受保护路径。`srv` 和 MCP 的 `reverse_proxy` 服务器类型同样拒绝执行，因为 PostgreSQL 线协议依赖尚未提供每个连接的身份验证证据。SQL 语句 `AUTH` 和 `AUTH REVOKE` 在受保护模式下拒绝执行；请改为通过主机配置提供 Provider 凭据。受保护的 `exec` 失败时，会在显示错误后返回退出状态 `1`。
+访问管理启用期间，只有 `exec`、`shell`、`mcp` 和 `version` 可以运行；其他命令，包括 `registry`，会拒绝执行，而不是绕过受保护路径。`srv` 和 MCP 的 `reverse_proxy` 服务器类型同样拒绝执行，因为 PostgreSQL 线协议依赖尚未提供每个连接的身份验证证据。SQL 语句 `AUTH LOGIN` 和 `AUTH REVOKE` 在受保护模式下拒绝执行；请改为通过主机配置提供 Provider 凭据。受保护的 `exec` 失败时，会在显示错误后返回退出状态 `1`。
 
 ## 身份验证模式 {#authentication-modes}
 
@@ -39,7 +39,7 @@ stackql --access.config '{"path": "/etc/stackql/access.json"}' shell
 
 ### JWT {#jwt}
 
-调用方出示一个已签名的令牌，该令牌依据配置中固定的密钥进行离线验证。最小配置指定令牌必须携带的签发者和受众，列出一个公钥，并允许 `analysts` 组的成员运行读取语句（`readers` 组的成员无需规则即可这样做，请参阅[策略规则](#policy-rules)）：
+调用方出示一个已签名的令牌，该令牌依据配置中固定的密钥进行离线验证。最小配置指定令牌必须携带的颁发者和受众，列出一个公钥，并允许 `analysts` 组的成员运行读取语句（`readers` 组的成员无需规则即可这样做，请参阅[策略规则](#policy-rules)）：
 
 ```json
 {
@@ -55,11 +55,11 @@ stackql --access.config '{"path": "/etc/stackql/access.json"}' shell
 }
 ```
 
-签发者、受众和公钥都固定在配置中；不进行 OIDC 发现。接受的算法为 `EdDSA`、`RS256`、`RS384`、`RS512`、`PS256`、`PS384`、`PS512`、`ES256`、`ES384` 和 `ES512`，RSA 密钥至少为 2048 位。每个密钥都绑定到为其配置的算法。密钥 ID 未知、签名无效、过期时间缺失或已过、`nbf` 或 `iat` 在未来，或者签发者或受众错误的令牌都会被拒绝。令牌中携带的组声明和 URL 不用于信任判定或目录成员身份。
+颁发者、受众和公钥都固定在配置中；不进行 OIDC 发现。接受的算法为 `EdDSA`、`RS256`、`RS384`、`RS512`、`PS256`、`PS384`、`PS512`、`ES256`、`ES384` 和 `ES512`，RSA 密钥至少为 2048 位。每个密钥都绑定到为其配置的算法。密钥 ID 未知、签名无效、过期时间缺失或已过、`nbf` 或 `iat` 在未来，或者颁发者或受众错误的令牌都会被拒绝。令牌中携带的组声明和 URL 不用于信任判定或目录成员身份。
 
 ### 静态 bearer 令牌 {#static-bearer-token}
 
-调用方出示一个不透明令牌，配置中列出每个可接受令牌的 SHA-256 摘要及其标识的主题（subject）。这适用于数量少且固定的一组服务身份，在这种情况下没有必要运行令牌签发者：
+调用方出示一个不透明令牌，配置中列出每个可接受令牌的 SHA-256 摘要及其标识的主题（subject）。这适用于数量少且固定的一组服务身份，在这种情况下没有必要运行令牌颁发者：
 
 ```json
 {
@@ -74,7 +74,7 @@ stackql --access.config '{"path": "/etc/stackql/access.json"}' shell
 
 ### 双向 TLS {#mutual-tls}
 
-调用方由其在 HTTPS MCP 传输方式上出示的客户端证书标识。配置中包含必须是该证书签发者的 CA，并指明身份取自哪一种主题备用名称：
+调用方由其在 HTTPS MCP 传输方式上出示的客户端证书标识。配置中包含必须是该证书颁发者的 CA，并指明身份取自哪一种主题备用名称：
 
 ```json
 {
@@ -127,7 +127,7 @@ VALUES ('https://identity.example', 'alice', 'alice');
 INSERT INTO stackql_access_memberships (principal_id, group_id) VALUES ('alice', 'readers');
 ```
 
-使用该模式实际的签发者和主题：对于本地 OS 身份，可能是 `('this-host', '1000')`，对于双向 TLS，可能是 `('client-certificates', 'spiffe://example/alice')`。显式选择后端：
+使用该模式实际的颁发者和主题：对于本地 OS 身份，可能是 `('this-host', '1000')`，对于双向 TLS，可能是 `('client-certificates', 'spiffe://example/alice')`。显式选择后端：
 
 ```bash
 stackql --access.config '{"path":"/etc/stackql/access.json"}' \
@@ -147,7 +147,7 @@ stackql --access.config '{"path":"/etc/stackql/access.json"}' \
 |--|--|--|
 | `host/sql/read` | `execute` | 隐式读取者组之外的读取语句 |
 | `host/sql/exec` | `execute` | 原生 `EXEC`，包括嵌套的 `EXEC` |
-| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | [原生 IaC](/getting-started/native-iac) 的收敛（`INSERT`）、销毁（`DELETE`）和恢复（`UPDATE`）语句，在 `host/sql/insert`、`host/sql/delete` 或 `host/sql/update` 之外还需要此项（自 `v1.1.975` 起；更早的发布版本使用 `SELECT` 语法） |
+| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | [原生 IaC](/getting-started/native-iac) 的收敛（`INSERT`）、销毁（`DELETE`）和恢复（`UPDATE`）语句，在 `host/sql/insert`、`host/sql/delete` 或 `host/sql/update` 之外还需要此项（自 `v1.1.975` 起；更早的发布版本使用 `SELECT` 语法）。自 `v1.2.1025` 起，带 `prune = 1` 的收敛，或其变更集包含修剪的计划应用，还需要 `host/iac/destroy` |
 | `host/sql/begin`, `host/sql/commit`, `host/sql/rollback` | `execute` | [事务](/language-spec/transactions)控制语句；之后，所有权和权限检查适用于事务中的每个操作 |
 | `host/function/<name>` | `execute` | 已知纯函数的小型允许列表之外的函数 |
 | `host/backend` | `read` | 不透明的已存储关系和外部后端关系 |

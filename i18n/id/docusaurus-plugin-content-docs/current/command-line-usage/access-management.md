@@ -31,7 +31,7 @@ stackql --access.config '{"path": "/etc/stackql/access.json"}' shell
 
 Flag `--access.config` menerima objek pembungkus JSON dengan satu kunci `path`; jalur file biasa juga diterima.  Konfigurasi dimuat satu kali saat startup, jadi rotasikan kunci atau kebijakan dengan memulai ulang StackQL secara terkendali.
 
-Selama manajemen akses diaktifkan, hanya `exec`, `shell`, `mcp`, dan `version` yang berjalan; perintah lain, termasuk `registry`, menolak dijalankan alih-alih melewati jalur terlindungi.  Perintah `srv` dan tipe server MCP `reverse_proxy` juga menolak dijalankan, karena dependensi protokol komunikasi PostgreSQL belum menyediakan bukti autentikasi per koneksi.  Pernyataan SQL `AUTH` dan `AUTH REVOKE` ditolak dalam mode terlindungi; sebagai gantinya, sediakan kredensial provider melalui konfigurasi host.  Perintah `exec` terlindungi yang gagal keluar dengan status `1` setelah menampilkan error.
+Selama manajemen akses diaktifkan, hanya `exec`, `shell`, `mcp`, dan `version` yang berjalan; perintah lain, termasuk `registry`, menolak dijalankan alih-alih melewati jalur terlindungi.  Perintah `srv` dan tipe server MCP `reverse_proxy` juga menolak dijalankan, karena dependensi protokol komunikasi PostgreSQL belum menyediakan bukti autentikasi per koneksi.  Pernyataan SQL `AUTH LOGIN` dan `AUTH REVOKE` ditolak dalam mode terlindungi; sebagai gantinya, sediakan kredensial provider melalui konfigurasi host.  Perintah `exec` terlindungi yang gagal keluar dengan status `1` setelah menampilkan error.
 
 ## Mode autentikasi {#authentication-modes}
 
@@ -147,7 +147,7 @@ Grup `readers` secara implisit memiliki kemampuan SQL baca aman milik host.  Ope
 |--|--|--|
 | `host/sql/read` | `execute` | Pernyataan baca di luar grup pembaca implisit |
 | `host/sql/exec` | `execute` | `EXEC` native, termasuk `EXEC` bersarang |
-| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | Pernyataan penyelarasan (`INSERT`), pembongkaran (`DELETE`), dan pemulihan (`UPDATE`) [IaC native](/getting-started/native-iac), yang diperlukan selain `host/sql/insert`, `host/sql/delete`, atau `host/sql/update` (mulai `v1.1.975`; rilis sebelumnya menggunakan sintaksis `SELECT`) |
+| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | Pernyataan penyelarasan (`INSERT`), pembongkaran (`DELETE`), dan pemulihan (`UPDATE`) [IaC native](/getting-started/native-iac), yang diperlukan selain `host/sql/insert`, `host/sql/delete`, atau `host/sql/update` (mulai `v1.1.975`; rilis sebelumnya menggunakan sintaksis `SELECT`).  Mulai `v1.2.1025`, penyelarasan dengan `prune = 1`, atau penerapan rencana yang set perubahannya melakukan pemangkasan, juga memerlukan `host/iac/destroy` |
 | `host/sql/begin`, `host/sql/commit`, `host/sql/rollback` | `execute` | Pernyataan kontrol [transaksi](/language-spec/transactions); pemeriksaan kepemilikan dan izin kemudian berlaku untuk setiap operasi dalam transaksi |
 | `host/function/<name>` | `execute` | Fungsi di luar daftar izin kecil berisi fungsi yang diketahui murni |
 | `host/backend` | `read` | Relasi backend tersimpan dan eksternal yang opak |

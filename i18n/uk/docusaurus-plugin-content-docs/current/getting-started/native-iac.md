@@ -134,6 +134,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `state` | усі інструкції | Необов'язкове ім'я каталогу відносно кореневого каталогу стану IaC і всередині нього.  За замовчуванням: сам кореневий каталог. |
 | `region` та будь-який інший стовпець | `run`, `plan` | Не використовуються StackQL: передаються як область виконання запуску (параметри провайдера).  Відхиляються `ledger` і `recover`. |
 | `run_id` | `run` | Необов'язковий.  Якщо його не вказано, StackQL позначає кожне виконання унікальним ідентифікатором `<UTC timestamp>-<random>`; явний ідентифікатор має бути унікальним у межах каталогу стану. |
+| `prune` | `run` `INSERT`, `plan` `SELECT` | Необов'язковий, `0` (за замовчуванням) або `1`.  Зі значенням `1` ресурси, записані в книзі обліку колекції, але відсутні в специфікації, видаляються.  Див. [Очищення пропущених ресурсів](#pruning-omitted-resources).  Починаючи з `v1.2.1025`. |
 | `change_set` | `plan` `INSERT` | Обов'язковий.  Значення `change_set` з рядка результату попереднього перегляду. |
 | `keys` | `run` `DELETE` | Необов'язковий.  Непорожній масив JSON ключів ресурсів для часткового знищення, наприклад `'["aws/ec2/subnet"]'`. |
 | `resource_key` | `ledger`, `recover` | Необов'язковий фільтр для `ledger`; обов'язковий для `recover`. |
@@ -264,7 +265,33 @@ WHERE collection = 'my-collection' AND state = 'demo' AND region = 'ap-southeast
 RETURNING *;
 ```
 
-Після часткового знищення вилучіть видалені оголошення зі специфікації, перш ніж знову приводити її у відповідність: пропущення ресурсу не видаляє його, а повторне застосування його оголошення створює його знову.
+Після часткового знищення вилучіть видалені оголошення зі специфікації, перш ніж знову приводити її у відповідність: без [очищення](#pruning-omitted-resources) пропущення ресурсу не видаляє його, а повторне застосування його оголошення створює його знову.
+
+## Очищення пропущених ресурсів {#pruning-omitted-resources}
+
+Починаючи з `v1.2.1025`, приведення у відповідність може також видаляти те, чого специфікація більше не оголошує.  Передайте повний бажаний стан із `prune = 1`.  Книга обліку надає ідентичність кожного пропущеного ресурсу; StackQL спочатку приводить у відповідність ресурси, що залишаються, а потім видаляє пропущені, починаючи із залежних:
+
+```sql
+INSERT INTO stackql_preview.iac.run (resources_file, collection, state, region, prune)
+VALUES ('/path/to/smaller-collection.json', 'my-collection', 'demo', 'ap-southeast-2', 1)
+RETURNING *;
+```
+
+Щоб спочатку переглянути видалення, додайте `prune = 1` до попереднього перегляду.  Кожен пропущений ресурс повертається з `action = 'delete'` і `reason = 'Omitted from desired state'`, а повернутий набір змін містить очищення, тому його застосування за допомогою `INSERT INTO stackql_preview.iac.plan` видаляє саме те, що показав попередній перегляд:
+
+```sql
+SELECT resource_key, action, reason, change_set
+FROM stackql_preview.iac.plan
+WHERE collection = 'my-collection' AND resources = '<inline JSON specification>' AND prune = 1;
+```
+
+Очищення відхиляється ще до будь-яких змін у таких випадках:
+
+- Специфікація порожня: `omnisdk: pruning requires a nonempty desired state; use Destroy to remove the whole collection`.  Щоб видалити всю колекцію, використовуйте [`DELETE FROM stackql_preview.iac.run`](#destroy).
+- Пропущений ресурс не має підтвердженої ідентичності в книзі обліку, наприклад після перерваного запуску: `omnisdk: cannot prune <key> without a confirmed identity`.  Спочатку усуньте цю проблему за допомогою [відновлення](#recovery).
+- Ресурс, що залишається, залежить від пропущеного: `omnisdk: cannot prune <key>: retained resource <key> depends on it`.
+
+`prune` приймає лише `0` або `1`; будь-яке інше значення спричиняє помилку `IaC prune must be 0 or 1`.  Не вказуйте `prune`, щоб зберегти ресурси, відсутні в специфікації.
 
 ## Розташування книги обліку й стану {#ledger-and-state-location}
 
@@ -340,7 +367,7 @@ UNSET "$.document_merge";
 |--|--|--|--|--|--|
 | `SELECT` для `plan` або `ledger`, `SHOW`, `DESCRIBE` | `select` | дозволено | дозволено | дозволено | дозволено |
 | `INSERT INTO` `run` або `plan`, `UPDATE` `recover` | `mutation_create` | відхилено | потрібне схвалення | дозволено | дозволено |
-| `DELETE FROM` `run` | `mutation_delete` | відхилено | потрібне схвалення | потрібне схвалення | дозволено |
+| `DELETE FROM` `run`; `INSERT INTO` `run` зі стовпцем `prune` (починаючи з `v1.2.1025`) | `mutation_delete` | відхилено | потрібне схвалення | потрібне схвалення | дозволено |
 | Пакет, що містить `SET` або `UNSET` | `unknown` | відхилено | потрібне схвалення | потрібне схвалення | дозволено |
 
 <br/>
@@ -349,7 +376,7 @@ UNSET "$.document_merge";
 
 ## Дозволи {#permissions}
 
-Якщо ввімкнено [керування доступом](/command-line-usage/access-management), приведення у відповідність потребує дозволу `execute` для `host/sql/insert` і `host/iac/run`, знищення - для `host/sql/delete` і `host/iac/destroy`, а відновлення - для `host/sql/update` і `host/iac/recover`, на додачу до дозволів на операції провайдера й облікові дані, потрібних ресурсам.
+Якщо ввімкнено [керування доступом](/command-line-usage/access-management), приведення у відповідність потребує дозволу `execute` для `host/sql/insert` і `host/iac/run`, знищення - для `host/sql/delete` і `host/iac/destroy`, а відновлення - для `host/sql/update` і `host/iac/recover`, на додачу до дозволів на операції провайдера й облікові дані, потрібних ресурсам.  Приведення у відповідність із `prune = 1` та `INSERT` у `plan`, що застосовує набір змін з очищенням, також потребують дозволу `execute` для `host/iac/destroy`.
 
 ## Усунення несправностей {#troubleshooting}
 

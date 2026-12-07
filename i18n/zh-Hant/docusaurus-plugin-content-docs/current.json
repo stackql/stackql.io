@@ -8,7 +8,7 @@
     "description": "The generated-index page title for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Getting Started.link.generated-index.description": {
-    "message": "核心概念與第一步：資源階層、執行 StackQL、使用 Provider、輸出模式、變數、工作階段變數、Provider 工作階段與範本化",
+    "message": "核心概念與第一步：資源階層、執行 StackQL、使用 Provider、登入與同盟、輸出模式、變數、工作階段變數、Provider 工作階段、範本化與原生 IaC",
     "description": "The generated-index page description for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Command Line Usage": {

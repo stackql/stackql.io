@@ -8,7 +8,7 @@
     "description": "The generated-index page title for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Getting Started.link.generated-index.description": {
-    "message": "核心概念与入门步骤：资源层次结构、运行 StackQL、使用 Provider、输出模式、变量、会话变量、Provider 会话和模板化",
+    "message": "核心概念与入门步骤：资源层次结构、运行 StackQL、使用 Provider、登录与身份联合、输出模式、变量、会话变量、Provider 会话、模板化和原生 IaC",
     "description": "The generated-index page description for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Command Line Usage": {

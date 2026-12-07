@@ -99,6 +99,16 @@ LIMIT $row_count;
 
 Phép nối, CTE và truy vấn con phân giải các biến quan hệ của chúng theo cùng cách.  Giá trị quan hệ có dấu chấm có tối đa bốn thành phần.  Biến không phải là các đoạn SQL tùy ý: không thể thay thế một từ khóa, một danh sách cột phân cách bằng dấu phẩy hoặc toàn bộ một mệnh đề `WHERE`.
 
+## Biến dành riêng {#reserved-variables}
+
+`recursive_materialize` là một biến phiên do chính StackQL đọc.  Khi có giá trị `true`, một truy vấn có [CTE đệ quy](/language-spec/with#recursive-ctes) chờ quá trình đệ quy của nó hoàn tất thành công rồi truy vấn chính mới bắt đầu, nên một quá trình đệ quy thất bại không trả về hàng dở dang nào.  Biến này chỉ chấp nhận `true` hoặc `false` (`SET recursive_materialize = 'yes'` thất bại với `recursive_materialize requires a boolean`) và có giá trị `false` khi chưa được đặt.  Có từ StackQL `v1.2.1025` trở đi.
+
+```sql
+SELECT $recursive_materialize AS enabled;
+SET recursive_materialize = true;
+UNSET recursive_materialize;
+```
+
 ## Phạm vi và cô lập {#scope-and-isolation}
 
 Biến thuộc về phiên đã đặt chúng.  Các kết nối riêng biệt đến một máy chủ `stackql srv` có các biến riêng biệt, các lần gọi `exec` riêng biệt cũng vậy.  Mỗi yêu cầu MCP là một phiên riêng, nên một `SET` và truy vấn dùng nó phải được gửi trong cùng một lô câu lệnh.  Phiên mới bắt đầu mà không có biến nào.

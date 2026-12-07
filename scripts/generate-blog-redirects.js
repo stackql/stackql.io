@@ -46,6 +46,7 @@ const POST_SPLIT_SLUGS = new Set([
   'new-ovh-provider-available',
   'stackql-github-secure-open-source-fund',
   'new-jira-provider-available',
+  'recursive-ctes-now-available',
 ]);
 
 function postsIn(section) {

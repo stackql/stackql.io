@@ -99,6 +99,16 @@ LIMIT $row_count;
 
 結合、CTE、サブクエリも、同じ方法でリレーション変数を解決します。ドット区切りのリレーション値は、最大 4 つのコンポーネントで構成されます。変数は任意の SQL の断片ではありません。キーワード、カンマ区切りの列リスト、`WHERE` 句全体は置換できません。
 
+## 予約済み変数 {#reserved-variables}
+
+`recursive_materialize` は、StackQL 自体が読み取るセッション変数です。`true` の場合、[再帰 CTE](/language-spec/with#recursive-ctes) を含むクエリは、再帰が正常に完了するのを待ってからメインクエリを開始します。そのため、失敗した再帰は部分的な行を返しません。受け付ける値は `true` または `false` のみで（`SET recursive_materialize = 'yes'` は `recursive_materialize requires a boolean` で失敗します）、設定されていない場合は `false` として読み取られます。StackQL `v1.2.1025` 以降で利用できます。
+
+```sql
+SELECT $recursive_materialize AS enabled;
+SET recursive_materialize = true;
+UNSET recursive_materialize;
+```
+
 ## スコープと分離 {#scope-and-isolation}
 
 変数は、それを設定したセッションに属します。`stackql srv` サーバーへの別々の接続は、それぞれ別の変数を持ちます。別々の `exec` 呼び出しも同様です。MCP リクエストはそれぞれが独立したセッションであるため、`SET` とそれを使用するクエリは同じ文のバッチで送信する必要があります。新しいセッションは、変数がない状態で開始します。

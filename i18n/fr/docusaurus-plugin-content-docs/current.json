@@ -8,7 +8,7 @@
     "description": "The generated-index page title for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Getting Started.link.generated-index.description": {
-    "message": "Concepts de base et premières étapes : la hiérarchie des ressources, l'exécution de StackQL, l'utilisation d'un provider, les modes de sortie, les variables, les variables de session, les sessions de provider et le templating",
+    "message": "Concepts de base et premières étapes : la hiérarchie des ressources, l'exécution de StackQL, l'utilisation d'un provider, la connexion et la fédération, les modes de sortie, les variables, les variables de session, les sessions de provider, le templating et l'IaC native",
     "description": "The generated-index page description for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Command Line Usage": {

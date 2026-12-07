@@ -25,7 +25,7 @@ Siehe auch:
 | Argument | Erforderlich | Beschreibung |
 |--|--|--|
 |`sql`|Ja|Eine `SELECT`-Anweisung.  Metadaten-Anweisungen (`SHOW`, `DESCRIBE`, `DESC`, `EXPLAIN`) werden vom Policy-Gate als nur lesend eingestuft und ebenfalls akzeptiert; `DESC` wird in StackQL-Releases ab `v0.12.732` erkannt.|
-|`row_limit`|Nein|Obergrenze für die Anzahl der an den Client zurückgegebenen Zeilen.  `0` (Standard) bedeutet keine clientseitige Obergrenze.|
+|`row_limit`|Nein|Obergrenze für die Anzahl der an den Client zurückgegebenen Zeilen.  `0` (Standard) bedeutet keine clientseitige Obergrenze.  Ab `v1.2.1025` von jedem Servertyp durchgesetzt; frühere Releases der Servertypen `http` und `stdio` gaben unabhängig vom Limit alle Zeilen zurück.|
 |`source`|Nein|ID des Query-Library-Eintrags, wenn das SQL von [`query_library_get`](/mcp/query_library_get) stammt. Nur zur Attribution; ändert weder Ausführung noch Genehmigungen.|
 |`format`|Nein|Textrendering: `markdown` oder `json`. Wenn nicht angegeben, wird die Rendering-Einstellung des Servers verwendet.|
 
@@ -40,6 +40,8 @@ Siehe auch:
 <br/>
 
 Ab `v1.1.959` werden Engine-Meldungen pro Anweisung, etwa ein HTTP-Fehler des Providers, im Tool-Ergebnis zurückgegeben: als Array `messages` neben `rows` in der strukturierten Payload und als beschrifteter `messages`-Block nach den gerenderten Zeilen.  Lange Meldungen werden gekürzt und die Liste ist begrenzt, wobei eine Markierung alles Abgeschnittene meldet; eine Anweisung ohne Meldungen hat kein Feld `messages`.  Ein leeres Ergebnis mit einer 404-Meldung ist die normale Antwort für ein Objekt, das nicht existiert.  Über das Backend `reverse_proxy` stehen Engine-Meldungen dem Client nicht zur Verfügung.
+
+Ein SQL-`NULL` wird in `rows` als JSON-`null` und im Markdown-Rendering als leere Zelle zurückgegeben.  Vor `v1.2.1025` gab der Servertyp `reverse_proxy` für einen `NULL`-Wert je nach Spaltentyp `""`, `false` oder `0` zurück und renderte ihn als `<nil>`.
 
 * * *
 

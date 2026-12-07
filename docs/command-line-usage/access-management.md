@@ -31,7 +31,7 @@ stackql --access.config '{"path": "/etc/stackql/access.json"}' shell
 
 `--access.config` takes a JSON envelope with a single `path` key; a bare file path is also accepted.  The configuration is loaded once at startup, so rotate keys or policy through a controlled restart.
 
-While access management is enabled only `exec`, `shell`, `mcp` and `version` run; other commands, including `registry`, refuse rather than bypass the protected path.  `srv` and the MCP `reverse_proxy` server type also refuse, because the PostgreSQL wire dependency does not yet expose per-connection authentication evidence.  The SQL `AUTH` and `AUTH REVOKE` statements refuse in protected mode; provision provider credentials through host configuration instead.  A protected `exec` that fails returns exit status `1` after presenting the error.
+While access management is enabled only `exec`, `shell`, `mcp` and `version` run; other commands, including `registry`, refuse rather than bypass the protected path.  `srv` and the MCP `reverse_proxy` server type also refuse, because the PostgreSQL wire dependency does not yet expose per-connection authentication evidence.  The SQL `AUTH LOGIN` and `AUTH REVOKE` statements refuse in protected mode; provision provider credentials through host configuration instead.  A protected `exec` that fails returns exit status `1` after presenting the error.
 
 ## Authentication modes {#authentication-modes}
 
@@ -147,7 +147,7 @@ The `readers` group implicitly holds the host's safe-read SQL capability.  Reads
 |--|--|--|
 | `host/sql/read` | `execute` | Read statements outside the implicit reader group |
 | `host/sql/exec` | `execute` | Native `EXEC`, including nested `EXEC` |
-| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | The [native IaC](/getting-started/native-iac) converge (`INSERT`), destroy (`DELETE`) and recovery (`UPDATE`) statements, required in addition to `host/sql/insert`, `host/sql/delete` or `host/sql/update` (from `v1.1.975`; earlier releases used `SELECT` syntax) |
+| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | The [native IaC](/getting-started/native-iac) converge (`INSERT`), destroy (`DELETE`) and recovery (`UPDATE`) statements, required in addition to `host/sql/insert`, `host/sql/delete` or `host/sql/update` (from `v1.1.975`; earlier releases used `SELECT` syntax).  From `v1.2.1025`, a converge with `prune = 1`, or a plan apply whose change set prunes, also requires `host/iac/destroy` |
 | `host/sql/begin`, `host/sql/commit`, `host/sql/rollback` | `execute` | [Transaction](/language-spec/transactions) control statements; ownership and permission checks then apply to every operation in the transaction |
 | `host/function/<name>` | `execute` | Functions outside the small allowlist of known-pure functions |
 | `host/backend` | `read` | Opaque stored and external backend relations |
