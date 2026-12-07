@@ -14,7 +14,7 @@ image: "/img/stackql-featured-image.png"
 ---
 import RailroadDiagram from '/js/RailroadDiagram/RailroadDiagram.js';
 
-Faz login em um provider na sessão atual ou encerra um login.  O login interativo está disponível a partir do StackQL `v1.2.1025`.
+Faz login em um provider na sessão atual ou encerra um login.  O login interativo está disponível a partir do StackQL `v1.2.1028`.
 
 Veja também:  
 [[ Login e federação ]](/getting-started/sign-in-and-federation) [[ Usar um provider ]](/getting-started/using-a-provider) [[` SET `]](/language-spec/set)

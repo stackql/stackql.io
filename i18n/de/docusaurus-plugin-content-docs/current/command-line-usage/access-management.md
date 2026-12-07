@@ -147,7 +147,7 @@ Die Gruppe `readers` besitzt implizit die Safe-Read-SQL-Fähigkeit des Hosts.  L
 |--|--|--|
 | `host/sql/read` | `execute` | Leseanweisungen außerhalb der impliziten Reader-Gruppe |
 | `host/sql/exec` | `execute` | Natives `EXEC`, einschließlich verschachteltem `EXEC` |
-| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | Die Anweisungen von [nativem IaC](/getting-started/native-iac) für Angleichung (`INSERT`), Abbau (`DELETE`) und Wiederherstellung (`UPDATE`), zusätzlich zu `host/sql/insert`, `host/sql/delete` bzw. `host/sql/update` erforderlich (ab `v1.1.975`; frühere Releases verwendeten `SELECT`-Syntax).  Ab `v1.2.1025` erfordern eine Angleichung mit `prune = 1` oder das Anwenden eines Plans, dessen Änderungssatz eine Bereinigung enthält, außerdem `host/iac/destroy` |
+| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | Die Anweisungen von [nativem IaC](/getting-started/native-iac) für Angleichung (`INSERT`), Abbau (`DELETE`) und Wiederherstellung (`UPDATE`), zusätzlich zu `host/sql/insert`, `host/sql/delete` bzw. `host/sql/update` erforderlich (ab `v1.1.975`; frühere Releases verwendeten `SELECT`-Syntax).  Ab `v1.2.1028` erfordern eine Angleichung mit `prune = 1` oder das Anwenden eines Plans, dessen Änderungssatz eine Bereinigung enthält, außerdem `host/iac/destroy` |
 | `host/sql/begin`, `host/sql/commit`, `host/sql/rollback` | `execute` | Anweisungen zur Steuerung von [Transaktionen](/language-spec/transactions); Eigentümer- und Berechtigungsprüfungen gelten dann für jede Operation in der Transaktion |
 | `host/function/<name>` | `execute` | Funktionen außerhalb der kleinen Allowlist bekanntermaßen reiner Funktionen |
 | `host/backend` | `read` | Opake gespeicherte und externe Backend-Relationen |

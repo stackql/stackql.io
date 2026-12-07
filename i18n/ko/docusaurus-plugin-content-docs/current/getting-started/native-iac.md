@@ -134,7 +134,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `state` | 모든 문 | 선택 사항입니다. IaC 상태 루트 내부에 있는 상대 디렉터리 이름입니다. 기본값은 루트 자체입니다. |
 | `region` 및 기타 모든 열 | `run`, `plan` | StackQL이 사용하지 않으며, 실행 범위(프로바이더 매개 변수)로 그대로 전달됩니다. `ledger`와 `recover`에서는 거부됩니다. |
 | `run_id` | `run` | 선택 사항입니다. 생략하면 StackQL이 각 실행에 고유한 `<UTC timestamp>-<random>` ID를 부여합니다. 명시적으로 지정한 ID는 상태 디렉터리 내에서 고유해야 합니다. |
-| `prune` | `run` `INSERT`, `plan` `SELECT` | 선택 사항이며, `0`(기본값) 또는 `1`입니다. `1`을 지정하면 컬렉션의 원장에 기록되어 있지만 사양에는 없는 리소스가 삭제됩니다. [생략된 리소스 정리](#pruning-omitted-resources)를 참조하세요. `v1.2.1025`부터 사용할 수 있습니다. |
+| `prune` | `run` `INSERT`, `plan` `SELECT` | 선택 사항이며, `0`(기본값) 또는 `1`입니다. `1`을 지정하면 컬렉션의 원장에 기록되어 있지만 사양에는 없는 리소스가 삭제됩니다. [생략된 리소스 정리](#pruning-omitted-resources)를 참조하세요. `v1.2.1028`부터 사용할 수 있습니다. |
 | `change_set` | `plan` `INSERT` | 필수입니다. 미리 보기 행의 `change_set` 문자열입니다. |
 | `keys` | `run` `DELETE` | 선택 사항입니다. 부분 제거에 사용할 리소스 키의 비어 있지 않은 JSON 배열입니다(예: `'["aws/ec2/subnet"]'`). |
 | `resource_key` | `ledger`, `recover` | `ledger`에서는 선택적 필터이고, `recover`에서는 필수입니다. |
@@ -269,7 +269,7 @@ RETURNING *;
 
 ## 생략된 리소스 정리 {#pruning-omitted-resources}
 
-`v1.2.1025`부터는 수렴할 때 사양에서 더 이상 선언하지 않는 리소스도 삭제할 수 있습니다. `prune = 1`을 지정하여 원하는 상태 전체를 전달하세요. 생략된 각 리소스의 ID는 원장에서 가져옵니다. StackQL은 유지되는 리소스를 먼저 수렴시킨 다음, 생략된 리소스를 종속 리소스부터 삭제합니다.
+`v1.2.1028`부터는 수렴할 때 사양에서 더 이상 선언하지 않는 리소스도 삭제할 수 있습니다. `prune = 1`을 지정하여 원하는 상태 전체를 전달하세요. 생략된 각 리소스의 ID는 원장에서 가져옵니다. StackQL은 유지되는 리소스를 먼저 수렴시킨 다음, 생략된 리소스를 종속 리소스부터 삭제합니다.
 
 ```sql
 INSERT INTO stackql_preview.iac.run (resources_file, collection, state, region, prune)
@@ -367,7 +367,7 @@ UNSET "$.document_merge";
 |--|--|--|--|--|--|
 | `plan` 또는 `ledger`에 대한 `SELECT`, `SHOW`, `DESCRIBE` | `select` | 허용 | 허용 | 허용 | 허용 |
 | `run` 또는 `plan`에 대한 `INSERT INTO`, `recover`에 대한 `UPDATE` | `mutation_create` | 거부 | 승인 필요 | 허용 | 허용 |
-| `run`에 대한 `DELETE FROM`; `prune` 열이 있는 `run`에 대한 `INSERT INTO`(`v1.2.1025`부터) | `mutation_delete` | 거부 | 승인 필요 | 승인 필요 | 허용 |
+| `run`에 대한 `DELETE FROM`; `prune` 열이 있는 `run`에 대한 `INSERT INTO`(`v1.2.1028`부터) | `mutation_delete` | 거부 | 승인 필요 | 승인 필요 | 허용 |
 | `SET` 또는 `UNSET`을 포함하는 배치 | `unknown` | 거부 | 승인 필요 | 승인 필요 | 허용 |
 
 <br/>

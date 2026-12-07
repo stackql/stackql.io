@@ -43,7 +43,7 @@ Autenticarse en un proveedor de nube suele ser el primer paso de una rutina de S
 
 La autenticación se realiza mediante variables de entorno definidas en el sistema (u obtenidas como secretos en un sistema de CI); cada provider tiene sus propias variables predeterminadas y exclusivas para la autenticación, así que consulte la documentación de su provider en la [documentación del StackQL Provider Registry](/providers). Las variables también se pueden cargar al inicio desde un archivo de tipo dotenv con la opción global [`--env.file`](/command-line-usage/global-flags).  
 
-A partir de `v1.2.1025`, en su lugar puede iniciar sesión en un provider desde el terminal con [`AUTH LOGIN`](/language-spec/auth) (OAuth o AWS IAM Identity Center), y un trabajo de CI o un pod de Kubernetes puede intercambiar su token de identidad de carga de trabajo por credenciales de la nube.  Consulte [Inicio de sesión y federación](/getting-started/sign-in-and-federation).
+A partir de `v1.2.1028`, en su lugar puede iniciar sesión en un provider desde el terminal con [`AUTH LOGIN`](/language-spec/auth) (OAuth o AWS IAM Identity Center), y un trabajo de CI o un pod de Kubernetes puede intercambiar su token de identidad de carga de trabajo por credenciales de la nube.  Consulte [Inicio de sesión y federación](/getting-started/sign-in-and-federation).
 
 :::tip
 

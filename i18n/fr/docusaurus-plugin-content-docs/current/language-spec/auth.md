@@ -14,7 +14,7 @@ image: "/img/stackql-featured-image.png"
 ---
 import RailroadDiagram from '/js/RailroadDiagram/RailroadDiagram.js';
 
-Se connecte à un provider pour la session en cours, ou met fin à une connexion. La connexion interactive est disponible à partir de StackQL `v1.2.1025`.
+Se connecte à un provider pour la session en cours, ou met fin à une connexion. La connexion interactive est disponible à partir de StackQL `v1.2.1028`.
 
 Voir aussi :  
 [[ Connexion et fédération ]](/getting-started/sign-in-and-federation) [[ Utiliser un provider ]](/getting-started/using-a-provider) [[` SET `]](/language-spec/set)

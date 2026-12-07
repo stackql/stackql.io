@@ -29,7 +29,7 @@ Xem thêm:
 
 :::info
 
-Định danh không được chứa khoảng trắng, dấu chấm phẩy hoặc dấu gạch chéo ngược; đầu vào như vậy bị từ chối trước khi bất kỳ câu lệnh nào được tạo.  Từ `v1.2.1025`, tên provider cũng không được chứa dấu nháy, dấu backtick, dấu gạch chéo hoặc `..`, và bị từ chối với `forbidden characters in provider`.
+Định danh không được chứa khoảng trắng, dấu chấm phẩy hoặc dấu gạch chéo ngược; đầu vào như vậy bị từ chối trước khi bất kỳ câu lệnh nào được tạo.  Từ `v1.2.1028`, tên provider cũng không được chứa dấu nháy, dấu backtick, dấu gạch chéo hoặc `..`, và bị từ chối với `forbidden characters in provider`.
 
 :::
 

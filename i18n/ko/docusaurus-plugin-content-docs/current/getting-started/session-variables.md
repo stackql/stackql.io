@@ -101,7 +101,7 @@ LIMIT $row_count;
 
 ## 예약된 변수 {#reserved-variables}
 
-`recursive_materialize` 변수는 StackQL 자체가 읽는 세션 변수입니다. 값이 `true`이면 [재귀 CTE](/language-spec/with#recursive-ctes)가 있는 쿼리는 주 쿼리가 시작되기 전에 재귀가 성공적으로 완료될 때까지 기다리므로, 실패한 재귀는 일부 행도 반환하지 않습니다. 이 변수에는 `true` 또는 `false`만 사용할 수 있으며(`SET recursive_materialize = 'yes'` 문은 `recursive_materialize requires a boolean` 오류로 실패합니다), 설정되지 않은 경우 `false`로 읽힙니다. StackQL `v1.2.1025` 이상에서 사용할 수 있습니다.
+`recursive_materialize` 변수는 StackQL 자체가 읽는 세션 변수입니다. 값이 `true`이면 [재귀 CTE](/language-spec/with#recursive-ctes)가 있는 쿼리는 주 쿼리가 시작되기 전에 재귀가 성공적으로 완료될 때까지 기다리므로, 실패한 재귀는 일부 행도 반환하지 않습니다. 이 변수에는 `true` 또는 `false`만 사용할 수 있으며(`SET recursive_materialize = 'yes'` 문은 `recursive_materialize requires a boolean` 오류로 실패합니다), 설정되지 않은 경우 `false`로 읽힙니다. StackQL `v1.2.1028` 이상에서 사용할 수 있습니다.
 
 ```sql
 SELECT $recursive_materialize AS enabled;

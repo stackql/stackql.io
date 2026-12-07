@@ -134,7 +134,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `state` | every statement | Optional directory name, relative to and inside the IaC state root.  Default: the root itself. |
 | `region` and any other column | `run`, `plan` | Not consumed by StackQL: passed through as the run's execution scope (provider parameters).  Rejected by `ledger` and `recover`. |
 | `run_id` | `run` | Optional.  StackQL stamps each execution with a unique `<UTC timestamp>-<random>` ID when omitted; an explicit ID must be unique within the state directory. |
-| `prune` | `run` `INSERT`, `plan` `SELECT` | Optional, `0` (default) or `1`.  With `1`, resources recorded in the collection's ledger but missing from the specification are deleted.  See [Pruning omitted resources](#pruning-omitted-resources).  From `v1.2.1025`. |
+| `prune` | `run` `INSERT`, `plan` `SELECT` | Optional, `0` (default) or `1`.  With `1`, resources recorded in the collection's ledger but missing from the specification are deleted.  See [Pruning omitted resources](#pruning-omitted-resources).  From `v1.2.1028`. |
 | `change_set` | `plan` `INSERT` | Required.  The `change_set` string from a preview row. |
 | `keys` | `run` `DELETE` | Optional.  A non-empty JSON array of resource keys for a partial destroy, for example `'["aws/ec2/subnet"]'`. |
 | `resource_key` | `ledger`, `recover` | Optional filter on `ledger`; required on `recover`. |
@@ -269,7 +269,7 @@ After a partial destroy, remove the deleted declarations from the specification 
 
 ## Pruning omitted resources {#pruning-omitted-resources}
 
-From `v1.2.1025`, a converge can also delete what the specification no longer declares.  Pass the complete desired state with `prune = 1`.  The ledger supplies the identity of each omitted resource; StackQL converges the retained resources first, then deletes the omitted ones, dependents first:
+From `v1.2.1028`, a converge can also delete what the specification no longer declares.  Pass the complete desired state with `prune = 1`.  The ledger supplies the identity of each omitted resource; StackQL converges the retained resources first, then deletes the omitted ones, dependents first:
 
 ```sql
 INSERT INTO stackql_preview.iac.run (resources_file, collection, state, region, prune)
@@ -367,7 +367,7 @@ Start the [MCP server](/command-line-usage/mcp) with the preview opt-in, for exa
 |--|--|--|--|--|--|
 | `SELECT` on `plan` or `ledger`, `SHOW`, `DESCRIBE` | `select` | allow | allow | allow | allow |
 | `INSERT INTO` `run` or `plan`, `UPDATE` `recover` | `mutation_create` | refuse | approval | allow | allow |
-| `DELETE FROM` `run`; `INSERT INTO` `run` with a `prune` column (from `v1.2.1025`) | `mutation_delete` | refuse | approval | approval | allow |
+| `DELETE FROM` `run`; `INSERT INTO` `run` with a `prune` column (from `v1.2.1028`) | `mutation_delete` | refuse | approval | approval | allow |
 | A batch containing `SET` or `UNSET` | `unknown` | refuse | approval | approval | allow |
 
 <br/>

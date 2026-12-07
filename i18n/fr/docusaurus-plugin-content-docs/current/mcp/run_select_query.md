@@ -25,7 +25,7 @@ Voir aussi :
 | Argument | Obligatoire | Description |
 |--|--|--|
 |`sql`|Oui|Une instruction `SELECT`. Les instructions de métadonnées (`SHOW`, `DESCRIBE`, `DESC`, `EXPLAIN`) sont classées en lecture seule par le contrôle de politique et sont également acceptées ; `DESC` est reconnu dans les versions de StackQL à partir de `v0.12.732`.|
-|`row_limit`|Non|Plafond du nombre de lignes renvoyées au client. `0` (valeur par défaut) signifie aucun plafond côté client. Appliqué par tous les types de serveur à partir de `v1.2.1025` ; les versions antérieures des types de serveur `http` et `stdio` renvoyaient toutes les lignes, quelle que soit la limite.|
+|`row_limit`|Non|Plafond du nombre de lignes renvoyées au client. `0` (valeur par défaut) signifie aucun plafond côté client. Appliqué par tous les types de serveur à partir de `v1.2.1028` ; les versions antérieures des types de serveur `http` et `stdio` renvoyaient toutes les lignes, quelle que soit la limite.|
 |`source`|Non|Identifiant de l'entrée de la Query Library lorsque le SQL provient de [`query_library_get`](/mcp/query_library_get). Attribution uniquement ; ne modifie ni l'exécution ni les approbations.|
 |`format`|Non|Rendu du texte : `markdown` ou `json`. S'il est omis, le paramètre de rendu du serveur est utilisé.|
 
@@ -41,7 +41,7 @@ Voir aussi :
 
 À partir de `v1.1.959`, les messages du moteur propres à chaque instruction, comme une erreur HTTP du provider, sont renvoyés dans le résultat de l'outil : un tableau `messages` à côté de `rows` dans la charge utile structurée et un bloc `messages` étiqueté après les lignes rendues.  Les messages longs sont tronqués et la liste est plafonnée, avec un marqueur qui signale tout ce qui a été coupé ; une instruction sans messages n'a pas de champ `messages`.  Un résultat vide accompagné d'un message 404 est la réponse normale pour un objet qui n'existe pas.  Avec le backend `reverse_proxy`, les messages du moteur ne sont pas disponibles pour le client.
 
-Un `NULL` SQL est renvoyé sous la forme du `null` JSON dans `rows` et d'une cellule vide dans le rendu markdown.  Avant `v1.2.1025`, le type de serveur `reverse_proxy` renvoyait `""`, `false` ou `0` pour une valeur `NULL`, selon le type de la colonne, et l'affichait sous la forme `<nil>`.
+Un `NULL` SQL est renvoyé sous la forme du `null` JSON dans `rows` et d'une cellule vide dans le rendu markdown.  Avant `v1.2.1028`, le type de serveur `reverse_proxy` renvoyait `""`, `false` ou `0` pour une valeur `NULL`, selon le type de la colonne, et l'affichait sous la forme `<nil>`.
 
 * * *
 

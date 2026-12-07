@@ -49,7 +49,7 @@ SELECT ... FROM cte_name ...;
 ## Đối số {#arguments}
 
 __*RECURSIVE*__  
-Từ khóa không bắt buộc cho phép một CTE tham chiếu đến chính nó, dùng cho các truy vấn duyệt dữ liệu phân cấp như cây thư mục hoặc đơn vị tổ chức.  Có từ StackQL `v1.2.1025` trở đi; xem [CTE đệ quy](#recursive-ctes).
+Từ khóa không bắt buộc cho phép một CTE tham chiếu đến chính nó, dùng cho các truy vấn duyệt dữ liệu phân cấp như cây thư mục hoặc đơn vị tổ chức.  Có từ StackQL `v1.2.1028` trở đi; xem [CTE đệ quy](#recursive-ctes).
 
 __*cte_name*__  
 Tên được gán cho CTE. Có thể tham chiếu tên này trong truy vấn chính như thể đó là một bảng.
@@ -185,7 +185,7 @@ FROM recent_releases;
 
 ## CTE đệ quy {#recursive-ctes}
 
-CTE đệ quy tham chiếu đến chính nó, nhờ đó một câu lệnh có thể duyệt một phân cấp mà độ sâu không biết trước.  Phần đệ quy có thể nối một tài nguyên provider theo một cột của các hàng đã tìm thấy: mỗi lần lặp gửi yêu cầu cho các hàng mà lần lặp trước tạo ra, cho đến khi một lần lặp không tạo ra hàng mới nào.  CTE đệ quy có từ StackQL `v1.2.1025` trở đi; các bản phát hành trước đó từ chối `WITH RECURSIVE`.
+CTE đệ quy tham chiếu đến chính nó, nhờ đó một câu lệnh có thể duyệt một phân cấp mà độ sâu không biết trước.  Phần đệ quy có thể nối một tài nguyên provider theo một cột của các hàng đã tìm thấy: mỗi lần lặp gửi yêu cầu cho các hàng mà lần lặp trước tạo ra, cho đến khi một lần lặp không tạo ra hàng mới nào.  CTE đệ quy có từ StackQL `v1.2.1028` trở đi; các bản phát hành trước đó từ chối `WITH RECURSIVE`.
 
 ```sql
 WITH RECURSIVE cte_name (columns) AS (

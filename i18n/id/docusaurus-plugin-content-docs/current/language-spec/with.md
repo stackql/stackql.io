@@ -49,7 +49,7 @@ SELECT ... FROM cte_name ...;
 ## Argumen {#arguments}
 
 __*RECURSIVE*__  
-Kata kunci opsional yang memungkinkan CTE mereferensikan dirinya sendiri, untuk kueri yang menelusuri data hierarkis seperti pohon folder atau unit organisasi.  Tersedia mulai StackQL `v1.2.1025`; lihat [CTE rekursif](#recursive-ctes).
+Kata kunci opsional yang memungkinkan CTE mereferensikan dirinya sendiri, untuk kueri yang menelusuri data hierarkis seperti pohon folder atau unit organisasi.  Tersedia mulai StackQL `v1.2.1028`; lihat [CTE rekursif](#recursive-ctes).
 
 __*cte_name*__  
 Nama yang diberikan untuk CTE. Nama ini dapat direferensikan dalam kueri utama seolah-olah merupakan tabel.
@@ -185,7 +185,7 @@ FROM recent_releases;
 
 ## CTE rekursif {#recursive-ctes}
 
-CTE rekursif mereferensikan dirinya sendiri, sehingga satu pernyataan dapat menelusuri hierarki yang kedalamannya tidak diketahui sebelumnya.  Bagian rekursif dapat melakukan join dengan sumber daya provider pada kolom dari baris yang ditemukan sejauh ini: setiap iterasi mengirim permintaan untuk baris yang dihasilkan iterasi sebelumnya, hingga suatu iterasi tidak menghasilkan baris baru.  CTE rekursif tersedia mulai StackQL `v1.2.1025`; rilis sebelumnya menolak `WITH RECURSIVE`.
+CTE rekursif mereferensikan dirinya sendiri, sehingga satu pernyataan dapat menelusuri hierarki yang kedalamannya tidak diketahui sebelumnya.  Bagian rekursif dapat melakukan join dengan sumber daya provider pada kolom dari baris yang ditemukan sejauh ini: setiap iterasi mengirim permintaan untuk baris yang dihasilkan iterasi sebelumnya, hingga suatu iterasi tidak menghasilkan baris baru.  CTE rekursif tersedia mulai StackQL `v1.2.1028`; rilis sebelumnya menolak `WITH RECURSIVE`.
 
 ```sql
 WITH RECURSIVE cte_name (columns) AS (

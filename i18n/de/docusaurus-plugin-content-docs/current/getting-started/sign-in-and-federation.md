@@ -17,7 +17,7 @@ image: "/img/stackql-featured-image.png"
 Siehe auch:  
 [[` AUTH `]](/language-spec/auth) [[ Einen Provider verwenden ]](/getting-started/using-a-provider) [[ Provider-Sitzungen ]](/getting-started/provider-sessions)
 
-Die meisten Provider authentifizieren sich über Umgebungsvariablen oder eine Schlüsseldatei, wie unter [Einen Provider verwenden](/getting-started/using-a-provider) beschrieben.  Ab `v1.2.1025` unterstützt StackQL außerdem zwei Authentifizierungsverfahren, die kein langlebiges Secret auf dem Rechner benötigen, auf dem StackQL läuft:
+Die meisten Provider authentifizieren sich über Umgebungsvariablen oder eine Schlüsseldatei, wie unter [Einen Provider verwenden](/getting-started/using-a-provider) beschrieben.  Ab `v1.2.1028` unterstützt StackQL außerdem zwei Authentifizierungsverfahren, die kein langlebiges Secret auf dem Rechner benötigen, auf dem StackQL läuft:
 
 - **Interaktive Anmeldung** für eine Person am Terminal: [`AUTH LOGIN`](/language-spec/auth) führt einen OAuth-2.0-Autorisierungscodeflow für APIs aus, die einem angemeldeten Benutzer Zugriff gewähren, oder eine Geräteanmeldung bei AWS IAM Identity Center (SSO) ohne die AWS CLI.
 - **Workload-Identitätsverbund** für CI-Jobs und Kubernetes-Pods: Das Identitätstoken, das die Plattform für den Workload ausstellt, wird gegen kurzlebige Cloud-Anmeldedaten ausgetauscht, wenn eine Anfrage sie benötigt.

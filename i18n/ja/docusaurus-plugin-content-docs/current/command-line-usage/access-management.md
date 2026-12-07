@@ -147,7 +147,7 @@ stackql --access.config '{"path":"/etc/stackql/access.json"}' \
 |--|--|--|
 | `host/sql/read` | `execute` | 暗黙のリーダーグループ外の読み取り文 |
 | `host/sql/exec` | `execute` | ネストされた `EXEC` を含む、ネイティブの `EXEC` |
-| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | [ネイティブ IaC](/getting-started/native-iac) の収束（`INSERT`）、破棄（`DELETE`）、復旧（`UPDATE`）の文。`host/sql/insert`、`host/sql/delete` または `host/sql/update` に加えて必要です（`v1.1.975` 以降。それより前のリリースでは `SELECT` 構文を使用していました）。`v1.2.1025` 以降、`prune = 1` を指定した収束、またはプルーニングを含む変更セットによるプランの適用には、`host/iac/destroy` も必要です |
+| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | [ネイティブ IaC](/getting-started/native-iac) の収束（`INSERT`）、破棄（`DELETE`）、復旧（`UPDATE`）の文。`host/sql/insert`、`host/sql/delete` または `host/sql/update` に加えて必要です（`v1.1.975` 以降。それより前のリリースでは `SELECT` 構文を使用していました）。`v1.2.1028` 以降、`prune = 1` を指定した収束、またはプルーニングを含む変更セットによるプランの適用には、`host/iac/destroy` も必要です |
 | `host/sql/begin`, `host/sql/commit`, `host/sql/rollback` | `execute` | [トランザクション](/language-spec/transactions)の制御文。以降、トランザクション内のすべての操作に所有権と権限のチェックが適用されます |
 | `host/function/<name>` | `execute` | 既知の純粋関数からなる小さな許可リストに含まれない関数 |
 | `host/backend` | `read` | 不透明な、保存済みおよび外部のバックエンドリレーション |

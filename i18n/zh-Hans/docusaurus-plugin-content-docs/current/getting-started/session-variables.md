@@ -101,7 +101,7 @@ LIMIT $row_count;
 
 ## 保留变量 {#reserved-variables}
 
-`recursive_materialize` 是由 StackQL 自身读取的会话变量。为 `true` 时，包含[递归 CTE](/language-spec/with#recursive-ctes) 的查询会等待递归成功完成后再开始主查询，因此失败的递归不会返回部分行。它只接受 `true` 或 `false`（`SET recursive_materialize = 'yes'` 会失败并报错 `recursive_materialize requires a boolean`），未设置时读取为 `false`。在 `v1.2.1025` 及之后的 StackQL 发布版本中可用。
+`recursive_materialize` 是由 StackQL 自身读取的会话变量。为 `true` 时，包含[递归 CTE](/language-spec/with#recursive-ctes) 的查询会等待递归成功完成后再开始主查询，因此失败的递归不会返回部分行。它只接受 `true` 或 `false`（`SET recursive_materialize = 'yes'` 会失败并报错 `recursive_materialize requires a boolean`），未设置时读取为 `false`。在 `v1.2.1028` 及之后的 StackQL 发布版本中可用。
 
 ```sql
 SELECT $recursive_materialize AS enabled;

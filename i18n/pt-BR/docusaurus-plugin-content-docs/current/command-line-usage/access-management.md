@@ -147,7 +147,7 @@ O grupo `readers` detém implicitamente a capacidade de leitura SQL segura do ho
 |--|--|--|
 | `host/sql/read` | `execute` | Instruções de leitura fora do grupo implícito de leitores |
 | `host/sql/exec` | `execute` | `EXEC` nativo, incluindo `EXEC` aninhado |
-| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | As instruções de convergência (`INSERT`), de destruição (`DELETE`) e de recuperação (`UPDATE`) da [IaC nativa](/getting-started/native-iac), exigidas além de `host/sql/insert`, `host/sql/delete` ou `host/sql/update` (a partir da `v1.1.975`; as versões anteriores usavam a sintaxe `SELECT`).  A partir da `v1.2.1025`, uma convergência com `prune = 1`, ou a aplicação de um plano cujo conjunto de alterações faz remoção, também exige `host/iac/destroy` |
+| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | As instruções de convergência (`INSERT`), de destruição (`DELETE`) e de recuperação (`UPDATE`) da [IaC nativa](/getting-started/native-iac), exigidas além de `host/sql/insert`, `host/sql/delete` ou `host/sql/update` (a partir da `v1.1.975`; as versões anteriores usavam a sintaxe `SELECT`).  A partir da `v1.2.1028`, uma convergência com `prune = 1`, ou a aplicação de um plano cujo conjunto de alterações faz remoção, também exige `host/iac/destroy` |
 | `host/sql/begin`, `host/sql/commit`, `host/sql/rollback` | `execute` | Instruções de controle de [transação](/language-spec/transactions); em seguida, as verificações de propriedade e de permissão se aplicam a todas as operações da transação |
 | `host/function/<name>` | `execute` | Funções fora da pequena lista de permissões de funções reconhecidamente puras |
 | `host/backend` | `read` | Relações de backend armazenadas e externas opacas |

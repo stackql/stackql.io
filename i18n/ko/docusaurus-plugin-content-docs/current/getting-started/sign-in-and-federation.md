@@ -17,7 +17,7 @@ image: "/img/stackql-featured-image.png"
 참고 항목:  
 [[` AUTH `]](/language-spec/auth) [[ 프로바이더 사용 ]](/getting-started/using-a-provider) [[ 프로바이더 세션 ]](/getting-started/provider-sessions)
 
-대부분의 프로바이더는 [프로바이더 사용](/getting-started/using-a-provider)에서 설명한 대로 환경 변수나 키 파일로 인증합니다.  `v1.2.1025`부터 StackQL은 StackQL을 실행하는 머신에 수명이 긴 시크릿을 두지 않아도 되는 두 가지 인증 방법도 지원합니다.
+대부분의 프로바이더는 [프로바이더 사용](/getting-started/using-a-provider)에서 설명한 대로 환경 변수나 키 파일로 인증합니다.  `v1.2.1028`부터 StackQL은 StackQL을 실행하는 머신에 수명이 긴 시크릿을 두지 않아도 되는 두 가지 인증 방법도 지원합니다.
 
 - **대화형 로그인**: 터미널에서 작업하는 사용자를 위한 방법입니다. [`AUTH LOGIN`](/language-spec/auth) 문은 로그인한 사용자에게 액세스 권한을 부여하는 API에 대해 OAuth 2.0 권한 부여 코드 흐름을 실행하거나, AWS CLI 없이 AWS IAM Identity Center(SSO) 디바이스 로그인을 실행합니다.
 - **워크로드 페더레이션**: CI 작업과 Kubernetes 파드를 위한 방법입니다. 플랫폼이 워크로드에 발급한 ID 토큰을 요청에 필요할 때 수명이 짧은 클라우드 자격 증명으로 교환합니다.

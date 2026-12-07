@@ -101,7 +101,7 @@ Les jointures, les CTE et les sous-requêtes résolvent leurs variables de relat
 
 ## Variables réservées {#reserved-variables}
 
-`recursive_materialize` est une variable de session que StackQL lit lui-même. Lorsqu'elle vaut `true`, une requête comportant une [CTE récursive](/language-spec/with#recursive-ctes) attend que sa récursion se termine avec succès avant le démarrage de la requête principale : une récursion qui échoue ne renvoie donc aucune ligne partielle. Elle n'accepte que `true` ou `false` (`SET recursive_materialize = 'yes'` échoue avec `recursive_materialize requires a boolean`) et vaut `false` lorsqu'elle n'est pas définie. Disponible à partir de StackQL `v1.2.1025`.
+`recursive_materialize` est une variable de session que StackQL lit lui-même. Lorsqu'elle vaut `true`, une requête comportant une [CTE récursive](/language-spec/with#recursive-ctes) attend que sa récursion se termine avec succès avant le démarrage de la requête principale : une récursion qui échoue ne renvoie donc aucune ligne partielle. Elle n'accepte que `true` ou `false` (`SET recursive_materialize = 'yes'` échoue avec `recursive_materialize requires a boolean`) et vaut `false` lorsqu'elle n'est pas définie. Disponible à partir de StackQL `v1.2.1028`.
 
 ```sql
 SELECT $recursive_materialize AS enabled;

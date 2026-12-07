@@ -25,7 +25,7 @@ image: "/img/stackql-featured-image.png"
 | 引數 | 必要 | 描述 |
 |--|--|--|
 |`sql`|是|`SELECT` 陳述式。中繼資料陳述式（`SHOW`、`DESCRIBE`、`DESC`、`EXPLAIN`）會被政策閘道歸類為唯讀，因此也會被接受；從 `v0.12.732` 起的 StackQL 發行版本可辨識 `DESC`。|
-|`row_limit`|否|傳回給用戶端的資料列數上限。`0`（預設）表示沒有用戶端側上限。從 `v1.2.1025` 起，所有伺服器類型都會強制執行此上限；較早的發行版本中，`http` 和 `stdio` 伺服器類型不論上限為何都會傳回所有資料列。|
+|`row_limit`|否|傳回給用戶端的資料列數上限。`0`（預設）表示沒有用戶端側上限。從 `v1.2.1028` 起，所有伺服器類型都會強制執行此上限；較早的發行版本中，`http` 和 `stdio` 伺服器類型不論上限為何都會傳回所有資料列。|
 |`source`|否|SQL 來自 [`query_library_get`](/mcp/query_library_get) 時的 Query Library 項目 ID。僅用於標示出處；不會改變執行方式或核准。|
 |`format`|否|文字轉譯格式：`markdown` 或 `json`。省略時，會使用伺服器的轉譯設定。|
 
@@ -41,7 +41,7 @@ image: "/img/stackql-featured-image.png"
 
 從 `v1.1.959` 起，各陳述式的引擎訊息（例如 Provider 的 HTTP 錯誤）會在工具結果中傳回：結構化承載中位於 `rows` 旁的 `messages` 陣列，以及轉譯後資料列之後一個加上標籤的 `messages` 區塊。過長的訊息會被截斷，清單也有數量上限，並以標記回報遭截除的內容；沒有訊息的陳述式不會有 `messages` 欄位。對於不存在的物件，帶有 404 訊息的空白結果是正常的回應。透過 `reverse_proxy` 後端時，用戶端無法取得引擎訊息。
 
-SQL `NULL` 在 `rows` 中會以 JSON `null` 傳回，在 markdown 轉譯中則為空白儲存格。在 `v1.2.1025` 之前，`reverse_proxy` 伺服器類型會依資料行型別，針對 `NULL` 值傳回 `""`、`false` 或 `0`，並將其轉譯為 `<nil>`。
+SQL `NULL` 在 `rows` 中會以 JSON `null` 傳回，在 markdown 轉譯中則為空白儲存格。在 `v1.2.1028` 之前，`reverse_proxy` 伺服器類型會依資料行型別，針對 `NULL` 值傳回 `""`、`false` 或 `0`，並將其轉譯為 `<nil>`。
 
 * * *
 

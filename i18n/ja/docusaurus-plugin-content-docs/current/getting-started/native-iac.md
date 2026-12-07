@@ -134,7 +134,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `state` | すべての文 | 省略可能なディレクトリ名。IaC ステートルートを基準とした相対名で、ルートの内部を指します。デフォルト：ルートそのもの。 |
 | `region` およびその他の列 | `run`、`plan` | StackQL 自体は使用せず、実行のスコープ（プロバイダーのパラメーター）としてそのまま渡されます。`ledger` と `recover` では拒否されます。 |
 | `run_id` | `run` | 省略可能。省略した場合、StackQL は実行ごとに一意の `<UTC timestamp>-<random>` 形式の ID を付与します。明示的に指定する ID は、ステートディレクトリ内で一意である必要があります。 |
-| `prune` | `run` の `INSERT`、`plan` の `SELECT` | 省略可能。`0`（デフォルト）または `1`。`1` を指定すると、コレクションの台帳に記録されているが仕様にないリソースが削除されます。[省略されたリソースのプルーニング](#pruning-omitted-resources)を参照してください。`v1.2.1025` 以降。 |
+| `prune` | `run` の `INSERT`、`plan` の `SELECT` | 省略可能。`0`（デフォルト）または `1`。`1` を指定すると、コレクションの台帳に記録されているが仕様にないリソースが削除されます。[省略されたリソースのプルーニング](#pruning-omitted-resources)を参照してください。`v1.2.1028` 以降。 |
 | `change_set` | `plan` の `INSERT` | 必須。プレビューの行にある `change_set` 文字列。 |
 | `keys` | `run` の `DELETE` | 省略可能。部分的な破棄の対象とするリソースキーの、空でない JSON 配列。たとえば `'["aws/ec2/subnet"]'`。 |
 | `resource_key` | `ledger`、`recover` | `ledger` では省略可能なフィルター、`recover` では必須。 |
@@ -269,7 +269,7 @@ RETURNING *;
 
 ## 省略されたリソースのプルーニング {#pruning-omitted-resources}
 
-`v1.2.1025` 以降では、収束によって、仕様で宣言されなくなったものを削除することもできます。完全な望ましい状態を `prune = 1` とともに渡します。省略された各リソースの ID は台帳から得られます。StackQL は、まず保持されるリソースを収束させ、次に省略されたリソースを依存するリソースから順に削除します。
+`v1.2.1028` 以降では、収束によって、仕様で宣言されなくなったものを削除することもできます。完全な望ましい状態を `prune = 1` とともに渡します。省略された各リソースの ID は台帳から得られます。StackQL は、まず保持されるリソースを収束させ、次に省略されたリソースを依存するリソースから順に削除します。
 
 ```sql
 INSERT INTO stackql_preview.iac.run (resources_file, collection, state, region, prune)
@@ -367,7 +367,7 @@ UNSET "$.document_merge";
 |--|--|--|--|--|--|
 | `plan` または `ledger` に対する `SELECT`、`SHOW`、`DESCRIBE` | `select` | 許可 | 許可 | 許可 | 許可 |
 | `run` または `plan` への `INSERT INTO`、`recover` の `UPDATE` | `mutation_create` | 拒否 | 承認が必要 | 許可 | 許可 |
-| `run` からの `DELETE FROM`、`prune` 列を含む `run` への `INSERT INTO`（`v1.2.1025` 以降） | `mutation_delete` | 拒否 | 承認が必要 | 承認が必要 | 許可 |
+| `run` からの `DELETE FROM`、`prune` 列を含む `run` への `INSERT INTO`（`v1.2.1028` 以降） | `mutation_delete` | 拒否 | 承認が必要 | 承認が必要 | 許可 |
 | `SET` または `UNSET` を含むバッチ | `unknown` | 拒否 | 承認が必要 | 承認が必要 | 許可 |
 
 <br/>

@@ -17,7 +17,7 @@ Die von StackQL-Abfragen zurückgegebenen Ergebnisse können tabellarisch (table
 
 ### Ergebnisse und Diagnosemeldungen {#results-and-diagnostics}
 
-Ergebnisse gehen an die Standardausgabe oder in die mit [`--outfile`](/command-line-usage/global-flags) angegebene Datei.  Diagnosemeldungen (Fehler, Provider-Meldungen und Anmeldeaufforderungen) gehen an die Standardfehlerausgabe oder an das mit `--errfile` angegebene Ziel, das `stderr`, `stdout`, `/dev/null` oder einen Dateipfad akzeptiert.  `/dev/null` verwirft die Ausgabe bei beiden Flags auf jeder Plattform, auch unter Windows.  `--errfile` und `/dev/null` sind in StackQL-Releases ab `v1.2.1025` verfügbar.
+Ergebnisse gehen an die Standardausgabe oder in die mit [`--outfile`](/command-line-usage/global-flags) angegebene Datei.  Diagnosemeldungen (Fehler, Provider-Meldungen und Anmeldeaufforderungen) gehen an die Standardfehlerausgabe oder an das mit `--errfile` angegebene Ziel, das `stderr`, `stdout`, `/dev/null` oder einen Dateipfad akzeptiert.  `/dev/null` verwirft die Ausgabe bei beiden Flags auf jeder Plattform, auch unter Windows.  `--errfile` und `/dev/null` sind in StackQL-Releases ab `v1.2.1028` verfügbar.
 
 Werden Diagnosemeldungen verworfen, erhalten Tools wie `jq` einen sauberen Datenstrom, zum Beispiel wenn leere Provider-Antworten Meldungen erzeugen, die nicht von Interesse sind:
 
@@ -28,7 +28,7 @@ stackql exec --output jsonl --errfile=/dev/null \
 
 Mit `--errfile=/dev/null` wird auch ein Fehler nicht angezeigt; prüfen Sie daher in Skripten den Exit-Status.  [`AUTH LOGIN`](/language-spec/auth) schreibt seine Anmelde-URL an das Ziel der Diagnosemeldungen; verwerfen Sie Diagnosemeldungen daher nicht in einer Sitzung, in der Sie sich anmelden.
 
-Die Formate `jsonl` und `otel` schreiben jede Zeile, sobald sie vollständig ist, und flushen sie sofort; ab `v1.2.1025` tun dies auch `json`, `csv` und `text`, sodass ein Programm, das die Ausgabe liest, eine Zeile sieht, bevor die nächste Seite der Ergebnisse abgerufen wird.  Das Format `table` wartet auf das gesamte Ergebnis, um seine Spaltenbreiten zu bestimmen.
+Die Formate `jsonl` und `otel` schreiben jede Zeile, sobald sie vollständig ist, und flushen sie sofort; ab `v1.2.1028` tun dies auch `json`, `csv` und `text`, sodass ein Programm, das die Ausgabe liest, eine Zeile sieht, bevor die nächste Seite der Ergebnisse abgerufen wird.  Das Format `table` wartet auf das gesamte Ergebnis, um seine Spaltenbreiten zu bestimmen.
 
 ### Ausgabeformat `table` {#table-output-format}
 Ergebnisse können mit dem Wert `table` für den Parameter `--output` wie unten gezeigt als Tabelle formatiert werden (dies ist der Standardwert für die interaktive StackQL-Shell):
@@ -64,7 +64,7 @@ and zone = 'australia-southeast1-a'" \
 ,{"id":"2586731219281477960","name":"demo-instance-2"}]
 ```
 
-Das gesamte Ergebnis wird als ein einziges JSON-Array geschrieben, unabhängig davon, in wie vielen Batches die Zeilen eintreffen.  Ab `v1.2.1025` wird jedes Objekt geschrieben und geflusht, sobald seine Zeile eintrifft, und das Array wird geschlossen, wenn das Ergebnis endet.  Bricht der Ergebnisstrom mittendrin ab, werden die bis dahin gelesenen Zeilen als ein gültiges Array geschrieben, und der Fehler geht an stderr.  Releases bis `v1.0.888` konnten bei einer Provider-Abfrage, die mehr als 100 Zeilen zurückgab, mehrere aneinandergehängte Arrays ausgeben.
+Das gesamte Ergebnis wird als ein einziges JSON-Array geschrieben, unabhängig davon, in wie vielen Batches die Zeilen eintreffen.  Ab `v1.2.1028` wird jedes Objekt geschrieben und geflusht, sobald seine Zeile eintrifft, und das Array wird geschlossen, wenn das Ergebnis endet.  Bricht der Ergebnisstrom mittendrin ab, werden die bis dahin gelesenen Zeilen als ein gültiges Array geschrieben, und der Fehler geht an stderr.  Releases bis `v1.0.888` konnten bei einer Provider-Abfrage, die mehr als 100 Zeilen zurückgab, mehrere aneinandergehängte Arrays ausgeben.
 
 
 ### Ausgabe `jsonl` {#jsonl-output}
@@ -97,7 +97,7 @@ id,name
 5584456226809282885,demo-instance-3
 ```
 
-Bricht der Ergebnisstrom mittendrin ab oder lässt sich ein späterer Block von Zeilen nicht dekodieren, werden die Kopfzeile und die bereits vollständigen Zeilen trotzdem geschrieben, bevor der Fehler gemeldet wird.  Ab `v1.2.1025` gilt dies auch für die Zeilen desselben Blocks, die vor der fehlerhaften Zeile dekodiert wurden, und die Formate `table` und `text` verhalten sich ebenso.
+Bricht der Ergebnisstrom mittendrin ab oder lässt sich ein späterer Block von Zeilen nicht dekodieren, werden die Kopfzeile und die bereits vollständigen Zeilen trotzdem geschrieben, bevor der Fehler gemeldet wird.  Ab `v1.2.1028` gilt dies auch für die Zeilen desselben Blocks, die vor der fehlerhaften Zeile dekodiert wurden, und die Formate `table` und `text` verhalten sich ebenso.
 
 #### Beispiel für die CSV-Ausgabe (mit alternativem Trennzeichen) {#csv-output-example-with-alternative-delimiter}
 Für das Ausgabeformat `csv` kann mit dem Schalter `-d` wie unten gezeigt ein alternatives Trennzeichen angegeben werden:

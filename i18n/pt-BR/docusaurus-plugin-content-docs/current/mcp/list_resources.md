@@ -29,7 +29,7 @@ Veja também:
 
 :::info
 
-Os identificadores não podem conter espaços em branco, pontos e vírgulas nem barras invertidas; uma entrada desse tipo é recusada antes que qualquer instrução seja montada.  A partir da `v1.2.1025`, o nome do provider também não pode conter aspas, crases, barras nem `..`, e é recusado com `forbidden characters in provider`.
+Os identificadores não podem conter espaços em branco, pontos e vírgulas nem barras invertidas; uma entrada desse tipo é recusada antes que qualquer instrução seja montada.  A partir da `v1.2.1028`, o nome do provider também não pode conter aspas, crases, barras nem `..`, e é recusado com `forbidden characters in provider`.
 
 :::
 

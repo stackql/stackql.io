@@ -17,7 +17,7 @@ Kết quả trả về từ các truy vấn StackQL có thể được trình b�
 
 ### Kết quả và thông tin chẩn đoán {#results-and-diagnostics}
 
-Kết quả được ghi ra đầu ra chuẩn, hoặc vào tệp được chỉ định bằng [`--outfile`](/command-line-usage/global-flags).  Thông tin chẩn đoán (lỗi, thông báo của provider và yêu cầu đăng nhập) được ghi ra lỗi chuẩn, hoặc vào đích được chỉ định bằng `--errfile`, cờ này nhận `stderr`, `stdout`, `/dev/null` hoặc một đường dẫn tệp.  Với cả hai cờ, `/dev/null` loại bỏ dữ liệu trên mọi nền tảng, kể cả Windows.  `--errfile` và `/dev/null` có từ StackQL `v1.2.1025` trở đi.
+Kết quả được ghi ra đầu ra chuẩn, hoặc vào tệp được chỉ định bằng [`--outfile`](/command-line-usage/global-flags).  Thông tin chẩn đoán (lỗi, thông báo của provider và yêu cầu đăng nhập) được ghi ra lỗi chuẩn, hoặc vào đích được chỉ định bằng `--errfile`, cờ này nhận `stderr`, `stdout`, `/dev/null` hoặc một đường dẫn tệp.  Với cả hai cờ, `/dev/null` loại bỏ dữ liệu trên mọi nền tảng, kể cả Windows.  `--errfile` và `/dev/null` có từ StackQL `v1.2.1028` trở đi.
 
 Loại bỏ thông tin chẩn đoán giúp các công cụ như `jq` nhận được một luồng sạch, ví dụ khi các phản hồi rỗng từ provider tạo ra những thông báo không cần quan tâm:
 
@@ -28,7 +28,7 @@ stackql exec --output jsonl --errfile=/dev/null \
 
 Với `--errfile=/dev/null`, lỗi cũng không được hiển thị, vì vậy hãy kiểm tra trạng thái thoát trong tập lệnh.  [`AUTH LOGIN`](/language-spec/auth) ghi URL đăng nhập vào đích của thông tin chẩn đoán, vì vậy đừng loại bỏ thông tin chẩn đoán trong một phiên có đăng nhập.
 
-Các định dạng `jsonl` và `otel` ghi và đẩy ra từng hàng ngay khi hàng đó hoàn tất, và từ `v1.2.1025` các định dạng `json`, `csv` và `text` cũng vậy, nhờ đó bên đọc đầu ra thấy một hàng trước khi trang kết quả tiếp theo được lấy về.  Định dạng `table` chờ toàn bộ kết quả để xác định độ rộng cột.
+Các định dạng `jsonl` và `otel` ghi và đẩy ra từng hàng ngay khi hàng đó hoàn tất, và từ `v1.2.1028` các định dạng `json`, `csv` và `text` cũng vậy, nhờ đó bên đọc đầu ra thấy một hàng trước khi trang kết quả tiếp theo được lấy về.  Định dạng `table` chờ toàn bộ kết quả để xác định độ rộng cột.
 
 ### Định dạng đầu ra `table` {#table-output-format}
 Kết quả có thể được định dạng thành bảng bằng giá trị `table` cho tham số `--output` như minh họa dưới đây (đây là giá trị mặc định của shell tương tác StackQL):
@@ -64,7 +64,7 @@ and zone = 'australia-southeast1-a'" \
 ,{"id":"2586731219281477960","name":"demo-instance-2"}]
 ```
 
-Toàn bộ kết quả được ghi thành một mảng JSON duy nhất, bất kể các hàng đến theo bao nhiêu lô.  Từ `v1.2.1025`, mỗi đối tượng được ghi và đẩy ra ngay khi hàng của nó đến, và mảng được đóng khi kết quả kết thúc.  Nếu luồng kết quả bị lỗi giữa chừng, các hàng đã đọc được đến lúc đó được ghi thành một mảng hợp lệ và lỗi được ghi ra stderr.  Các bản phát hành đến `v1.0.888` có thể in ra nhiều mảng nối liền nhau đối với một truy vấn provider trả về hơn 100 hàng.
+Toàn bộ kết quả được ghi thành một mảng JSON duy nhất, bất kể các hàng đến theo bao nhiêu lô.  Từ `v1.2.1028`, mỗi đối tượng được ghi và đẩy ra ngay khi hàng của nó đến, và mảng được đóng khi kết quả kết thúc.  Nếu luồng kết quả bị lỗi giữa chừng, các hàng đã đọc được đến lúc đó được ghi thành một mảng hợp lệ và lỗi được ghi ra stderr.  Các bản phát hành đến `v1.0.888` có thể in ra nhiều mảng nối liền nhau đối với một truy vấn provider trả về hơn 100 hàng.
 
 
 ### Đầu ra `jsonl` {#jsonl-output}
@@ -97,7 +97,7 @@ id,name
 5584456226809282885,demo-instance-3
 ```
 
-Nếu luồng kết quả bị lỗi giữa chừng, hoặc không thể giải mã một phần hàng đến sau, hàng tiêu đề và các hàng đã hoàn tất vẫn được ghi ra trước khi lỗi được báo cáo.  Từ `v1.2.1025`, điều này bao gồm cả các hàng trong cùng phần đã được giải mã trước hàng bị lỗi, và các định dạng `table` và `text` cũng hoạt động như vậy.
+Nếu luồng kết quả bị lỗi giữa chừng, hoặc không thể giải mã một phần hàng đến sau, hàng tiêu đề và các hàng đã hoàn tất vẫn được ghi ra trước khi lỗi được báo cáo.  Từ `v1.2.1028`, điều này bao gồm cả các hàng trong cùng phần đã được giải mã trước hàng bị lỗi, và các định dạng `table` và `text` cũng hoạt động như vậy.
 
 #### Ví dụ đầu ra CSV (với dấu phân cách thay thế) {#csv-output-example-with-alternative-delimiter}
 Có thể chỉ định một dấu phân cách thay thế cho định dạng đầu ra `csv` bằng cờ `-d` như minh họa dưới đây:

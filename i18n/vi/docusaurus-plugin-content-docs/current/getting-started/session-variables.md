@@ -101,7 +101,7 @@ Phép nối, CTE và truy vấn con phân giải các biến quan hệ của ch�
 
 ## Biến dành riêng {#reserved-variables}
 
-`recursive_materialize` là một biến phiên do chính StackQL đọc.  Khi có giá trị `true`, một truy vấn có [CTE đệ quy](/language-spec/with#recursive-ctes) chờ quá trình đệ quy của nó hoàn tất thành công rồi truy vấn chính mới bắt đầu, nên một quá trình đệ quy thất bại không trả về hàng dở dang nào.  Biến này chỉ chấp nhận `true` hoặc `false` (`SET recursive_materialize = 'yes'` thất bại với `recursive_materialize requires a boolean`) và có giá trị `false` khi chưa được đặt.  Có từ StackQL `v1.2.1025` trở đi.
+`recursive_materialize` là một biến phiên do chính StackQL đọc.  Khi có giá trị `true`, một truy vấn có [CTE đệ quy](/language-spec/with#recursive-ctes) chờ quá trình đệ quy của nó hoàn tất thành công rồi truy vấn chính mới bắt đầu, nên một quá trình đệ quy thất bại không trả về hàng dở dang nào.  Biến này chỉ chấp nhận `true` hoặc `false` (`SET recursive_materialize = 'yes'` thất bại với `recursive_materialize requires a boolean`) và có giá trị `false` khi chưa được đặt.  Có từ StackQL `v1.2.1028` trở đi.
 
 ```sql
 SELECT $recursive_materialize AS enabled;

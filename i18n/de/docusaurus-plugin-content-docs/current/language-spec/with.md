@@ -49,7 +49,7 @@ SELECT ... FROM cte_name ...;
 ## Argumente {#arguments}
 
 __*RECURSIVE*__  
-Optionales Schlüsselwort, mit dem eine CTE auf sich selbst verweisen kann, für Abfragen, die hierarchische Daten wie Ordnerbäume oder Organisationseinheiten durchlaufen.  Verfügbar in StackQL-Releases ab `v1.2.1025`; siehe [Rekursive CTEs](#recursive-ctes).
+Optionales Schlüsselwort, mit dem eine CTE auf sich selbst verweisen kann, für Abfragen, die hierarchische Daten wie Ordnerbäume oder Organisationseinheiten durchlaufen.  Verfügbar in StackQL-Releases ab `v1.2.1028`; siehe [Rekursive CTEs](#recursive-ctes).
 
 __*cte_name*__  
 Der der CTE zugewiesene Name. Auf diesen Namen kann in der Hauptabfrage wie auf eine Tabelle verwiesen werden.
@@ -185,7 +185,7 @@ FROM recent_releases;
 
 ## Rekursive CTEs {#recursive-ctes}
 
-Eine rekursive CTE verweist auf sich selbst, sodass eine einzige Anweisung eine Hierarchie durchlaufen kann, deren Tiefe vorab nicht bekannt ist.  Der rekursive Term kann eine Provider-Ressource über eine Spalte der bisher gefundenen Zeilen per Join verknüpfen: Jede Iteration sendet Anfragen für die Zeilen, die die vorherige Iteration erzeugt hat, bis eine Iteration keine neuen Zeilen mehr erzeugt.  Rekursive CTEs sind in StackQL-Releases ab `v1.2.1025` verfügbar; frühere Releases lehnten `WITH RECURSIVE` ab.
+Eine rekursive CTE verweist auf sich selbst, sodass eine einzige Anweisung eine Hierarchie durchlaufen kann, deren Tiefe vorab nicht bekannt ist.  Der rekursive Term kann eine Provider-Ressource über eine Spalte der bisher gefundenen Zeilen per Join verknüpfen: Jede Iteration sendet Anfragen für die Zeilen, die die vorherige Iteration erzeugt hat, bis eine Iteration keine neuen Zeilen mehr erzeugt.  Rekursive CTEs sind in StackQL-Releases ab `v1.2.1028` verfügbar; frühere Releases lehnten `WITH RECURSIVE` ab.
 
 ```sql
 WITH RECURSIVE cte_name (columns) AS (

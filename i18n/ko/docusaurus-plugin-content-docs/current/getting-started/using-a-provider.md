@@ -43,7 +43,7 @@ SHOW PROVIDERS;
 
 인증은 시스템에 설정된 환경 변수(또는 CI 시스템에서 시크릿으로 로드된 환경 변수)를 사용하여 수행됩니다. 각 프로바이더에는 인증에 사용하는 고유한 기본 변수가 있으므로, [StackQL Provider Registry 문서](/providers)에서 해당 프로바이더의 문서를 참조하세요. [`--env.file`](/command-line-usage/global-flags) 전역 플래그를 사용하여 시작 시 dotenv 스타일 파일에서 변수를 로드할 수도 있습니다.  
 
-`v1.2.1025`부터는 대신 [`AUTH LOGIN`](/language-spec/auth) 문(OAuth 또는 AWS IAM Identity Center)으로 터미널에서 프로바이더에 로그인할 수 있으며, CI 작업이나 Kubernetes 파드는 워크로드 ID 토큰을 클라우드 자격 증명으로 교환할 수 있습니다. [로그인 및 페더레이션](/getting-started/sign-in-and-federation)을 참조하세요.
+`v1.2.1028`부터는 대신 [`AUTH LOGIN`](/language-spec/auth) 문(OAuth 또는 AWS IAM Identity Center)으로 터미널에서 프로바이더에 로그인할 수 있으며, CI 작업이나 Kubernetes 파드는 워크로드 ID 토큰을 클라우드 자격 증명으로 교환할 수 있습니다. [로그인 및 페더레이션](/getting-started/sign-in-and-federation)을 참조하세요.
 
 :::tip
 

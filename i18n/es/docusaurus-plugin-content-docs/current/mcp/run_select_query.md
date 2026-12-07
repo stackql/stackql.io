@@ -25,7 +25,7 @@ Consulte también:
 | Argumento | Obligatorio | Descripción |
 |--|--|--|
 |`sql`|Sí|Una instrucción `SELECT`.  El control de políticas clasifica las instrucciones de metadatos (`SHOW`, `DESCRIBE`, `DESC`, `EXPLAIN`) como de solo lectura, por lo que también se aceptan; `DESC` se reconoce a partir de StackQL `v0.12.732`.|
-|`row_limit`|No|Límite del número de filas que se devuelven al cliente.  `0` (valor predeterminado) significa que no hay límite en el lado del cliente.  Todos los tipos de servidor lo aplican a partir de `v1.2.1025`; las versiones anteriores de los tipos de servidor `http` y `stdio` devolvían todas las filas, fuera cual fuera el límite.|
+|`row_limit`|No|Límite del número de filas que se devuelven al cliente.  `0` (valor predeterminado) significa que no hay límite en el lado del cliente.  Todos los tipos de servidor lo aplican a partir de `v1.2.1028`; las versiones anteriores de los tipos de servidor `http` y `stdio` devolvían todas las filas, fuera cual fuera el límite.|
 |`source`|No|ID de la entrada de la Query Library cuando el SQL procede de [`query_library_get`](/mcp/query_library_get). Solo para atribución; no cambia la ejecución ni las aprobaciones.|
 |`format`|No|Renderizado del texto: `markdown` o `json`. Cuando se omite, usa la configuración de renderizado del servidor.|
 
@@ -41,7 +41,7 @@ Consulte también:
 
 A partir de `v1.1.959`, los mensajes del motor por instrucción, como un error HTTP del provider, se devuelven en el resultado de la herramienta: un array `messages` junto a `rows` en la carga útil estructurada y un bloque `messages` con etiqueta después de las filas renderizadas.  Los mensajes largos se truncan y la lista tiene un límite, con un marcador que informa de lo que se ha recortado; una instrucción sin mensajes no tiene campo `messages`.  Un resultado vacío con un mensaje 404 es la respuesta normal para un objeto que no existe.  Con el backend `reverse_proxy`, los mensajes del motor no están disponibles para el cliente.
 
-Un `NULL` de SQL se devuelve como `null` de JSON en `rows` y como una celda vacía en el renderizado markdown.  Antes de `v1.2.1025`, el tipo de servidor `reverse_proxy` devolvía `""`, `false` o `0` para un valor `NULL`, según el tipo de la columna, y lo renderizaba como `<nil>`.
+Un `NULL` de SQL se devuelve como `null` de JSON en `rows` y como una celda vacía en el renderizado markdown.  Antes de `v1.2.1028`, el tipo de servidor `reverse_proxy` devolvía `""`, `false` o `0` para un valor `NULL`, según el tipo de la columna, y lo renderizaba como `<nil>`.
 
 * * *
 

@@ -43,7 +43,7 @@ L'authentification auprès d'un fournisseur cloud est souvent la première étap
 
 L'authentification s'effectue au moyen de variables d'environnement définies sur le système (ou fournies comme secrets dans un système de CI). Chaque provider a ses propres variables par défaut pour l'authentification ; consultez donc la documentation de votre provider dans la [documentation du StackQL Provider Registry](/providers). Les variables peuvent aussi être chargées au démarrage depuis un fichier de type dotenv avec l'option globale [`--env.file`](/command-line-usage/global-flags).  
 
-À partir de `v1.2.1025`, vous pouvez à la place vous connecter à un provider depuis le terminal avec [`AUTH LOGIN`](/language-spec/auth) (OAuth ou AWS IAM Identity Center), et un job de CI ou un pod Kubernetes peut échanger son jeton d'identité de charge de travail contre des identifiants cloud. Consultez [Connexion et fédération](/getting-started/sign-in-and-federation).
+À partir de `v1.2.1028`, vous pouvez à la place vous connecter à un provider depuis le terminal avec [`AUTH LOGIN`](/language-spec/auth) (OAuth ou AWS IAM Identity Center), et un job de CI ou un pod Kubernetes peut échanger son jeton d'identité de charge de travail contre des identifiants cloud. Consultez [Connexion et fédération](/getting-started/sign-in-and-federation).
 
 :::tip
 

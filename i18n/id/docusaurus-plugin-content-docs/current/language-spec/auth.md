@@ -14,7 +14,7 @@ image: "/img/stackql-featured-image.png"
 ---
 import RailroadDiagram from '/js/RailroadDiagram/RailroadDiagram.js';
 
-Melakukan login ke provider untuk sesi saat ini, atau mengakhiri login.  Login interaktif tersedia mulai StackQL `v1.2.1025`.
+Melakukan login ke provider untuk sesi saat ini, atau mengakhiri login.  Login interaktif tersedia mulai StackQL `v1.2.1028`.
 
 Lihat juga:  
 [[ Login dan federasi ]](/getting-started/sign-in-and-federation) [[ Menggunakan provider ]](/getting-started/using-a-provider) [[` SET `]](/language-spec/set)

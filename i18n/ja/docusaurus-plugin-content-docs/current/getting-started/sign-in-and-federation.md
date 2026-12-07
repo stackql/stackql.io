@@ -17,7 +17,7 @@ image: "/img/stackql-featured-image.png"
 関連項目：  
 [[` AUTH `]](/language-spec/auth) [[ プロバイダーの使用 ]](/getting-started/using-a-provider) [[ プロバイダーセッション ]](/getting-started/provider-sessions)
 
-ほとんどのプロバイダーは、[プロバイダーの使用](/getting-started/using-a-provider)で説明しているように、環境変数またはキーファイルを使って認証します。`v1.2.1025` 以降の StackQL は、StackQL を実行するマシン上に有効期間の長いシークレットを必要としない 2 つの認証方法もサポートしています：
+ほとんどのプロバイダーは、[プロバイダーの使用](/getting-started/using-a-provider)で説明しているように、環境変数またはキーファイルを使って認証します。`v1.2.1028` 以降の StackQL は、StackQL を実行するマシン上に有効期間の長いシークレットを必要としない 2 つの認証方法もサポートしています：
 
 - **対話型サインイン**（ターミナルを操作するユーザー向け）：[`AUTH LOGIN`](/language-spec/auth) は、サインインしたユーザーにアクセスを許可する API に対しては OAuth 2.0 認可コードフローを実行し、AWS IAM Identity Center（SSO）に対しては AWS CLI を使わずにデバイスログインを実行します。
 - **ワークロードフェデレーション**（CI ジョブと Kubernetes の Pod 向け）：プラットフォームがワークロードに発行する ID トークンを、リクエストで必要になった時点で、有効期間の短いクラウドの認証情報と交換します。

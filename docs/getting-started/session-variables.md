@@ -101,7 +101,7 @@ Joins, CTEs and subqueries resolve their relation variables in the same way.  Do
 
 ## Reserved variables {#reserved-variables}
 
-`recursive_materialize` is a session variable that StackQL itself reads.  When `true`, a query with a [recursive CTE](/language-spec/with#recursive-ctes) waits for its recursion to complete successfully before the main query starts, so a recursion that fails returns no partial rows.  It accepts only `true` or `false` (`SET recursive_materialize = 'yes'` fails with `recursive_materialize requires a boolean`) and reads as `false` when unset.  Available in StackQL releases from `v1.2.1025`.
+`recursive_materialize` is a session variable that StackQL itself reads.  When `true`, a query with a [recursive CTE](/language-spec/with#recursive-ctes) waits for its recursion to complete successfully before the main query starts, so a recursion that fails returns no partial rows.  It accepts only `true` or `false` (`SET recursive_materialize = 'yes'` fails with `recursive_materialize requires a boolean`) and reads as `false` when unset.  Available in StackQL releases from `v1.2.1028`.
 
 ```sql
 SELECT $recursive_materialize AS enabled;

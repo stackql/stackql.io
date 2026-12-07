@@ -49,7 +49,7 @@ SELECT ... FROM cte_name ...;
 ## Arguments {#arguments}
 
 __*RECURSIVE*__  
-Mot-clé facultatif qui permet à une CTE de se référencer elle-même, pour des requêtes qui parcourent des données hiérarchiques telles que des arborescences de dossiers ou des unités d'organisation. Disponible à partir de StackQL `v1.2.1025` ; consultez [CTE récursives](#recursive-ctes).
+Mot-clé facultatif qui permet à une CTE de se référencer elle-même, pour des requêtes qui parcourent des données hiérarchiques telles que des arborescences de dossiers ou des unités d'organisation. Disponible à partir de StackQL `v1.2.1028` ; consultez [CTE récursives](#recursive-ctes).
 
 __*cte_name*__  
 Nom attribué à la CTE. Ce nom peut être référencé dans la requête principale comme s'il s'agissait d'une table.
@@ -185,7 +185,7 @@ FROM recent_releases;
 
 ## CTE récursives {#recursive-ctes}
 
-Une CTE récursive se référence elle-même : une seule instruction peut ainsi parcourir une hiérarchie dont la profondeur n'est pas connue à l'avance. Le terme récursif peut joindre une ressource de provider sur une colonne des lignes trouvées jusque-là : chaque itération envoie des appels d'API pour les lignes produites par l'itération précédente, jusqu'à ce qu'une itération ne produise plus de nouvelles lignes. Les CTE récursives sont disponibles à partir de StackQL `v1.2.1025` ; les versions antérieures refusaient `WITH RECURSIVE`.
+Une CTE récursive se référence elle-même : une seule instruction peut ainsi parcourir une hiérarchie dont la profondeur n'est pas connue à l'avance. Le terme récursif peut joindre une ressource de provider sur une colonne des lignes trouvées jusque-là : chaque itération envoie des appels d'API pour les lignes produites par l'itération précédente, jusqu'à ce qu'une itération ne produise plus de nouvelles lignes. Les CTE récursives sont disponibles à partir de StackQL `v1.2.1028` ; les versions antérieures refusaient `WITH RECURSIVE`.
 
 ```sql
 WITH RECURSIVE cte_name (columns) AS (

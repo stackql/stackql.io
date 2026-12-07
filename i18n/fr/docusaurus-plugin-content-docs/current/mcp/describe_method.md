@@ -43,7 +43,7 @@ Une vue est limitée à 4096 nœuds de schéma ; une vue plus grande échoue ave
 
 :::info
 
-Les identifiants ne peuvent pas contenir d'espaces blancs, de points-virgules ni de barres obliques inverses ; une telle entrée est refusée avant la construction de toute instruction. À partir de `v1.2.1025`, le nom du provider ne peut pas non plus contenir de guillemets, d'accents graves, de barres obliques ni `..`, et il est alors refusé avec `forbidden characters in provider`.
+Les identifiants ne peuvent pas contenir d'espaces blancs, de points-virgules ni de barres obliques inverses ; une telle entrée est refusée avant la construction de toute instruction. À partir de `v1.2.1028`, le nom du provider ne peut pas non plus contenir de guillemets, d'accents graves, de barres obliques ni `..`, et il est alors refusé avec `forbidden characters in provider`.
 
 :::
 

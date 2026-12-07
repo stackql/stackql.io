@@ -147,7 +147,7 @@ stackql --access.config '{"path":"/etc/stackql/access.json"}' \
 |--|--|--|
 | `host/sql/read` | `execute` | 隐式读取者组之外的读取语句 |
 | `host/sql/exec` | `execute` | 原生 `EXEC`，包括嵌套的 `EXEC` |
-| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | [原生 IaC](/getting-started/native-iac) 的收敛（`INSERT`）、销毁（`DELETE`）和恢复（`UPDATE`）语句，在 `host/sql/insert`、`host/sql/delete` 或 `host/sql/update` 之外还需要此项（自 `v1.1.975` 起；更早的发布版本使用 `SELECT` 语法）。自 `v1.2.1025` 起，带 `prune = 1` 的收敛，或其变更集包含修剪的计划应用，还需要 `host/iac/destroy` |
+| `host/iac/run`, `host/iac/destroy`, `host/iac/recover` | `execute` | [原生 IaC](/getting-started/native-iac) 的收敛（`INSERT`）、销毁（`DELETE`）和恢复（`UPDATE`）语句，在 `host/sql/insert`、`host/sql/delete` 或 `host/sql/update` 之外还需要此项（自 `v1.1.975` 起；更早的发布版本使用 `SELECT` 语法）。自 `v1.2.1028` 起，带 `prune = 1` 的收敛，或其变更集包含修剪的计划应用，还需要 `host/iac/destroy` |
 | `host/sql/begin`, `host/sql/commit`, `host/sql/rollback` | `execute` | [事务](/language-spec/transactions)控制语句；之后，所有权和权限检查适用于事务中的每个操作 |
 | `host/function/<name>` | `execute` | 已知纯函数的小型允许列表之外的函数 |
 | `host/backend` | `read` | 不透明的已存储关系和外部后端关系 |

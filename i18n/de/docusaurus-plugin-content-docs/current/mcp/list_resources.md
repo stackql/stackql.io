@@ -29,7 +29,7 @@ Siehe auch:
 
 :::info
 
-Bezeichner dürfen keine Whitespace-Zeichen, Semikolons oder Backslashes enthalten; solche Eingaben werden abgewiesen, bevor eine Anweisung erzeugt wird.  Ab `v1.2.1025` darf der Provider-Name außerdem keine Anführungszeichen, Backticks, Schrägstriche oder `..` enthalten und wird sonst mit `forbidden characters in provider` abgewiesen.
+Bezeichner dürfen keine Whitespace-Zeichen, Semikolons oder Backslashes enthalten; solche Eingaben werden abgewiesen, bevor eine Anweisung erzeugt wird.  Ab `v1.2.1028` darf der Provider-Name außerdem keine Anführungszeichen, Backticks, Schrägstriche oder `..` enthalten und wird sonst mit `forbidden characters in provider` abgewiesen.
 
 :::
 

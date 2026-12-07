@@ -17,7 +17,7 @@ image: "/img/stackql-featured-image.png"
 Xem thêm:  
 [[` AUTH `]](/language-spec/auth) [[ Sử dụng provider ]](/getting-started/using-a-provider) [[ Phiên provider ]](/getting-started/provider-sessions)
 
-Hầu hết provider xác thực bằng biến môi trường hoặc tệp khóa, như được mô tả trong [Sử dụng provider](/getting-started/using-a-provider).  Từ `v1.2.1025`, StackQL còn hỗ trợ hai cách xác thực không cần bí mật dài hạn nào trên máy chạy StackQL:
+Hầu hết provider xác thực bằng biến môi trường hoặc tệp khóa, như được mô tả trong [Sử dụng provider](/getting-started/using-a-provider).  Từ `v1.2.1028`, StackQL còn hỗ trợ hai cách xác thực không cần bí mật dài hạn nào trên máy chạy StackQL:
 
 - **Đăng nhập tương tác**, dành cho người dùng tại terminal: [`AUTH LOGIN`](/language-spec/auth) chạy luồng mã ủy quyền OAuth 2.0 cho các API cho phép người dùng đã đăng nhập truy cập, hoặc đăng nhập bằng mã thiết bị của AWS IAM Identity Center (SSO) mà không cần AWS CLI.
 - **Liên kết danh tính khối lượng công việc**, dành cho job CI và pod Kubernetes: token danh tính mà nền tảng cấp cho khối lượng công việc được trao đổi lấy thông tin xác thực đám mây ngắn hạn khi một yêu cầu cần đến.

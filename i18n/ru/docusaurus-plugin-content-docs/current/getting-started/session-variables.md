@@ -101,7 +101,7 @@ LIMIT $row_count;
 
 ## Зарезервированные переменные {#reserved-variables}
 
-`recursive_materialize` - это переменная сеанса, которую читает сам StackQL.  Если она равна `true`, запрос с [рекурсивным CTE](/language-spec/with#recursive-ctes) ожидает успешного завершения рекурсии, прежде чем начнется основной запрос, поэтому при сбое рекурсии частичные строки не возвращаются.  Переменная принимает только `true` или `false` (`SET recursive_materialize = 'yes'` завершается ошибкой `recursive_materialize requires a boolean`), а если она не задана, ее значение считается равным `false`.  Доступно в StackQL `v1.2.1025` и более поздних версиях.
+`recursive_materialize` - это переменная сеанса, которую читает сам StackQL.  Если она равна `true`, запрос с [рекурсивным CTE](/language-spec/with#recursive-ctes) ожидает успешного завершения рекурсии, прежде чем начнется основной запрос, поэтому при сбое рекурсии частичные строки не возвращаются.  Переменная принимает только `true` или `false` (`SET recursive_materialize = 'yes'` завершается ошибкой `recursive_materialize requires a boolean`), а если она не задана, ее значение считается равным `false`.  Доступно в StackQL `v1.2.1028` и более поздних версиях.
 
 ```sql
 SELECT $recursive_materialize AS enabled;

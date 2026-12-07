@@ -43,7 +43,7 @@ Xác thực với một nhà cung cấp đám mây thường là bước đầu 
 
 Việc xác thực được thực hiện bằng các biến môi trường được đặt trên hệ thống (hoặc được lấy từ bí mật trong một hệ thống CI), mỗi provider có các biến mặc định riêng dùng để xác thực, vì vậy hãy tham khảo tài liệu của provider bạn dùng trong [tài liệu StackQL Provider Registry](/providers).  Các biến này cũng có thể được nạp từ một tệp kiểu dotenv khi khởi động bằng cờ toàn cục [`--env.file`](/command-line-usage/global-flags).  
 
-Từ `v1.2.1025`, thay vào đó bạn có thể đăng nhập vào một provider từ terminal bằng [`AUTH LOGIN`](/language-spec/auth) (OAuth hoặc AWS IAM Identity Center), và một job CI hoặc pod Kubernetes có thể trao đổi token danh tính của khối lượng công việc để lấy thông tin xác thực đám mây.  Xem [Đăng nhập và liên kết danh tính](/getting-started/sign-in-and-federation).
+Từ `v1.2.1028`, thay vào đó bạn có thể đăng nhập vào một provider từ terminal bằng [`AUTH LOGIN`](/language-spec/auth) (OAuth hoặc AWS IAM Identity Center), và một job CI hoặc pod Kubernetes có thể trao đổi token danh tính của khối lượng công việc để lấy thông tin xác thực đám mây.  Xem [Đăng nhập và liên kết danh tính](/getting-started/sign-in-and-federation).
 
 :::tip
 

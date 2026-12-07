@@ -141,7 +141,7 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | outstanding / pending (IaC status) | offen / ausstehend |
 | tombstone | Tombstone (der) |
 
-Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1028 pages):
 
 | English | German |
 |---|---|
@@ -426,7 +426,7 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | outstanding / pending (IaC status) | 未完成 / 待定 | |
 | tombstone | 墓碑记录 | |
 
-Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1028 pages):
 
 | English | Simplified Chinese | Not |
 |---|---|---|
@@ -746,7 +746,7 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | outstanding (IaC status) | en suspens | |
 | tombstone | marqueur de suppression | |
 
-Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1028 pages):
 
 | English | French | Not |
 |---|---|---|
@@ -1075,7 +1075,7 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | outstanding (IaC status) | sin completar | |
 | tombstone | marcador de eliminación | |
 
-Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1028 pages):
 
 | English | Spanish | Not |
 |---|---|---|
@@ -1435,7 +1435,7 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | outstanding (IaC status) | 未完了 | |
 | tombstone | トゥームストーン | |
 
-Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1028 pages):
 
 | English | Japanese | Not |
 |---|---|---|
@@ -1811,7 +1811,7 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | outstanding (IaC status) | 미완료 | |
 | tombstone | 툼스톤 | |
 
-Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1028 pages):
 
 | English | Korean | Not |
 |---|---|---|
@@ -2175,7 +2175,7 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | outstanding (IaC status) | remanescente | |
 | tombstone | tombstone (kept in English) | |
 
-Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1028 pages):
 
 | English | Brazilian Portuguese | Not |
 |---|---|---|
@@ -2576,7 +2576,7 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | outstanding (IaC status) | belum tuntas | |
 | tombstone | tombstone (kept in English) | |
 
-Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1028 pages):
 
 | English | Indonesian | Not |
 |---|---|---|
@@ -3029,7 +3029,7 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | outstanding (IaC status) | còn tồn đọng | |
 | tombstone | bản ghi tombstone | |
 
-Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1028 pages):
 
 | English | Vietnamese | Not |
 |---|---|---|
@@ -3499,7 +3499,7 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | outstanding / pending (IaC status) | عالق / معلق | |
 | tombstone | علامة حذف (tombstone) | |
 
-Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1028 pages):
 
 | English | Arabic | Not |
 |---|---|---|
@@ -3835,7 +3835,7 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | pending (IaC status) | 擱置中 | |
 | tombstone | 刪除標記（tombstone） | |
 
-Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1028 pages):
 
 | English | Traditional Chinese | Not |
 |---|---|---|
@@ -4328,7 +4328,7 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | outstanding / pending (IaC status) | необроблений / незавершений | |
 | tombstone | надгробний запис | |
 
-Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1028 pages):
 
 | English | Ukrainian | Not |
 |---|---|---|
@@ -4855,7 +4855,7 @@ Native IaC, provider transactions and MCP extensions (added 2026-11-29 for the v
 | outstanding (IaC status) | незавершенный | |
 | tombstone | маркер удаления | |
 
-Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1025 pages):
+Sign-in, federation, pruning and recursive CTEs (added 2026-12-07 for the v1.2.1028 pages):
 
 | English | Russian | Not |
 |---|---|---|

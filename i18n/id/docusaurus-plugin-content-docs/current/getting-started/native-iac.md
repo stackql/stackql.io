@@ -134,7 +134,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `state` | setiap pernyataan | Nama direktori opsional, relatif terhadap dan berada di dalam root status IaC.  Nilai default: root itu sendiri. |
 | `region` dan kolom lainnya | `run`, `plan` | Tidak digunakan oleh StackQL: diteruskan sebagai cakupan eksekusi (parameter provider).  Ditolak oleh `ledger` dan `recover`. |
 | `run_id` | `run` | Opsional.  Jika dihilangkan, StackQL memberi setiap eksekusi ID unik `<UTC timestamp>-<random>`; ID eksplisit harus unik dalam direktori status. |
-| `prune` | `run` `INSERT`, `plan` `SELECT` | Opsional, `0` (default) atau `1`.  Dengan `1`, sumber daya yang tercatat di buku besar koleksi tetapi tidak ada dalam spesifikasi akan dihapus.  Lihat [Memangkas sumber daya yang dihilangkan](#pruning-omitted-resources).  Mulai `v1.2.1025`. |
+| `prune` | `run` `INSERT`, `plan` `SELECT` | Opsional, `0` (default) atau `1`.  Dengan `1`, sumber daya yang tercatat di buku besar koleksi tetapi tidak ada dalam spesifikasi akan dihapus.  Lihat [Memangkas sumber daya yang dihilangkan](#pruning-omitted-resources).  Mulai `v1.2.1028`. |
 | `change_set` | `plan` `INSERT` | Wajib.  String `change_set` dari baris pratinjau. |
 | `keys` | `run` `DELETE` | Opsional.  Array JSON yang tidak kosong berisi kunci sumber daya untuk pembongkaran parsial, misalnya `'["aws/ec2/subnet"]'`. |
 | `resource_key` | `ledger`, `recover` | Filter opsional pada `ledger`; wajib pada `recover`. |
@@ -269,7 +269,7 @@ Setelah pembongkaran parsial, hapus deklarasi sumber daya yang sudah dibongkar d
 
 ## Memangkas sumber daya yang dihilangkan {#pruning-omitted-resources}
 
-Mulai `v1.2.1025`, penyelarasan juga dapat menghapus apa yang tidak lagi dideklarasikan oleh spesifikasi.  Berikan status yang diinginkan secara lengkap dengan `prune = 1`.  Buku besar menyediakan identitas setiap sumber daya yang dihilangkan; StackQL menyelaraskan sumber daya yang dipertahankan terlebih dahulu, lalu menghapus sumber daya yang dihilangkan, dimulai dari sumber daya dependen:
+Mulai `v1.2.1028`, penyelarasan juga dapat menghapus apa yang tidak lagi dideklarasikan oleh spesifikasi.  Berikan status yang diinginkan secara lengkap dengan `prune = 1`.  Buku besar menyediakan identitas setiap sumber daya yang dihilangkan; StackQL menyelaraskan sumber daya yang dipertahankan terlebih dahulu, lalu menghapus sumber daya yang dihilangkan, dimulai dari sumber daya dependen:
 
 ```sql
 INSERT INTO stackql_preview.iac.run (resources_file, collection, state, region, prune)
@@ -367,7 +367,7 @@ Mulai [server MCP](/command-line-usage/mcp) dengan aktivasi eksplisit fitur prat
 |--|--|--|--|--|--|
 | `SELECT` pada `plan` atau `ledger`, `SHOW`, `DESCRIBE` | `select` | izinkan | izinkan | izinkan | izinkan |
 | `INSERT INTO` `run` atau `plan`, `UPDATE` `recover` | `mutation_create` | tolak | perlu persetujuan | izinkan | izinkan |
-| `DELETE FROM` `run`; `INSERT INTO` `run` dengan kolom `prune` (mulai `v1.2.1025`) | `mutation_delete` | tolak | perlu persetujuan | perlu persetujuan | izinkan |
+| `DELETE FROM` `run`; `INSERT INTO` `run` dengan kolom `prune` (mulai `v1.2.1028`) | `mutation_delete` | tolak | perlu persetujuan | perlu persetujuan | izinkan |
 | Batch yang berisi `SET` atau `UNSET` | `unknown` | tolak | perlu persetujuan | perlu persetujuan | izinkan |
 
 <br/>

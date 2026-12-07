@@ -5,12 +5,12 @@ hide_table_of_contents: false
 authors:
   - jeffreyaven
 image: "/img/blog/stackql-blog-post-featured-image.png"
-description: "StackQL v1.2.1025 runs WITH RECURSIVE over provider data, so one query can walk Google Cloud folders or AWS Organizations units of any depth and join resources to every level it finds."
+description: "StackQL v1.2.1028 runs WITH RECURSIVE over provider data, so one query can walk Google Cloud folders or AWS Organizations units of any depth and join resources to every level it finds."
 keywords: [stackql, recursive cte, with recursive, sql, google cloud, aws organizations, resource hierarchy, cloud inventory]
 tags: [stackql, sql, cte, cloud inventory, release]
 ---
 
-StackQL v1.2.1025 runs recursive common table expressions (`WITH RECURSIVE`).  The recursive term can join a provider resource, so a single query can walk a resource hierarchy whose depth is not known in advance, such as Google Cloud folders or AWS Organizations organizational units, and join other resources to every level it finds.  Earlier releases refused `WITH RECURSIVE`.
+StackQL v1.2.1028 runs recursive common table expressions (`WITH RECURSIVE`).  The recursive term can join a provider resource, so a single query can walk a resource hierarchy whose depth is not known in advance, such as Google Cloud folders or AWS Organizations organizational units, and join other resources to every level it finds.  Earlier releases refused `WITH RECURSIVE`.
 
 <!-- truncate -->
 
@@ -78,7 +78,7 @@ ORDER BY o.depth, o.ou_name, a.name;
 
 Several recursive CTEs can be defined in one `WITH` list, each read by later CTEs or by the main query.  Mutual recursion is not supported.  The rules, both examples above and the limits are documented in [Recursive CTEs](/language-spec/with#recursive-ctes).
 
-## Also in v1.2.1025
+## Also in v1.2.1028
 
 - **Interactive sign-in.**  [`AUTH LOGIN`](/language-spec/auth) signs in to a provider from the terminal: an OAuth 2.0 authorization code flow for APIs that grant access to a signed-in user, or an AWS IAM Identity Center device login that needs no AWS CLI and is saved for later processes.
 - **Workload federation.**  Identity tokens from GitHub Actions, GitLab, Bitbucket Pipelines, Kubernetes or Keycloak can be exchanged for AWS, Google Cloud or Microsoft Entra credentials, so CI jobs need no stored cloud keys.  See [Sign-in and Federation](/getting-started/sign-in-and-federation).

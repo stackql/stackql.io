@@ -14,7 +14,7 @@ image: "/img/stackql-featured-image.png"
 ---
 import RailroadDiagram from '/js/RailroadDiagram/RailroadDiagram.js';
 
-現在のセッションでプロバイダーにサインインするか、サインインを終了します。対話型サインインは StackQL `v1.2.1025` 以降で利用できます。
+現在のセッションでプロバイダーにサインインするか、サインインを終了します。対話型サインインは StackQL `v1.2.1028` 以降で利用できます。
 
 関連項目：  
 [[ サインインとフェデレーション ]](/getting-started/sign-in-and-federation) [[ プロバイダーの使用 ]](/getting-started/using-a-provider) [[` SET `]](/language-spec/set)

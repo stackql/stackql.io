@@ -14,7 +14,7 @@ image: "/img/stackql-featured-image.png"
 ---
 import RailroadDiagram from '/js/RailroadDiagram/RailroadDiagram.js';
 
-Đăng nhập vào một provider cho phiên hiện tại, hoặc kết thúc một lần đăng nhập.  Đăng nhập tương tác có từ StackQL `v1.2.1025` trở đi.
+Đăng nhập vào một provider cho phiên hiện tại, hoặc kết thúc một lần đăng nhập.  Đăng nhập tương tác có từ StackQL `v1.2.1028` trở đi.
 
 Xem thêm:  
 [[ Đăng nhập và liên kết danh tính ]](/getting-started/sign-in-and-federation) [[ Sử dụng provider ]](/getting-started/using-a-provider) [[` SET `]](/language-spec/set)

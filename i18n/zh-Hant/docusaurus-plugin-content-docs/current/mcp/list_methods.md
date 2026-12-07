@@ -30,7 +30,7 @@ image: "/img/stackql-featured-image.png"
 
 :::info
 
-識別碼不得包含空白字元、分號或反斜線；此類輸入會在建立任何陳述式之前遭到拒絕。從 `v1.2.1025` 起，Provider 名稱也不得包含引號、反引號、斜線或 `..`，否則會以 `forbidden characters in provider` 遭到拒絕。
+識別碼不得包含空白字元、分號或反斜線；此類輸入會在建立任何陳述式之前遭到拒絕。從 `v1.2.1028` 起，Provider 名稱也不得包含引號、反引號、斜線或 `..`，否則會以 `forbidden characters in provider` 遭到拒絕。
 
 :::
 

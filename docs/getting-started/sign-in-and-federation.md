@@ -17,7 +17,7 @@ image: "/img/stackql-featured-image.png"
 See also:  
 [[` AUTH `]](/language-spec/auth) [[ Using a Provider ]](/getting-started/using-a-provider) [[ Provider Sessions ]](/getting-started/provider-sessions)
 
-Most providers authenticate from environment variables or a key file, as described in [Using a Provider](/getting-started/using-a-provider).  From `v1.2.1025`, StackQL also supports two ways of authenticating that need no long-lived secret on the machine running it:
+Most providers authenticate from environment variables or a key file, as described in [Using a Provider](/getting-started/using-a-provider).  From `v1.2.1028`, StackQL also supports two ways of authenticating that need no long-lived secret on the machine running it:
 
 - **Interactive sign-in**, for a person at a terminal: [`AUTH LOGIN`](/language-spec/auth) runs an OAuth 2.0 authorization code flow for APIs that grant access to a signed-in user, or an AWS IAM Identity Center (SSO) device login without the AWS CLI.
 - **Workload federation**, for CI jobs and Kubernetes pods: the identity token the platform issues to the workload is exchanged for short-lived cloud credentials when a request needs them.

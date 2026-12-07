@@ -14,7 +14,7 @@ image: "/img/stackql-featured-image.png"
 ---
 import RailroadDiagram from '/js/RailroadDiagram/RailroadDiagram.js';
 
-Виконує вхід для провайдера в поточному сеансі або завершує вхід.  Інтерактивний вхід доступний у StackQL `v1.2.1025` і новіших версіях.
+Виконує вхід для провайдера в поточному сеансі або завершує вхід.  Інтерактивний вхід доступний у StackQL `v1.2.1028` і новіших версіях.
 
 Див. також:  
 [[ Вхід і федерація ]](/getting-started/sign-in-and-federation) [[ Використання провайдера ]](/getting-started/using-a-provider) [[` SET `]](/language-spec/set)

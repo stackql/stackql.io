@@ -134,7 +134,7 @@ SHOW METHODS IN stackql_preview.iac.run;
 | `state` | toutes les instructions | Nom de répertoire facultatif, relatif à la racine d'état IaC et situé à l'intérieur de celle-ci.  Valeur par défaut : la racine elle-même. |
 | `region` et toute autre colonne | `run`, `plan` | Non consommées par StackQL : transmises telles quelles comme portée de l'exécution (paramètres du provider).  Rejetées par `ledger` et `recover`. |
 | `run_id` | `run` | Facultatif.  StackQL attribue à chaque exécution un ID unique `<UTC timestamp>-<random>` lorsqu'il est omis ; un ID explicite doit être unique dans le répertoire d'état. |
-| `prune` | `run` `INSERT`, `plan` `SELECT` | Facultatif, `0` (valeur par défaut) ou `1`.  Avec `1`, les ressources enregistrées dans le grand livre de la collection mais absentes de la spécification sont supprimées.  Consultez [Élaguer les ressources omises](#pruning-omitted-resources).  À partir de `v1.2.1025`. |
+| `prune` | `run` `INSERT`, `plan` `SELECT` | Facultatif, `0` (valeur par défaut) ou `1`.  Avec `1`, les ressources enregistrées dans le grand livre de la collection mais absentes de la spécification sont supprimées.  Consultez [Élaguer les ressources omises](#pruning-omitted-resources).  À partir de `v1.2.1028`. |
 | `change_set` | `plan` `INSERT` | Obligatoire.  La chaîne `change_set` d'une ligne de prévisualisation. |
 | `keys` | `run` `DELETE` | Facultatif.  Un tableau JSON non vide de clés de ressources pour une destruction partielle, par exemple `'["aws/ec2/subnet"]'`. |
 | `resource_key` | `ledger`, `recover` | Filtre facultatif sur `ledger` ; obligatoire sur `recover`. |
@@ -269,7 +269,7 @@ Après une destruction partielle, retirez les déclarations supprimées de la sp
 
 ## Élaguer les ressources omises {#pruning-omitted-resources}
 
-À partir de `v1.2.1025`, une convergence peut aussi supprimer ce que la spécification ne déclare plus.  Transmettez l'état souhaité complet avec `prune = 1`.  Le grand livre fournit l'identité de chaque ressource omise ; StackQL fait d'abord converger les ressources conservées, puis supprime les ressources omises, en commençant par les ressources dépendantes :
+À partir de `v1.2.1028`, une convergence peut aussi supprimer ce que la spécification ne déclare plus.  Transmettez l'état souhaité complet avec `prune = 1`.  Le grand livre fournit l'identité de chaque ressource omise ; StackQL fait d'abord converger les ressources conservées, puis supprime les ressources omises, en commençant par les ressources dépendantes :
 
 ```sql
 INSERT INTO stackql_preview.iac.run (resources_file, collection, state, region, prune)
@@ -367,7 +367,7 @@ Démarrez le [serveur MCP](/command-line-usage/mcp) avec l'activation explicite 
 |--|--|--|--|--|--|
 | `SELECT` sur `plan` ou `ledger`, `SHOW`, `DESCRIBE` | `select` | autorisé | autorisé | autorisé | autorisé |
 | `INSERT INTO` `run` ou `plan`, `UPDATE` `recover` | `mutation_create` | refusé | approbation | autorisé | autorisé |
-| `DELETE FROM` `run` ; `INSERT INTO` `run` avec une colonne `prune` (à partir de `v1.2.1025`) | `mutation_delete` | refusé | approbation | approbation | autorisé |
+| `DELETE FROM` `run` ; `INSERT INTO` `run` avec une colonne `prune` (à partir de `v1.2.1028`) | `mutation_delete` | refusé | approbation | approbation | autorisé |
 | Un lot contenant `SET` ou `UNSET` | `unknown` | refusé | approbation | approbation | autorisé |
 
 <br/>
