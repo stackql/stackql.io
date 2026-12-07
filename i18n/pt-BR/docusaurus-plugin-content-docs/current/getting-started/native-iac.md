@@ -44,6 +44,8 @@ A convergência, a visualização prévia e a destruição também exigem creden
 
 ## Relações e verbos {#relations-and-verbs}
 
+<div className="table-stack-mobile">
+
 | Instrução | Efeito |
 |--|--|
 | `INSERT INTO stackql_preview.iac.run` | Faz uma coleção convergir para o estado desejado: cria, atualiza ou mantém inalterado cada recurso. |
@@ -53,6 +55,8 @@ A convergência, a visualização prévia e a destruição também exigem creden
 | `UPDATE stackql_preview.iac.recover` | Registra um resultado verificado pelo operador para um item pendente do livro-razão.  Somente o livro-razão local; nenhuma chamada ao provider. |
 | `SELECT ... FROM stackql_preview.iac.ledger` | Lê as identidades e as fases dos recursos.  Sem bloqueios, diários nem chamadas ao provider. |
 | `INSERT INTO stackql_preview.iac.run (blueprint, ...)` | Faz convergir um blueprint integrado, como `aws_vpc_subnet`. |
+
+</div>
 
 <br/>
 

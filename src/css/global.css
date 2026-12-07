@@ -701,6 +701,37 @@ table td .nowrap {
     white-space: nowrap;
 }
 
+/* Two-column tables whose first column holds long code (a statement or a
+   relation name) stack each row on phones: the first cell above the second,
+   both full width, instead of a second column a few words wide that scrolls
+   sideways. Wrap the table in <div className="table-stack-mobile">, with a
+   blank line after the opening tag and before the closing one. */
+@media (max-width: 576px) {
+    .table-stack-mobile table,
+    .table-stack-mobile tbody,
+    .table-stack-mobile tr,
+    .table-stack-mobile td {
+        display: block;
+        max-width: none;
+    }
+    .table-stack-mobile thead {
+        display: none;
+    }
+    .table-stack-mobile tr {
+        border: var(--ifm-table-border-width) solid var(--ifm-table-border-color);
+        border-top-width: 0;
+    }
+    .table-stack-mobile tr:first-child {
+        border-top-width: var(--ifm-table-border-width);
+    }
+    .table-stack-mobile td {
+        border: 0;
+    }
+    .table-stack-mobile td:first-child {
+        padding-bottom: 0;
+    }
+}
+
 .dropdown__link {
     border-radius: 0.25rem;
     color: var(--ifm-dropdown-link-color);

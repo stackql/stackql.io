@@ -44,6 +44,8 @@ stackql shell --preview '{"unstable":true,"iacStateRoot":"/srv/stackql/iac"}'
 
 ## リレーションと動詞 {#relations-and-verbs}
 
+<div className="table-stack-mobile">
+
 | 文 | 効果 |
 |--|--|
 | `INSERT INTO stackql_preview.iac.run` | コレクションを望ましい状態に収束させます。各リソースを作成、更新するか、変更せずに残します。 |
@@ -53,6 +55,8 @@ stackql shell --preview '{"unstable":true,"iacStateRoot":"/srv/stackql/iac"}'
 | `UPDATE stackql_preview.iac.recover` | 保留中の台帳エントリについて、運用者が検証した結果を記録します。ローカルの台帳のみが対象で、プロバイダーの呼び出しは行いません。 |
 | `SELECT ... FROM stackql_preview.iac.ledger` | リソースの ID とフェーズを読み取ります。ロック、ジャーナル、プロバイダーの呼び出しは発生しません。 |
 | `INSERT INTO stackql_preview.iac.run (blueprint, ...)` | `aws_vpc_subnet` などの組み込みのブループリントを収束させます。 |
+
+</div>
 
 <br/>
 

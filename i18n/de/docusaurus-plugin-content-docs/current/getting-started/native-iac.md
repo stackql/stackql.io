@@ -44,6 +44,8 @@ Angleichung, Vorschau und Abbau benötigen außerdem Anmeldedaten für die Provi
 
 ## Relationen und Verben {#relations-and-verbs}
 
+<div className="table-stack-mobile">
+
 | Anweisung | Wirkung |
 |--|--|
 | `INSERT INTO stackql_preview.iac.run` | Gleicht eine Sammlung an den Sollzustand an: erstellt, aktualisiert oder belässt jede Ressource unverändert. |
@@ -53,6 +55,8 @@ Angleichung, Vorschau und Abbau benötigen außerdem Anmeldedaten für die Provi
 | `UPDATE stackql_preview.iac.recover` | Zeichnet ein vom Betreiber geprüftes Ergebnis für einen ausstehenden Ledger-Eintrag auf.  Nur das lokale Ledger; keine Provider-Aufrufe. |
 | `SELECT ... FROM stackql_preview.iac.ledger` | Liest Ressourcenidentitäten und Phasen.  Keine Sperren, Journale oder Provider-Aufrufe. |
 | `INSERT INTO stackql_preview.iac.run (blueprint, ...)` | Gleicht ein eingebautes Blueprint wie `aws_vpc_subnet` an. |
+
+</div>
 
 <br/>
 

@@ -44,6 +44,8 @@ Penyelarasan, pratinjau, dan pembongkaran juga memerlukan kredensial untuk provi
 
 ## Relasi dan verba {#relations-and-verbs}
 
+<div className="table-stack-mobile">
+
 | Pernyataan | Efek |
 |--|--|
 | `INSERT INTO stackql_preview.iac.run` | Menyelaraskan koleksi ke status yang diinginkan: membuat, memperbarui, atau membiarkan setiap sumber daya tidak berubah. |
@@ -53,6 +55,8 @@ Penyelarasan, pratinjau, dan pembongkaran juga memerlukan kredensial untuk provi
 | `UPDATE stackql_preview.iac.recover` | Mencatat hasil yang diverifikasi operator untuk entri buku besar yang tertunda.  Hanya buku besar lokal; tanpa panggilan ke provider. |
 | `SELECT ... FROM stackql_preview.iac.ledger` | Membaca identitas dan fase sumber daya.  Tanpa penguncian, jurnal, atau panggilan ke provider. |
 | `INSERT INTO stackql_preview.iac.run (blueprint, ...)` | Menyelaraskan blueprint bawaan seperti `aws_vpc_subnet`. |
+
+</div>
 
 <br/>
 

@@ -44,6 +44,8 @@ Converge, preview and destroy also need credentials for the providers in the spe
 
 ## Relations and verbs {#relations-and-verbs}
 
+<div className="table-stack-mobile">
+
 | Statement | Effect |
 |--|--|
 | `INSERT INTO stackql_preview.iac.run` | Converges a collection to the desired state: creates, updates or leaves each resource unchanged. |
@@ -53,6 +55,8 @@ Converge, preview and destroy also need credentials for the providers in the spe
 | `UPDATE stackql_preview.iac.recover` | Records an operator-verified outcome for a pending ledger entry.  Local ledger only; no provider calls. |
 | `SELECT ... FROM stackql_preview.iac.ledger` | Reads resource identities and phases.  No locks, journals or provider calls. |
 | `INSERT INTO stackql_preview.iac.run (blueprint, ...)` | Converges a built-in blueprint such as `aws_vpc_subnet`. |
+
+</div>
 
 <br/>
 
