@@ -18,7 +18,7 @@ function DocCardListForCurrentSidebarCategory({className}) {
 }
 function DocCardListItem({item}) {
   return (
-    <article className={clsx(styles.docCardListItem, 'col col--4')}>
+    <article className={styles.docCardListItem}>
       <DocCard item={item} />
     </article>
   );
@@ -31,7 +31,7 @@ export default function DocCardList(props) {
   }
   const filteredItems = filterDocCardListItems(items);
   return (
-    <section className={clsx('row', className)}>
+    <section className={clsx(styles.docCardList, className)}>
       {filteredItems.map((item, index) => (
         <DocCardListItem key={index} item={item} />
       ))}

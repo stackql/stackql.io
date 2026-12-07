@@ -148,8 +148,11 @@ html[data-theme='dark'] .react-toggle-thumb {
 .dropdown__link {
 	font-weight: 700;
 }
+/* No top margin: with one (1.5rem, since 2021) every page opened with a
+   blank band above the sticky navbar until it was scrolled. The bottom
+   margin keeps the space between the navbar and the page content. */
  .navbar--fixed-top {
-	 margin: 1.5rem 0;
+	 margin: 0 0 1.5rem;
 	/* max-width: 1236px;
 	 */
 	 padding: 0px 64px;
@@ -314,11 +317,12 @@ html[data-theme='dark'] .hero--primary {
 	/* rtl:ignore */
 	 direction: ltr;
 }
+/* A scrollbar only when the diagram is wider than the column (overflow-x was
+   scroll, which drew an empty scrollbar under every diagram on Windows). */
  div.light, div.dark {
-	 overflow: scroll;
 	 border: solid 0px;
+	 overflow-x: auto;
 	 overflow-y: hidden;
-	 overflow-x: scroll;
 }
  svg {
 	 background: rgba(0, 0, 0, 0.03);

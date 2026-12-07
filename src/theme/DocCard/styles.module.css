@@ -1,9 +1,21 @@
-/* Make the title line a flex row so icon + text are vertically centered */
+/* The title is a flex row: the icon, then the text. The text wraps at
+   spaces; it is not truncated (in a flex row text--truncate clipped it
+   mid-word with no ellipsis, "Sign-in and Federa") and not broken inside a
+   word. A zero flex basis with a min-content minimum width moves the text
+   under the icon, at the card's full width, when its longest word does not
+   fit beside the icon (German "Ressourcenhierarchie"). The icon lines up
+   with the first line of text (both are 1.25rem tall). */
 .cardTitle {
-  display: inline-flex;   /* or 'flex' — inline-flex keeps it tight */
-  align-items: center;    /* vertical centering */
-  gap: .5rem;             /* space between icon and text */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .25rem .5rem;      /* below a wrapped icon / beside the icon */
   font-size: 1rem;
+}
+
+.cardTitleText {
+  flex: 1 1 0;
+  min-width: min-content;
 }
 
 /* Wrap for any icon you inject (img/svg/emoji) */
@@ -22,7 +34,7 @@
   object-fit: contain;    /* preserve aspect ratio for non-square icons */
 }
 
-/* Image icons from customProps.icon: keep their size when the title truncates */
+/* Image icons from customProps.icon: keep their size when the title wraps */
 .cardIcon {
   flex-shrink: 0;
 }
@@ -35,6 +47,8 @@
 .cardEmoji {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
+  height: 1.25rem;        /* one title line, so the emoji centers on it */
   line-height: 1;
   font-size: 1.1em;       /* optional nudge */
 }

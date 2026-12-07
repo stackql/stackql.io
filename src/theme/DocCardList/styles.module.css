@@ -5,11 +5,19 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-.docCardListItem {
+/* A grid rather than Infima's row of col--4 columns: as many columns as fit
+   at 15rem or more each, so three on a wide screen and two or one on
+   narrower ones. With a fixed three, a card at 1100px had about 75px beside
+   its icon, too narrow for most titles. The gaps and the space below the
+   list are the 2rem that the row's gutters and the items' bottom margin
+   gave. */
+.docCardList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 2rem;
   margin-bottom: 2rem;
 }
 
 .docCardListItem > * {
   height: 100%;
 }
-
