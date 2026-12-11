@@ -52,6 +52,8 @@ export const tabLabel = (icon, text) => (
 
 Halaman ini berisi petunjuk untuk menginstal StackQL di berbagai platform.
 
+MSI Windows dan PKG macOS juga menginstal [StackQL Workbench](/workbench), aplikasi desktop dengan antarmuka obrolan dan editor kueri yang berjalan di atas mesin `stackql` yang terinstal.
+
 <Tabs
   defaultValue="macos"
   values={[

@@ -52,6 +52,8 @@ export const tabLabel = (icon, text) => (
 
 Trang này cung cấp hướng dẫn cài đặt StackQL trên nhiều nền tảng khác nhau.
 
+Trình cài đặt MSI cho Windows và PKG cho macOS cũng cài đặt [StackQL Workbench](/workbench), một ứng dụng máy tính để bàn có giao diện trò chuyện và trình soạn thảo truy vấn, chạy trên công cụ `stackql` đã cài đặt.
+
 <Tabs
   defaultValue="macos"
   values={[

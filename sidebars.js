@@ -33,6 +33,7 @@ const sidebars = {
   docsSidebar: [
     'index',
     'installing-stackql',
+    'workbench',
     'ai-agents',
     'providers',
     {

@@ -52,6 +52,8 @@ export const tabLabel = (icon, text) => (
 
 這裡提供在各種不同平台上安裝 StackQL 的說明。
 
+Windows MSI 和 macOS PKG 也會安裝 [StackQL Workbench](/workbench)，這是一個桌面應用程式，提供聊天介面與查詢編輯器，以已安裝的 `stackql` 引擎執行。
+
 <Tabs
   defaultValue="macos"
   values={[

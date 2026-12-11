@@ -52,6 +52,8 @@ export const tabLabel = (icon, text) => (
 
 Здесь описана установка StackQL на различных платформах.
 
+Установщики MSI для Windows и PKG для macOS также устанавливают [StackQL Workbench](/workbench) - настольное приложение с интерфейсом чата и редактором запросов, которые работают с установленным движком `stackql`.
+
 <Tabs
   defaultValue="macos"
   values={[
