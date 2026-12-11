@@ -52,6 +52,8 @@ export const tabLabel = (icon, text) => (
 
 تقدم هذه الصفحة إرشادات تثبيت StackQL على منصات مختلفة.
 
+يثبت برنامج التثبيت MSI لنظام Windows وبرنامج التثبيت PKG لنظام macOS أيضًا [StackQL Workbench](/workbench)، وهو تطبيق سطح مكتب يضم واجهة محادثة ومحرر استعلامات يعملان مع محرك `stackql` المثبت.
+
 <Tabs
   defaultValue="macos"
   values={[
