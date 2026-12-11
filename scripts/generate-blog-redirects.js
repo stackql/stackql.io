@@ -47,6 +47,7 @@ const POST_SPLIT_SLUGS = new Set([
   'stackql-github-secure-open-source-fund',
   'new-jira-provider-available',
   'recursive-ctes-now-available',
+  'stackql-workbench',
 ]);
 
 function postsIn(section) {
