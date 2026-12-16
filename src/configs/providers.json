@@ -68,6 +68,14 @@
         "branch": "main"
       },
       {
+        "name": "Lambda Cloud",
+        "href": "https://lambda-provider.stackql.io/",
+        "icon": "/img/providers/lambda/favicon.ico",
+        "deployedBy": "github",
+        "repo": "stackql-registry/stackql-provider-lambda",
+        "branch": "main"
+      },
+      {
         "name": "AWS Cloud Control",
         "href": "https://awscc-provider.stackql.io/",
         "icon": "/img/providers/aws/favicon.ico",
