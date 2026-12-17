@@ -465,6 +465,11 @@
   status = 301
 
 [[redirects]]
+  from = "/providers/lambda"
+  to = "https://lambda-provider.stackql.io/"
+  status = 301
+
+[[redirects]]
   from = "/providers/awscc"
   to = "https://awscc-provider.stackql.io/"
   status = 301
@@ -692,6 +697,11 @@
 [[redirects]]
   from = "/registry/ovh"
   to = "https://ovh-provider.stackql.io/"
+  status = 301
+
+[[redirects]]
+  from = "/registry/lambda"
+  to = "https://lambda-provider.stackql.io/"
   status = 301
 
 [[redirects]]
