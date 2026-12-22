@@ -137,14 +137,14 @@ WHERE board_id = '12';
 
 ## Provisioning
 
-Mutations use the same SQL grammar - `INSERT` creates, `UPDATE` changes, `DELETE` removes, and actions such as a workflow transition are `EXEC` methods on the resource they act on. Jira's updates change only the fields supplied. An issue created, changed, moved through its workflow, commented on and removed:
+Mutations use the same SQL grammar - `INSERT` creates, `REPLACE` changes (Jira edits with `PUT`, which StackQL maps to `REPLACE`, and changes only the fields supplied), `DELETE` removes, and actions such as a workflow transition are `EXEC` methods on the resource they act on. An issue created, changed, moved through its workflow, commented on and removed:
 
 ```sql
 INSERT INTO jira.issues.issues (fields)
 SELECT '{"project": {"key": "ENG"}, "summary": "Rotate the build agent keys", "issuetype": {"name": "Task"}, "labels": ["ops"]}'
 RETURNING id, key;
 
-UPDATE jira.issues.issues
+REPLACE jira.issues.issues
 SET fields = '{"summary": "Rotate the build agent keys before Friday"}'
 WHERE issue_id_or_key = 'ENG-123';
 
@@ -168,7 +168,7 @@ INSERT INTO jira.projects.versions (name, project_id, description)
 SELECT '2026.12', 10001, 'December release'
 RETURNING id, name;
 
-UPDATE jira.projects.versions
+REPLACE jira.projects.versions
 SET released = true, release_date = '2026-12-15'
 WHERE id = '10042';
 

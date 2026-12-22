@@ -18,7 +18,7 @@ This completes StackQL's hyperscaler coverage alongside [__`aws`__](https://aws-
 
 <!-- truncate -->
 
-The provider covers the full lifecycle on the tier-1 services: `SELECT` across the estate, `INSERT`, `UPDATE` and `DELETE` on VCNs, subnets, instances, volumes, buckets, databases and policies, and `EXEC` for actions such as instance power actions and Autonomous Database start and stop. Columns and `WHERE`/`INSERT` keys are snake_case over OCI's camelCase wire format, nested detail objects are JSON columns addressed with `json_extract`, and SQL `LIMIT` pushes down to the OCI `limit` query parameter.
+The provider covers the full lifecycle on the tier-1 services: `SELECT` across the estate, `INSERT`, `REPLACE` and `DELETE` on VCNs, subnets, instances, volumes, buckets, databases and policies (OCI updates resources with `PUT`, which StackQL maps to `REPLACE`; only the fields supplied change), and `EXEC` for actions such as instance power actions and Autonomous Database start and stop. Columns and `WHERE`/`INSERT` keys are snake_case over OCI's camelCase wire format, nested detail objects are JSON columns addressed with `json_extract`, and SQL `LIMIT` pushes down to the OCI `limit` query parameter.
 
 | Service | Description |
 |---------|-------------|
@@ -116,8 +116,8 @@ Mutations are the usual SQL verbs. Request body attributes use the same snake_ca
 INSERT INTO oci.network.vcns (compartment_id, cidr_block, display_name)
 SELECT 'ocid1.compartment.oc1..aaaa...', '10.0.0.0/16', 'my-vcn';
 
--- partial update
-UPDATE oci.network.vcns
+-- update (OCI's PUT changes only the fields supplied)
+REPLACE oci.network.vcns
 SET display_name = 'my-vcn-renamed'
 WHERE vcn_id = 'ocid1.vcn.oc1.ap-sydney-1.aaaa...';
 

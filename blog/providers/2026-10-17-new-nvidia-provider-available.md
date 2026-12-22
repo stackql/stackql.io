@@ -16,7 +16,7 @@ We've released a new StackQL provider for NVIDIA NGC:
 
 <!-- truncate -->
 
-The provider covers the control plane served from `api.ngc.nvidia.com` and, for queue details and invocation, `api.nvcf.nvidia.com`: NVCF functions and versions, deployments and their GPU specifications, cluster groups and the GPU and instance types they offer, request queues, function sharing grants and the HTTP-polling invocation form; registry models, resources, recipes, helm charts and other artifacts as metadata, with their versions, files, collections, shares and encryption keys; the public catalog, including the GPU catalog, which reads without an account; and organizations, teams, users, roles and invitations. The surface is generated from the published NVCF OpenAPI document and the NGC API definitions behind the NGC API explorer, with the registry's response schemas taken from the `ngcsdk` Python SDK. Artifact binary push and pull is the registry data plane and is not mapped, and container images live under a container registry API whose definition NVIDIA does not publish. NVIDIA's own Terraform provider covers NVCF functions and telemetry endpoints.
+The provider covers the control plane served from `api.ngc.nvidia.com` and, for queue details and invocation, `api.nvcf.nvidia.com`: NVCF functions and versions, deployments and their GPU specifications, cluster groups and the GPU and instance types they offer, request queues, function sharing grants and the HTTP-polling invocation form; registry models, resources, recipes, helm charts and other artifacts as metadata, with their versions, files, collections, shares and encryption keys; the public catalog, including the GPU catalog, which reads without an account; and organization roles, with users and team members added and removed (NVIDIA's current NGC API definition publishes no user listing). The surface is generated from the published NVCF OpenAPI document and the NGC API definitions behind the NGC API explorer, with the registry's response schemas taken from the `ngcsdk` Python SDK. Artifact binary push and pull is the registry data plane and is not mapped, and container images live under a container registry API whose definition NVIDIA does not publish. NVIDIA's own Terraform provider covers NVCF functions and telemetry endpoints.
 
 ## Connect
 
@@ -114,12 +114,14 @@ FROM nvidia.private_registry.models
 WHERE team_name = 'ml-platform';
 ```
 
-Users in the organization with their roles:
+The roles an organization grants, and a user added to the organization (NVIDIA's current NGC API definition publishes user create and remove, but no user listing):
 
 ```sql
-SELECT email, name, is_active, last_login_date,
-       json_extract(roles, '$[0].orgRoles') AS org_roles
-FROM nvidia.orgs.users;
+SELECT name, display_name, product
+FROM nvidia.orgs.roles;
+
+INSERT INTO nvidia.orgs.users (email, name)
+SELECT 'jane@example.com', 'Jane Doe';
 ```
 
 ## Public catalog, no account needed

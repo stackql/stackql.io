@@ -138,7 +138,7 @@ WHERE zone_name = 'example.com';
 
 ## Provisioning
 
-Mutations use the same SQL grammar - `INSERT` creates, `UPDATE` changes, `DELETE` removes, and lifecycle actions are `EXEC` methods on the resource they act on. An SSH key, a private network, a project description and an instance reboot:
+Mutations use the same SQL grammar - `INSERT` creates, `REPLACE` changes the resources OVHcloud updates with `PUT` (most of the API, and only the fields supplied change) and `UPDATE` the ones it updates with `PATCH`, `DELETE` removes, and lifecycle actions are `EXEC` methods on the resource they act on. An SSH key, a private network, a project description and an instance reboot:
 
 ```sql
 INSERT INTO ovh.cloud.sshkeys (name, public_key)
@@ -148,7 +148,7 @@ RETURNING id, name, finger_print;
 INSERT INTO ovh.cloud_network.network_privates (name, vlan_id)
 SELECT 'backend', 42;
 
-UPDATE ovh.cloud.projects
+REPLACE ovh.cloud.projects
 SET description = 'analytics sandbox'
 WHERE service_name = '0123456789abcdef0123456789abcdef';
 
@@ -170,7 +170,7 @@ EXEC ovh.domain.zones.refresh
   @zone_name = 'example.com';
 ```
 
-`INSERT` and `UPDATE` send typed JSON: numbers and booleans as written, JSON-shaped strings as arrays and objects.
+`INSERT`, `UPDATE` and `REPLACE` send typed JSON: numbers and booleans as written, JSON-shaped strings as arrays and objects.
 
 ## Several projects, several clouds
 
