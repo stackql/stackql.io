@@ -162,7 +162,7 @@ WHERE domain = 'chessenthusiastclubvictoria.org.au';
 
 ### Get DNS Records for a Domain
 
-Heres an example query to get the `CNAME` records for a domain, you could use this to get any other type of DNS records (`A`, `AAAA`, `MX`, `TXT`, etc.):
+Heres an example query to get the `CNAME` records for a domain, you could use this to get any other type of DNS records (`A`, `AAAA`, `MX`, `TXT`, etc.), or use `godaddy.dns.records` with `domain`, `type` and `name` to get a single record set:
 
 <Tabs
   defaultValue="query"
@@ -174,8 +174,9 @@ Heres an example query to get the `CNAME` records for a domain, you could use th
 <TabItem value="query">
 
 ```sql
-select data, name, ttl, type  from godaddy.domains.records
-where domain = 'zetadata.com.au' and type = 'CNAME';
+SELECT data, name, ttl, type
+FROM godaddy.dns.records_v3
+WHERE zone = 'zetadata.com.au' AND type = 'CNAME';
 ```
 </TabItem>
 <TabItem value="results">
@@ -192,7 +193,7 @@ where domain = 'zetadata.com.au' and type = 'CNAME';
 </TabItem>
 </Tabs>
 
-You can visit the [GoDaddy StackQL provider docs](https://godaddy.stackql.io/providers/godaddy) for a detailed view of all the features and services.
+You can visit the [GoDaddy StackQL provider docs](https://godaddy-provider.stackql.io/) for a detailed view of all the features and services.
 
 ## Join the Conversation
 We want your feedback to improve the StackQL experience continually. Visit our [forum](https://github.com/stackql/stackql/discussions) to discuss the new GoDaddy provider and share your thoughts.

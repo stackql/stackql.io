@@ -23,6 +23,7 @@ The updated Okta provider features a more granular and logical organization of s
 
 | Service | Description |
 |---------|-------------|
+| `_well_known` | Exposes the org's `.well-known` metadata documents |
 | `agentpools` | Manages agent pools for on-premises integration and deployment |
 | `api_tokens` | Handles API token creation, management, and access control |
 | `apps` | Manages Okta application integration, configuration, and assignments |
@@ -30,15 +31,16 @@ The updated Okta provider features a more granular and logical organization of s
 | `authenticators` | Manages authentication methods, factors, and settings |
 | `authorizationservers` | Controls OAuth 2.0 and OIDC authorization servers and policies |
 | `behaviors` | Configures end-user behavioral patterns for risk-based authentication |
+| `bot_protection` | Configures bot protection for the org |
 | `brands` | Manages customization of Okta UI appearance and branding |
 | `captchas` | Configures CAPTCHA settings to prevent automated attacks |
-| `device_access` | Controls access policies based on device attributes |
 | `device_assurances` | Manages device trust requirements and verification |
 | `device_integrations` | Configures integrations with MDM and endpoint security tools |
 | `device_posture_checks` | Verifies security posture of devices accessing resources |
 | `devices` | Manages device enrollment, lifecycle, and inventory |
 | `directories` | Handles directory service connections and synchronization |
 | `domains` | Manages custom domain configuration for Okta tenant |
+| `dr` | Reports disaster recovery status and runs failover and failback |
 | `email_domains` | Controls email domains for user provisioning and validation |
 | `email_servers` | Configures email server settings for notifications |
 | `eventhooks` | Manages webhook subscriptions for Okta event notifications |
@@ -66,12 +68,12 @@ The updated Okta provider features a more granular and logical organization of s
 | `rate_limit_settings` | Manages global API rate limit configurations |
 | `realm_assignments` | Maps users and groups to authentication realms |
 | `realms` | Configures authentication realms for different user populations |
-| `risk` | Manages risk-based authentication settings and policies |
 | `roles` | Controls administrative role assignments and permissions |
 | `security` | Provides security settings and configurations |
 | `security_events_providers` | Manages integrations with security event sources |
 | `sessions` | Controls user session policies and management |
-| `ssf` | Configures server-side functions for customization |
+| `ssf` | Manages Shared Signals Framework (SSF) event streams |
+| `telephony_providers` | Manages custom telephony providers for SMS and voice |
 | `templates` | Manages templates for emails, notifications, and forms |
 | `threats` | Controls threat intelligence settings and configurations |
 | `trustedorigins` | Manages CORS and redirect configurations |
@@ -97,7 +99,7 @@ The new [__Okta Provider Docs__](https://okta-provider.stackql.io/) provide comp
 
 ## Getting Started
 
-To start using the updated `okta` provider, simply pull the latest version from `stackql shell` or `stackql registry` command:
+To start using the updated `okta` provider, export an Okta API token as `OKTA_API_TOKEN` (StackQL sends it with the `SSWS` prefix), then pull the latest version from `stackql shell` or the `stackql registry` command:
 
 ```sql
 registry pull okta;
@@ -108,28 +110,26 @@ Then you can begin querying your Okta resources with SQL:
 <Tabs
   defaultValue="user-group-assignments"
   values={[
-    { label: 'Group assignments', value: 'user-group-assignments', },
+    { label: 'Group members', value: 'user-group-assignments', },
     { label: 'User activity', value: 'user-activity', },
     { label: 'Network zones', value: 'network-zones', },
-    { label: 'AuthZ servers and scopes', value: 'auth-servers-scopes', },
+    { label: 'AuthZ server scopes', value: 'auth-servers-scopes', },
   ]
 }>
 <TabItem value="user-group-assignments">
 
 ```sql
--- Get all users and their group assignments
+-- Get the members of a group
 SELECT 
-  u.id, 
-  JSON_EXTRACT(u.profile, '$.email') as email,
-  u.status, 
-  JSON_EXTRACT(g.profile, '$.name') as group_name
+  id, 
+  JSON_EXTRACT(profile, '$.email') as email,
+  JSON_EXTRACT(profile, '$.login') as login,
+  status,
+  lastLogin
 FROM 
-  okta.user.users u
-JOIN 
-  okta.group.users gu ON u.id = gu.user_id
-JOIN 
-  okta.group.groups g ON gu.group_id = g.id
-WHERE subdomain = 'my-company';  
+  okta.groups.users
+WHERE subdomain = 'my-company'
+AND groupId = '00g1emaKYZTWRYYRRTSK';
 ```
 
 </TabItem>
@@ -162,27 +162,28 @@ SELECT
   name, 
   type, 
   status, 
-  gateways, 
-  proxies
+  usage, 
+  system
 FROM 
-  okta.networkzone.zones
-WHERE subdomain = 'my-company'; 
+  okta.zones.network_zones
+WHERE subdomain = 'my-company';
 ```
 
 </TabItem>
 <TabItem value="auth-servers-scopes">
 
 ```sql
--- Review authorization servers and scopes
+-- Review the scopes of the default authorization server
 SELECT 
-  a.name as auth_server_name,
-  s.name as scope_name,
-  s.description
+  name,
+  displayName,
+  description,
+  consent,
+  system
 FROM 
-  okta.authorizationserver.authorizationservers a
-JOIN 
-  okta.authorizationserver.scopes s ON a.id = s.server_id
-WHERE subdomain = 'my-company'; 
+  okta.authorizationservers.scopes
+WHERE subdomain = 'my-company'
+AND authServerId = 'default';
 ```
 
 </TabItem>
@@ -196,7 +197,7 @@ WHERE subdomain = 'my-company';
 
 3. **Security and Compliance**: Audit account roles, permissions, and access patterns to ensure compliance with security policies.
 
-4. **Performance Monitoring**: Track query performance, warehouse utilization, and identify optimization opportunities.
+4. **Activity Monitoring**: Track sign-in activity, user lifecycle changes and system log events.
 
 5. **Cross-Provider Orchestration**: Build workflows that span Okta and other resource providers, enabling sophisticated data and infrastructure pipelines.
 
