@@ -20,7 +20,7 @@ The `googleadmin` StackQL provider is now available, which allows you to query, 
 
 <!-- truncate -->
 
-The full documentation on how to use a Google service account for authentication to the googleadmin provider is available [here](https://googleadmin.stackql.io/providers/googleadmin/).  Information about the directory resources available and their fields and methods, is available in the [StackQL Provider Registry Docs](https://googleadmin.stackql.io/providers/googleadmin/directory/).  
+The full documentation on how to use a Google service account for authentication to the googleadmin provider is available [here](https://googleadmin-provider.stackql.io/).  Information about the directory resources available and their fields and methods, is available in the [StackQL Provider Registry Docs](https://googleadmin-provider.stackql.io/services/directory/).  
 
 ### Simple Query
 
@@ -106,7 +106,7 @@ SELECT
   split_part(json_extract(iam.members,'$[0]'), ':', 2) as member, 
   iam.role as role,
   users.lastLoginTime
-FROM google.cloudresourcemanager.organizations_iam_bindings iam
+FROM google.cloudresourcemanager.iam_policies iam
 LEFT OUTER JOIN googleadmin.directory.users users
 ON split_part(json_extract(iam.members,'$[0]'), ':', 2) = users.primaryEmail
 WHERE users.domain = 'stackql.io' 

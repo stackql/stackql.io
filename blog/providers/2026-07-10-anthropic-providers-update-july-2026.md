@@ -90,16 +90,16 @@ WHERE starting_at = '2026-07-01T00:00:00Z'
 AND "group_by[]" = 'model';
 ```
 
-Cost reporting and Claude Code adoption analytics work the same way:
+Cost reporting works the same way. Claude Code adoption analytics return one row per user or API key for the single day given in `starting_at`:
 
 ```sql
 SELECT starting_at, ending_at, results
 FROM anthropic_admin.cost.cost_reports
 WHERE starting_at = '2026-07-01T00:00:00Z';
 
-SELECT starting_at, ending_at, results
+SELECT date, actor, terminal_type, core_metrics, tool_actions
 FROM anthropic_admin.usage.claude_code_reports
-WHERE starting_at = '2026-07-01T00:00:00Z';
+WHERE starting_at = '2026-07-01';
 ```
 
 Because it's all SQL, you can join usage to workspaces, materialize daily cost snapshots into a database, or point a BI tool at StackQL's Postgres wire protocol server and build an org-wide Claude spend dashboard without writing a line of integration code.

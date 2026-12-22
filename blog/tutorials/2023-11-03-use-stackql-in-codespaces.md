@@ -75,15 +75,15 @@ region = 'us-east-1'
 
 ```sql
 %%stackql
-SELECT instanceType, COUNT(*) as num_instances 
+SELECT instance_type, COUNT(*) as num_instances 
 FROM aws.ec2.instances
 WHERE region = '$region'
-GROUP BY instanceType
+GROUP BY instance_type
 ```
 (run a query)
 
 ```python
-_.plot(kind='pie', y='num_instances', labels=_['instanceType'], title='Instances by Type', autopct='%1.1f%%')
+_.plot(kind='pie', y='num_instances', labels=_['instance_type'], title='Instances by Type', autopct='%1.1f%%')
 ```
 (visualize the results - using `matplotlib`, `plotly`, or any other visualization package)  
 
@@ -99,10 +99,10 @@ regions = ["ap-southeast-2", "us-east-1"]
 
 queries = [
     f"""
-    SELECT '{region}' as region, instanceType, COUNT(*) as num_instances
+    SELECT '{region}' as region, instance_type, COUNT(*) as num_instances
     FROM aws.ec2.instances
     WHERE region = '{region}'
-    GROUP BY instanceType
+    GROUP BY instance_type
     """
     for region in regions
 ]

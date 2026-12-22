@@ -33,18 +33,18 @@ Here's a step-by-step guide on how you to use this new feature in StackQL:
 ```sql
 CREATE MATERIALIZED VIEW vw_ec2_instance_types AS 
 SELECT 
- memoryInfo, 
+ memory_info, 
  hypervisor, 
- autoRecoverySupported, 
- instanceType, 
- SPLIT_PART(processorInfo, '\n', 3) as processorArch, 
- currentGeneration, 
- freeTierEligible, 
- hibernationSupported,
- SPLIT_PART(vCpuInfo, '\n', 2) as vCPUs, 
- bareMetal, 
- burstablePerformanceSupported, 
- dedicatedHostsSupported 
+ auto_recovery_supported, 
+ instance_type, 
+ json_extract(processor_info, '$.supportedArchitectures.item') as processorArch, 
+ current_generation, 
+ free_tier_eligible, 
+ hibernation_supported,
+ json_extract(v_cpu_info, '$.defaultVCpus') as vCPUs, 
+ bare_metal, 
+ burstable_performance_supported, 
+ dedicated_hosts_supported 
 FROM aws.ec2.instance_types 
 WHERE region = 'us-east-1';
 ```
@@ -57,13 +57,13 @@ REFRESH MATERIALIZED VIEW vw_ec2_instance_types;
 3. **Use the Materialized View in a StackQL Query**: 
 ```sql
 SELECT 
- i.instanceId, 
- i.instanceType, 
+ i.instance_id, 
+ i.instance_type, 
  it.vCPUs, 
- it.memoryInfo 
+ it.memory_info 
 FROM aws.ec2.instances i 
  INNER JOIN vw_ec2_instance_types it 
- ON i.instanceType = it.instanceType 
+ ON i.instance_type = it.instance_type 
 WHERE i.region = 'us-east-1';
 ```
 

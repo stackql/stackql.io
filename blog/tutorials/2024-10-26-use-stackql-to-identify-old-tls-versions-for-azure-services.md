@@ -36,14 +36,14 @@ Azure Application Gateways may support older TLS versions. Run the following que
 SELECT
     id,
     name,
-    JSON_EXTRACT(properties, '$.sslPolicy') as ssl_policy,
-	JSON_EXTRACT(properties, '$.defaultPredefinedSslPolicy') as default_predefined_ssl_policy
+    sslPolicy as ssl_policy,
+	defaultPredefinedSslPolicy as default_predefined_ssl_policy
 FROM
     azure.network.application_gateways
 WHERE
 	subscription_id = '123e4567-e89b-12d3-a456-426614174000'
     AND ssl_policy IS NOT NULL
-    AND JSON_EXTRACT(properties, '$.sslPolicy') NOT LIKE '%TLS12%';
+    AND sslPolicy NOT LIKE '%TLS12%';
 ```
 
 This query lists all Application Gateways configured with TLS versions lower than 1.2.
@@ -55,13 +55,13 @@ If you use Azure App Services (Web Apps), check their TLS configurations with th
 SELECT
     id,
     name,
-	JSON_EXTRACT(properties, '$.httpsOnly') as https_only,
-	JSON_EXTRACT(properties, '$.siteConfig.minTlsVersion') as min_tls_version
+	httpsOnly as https_only,
+	JSON_EXTRACT(siteConfig, '$.minTlsVersion') as min_tls_version
 FROM
     azure.web.web_apps
 WHERE
 	subscription_id = '123e4567-e89b-12d3-a456-426614174000'
-	AND JSON_EXTRACT(properties, '$.siteConfig.minTlsVersion') < '1.2';
+	AND JSON_EXTRACT(siteConfig, '$.minTlsVersion') < '1.2';
 ```
 
 This returns all web apps that allow connections using TLS versions older than 1.2.

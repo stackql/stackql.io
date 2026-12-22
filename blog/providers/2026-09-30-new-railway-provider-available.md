@@ -50,7 +50,7 @@ WHERE project_id = '<project-id>';
 A service instance is a service as it is configured in one environment. Listing the instances of an environment shows what runs there, from which image or repository, and how the last deployment went:
 
 ```sql
-SELECT service_name, region, num_replicas,
+SELECT service_name, region,
        json_extract(source, '$.image') AS image,
        json_extract(source, '$.repo') AS repo,
        json_extract(latest_deployment, '$.status') AS last_deployment,
@@ -62,12 +62,11 @@ WHERE environment_id = '<environment-id>';
 An `IN` list covers several environments in one query, with one request made per environment. Joining to `environments` puts names on the rows:
 
 ```sql
-SELECT e.name AS environment, s.service_name, s.region, s.num_replicas,
+SELECT e.name AS environment, s.service_name, s.region,
        json_extract(s.latest_deployment, '$.status') AS last_deployment
 FROM railway.services.service_instances s
 JOIN railway.environments.environments e ON e.id = s.environment_id
-WHERE e.project_id = '<project-id>'
-  AND s.environment_id IN ('<production-environment-id>', '<staging-environment-id>')
+WHERE s.environment_id IN ('<production-environment-id>', '<staging-environment-id>')
 ORDER BY environment, service_name;
 ```
 
@@ -168,7 +167,6 @@ The same approach compares how a service is configured in each environment:
 
 ```sql
 SELECT prod.service_name,
-       prod.num_replicas AS prod_replicas, stg.num_replicas AS staging_replicas,
        prod.region AS prod_region, stg.region AS staging_region,
        prod.start_command AS prod_start_command, stg.start_command AS staging_start_command
 FROM railway.services.service_instances prod

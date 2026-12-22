@@ -132,7 +132,7 @@ Our `stackql_resources` directory must contain a `.iql` file (StackQL query file
 INSERT INTO azure.resource.resource_groups(
   resource_group_name,
   subscription_id,
-  data__location
+  location
 )
 SELECT
   '{{ resource_group_name }}',
@@ -157,7 +157,7 @@ SELECT COUNT(*) as count FROM azure.resource.resource_groups
 WHERE subscription_id = '{{ subscription_id }}'
 AND resource_group_name = '{{ resource_group_name }}'
 AND location = '{{ location }}'
-AND JSON_EXTRACT(properties, '$.provisioningState') = 'Succeeded'
+AND provisioningState = 'Succeeded'
 ```
 
 Now we can __`build`__, __`test`__, and __`teardown`__ our example stack using these commands (starting with a __`dry-run`__, which will render the target queries without executing them):

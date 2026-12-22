@@ -41,7 +41,7 @@ Default VPCs in AWS regions have a CIDR block of __`172.31.0.0/16`__, before del
 ```sql
 SELECT id
 FROM awscc.ec2.network_interfaces_list_only
-WHERE region = '{region}'
+WHERE region = '{region}';
 ```
 
 If any resources are using the VPC (such as EC2, RDS, ELB/ALB, VPC attached Lambda functions, etc), it will skip these VPCs.  Once determined that the VPC is not in use, all of the resources associated with the VPC must be deleted before the VPC itself can be deleted; this includes:
@@ -58,8 +58,8 @@ This is done by discovering the resources using StackQL `SELECT` queries and del
 
 ```
 DELETE FROM awscc.ec2.network_acls
-WHERE data__Identifier = '{nacl_id}'
-AND region = '{region}'
+WHERE Identifier = '{nacl_id}'
+AND region = '{region}';
 ```
 
 ## Complete code
@@ -141,7 +141,7 @@ for region in regions:
     print(f"/* deleting default VPC routes in route table ({route_table_id}) in {region} */")
     print(f"""
 DELETE FROM awscc.ec2.routes
-WHERE data__Identifier = '{route_table_id}|0.0.0.0/0'
+WHERE Identifier = '{route_table_id}|0.0.0.0/0'
 AND region = '{region}';
     """)
 
@@ -149,7 +149,7 @@ AND region = '{region}';
     print(f"/* detaching default VPC internet gateway ({inet_gateway_id}) in {region} */")
     print(f"""
 DELETE FROM awscc.ec2.vpc_gateway_attachments
-WHERE data__Identifier = 'IGW|{vpc_id}'
+WHERE Identifier = 'IGW|{vpc_id}'
 AND region = '{region}';
     """)
 
@@ -157,7 +157,7 @@ AND region = '{region}';
     print(f"/* deleting default VPC internet gateway ({inet_gateway_id}) in {region} */")
     print(f"""
 DELETE FROM awscc.ec2.internet_gateways
-WHERE data__Identifier = '{inet_gateway_id}'
+WHERE Identifier = '{inet_gateway_id}'
 AND region = '{region}';
     """)
 
@@ -168,7 +168,7 @@ AND region = '{region}';
     print(f"/* deleting default VPC NACL ({nacl_id}) in {region} */")
     print(f"""
 DELETE FROM awscc.ec2.network_acls
-WHERE data__Identifier = '{nacl_id}'
+WHERE Identifier = '{nacl_id}'
 AND region = '{region}';
     """)
 
@@ -178,7 +178,7 @@ AND region = '{region}';
         print(f"/* deleting default VPC subnet ({subnet['subnet_id']}) in {region} */")
         print(f"""
 DELETE FROM awscc.ec2.subnets
-WHERE data__Identifier = '{subnet['subnet_id']}'
+WHERE Identifier = '{subnet['subnet_id']}'
 AND region = '{region}';
         """)
 
@@ -186,7 +186,7 @@ AND region = '{region}';
     print(f"/* deleting default VPC ({vpc_id}) in {region} */")
     print(f"""
 DELETE FROM awscc.ec2.vpcs
-WHERE data__Identifier = '{vpc_id}'
+WHERE Identifier = '{vpc_id}'
 AND region = '{region}';
     """)
 ```

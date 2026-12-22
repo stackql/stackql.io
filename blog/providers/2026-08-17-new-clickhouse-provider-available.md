@@ -156,6 +156,7 @@ FROM clickhouse.services.services
 UNION ALL
 SELECT 'snowflake', name, state, NULL
 FROM snowflake.warehouses.warehouses
+WHERE endpoint = '<orgname-accountname>'
 UNION ALL
 SELECT 'databricks', cluster_name, state, NULL
 FROM databricks_workspace.compute.clusters

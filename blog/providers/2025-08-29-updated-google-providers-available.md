@@ -54,7 +54,7 @@ registry pull firebase;
 Then you can begin querying your Google resources with SQL:
 
 ```sql
-SELECT name, region, status 
+SELECT name, zone, status 
 FROM google.compute.instances
 WHERE project = 'my-project';
 ```

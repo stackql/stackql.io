@@ -93,7 +93,7 @@ StackQL providers are installed from the StackQL Provider Registry using the [__
 
 ```sql
 -- see available providers
-registry pull list;
+registry list;
 
 -- pull the required providers
 registry pull google;
@@ -156,9 +156,9 @@ from google.compute.disks
 
 -- query the equivalent from aws
 select 
- volumeId as name, 
- volumeType as type, 
- status, 
+ volume_id as name, 
+ volume_type as type, 
+ state as status, 
  size 
 from aws.ec2.volumes 
  where region = 'ap-southeast-2';
@@ -176,9 +176,9 @@ from google.compute.disks
 union
 select 
  'aws' as vendor, 
- volumeId as name, 
- volumeType as type, 
- status, 
+ volume_id as name, 
+ volume_type as type, 
+ state as status, 
  size 
 from aws.ec2.volumes 
  where region = 'ap-southeast-2';
@@ -197,9 +197,9 @@ from google.compute.disks
 union
 select 
  'aws' as vendor, 
- volumeId as name, 
- volumeType as type, 
- status, 
+ volume_id as name, 
+ volume_type as type, 
+ state as status, 
  size 
 from aws.ec2.volumes 
  where region = 'ap-southeast-2';
@@ -210,7 +210,7 @@ select * from dual_cloud_block_storage order by name desc;
 
 ## Delete block storage (if required)
 
-This will only work if the disks are deletable. For example, `aws.ec2.volumes` must have `status` = `available`; you can check this with the view we created above.
+This will only work if the disks are deletable. For example, `aws.ec2.volumes` must have `state` = `available`; you can check this in the `status` column of the view we created above.
 
 ```sql
 /* delete a google volume, await and verify creation completes successfully.

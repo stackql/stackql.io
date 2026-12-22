@@ -38,7 +38,7 @@ stackql shell --auth="${AUTH}"
 Download the AWS provider from the StackQL Provider Registry:    
 
 ```bash
-REGISTRY PULL aws v0.1.3;
+REGISTRY PULL aws;
 ```
 
 ## Explore the AWS provider 
@@ -114,32 +114,40 @@ DESCRIBE EXTENDED aws.ec2.instances;
 
 ```
 |--------------------|---------|-----------------------------------|
-|        name        |  type   |        description                |
+|        name        |   type  |            description            |
 |--------------------|---------|-----------------------------------|
-| instanceId         | string  | The ID of the instance.           |
+| instance_id        | string  | The ID of the instance.           |
 |--------------------|---------|-----------------------------------|
-| instanceType       | string  | The instance type.                |
+| instance_type      | string  | The instance type.                |
 |--------------------|---------|-----------------------------------|
-| instanceState      | object  | Describes the current state of    |
-|                    |         | an instance.                      |
+| state              | string  | The current state of the          |
+|                    |         | instance.                         |
 |--------------------|---------|-----------------------------------|
-| vpcId              | string  | [EC2-VPC] The ID of the VPC in    |
-|                    |         | which the instance is running.    |
+| vpc_id             | string  | The ID of the VPC in which the    |
+|                    |         | instance is running.              |
 |--------------------|---------|-----------------------------------|
-| subnetId           | string  | [EC2-VPC] The ID of the subnet    |
-|                    |         | in which the instance is          |
-|                    |         | running.                          |
+| subnet_id          | string  | The ID of the subnet in which the |
+|                    |         | instance is running.              |
 |--------------------|---------|-----------------------------------|
-| ipAddress          | string  | The public IPv4 address           |
-|                    |         | assigned to the instance.         |
+| public_ip_address  | string  | The public IPv4 address, or the   |
+|                    |         | Carrier IP address assigned to    |
+|                    |         | the instance, if applicable. A    |
+|                    |         | Carrier IP address only applies   |
+|                    |         | to an instance launched in a      |
+|                    |         | subnet associated with a          |
+|                    |         | Wavelength Zone.                  |
 |--------------------|---------|-----------------------------------|
-| privateIpAddress   | string  | The private IPv4 address          |
-|                    |         | assigned to the instance.         |
+| private_ip_address | string  | The private IPv4 address assigned |
+|                    |         | to the instance.                  |
 |--------------------|---------|-----------------------------------|
-| launchTime         | string  | The time the instance was         |
-|                    |         | launched.                         |
-|------------------ -|---------|-----------------------------------|
-| ...                | ...     | ...						                   |
+| launch_time        | string  | The time that the instance was    |
+|                    |         | last launched. To determine the   |
+|                    |         | time that instance was first      |
+|                    |         | launched, see the attachment time |
+|                    |         | for the primary network           |
+|                    |         | interface.                        |
+|--------------------|---------|-----------------------------------|
+| ...                | ...     | ...                               |
 |--------------------|---------|-----------------------------------|
 ```
 
@@ -167,17 +175,20 @@ SHOW EXTENDED METHODS IN aws.ec2.instances;
 <TabItem value="results">
 
 ```
-|---------------------|---------------------|---------|-------------------------------------------------------------------------------|
-|     MethodName      |   RequiredParams    | SQLVerb |                                description                                    |
-|---------------------|---------------------|---------|-------------------------------------------------------------------------------|
-| instances_Reboot    | InstanceId          | EXEC    | Requests a reboot of the specified instances. This operation is asynchronous  |
-|---------------------|---------------------|---------|-------------------------------------------------------------------------------|
-| instances_Start     | InstanceId          | EXEC    | Starts an Amazon EBS-backed instance that you've previously stopped           |
-|---------------------|---------------------|---------|-------------------------------------------------------------------------------|
-| instances_Stop      | InstanceId          | EXEC    | Stops an Amazon EBS-backed instance					                    						  |
-|---------------------|---------------------|---------|-------------------------------------------------------------------------------|
-| ...                 | ...                 | ...     | ...   											                                                  |
-|---------------------|---------------------|---------|-------------------------------------------------------------------------------|
+|--------------------|---------------------|---------|--------------------------------------------------|
+|     MethodName     |    RequiredParams   | SQLVerb |                   description                    |
+|--------------------|---------------------|---------|--------------------------------------------------|
+| reboot_instances   | InstanceId, region  | EXEC    | Requests a reboot of the specified instances.    |
+|                    |                     |         | This operation is asynchronous; it only queues a |
+|                    |                     |         | request to reboot the specified instances.       |
+|--------------------|---------------------|---------|--------------------------------------------------|
+| start_instances    | InstanceId, region  | EXEC    | Starts an Amazon EBS-backed instance that you've |
+|                    |                     |         | previously stopped.                              |
+|--------------------|---------------------|---------|--------------------------------------------------|
+| stop_instances     | InstanceId, region  | EXEC    | Stops an Amazon EBS-backed instance.             |
+|--------------------|---------------------|---------|--------------------------------------------------|
+| ...                | ...                 | ...     | ...                                              |
+|--------------------|---------------------|---------|--------------------------------------------------|
 ```
 
 </TabItem>
@@ -230,7 +241,7 @@ WHERE region = 'ap-southeast-2';
 </TabItem>
 </Tabs>
 
-### Instances grouped by `instanceType`
+### Instances grouped by `instance_type`
 
 <Tabs
   defaultValue="iql"
@@ -242,31 +253,31 @@ WHERE region = 'ap-southeast-2';
 <TabItem value="iql">
 
 ```sql
-SELECT instanceType, COUNT(*) as num_instances
+SELECT instance_type, COUNT(*) as num_instances
 FROM aws.ec2.instances
 WHERE region = 'ap-southeast-2'
-GROUP BY instanceType;
+GROUP BY instance_type;
 ```
 
 </TabItem>
 <TabItem value="results">
 
 ```
-|--------------|---------------|
-| instanceType | num_instances |
-|--------------|---------------|
-| t2.medium    |             2 |
-|--------------|---------------|
-| t2.micro     |             6 |
-|--------------|---------------|
-| t2.small     |             4 |
-|--------------|---------------|
+|---------------|---------------|
+| instance_type | num_instances |
+|---------------|---------------|
+| t2.medium     |             2 |
+|---------------|---------------|
+| t2.micro      |             6 |
+|---------------|---------------|
+| t2.small      |             4 |
+|---------------|---------------|
 ```
 
 </TabItem>
 </Tabs>
 
-### Instances grouped by `instanceState`
+### Instances grouped by `state`
 
 <Tabs
   defaultValue="iql"
@@ -278,10 +289,10 @@ GROUP BY instanceType;
 <TabItem value="iql">
 
 ```sql
-SELECT instanceState, COUNT(*) as num_instances
+SELECT json_extract(state, '$.name') as instance_state, COUNT(*) as num_instances
 FROM aws.ec2.instances
 WHERE region = 'ap-southeast-2'
-GROUP BY instanceState;
+GROUP BY instance_state;
 ```
 
 </TabItem>
@@ -289,7 +300,7 @@ GROUP BY instanceState;
 
 ```
 |---------------------|---------------|
-|    instanceState    | num_instances |
+|   instance_state    | num_instances |
 |---------------------|---------------|
 |      pending        |       3       |
 |---------------------|---------------|

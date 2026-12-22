@@ -36,7 +36,7 @@ WHERE region = 'us-east-1';
 SELECT * 
 FROM awscc.s3.buckets 
 WHERE region = 'us-east-1' 
-AND data__Identifier = 'my-bucket';
+AND Identifier = 'my-bucket';
 ```
 
 ## Provider Coverage
@@ -68,19 +68,19 @@ SELECT
   tags
 FROM awscc.ec2.instances
 WHERE region = 'ap-southeast-2'
-AND data__Identifier = 'i-1234567890abcdef0';
+AND Identifier = 'i-1234567890abcdef0';
 ```
 
 ### Delete a Resource
 ```sql
 DELETE FROM awscc.lambda.functions
-WHERE data__Identifier = 'my-function'
+WHERE Identifier = 'my-function'
 AND region = 'us-east-1';
 ```
 
 ## Enhanced Documentation
 
-The provider documentation at [awscc.stackql.io](https://awscc.stackql.io/providers/awscc/) now features:
+The provider documentation at [awscc.stackql.io](https://awscc-provider.stackql.io/) now features:
 
 - **Interactive schema explorer** with expandable nested property trees
 - **Complete field documentation** including complex object structures

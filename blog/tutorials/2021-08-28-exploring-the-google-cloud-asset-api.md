@@ -111,7 +111,7 @@ As you can see there is some very interesting stuff here, including where the as
 
 ## Run some queries!
 
-To start querying you just need to supply a root node from which you want to start enumerating assets, this can be at an org level, folder level or project level.  
+To start querying you just need to supply a root node from which you want to start enumerating assets, this can be at an org level, folder level or project level.  The root node is supplied as a `parent_type` (`projects`, `folders` or `organizations`) and a `parent` (the project number, folder id or organization id).  
 
 A simple query to group and count all of the different types of assets in a GCP project is shown here:  
 
@@ -127,7 +127,8 @@ A simple query to group and count all of the different types of assets in a GCP 
 ```jsx
 SELECT assetType, COUNT(*)
 FROM google.cloudasset.assets 
-WHERE parent = 'projects/123123123123'
+WHERE parent_type = 'projects'
+AND parent = '123123123123'
 GROUP BY assetType;
 ```
 
@@ -242,7 +243,8 @@ or to see the most recent assets to be deployed or modified you could run:
 ```jsx
 SELECT name, updateTime
 FROM google.cloudasset.assets 
-WHERE parent = 'organizations/12312312312' 
+WHERE parent_type = 'organizations'
+AND parent = '12312312312'
 ORDER BY updateTime DESC
 LIMIT 3;
 ```
