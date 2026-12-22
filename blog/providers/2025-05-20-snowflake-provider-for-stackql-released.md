@@ -29,11 +29,13 @@ Full documentation for the Snowflake provider is available [__here__](https://sn
 
 ## Getting Started
 
-Getting started is as easy as...
+Create a [programmatic access token](https://docs.snowflake.com/en/user-guide/programmatic-access-tokens) for your Snowflake user and export it as `SNOWFLAKE_PAT`, then pull the provider from `stackql shell` or `stackql exec`:
 
 ```sql
 REGISTRY PULL snowflake;
 ```
+
+Supply your account identifier (`orgname-accountname`) as `endpoint` in the `WHERE` clause of each query.
 
 ## Example Queries
 
@@ -55,7 +57,7 @@ SELECT
   size, 
   count(*) as num_warehouses
 FROM 
-  snowflake.warehouse.warehouses
+  snowflake.warehouses.warehouses
 WHERE 
   endpoint = 'OKXVNMC-VH34026'
 GROUP BY 
@@ -104,7 +106,7 @@ SELECT
   data_retention_time_in_days, 
   table_type 
 FROM 
-  snowflake.table.tables 
+  snowflake.tables.tables 
 WHERE 
   database_name = 'SNOWFLAKE_SAMPLE_DATA' 
   AND schema_name = 'TPCH_SF10' 

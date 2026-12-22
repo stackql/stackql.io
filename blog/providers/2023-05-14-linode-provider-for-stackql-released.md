@@ -25,14 +25,14 @@ You can use the StackQL Linode provider with other StackQL providers (such as `a
 Here is an example of creating a Linode (a VM instance), passing variables from a jsonnet config file as well as CI secrets (GitHub Actions Secrets, GitLab CI Secrets, etc.):  
 
 ```sql
-INSERT INTO linode.instances.linodes(
-  data__authorized_keys,
-  data__authorized_users,
-  data__root_pass,
-  data__image,
-  data__label,
-  data__region,
-  data__type
+INSERT INTO linode.linode.instances(
+  authorized_keys,
+  authorized_users,
+  root_pass,
+  image,
+  label,
+  region,
+  type
 )
 SELECT
   '[ "{{ .authorized_key }}" ]',
@@ -55,7 +55,7 @@ JSON_EXTRACT(specs, '$.vcpus') as vcpus,
 JSON_EXTRACT(specs, '$.memory') as memory,
 JSON_EXTRACT(specs, '$.disk') as disk,
 status 
-from linode.instances.linodes;
+from linode.linode.instances;
 ```
 
 Which would return:  

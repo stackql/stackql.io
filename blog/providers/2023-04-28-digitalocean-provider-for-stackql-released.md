@@ -28,31 +28,31 @@ To use the Digital Ocean provider, generate a Personal Access Token from the Dig
 The following example demonstrates the creation of a Droplet in Digital Ocean.  
 
 ```sql
-INSERT INTO digitalocean.droplets.droplets ( 
-data__name, 
-data__region, 
-data__size, 
-data__image, 
-data__backups, 
-data__ipv6, 
-data__monitoring, 
-data__tags 
+INSERT INTO digitalocean.compute.droplets ( 
+name, 
+region, 
+size, 
+image, 
+backups, 
+ipv6, 
+monitoring, 
+tags 
 ) 
 SELECT 
 'droplet-1.example.com', 
 'nyc3', 
 's-1vcpu-1gb', 
-'ubuntu-20-04-x64', 
+'ubuntu-24-04-x64', 
 true, 
 true, 
 true, 
 '["env:prod", "web"]';
 ```
 
-You can use [jsonnet](https://jsonnet.org/) as a configuration, templating language with StackQL to provide variables or parameters to IaC operations in StackQL; this can be done using the `--data` flag in the `stackql exec` command as follows:  
+You can use [jsonnet](https://jsonnet.org/) as a configuration, templating language with StackQL to provide variables or parameters to IaC operations in StackQL; this can be done using the `--iqldata` flag in the `stackql exec` command as follows:  
 
 ```bash
-./stackql exec --infile create_droplets.iql --iqldata vars.jsonnet
+stackql exec --infile create_droplets.iql --iqldata vars.jsonnet
 ```
 
 The code for `create_droplets.iql` and `vars.jsonnet` is shown here:  
@@ -68,21 +68,21 @@ The code for `create_droplets.iql` and `vars.jsonnet` is shown here:
 
 ```sql
 {{range $index, $element := .droplets}}
-INSERT INTO digitalocean.droplets.droplets ( 
-data__name, 
-data__region, 
-data__size, 
-data__image, 
-data__backups, 
-data__ipv6, 
-data__monitoring, 
-data__tags 
+INSERT INTO digitalocean.compute.droplets ( 
+name, 
+region, 
+size, 
+image, 
+backups, 
+ipv6, 
+monitoring, 
+tags 
 ) 
 SELECT 
 'droplet-{{$index}}.stackql.io', 
 'nyc3', 
 '{{.size}}', 
-'ubuntu-20-04-x64', 
+'ubuntu-24-04-x64', 
 true, 
 true, 
 true, 
@@ -112,12 +112,12 @@ name,
 JSON_EXTRACT(region, '$.name') as region, 
 JSON_EXTRACT(size, '$.slug') as size,
 'digitalocean' as provider
-FROM digitalocean.droplets.droplets
+FROM digitalocean.compute.droplets
 UNION
 SELECT
-instanceId as name,
+InstanceId as name,
 'us-east-1' as region,
-instanceType as size,
+InstanceType as size,
 'aws' as provider
 FROM aws.ec2.instances 
 WHERE region = 'us-east-1';
@@ -125,4 +125,4 @@ WHERE region = 'us-east-1';
 
 Digital Ocean and multi-cloud queries can be visualized using BI tools or notebooks; examples of using StackQL with Jupyter can be found [here](/blog/tutorials/cloud-security-and-inventory-analysis-with-stackql-and-jupyter).
 
-More information about the Digital Ocean provider for StackQL can be found [here](https://digitalocean.stackql.io/providers/digitalocean/).  
+More information about the Digital Ocean provider for StackQL can be found [here](https://digitalocean-provider.stackql.io/).  
