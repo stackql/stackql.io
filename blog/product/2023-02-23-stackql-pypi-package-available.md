@@ -53,15 +53,15 @@ regions = ["ap-southeast-2", "us-east-1"]
 stackql = StackQL(auth=provider_auth)
 
 query = """
-SELECT '%s' as region, instanceType, COUNT(*) as num_instances
+SELECT '%s' as region, instance_type, COUNT(*) as num_instances
 FROM aws.ec2.instances
 WHERE region = '%s'
-GROUP BY instanceType
+GROUP BY instance_type
 UNION
-SELECT  '%s' as region, instanceType, COUNT(*) as num_instances
+SELECT  '%s' as region, instance_type, COUNT(*) as num_instances
 FROM aws.ec2.instances
 WHERE region = '%s'
-GROUP BY instanceType
+GROUP BY instance_type
 """ % (regions[0], regions[0], regions[1], regions[1])
 
 res = stackql.execute(query)
@@ -72,11 +72,11 @@ print(df)
 which returns a `pandas` DataFrame like the following:  
 
 ```
-  instanceType  num_instances          region
-0    t2.medium              2  ap-southeast-2
-1     t2.micro              7  ap-southeast-2
-2     t2.small              4  ap-southeast-2
-3     t2.micro              6       us-east-1
+  instance_type  num_instances          region
+0     t2.medium              2  ap-southeast-2
+1      t2.micro              7  ap-southeast-2
+2      t2.small              4  ap-southeast-2
+3      t2.micro              6       us-east-1
 ```
 
 </details>

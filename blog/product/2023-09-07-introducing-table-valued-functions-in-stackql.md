@@ -13,7 +13,7 @@ Many provider query responses include columns which are arrays, the iam policy r
 
 ```sql
 select * 
-from google.cloudresourcemanager.projects_iam_policies 
+from google.cloudresourcemanager.iam_policies 
 where projectsId = 'stackql';
 ```
 
@@ -44,7 +44,7 @@ select
 iam.role, 
 SPLIT_PART(json_each.value, ':', 1) as member_type,
 SPLIT_PART(json_each.value, ':', 2) as member 
-from google.cloudresourcemanager.projects_iam_policies iam, json_each(members) 
+from google.cloudresourcemanager.iam_policies iam, json_each(members) 
 where projectsId = 'stackql';
 ``` 
 

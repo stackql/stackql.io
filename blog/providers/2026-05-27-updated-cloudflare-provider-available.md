@@ -52,7 +52,7 @@ List your zones:
 ```sql
 SELECT id, name, status, plan
 FROM cloudflare.zones.zones
-WHERE account.id = '<account_id>';
+WHERE "account.id" = '<account_id>';
 ```
 
 Inspect Workers scripts in an account:
@@ -67,7 +67,7 @@ List DNS records for a zone:
 
 ```sql
 SELECT name, type, content, ttl, proxied
-FROM cloudflare.dns.records
+FROM cloudflare.dns.zones_dns_records
 WHERE zone_id = '<zone_id>';
 ```
 
@@ -84,8 +84,8 @@ A number of Cloudflare endpoints return binary or plain-text payloads - PDF LOAs
 
 ```sql
 SELECT contents
-FROM cloudflare.browser_rendering.screenshot
-WHERE account_id = '<account_id>' AND url = 'https://example.com';
+FROM cloudflare.url_scanner.screenshots_scan_id_png
+WHERE account_id = '<account_id>' AND scan_id = '<scan_id>';
 ```
 
 ## Get started

@@ -43,10 +43,10 @@ SELECT
 
 ## Step 2: Set IAM policy for the logs bucket
 
-You will need to create an IAM binding to enable writes to this bucket, do this by using the `setIamPolicy` method as shown here:  
+You will need to create an IAM binding to enable writes to this bucket, do this by using the `set_iam_policy` method of the `google.storage.buckets_iam_policies` resource as shown here:  
 
 ```jsx
-EXEC google.storage.buckets.setIamPolicy
+EXEC google.storage.buckets_iam_policies.set_iam_policy
 @bucket = 'stackql-download-logs'
 @@json = '{
   "bindings":[
@@ -77,7 +77,7 @@ EXEC google.storage.buckets.patch
 }';
 ```
 
-> TIP: use `SHOW METHODS IN google.storage.buckets;` to see what operations are avaialable such as the `patch` and `setIamPolicy` examples shown in the previous steps.  
+> TIP: use `SHOW METHODS IN google.storage.buckets;` or `SHOW METHODS IN google.storage.buckets_iam_policies;` to see what operations are avaialable such as the `patch` and `set_iam_policy` examples shown in the previous steps.  
 
 ## Step 4: Check logging status on target bucket
 

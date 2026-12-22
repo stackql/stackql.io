@@ -40,11 +40,13 @@ Step 3: Supply this as input data to an StackQL [__`INSERT`__](/language-spec/in
 }
 >>>
 
-INSERT INTO google.container.`projects.locations.clusters`(
-  parent,
+INSERT INTO google.container.clusters(
+  projectsId,
+  locationsId,
   data__cluster
 )
-SELECT 'projects/my-svc-project/locations/australia-southeast1',
+SELECT 'my-svc-project',
+  'australia-southeast1',
   '{{ .cluster }}'
 ;
 ```

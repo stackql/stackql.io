@@ -70,7 +70,7 @@ stackql = StackQL()
 # Query with Markdown-KV output
 result = stackql.execute(
     """
-    SELECT instanceId, instanceType, state, availabilityZone 
+    SELECT instance_id, instance_type, json_extract(state, '$.name') as state, json_extract(placement, '$.availabilityZone') as availability_zone 
     FROM aws.ec2.instances 
     WHERE region = 'us-east-1'
     """,
@@ -89,7 +89,7 @@ Works in server mode too:
 stackql = StackQL(server_mode=True)
 
 result = stackql.execute(
-    "SELECT name, region, encryption FROM google.storage.buckets WHERE project = 'my-project'",
+    "SELECT name, location, encryption FROM google.storage.buckets WHERE project = 'my-project'",
     output='markdownkv'
 )
 ```
@@ -122,7 +122,7 @@ result = stackql.execute(query, output='markdownkv')
 ## Resources
 
 - [ImprovingAgents.com research on LLM data formats](https://www.improvingagents.com/blog/best-input-data-format-for-llms)
-- [pystackql v3.8.2 changelog](https://github.com/stackql/pystackql/releases/tag/v3.8.2)
+- [pystackql changelog (v3.8.2)](https://github.com/stackql/pystackql/blob/main/CHANGELOG.md)
 - [pystackql documentation](https://github.com/stackql/pystackql)
 - [StackQL documentation](/)
 

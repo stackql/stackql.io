@@ -115,9 +115,9 @@ JSON_EXTRACT(size, '$.slug') as size,
 FROM digitalocean.compute.droplets
 UNION
 SELECT
-InstanceId as name,
+instance_id as name,
 'us-east-1' as region,
-InstanceType as size,
+instance_type as size,
 'aws' as provider
 FROM aws.ec2.instances 
 WHERE region = 'us-east-1';

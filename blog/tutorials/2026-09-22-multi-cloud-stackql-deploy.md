@@ -123,11 +123,10 @@ SELECT
   '{{ vpc_tags }}',
   true,
   true,
-  '{{ region_aws }}'
-RETURNING *;
+  '{{ region_aws }}';
 ```
 
-The AWS resource also demonstrates two useful features. The `vpc_cidr_block` value comes from the per-environment values block in the manifest, so this same create runs different CIDRs in dev, sit, and prd. The `RETURNING *` clause captures the created resource's fields into the framework's context, which is how downstream anchors can reference `{{ this.vpc_id }}` without another query.
+The AWS resource also demonstrates two useful features. The `vpc_cidr_block` value comes from the per-environment values block in the manifest, so this same create runs different CIDRs in dev, sit, and prd. The `vpc_id` column returned by the exists query is captured into the framework's context, which is how downstream anchors can reference `{{ this.vpc_id }}` without another query.
 
 Statecheck uses a custom awscc function to compare tag policies:
 

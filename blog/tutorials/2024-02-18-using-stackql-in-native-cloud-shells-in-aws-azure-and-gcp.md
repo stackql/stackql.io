@@ -43,8 +43,8 @@ SELECT
   WHERE project IN ('myproject1','myproject2')
 UNION
 SELECT
-  instanceId as name,
-  instanceType as instance_type,
+  instance_id as name,
+  instance_type,
   'aws' as provider
   FROM aws.ec2.instances 
   WHERE region IN (

@@ -26,24 +26,27 @@ or from the StackQL Command Shell (`stackql shell`) using:
 this would return a list of all the providers that are currently available, for example:  
 
 ```
-+----------+---------+
-| provider | version |
-+----------+---------+
-| github   | v0.1.0  |
-| google   | v0.1.0  |
-| okta     | v0.1.0  |
-+----------+---------+
++----------+--------------+
+| provider |   version    |
++----------+--------------+
+| github   | v26.08.00448 |
+| google   | v26.12.00503 |
+| okta     | v26.12.00507 |
+| ...      | ...          |
++----------+--------------+
 ```
 
 ### Pull the `github` provider
 
-To pull `v0.1.0` of the `github` provider use:  
+To pull the latest version of the `github` provider use:  
 
-`stackql registry pull github v0.1.0`  
+`stackql registry pull github`  
 
 or  
 
-`REGSITRY PULL github v0.1.0;`  
+`REGISTRY PULL github;`  
+
+To pin a specific version, add it to the command, for example `REGISTRY PULL github v26.08.00448;`  
 
 to see what providers are installed use:  
 
@@ -73,14 +76,14 @@ you can now enumerate services, resources, attributes and methods in the `github
 `show services in github` from either the StackQL command shell or via `stackql exec` would return something like...  
 
 ```
-+----------------------------+---------------------+------------------------------------------+
-|             id             |        name         |                  title                   |
-+----------------------------+---------------------+------------------------------------------+
-| actions_enterprises:v0.1.0 | actions_enterprises | GitHub v3 REST API - actions_enterprises |
-| billing:v0.1.0             | billing             | GitHub v3 REST API - billing             |
-| repos:v0.1.0               | repos               | GitHub v3 REST API - repos               |
-| ...                        | ...                 | ...                                      |
-+----------------------------+---------------------+------------------------------------------+
++-----------------------+----------+--------------+
+|          id           |   name   |    title     |
++-----------------------+----------+--------------+
+| actions:v26.08.00448  | actions  | actions API  |
+| activity:v26.08.00448 | activity | activity API |
+| repos:v26.08.00448    | repos    | repos API    |
+| ...                   | ...      | ...          |
++-----------------------+----------+--------------+
 ```
 
 :::tip
@@ -92,21 +95,20 @@ Use the  __`EXTENDED`__ operator with the `SHOW` or `DESCRIBE` commands to get a
 `show resources in github.repos` would return something like...  
 
 ```
-+--------------+---------------------------+
-|     name     |            id             |
-+--------------+---------------------------+
-| branches     | github.repos.branches     |
-| commits      | github.repos.commits      |
-| deployments  | github.repos.deployments  |
-| environments | github.repos.environments |
-| forks        | github.repos.forks        |
-| releases     | github.repos.releases     |
-| repos        | github.repos.repos        |
-| statistics   | github.repos.statistics   |
-| statuses     | github.repos.statuses     |
-| traffic      | github.repos.traffic      |
-| ...          | ...                       |
-+--------------+---------------------------+
++----------------+-----------------------------+
+|      name      |              id             |
++----------------+-----------------------------+
+| branches       | github.repos.branches       |
+| commits        | github.repos.commits        |
+| deployments    | github.repos.deployments    |
+| environments   | github.repos.environments   |
+| forks          | github.repos.forks          |
+| releases       | github.repos.releases       |
+| repos          | github.repos.repos          |
+| status_commits | github.repos.status_commits |
+| view_traffic   | github.repos.view_traffic   |
+| ...            | ...                         |
++----------------+-----------------------------+
 ```
 
 to see fields in a resource (which can be queried or updated) use `DESCRIBE` for example  `DESCRIBE github.repos.commits` would return something like...  
@@ -132,15 +134,13 @@ to see fields in a resource (which can be queried or updated) use `DESCRIBE` for
 to see methods available in a resource use the `SHOW METHODS` command for example `SHOW METHODS IN github.repos.commits` would return something like...  
 
 ```
-+-------------------------------------------+-------------------------+
-|                MethodName                 |     RequiredParams      |
-+-------------------------------------------+-------------------------+
-| compare_commits                           | basehead, owner, repo   |
-| get_commit                                | owner, ref, repo        |
-| list_branches_for_head_commit             | commit_sha, owner, repo |
-| list_commits                              | owner, repo             |
-| list_pull_requests_associated_with_commit | commit_sha, owner, repo |
-+-------------------------------------------+-------------------------+
++-----------------+-----------------------+---------+
+|   MethodName    |    RequiredParams     | SQLVerb |
++-----------------+-----------------------+---------+
+| compare_commits | basehead, owner, repo | SELECT  |
+| get_commit      | owner, ref, repo      | SELECT  |
+| list_commits    | owner, repo           | SELECT  |
++-----------------+-----------------------+---------+
 ```
 
 :::tip
@@ -148,7 +148,7 @@ to see methods available in a resource use the `SHOW METHODS` command for exampl
 Methods beginning with `list` or `get` can usually be accessed via `SELECT` statements.  For example, 
 
 ```sql
-SELECT github.repos.commits.sha 
+SELECT sha 
 FROM github.repos.commits 
 WHERE owner='${owner}' AND repo='${repo}';
 ```
@@ -160,12 +160,12 @@ Other methods can be accessed using the `EXEC` command (for more information see
 
 ### Query protected resources
 
-Accessing protected resources requires authentication using a Personal Access token as shown here:  
+Accessing protected resources requires authentication using a Personal Access token, which the provider reads from two environment variables by default:  
 
 ```
-export GITHUB_CREDS=$(echo -n 'yourgithubusername:ghp_YOURPERSONALACCESSTOKEN' | base64)
-AUTH='{ "github": { "type": "basic", "credentialsenvvar": "GITHUB_CREDS" } }'
-stackql shell --auth="${AUTH}"
+export STACKQL_GITHUB_USERNAME=yourgithubusername
+export STACKQL_GITHUB_PASSWORD=ghp_YOURPERSONALACCESSTOKEN
+stackql shell
 ```
 
 Now you are able to access protected resources, for example:  
