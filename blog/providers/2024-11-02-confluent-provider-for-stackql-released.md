@@ -85,7 +85,7 @@ The new Confluent provider for StackQL includes the following services:
 - **Schema Registry and Clusters**: Register, manage, and monitor schemas and clusters.
 - **Stream Sharing**: Configure shared data streams.
   
-See the full provider documentation at [Confluent Provider for StackQL](https://confluent.stackql.io/providers/confluent/) for more details on each service.
+See the full provider documentation at [Confluent Provider for StackQL](https://confluent-provider.stackql.io/) for more details on each service.
 
 ### Building Composable Infrastructure Stacks
 

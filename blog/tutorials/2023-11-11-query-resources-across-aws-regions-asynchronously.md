@@ -24,7 +24,7 @@ Sure, you could write custom scripts wrapping the CLI or SDKs - which would requ
 1.  You can't write and run customized queries and generate custom reports - as you can do in SQL
 2.  Any solutions you build will have to be rebuilt entirely for other providers
 
-Using the latest ([__AWS provider for StackQL__](https://aws.stackql.io/providers/aws/) - which leverages the AWS Cloud Control API) and the [`executeQueriesAsync`](https://pystackql.readthedocs.io/en/latest/_modules/pystackql/stackql.html#StackQL.executeQueriesAsync) method in the [`pystackql`](https://pystackql.readthedocs.io/en/latest/index.html) Python package, I've put together an example here which runs a query to bring back attributes from all AWS Lambda functions deployed across 17 different AWS regions asynchronously.  Results can be returned as a list of Python dictionaries or a Pandas dataframe.  I am doing the former here, which took less than 10s.
+Using the latest ([__AWS provider for StackQL__](https://aws-provider.stackql.io/) - which leverages the AWS Cloud Control API) and the [`executeQueriesAsync`](https://pystackql.readthedocs.io/en/latest/_modules/pystackql/stackql.html#StackQL.executeQueriesAsync) method in the [`pystackql`](https://pystackql.readthedocs.io/en/latest/index.html) Python package, I've put together an example here which runs a query to bring back attributes from all AWS Lambda functions deployed across 17 different AWS regions asynchronously.  Results can be returned as a list of Python dictionaries or a Pandas dataframe.  I am doing the former here, which took less than 10s.
 
 ```python
 from pystackql import StackQL
