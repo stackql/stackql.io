@@ -10,7 +10,7 @@ keywords: [stackql, sumologic, multicloud, monitoring, logging, observability, c
 tags: [stackql, sumologic, multicloud, monitoring, logging, observability, cloud security, analysis, analytics]
 ---
 
-The StackQL Sumologic provider is now available in the public [StackQL Provider Registry](https://github.com/stackql/stackql-provider-registry).  Docs are available at  [__sumologic provider docs__](https://sumologic-docs.stackql.io/providers/sumologic).  
+The StackQL Sumologic provider is now available in the public [StackQL Provider Registry](https://github.com/stackql/stackql-provider-registry).  Docs are available at  [__sumologic provider docs__](https://sumologic-provider.stackql.io/).  
 
 > [StackQL](https://github.com/stackql/stackql) is an intelligent API client which uses SQL as a front-end language.  StackQL can be used for querying cloud and SaaS providers, as well as provisioning and lifecycle operations.  
 

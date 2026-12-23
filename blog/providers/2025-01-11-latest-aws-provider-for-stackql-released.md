@@ -18,7 +18,7 @@ To get started with the `aws` provider for `stackql`, pull the provider from the
 registry pull aws;
 ```
 
-for more detailed provider documentation, see [here](https://aws.stackql.io/providers/aws/).
+for more detailed provider documentation, see [here](https://aws-provider.stackql.io/).
 
 :::
 

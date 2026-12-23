@@ -18,7 +18,7 @@ We have released the latest StackQL provider for Google, which includes:
 
 <!-- truncate -->
 
-More information is available [here](https://google.stackql.io/providers/google/).  Run the following to install or update the Google provider:
+More information is available [here](https://google-provider.stackql.io/).  Run the following to install or update the Google provider:
 
 ```sql
 -- run from stackql shell

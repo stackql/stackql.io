@@ -14,7 +14,7 @@ New versions of the __`azure`__ providers for stackql are available now in the [
 
 <!-- truncate -->
 
-Summary stats for the main [__`azure`__](https://azure.stackql.io/providers/azure/) provider:
+Summary stats for the main [__`azure`__](https://azure-provider.stackql.io/) provider:
 
 <table>
 <tr><td>Total Services</td><td><b>196</b></td></tr>
@@ -23,7 +23,7 @@ Summary stats for the main [__`azure`__](https://azure.stackql.io/providers/azur
 </table>
 <br/>
 
-New versions of the [__`azure_extras`__](https://azure-extras.stackql.io/providers/azure_extras/), [__`azure_isv`__](https://azure-isv.stackql.io/providers/azure_isv/) and [__`azure_stack`__](https://azure-stack.stackql.io/providers/azure_stack/) providers are available as well.   
+New versions of the [__`azure_extras`__](https://azure-extras-provider.stackql.io/), [__`azure_isv`__](https://azure-isv-provider.stackql.io/) and [__`azure_stack`__](https://azure-stack-provider.stackql.io/) providers are available as well.   
 
 New services available include:
 

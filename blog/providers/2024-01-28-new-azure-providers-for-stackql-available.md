@@ -14,10 +14,10 @@ tags: [azure, microsoft, microsoft azure, stackql, stackql provider registry, mu
 
 Excited to announce the general availability of the latest StackQL providers for Azure.  Includes expanded resource and method coverage including all of the latest Resource Manager services.  The StackQL Azure provider catalog now includes:  
 
-- [__`azure`__](https://azure.stackql.io/providers/azure/) - core Azure RM services
-- [__`azure_extras`__](https://azure-extras.stackql.io/providers/azure_extras/) - additional Azure services
-- [__`azure_isv`__](https://azure-isv.stackql.io/providers/azure_isv/) - Azure Native ISV software and services (like Databricks, Datadog, Confluent, Astro and more)
-- [__`azure_stack`__](https://azure-stack.stackql.io/providers/azure_stack/) - Azure Hybrid app framework
+- [__`azure`__](https://azure-provider.stackql.io/) - core Azure RM services
+- [__`azure_extras`__](https://azure-extras-provider.stackql.io/) - additional Azure services
+- [__`azure_isv`__](https://azure-isv-provider.stackql.io/) - Azure Native ISV software and services (like Databricks, Datadog, Confluent, Astro and more)
+- [__`azure_stack`__](https://azure-stack-provider.stackql.io/) - Azure Hybrid app framework
 
 <!-- truncate -->
 
