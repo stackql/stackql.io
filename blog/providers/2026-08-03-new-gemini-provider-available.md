@@ -12,7 +12,7 @@ tags: [stackql, gemini, google, generative language, provider, inference, embedd
 
 We've released a new StackQL provider for the Google Gemini API:
 
-- [__`gemini`__](https://gemeni-provider.stackql.io) - the Generative Language API surface (`generativelanguage.googleapis.com`): inference (content generation, embeddings, token counting, batches) plus the API's own management surface - models, tuned models and permissions, files, cached contents, corpora, file search stores and long-running operations (10 services, 32 resources, 75 operations)
+- [__`gemini`__](https://gemini-provider.stackql.io) - the Generative Language API surface (`generativelanguage.googleapis.com`): inference (content generation, embeddings, token counting, batches) plus the API's own management surface - models, tuned models and permissions, files, cached contents, corpora, file search stores and long-running operations (10 services, 32 resources, 75 operations)
 
 <!-- truncate -->
 
@@ -89,7 +89,7 @@ Tuned model permissions are a full CRUD surface as well, so sharing a tuned mode
 
 ## One credential, one boundary
 
-The provider covers the Gemini API surface under a `GEMINI_API_KEY`. Billing, quota, API key management and IAM are GCP control-plane services (`cloudbilling`, `serviceusage`, `apikeys`, `iam`) that authenticate with OAuth/ADC - they live in the [__`google`__](https://google-provider.stackql.io/) provider. StackQL does cross-provider joins, so the two compose; worked examples are at [Google control-plane examples](https://gemeni-provider.stackql.io/google-control-plane).
+The provider covers the Gemini API surface under a `GEMINI_API_KEY`. Billing, quota, API key management and IAM are GCP control-plane services (`cloudbilling`, `serviceusage`, `apikeys`, `iam`) that authenticate with OAuth/ADC - they live in the [__`google`__](https://google-provider.stackql.io/) provider. StackQL does cross-provider joins, so the two compose; worked examples are at [Google control-plane examples](https://gemini-provider.stackql.io/google-control-plane).
 
 ## Authentication
 
@@ -109,4 +109,4 @@ Pull the provider from the public registry:
 registry pull gemini
 ```
 
-Provider docs are at [Gemini provider documentation](https://gemeni-provider.stackql.io). Let us know what you build. Star us on [__GitHub__](https://github.com/stackql/stackql).
+Provider docs are at [Gemini provider documentation](https://gemini-provider.stackql.io). Let us know what you build. Star us on [__GitHub__](https://github.com/stackql/stackql).
