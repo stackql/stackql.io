@@ -27,7 +27,7 @@ SELECT
   JSON_EXTRACT(candidates, '$[0].content.parts[0].text') AS reply,
   JSON_EXTRACT(usageMetadata, '$.totalTokenCount') AS total_tokens
 FROM gemini.models.content
-WHERE modelsId = 'gemini-2.5-flash'
+WHERE modelsId = 'gemini-3.5-flash-lite'
 AND contents = '[{"parts":[{"text":"Name the four Galilean moons of Jupiter, comma separated."}]}]';
 ```
 
@@ -89,7 +89,7 @@ Tuned model permissions are a full CRUD surface as well, so sharing a tuned mode
 
 ## One credential, one boundary
 
-The provider covers the Gemini API surface under a `GEMINI_API_KEY`. Billing, quota, API key management and IAM are GCP control-plane services (`cloudbilling`, `serviceusage`, `apikeys`, `iam`) that authenticate with OAuth/ADC - they live in the [__`google`__](https://google-provider.stackql.io/) provider. StackQL does cross-provider joins, so the two compose; worked examples are at [gemini-provider.stackql.io/google-control-plane](https://gemeni-provider.stackql.io/google-control-plane).
+The provider covers the Gemini API surface under a `GEMINI_API_KEY`. Billing, quota, API key management and IAM are GCP control-plane services (`cloudbilling`, `serviceusage`, `apikeys`, `iam`) that authenticate with OAuth/ADC - they live in the [__`google`__](https://google-provider.stackql.io/) provider. StackQL does cross-provider joins, so the two compose; worked examples are at [Google control-plane examples](https://gemeni-provider.stackql.io/google-control-plane).
 
 ## Authentication
 
@@ -109,4 +109,4 @@ Pull the provider from the public registry:
 registry pull gemini
 ```
 
-Provider docs are at [gemini-provider.stackql.io](https://gemeni-provider.stackql.io). Let us know what you build. Star us on [__GitHub__](https://github.com/stackql/stackql).
+Provider docs are at [Gemini provider documentation](https://gemeni-provider.stackql.io). Let us know what you build. Star us on [__GitHub__](https://github.com/stackql/stackql).
