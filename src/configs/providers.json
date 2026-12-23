@@ -238,10 +238,10 @@
       },
       {
         "name": "Google Gemini",
-        "href": "https://gemeni-provider.stackql.io/",
-        "icon": "/img/providers/gemeni/favicon.png",
+        "href": "https://gemini-provider.stackql.io/",
+        "icon": "/img/providers/gemini/favicon.png",
         "deployedBy": "github",
-        "repo": "stackql-registry/stackql-provider-gemeni",
+        "repo": "stackql-registry/stackql-provider-gemini",
         "branch": "main"
       },
       {

@@ -417,6 +417,15 @@
   to = "/"
   status = 301
 
+# The gemini icon folder was spelled "gemeni" until 2026-12-24. The provider
+# menu vendored into every microsite links this icon by absolute URL, so the
+# old path keeps working until each site is redeployed with the new catalog.
+# Remove once menu-sync has rolled the renamed entry out to the whole fleet.
+[[redirects]]
+  from = "/img/providers/gemeni/*"
+  to = "/img/providers/gemini/:splat"
+  status = 301
+
 # Provider microsite redirects: /providers/<slug> (one per catalog entry),
 # the bare /registry (to the catalog page) and /registry/<name> (entries plus
 # registryAliases) all 301 to https://<slug>-provider.stackql.io/. The block
@@ -555,8 +564,8 @@
   status = 301
 
 [[redirects]]
-  from = "/providers/gemeni"
-  to = "https://gemeni-provider.stackql.io/"
+  from = "/providers/gemini"
+  to = "https://gemini-provider.stackql.io/"
   status = 301
 
 [[redirects]]
@@ -795,8 +804,8 @@
   status = 301
 
 [[redirects]]
-  from = "/registry/gemeni"
-  to = "https://gemeni-provider.stackql.io/"
+  from = "/registry/gemini"
+  to = "https://gemini-provider.stackql.io/"
   status = 301
 
 [[redirects]]
